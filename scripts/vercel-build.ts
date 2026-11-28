@@ -15,6 +15,7 @@ if (shouldRunProductionMigrations(process.env)) {
   run("npx", ["prisma", "migrate", "deploy"]);
   run("npx", ["tsx", "prisma/seed-crm.ts"]);
   run("npx", ["tsx", "prisma/seed-rbac.ts"]);
+  run("npm", ["run", "machine-finder:seed", "--", "--apply"]);
 }
 
 if (shouldRunProductionPasswordReset(process.env)) {

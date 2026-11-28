@@ -30,12 +30,31 @@ export async function listPublishedCategories(options: RepositoryOptions = {}) {
           description: true,
           position: true,
           publishedAt: true,
+          machineFinderConfig: {
+            select: {
+              enabled: true,
+              status: true,
+              title: true,
+              description: true,
+              imagePath: true,
+              fields: {
+                where: { status: "VERIFIED" },
+                select: { id: true, key: true, label: true, type: true, unit: true, required: true, options: true, placeholder: true, position: true },
+                orderBy: [{ position: "asc" }, { id: "asc" }],
+              },
+            },
+          },
           models: {
             where: { active: true },
             select: {
               id: true,
               name: true,
               sku: true,
+              capabilityEnvelopes: {
+                where: { status: "VERIFIED" },
+                select: { id: true, status: true, context: true, criteria: true, priority: true },
+                orderBy: [{ priority: "asc" }, { id: "asc" }],
+              },
               values: {
                 select: { value: true, field: { select: { name: true, unit: true } } },
               },
@@ -71,12 +90,31 @@ export async function getPublishedCategoryBySlug(slug: string, options: Reposito
           description: true,
           position: true,
           publishedAt: true,
+          machineFinderConfig: {
+            select: {
+              enabled: true,
+              status: true,
+              title: true,
+              description: true,
+              imagePath: true,
+              fields: {
+                where: { status: "VERIFIED" },
+                select: { id: true, key: true, label: true, type: true, unit: true, required: true, options: true, placeholder: true, position: true },
+                orderBy: [{ position: "asc" }, { id: "asc" }],
+              },
+            },
+          },
           models: {
             where: { active: true },
             select: {
               id: true,
               name: true,
               sku: true,
+              capabilityEnvelopes: {
+                where: { status: "VERIFIED" },
+                select: { id: true, status: true, context: true, criteria: true, priority: true },
+                orderBy: [{ priority: "asc" }, { id: "asc" }],
+              },
               values: {
                 select: { value: true, field: { select: { name: true, unit: true } } },
               },

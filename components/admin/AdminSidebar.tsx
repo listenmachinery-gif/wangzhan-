@@ -52,6 +52,7 @@ const navigationGroups: NavigationGroup[] = [
       { href: "/admin/product-categories", label: "产品分类", icon: Tags, permission: "category.read" },
       { href: "/admin/products", label: "产品管理", icon: PackageSearch, permission: "product.read" },
       { href: "/admin/specifications", label: "型号参数", icon: SlidersHorizontal, permission: "specification.read" },
+      { href: "/admin/machine-finder", label: "智能设备选型", icon: SearchCheck, permission: "specification.read" },
       { href: "/admin/media", label: "媒体资源", icon: Images, permission: "media.read" },
       { href: "/admin/seo", label: "SEO 管理", icon: SearchCheck, permission: "seo.read" },
     ],

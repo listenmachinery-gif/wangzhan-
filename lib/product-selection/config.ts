@@ -121,13 +121,20 @@ export const DEFAULT_PRODUCT_SELECTION_CONTENT: ProductSelectionContent = {
 };
 
 export type ProductSelectionSpecification = { value: string; unit: string };
-export type ProductSelectionModel = { id: string; name: string; sku: string | null; specifications: Record<string, ProductSelectionSpecification[]> };
+export type ProductSelectionModel = {
+  id: string;
+  name: string;
+  sku: string | null;
+  specifications: Record<string, ProductSelectionSpecification[]>;
+  capabilityEnvelopes?: Array<{ id: string; status: string; context: unknown; criteria: unknown; priority: number }>;
+};
 export type ProductSelectionItem = {
   id: string; slug: string; name: string; summary: string; categoryId: string; categorySlug: string; categoryName: string;
   image: string; imageAlt: string; position: number; publishedAt: string; models: ProductSelectionModel[];
+  finderConfig?: null | { enabled: boolean; status: string; title: string | null; description: string | null; imagePath: string | null; fields: Array<{ id: string; key: string; label: string; type: string; unit: string; required: boolean; options: unknown; placeholder: string; position: number }> };
 };
 
-type CategorySource = { id: string; slug: string; name: string; products: Array<{ id: string; slug: string; name: string; summary: string; position: number; publishedAt: Date | null; models: Array<{ id: string; name: string; sku: string | null; values: Array<{ value: string; field: { name: string; unit: string | null } }> }> }> };
+type CategorySource = { id: string; slug: string; name: string; products: Array<{ id: string; slug: string; name: string; summary: string; position: number; publishedAt: Date | null; machineFinderConfig?: ProductSelectionItem["finderConfig"]; models: Array<{ id: string; name: string; sku: string | null; capabilityEnvelopes?: ProductSelectionModel["capabilityEnvelopes"]; values: Array<{ value: string; field: { name: string; unit: string | null } }> }> }> };
 type PublicProduct = { id: string; categoryId: string; image: string };
 
 export function buildProductSelectionIndex(categories: CategorySource[], publicProducts: PublicProduct[]): ProductSelectionItem[] {
@@ -138,8 +145,10 @@ export function buildProductSelectionIndex(categories: CategorySource[], publicP
     return [{
       id: product.id, slug: product.slug, name: product.name, summary: product.summary, categoryId: category.id, categorySlug: category.slug, categoryName: category.name,
       image: publicProduct.image, imageAlt: product.name, position: product.position, publishedAt: product.publishedAt?.toISOString() ?? "",
+      finderConfig: product.machineFinderConfig,
       models: product.models.map((model) => ({
         id: model.id, name: model.name, sku: model.sku,
+        capabilityEnvelopes: model.capabilityEnvelopes ?? [],
         specifications: model.values.reduce<Record<string, ProductSelectionSpecification[]>>((output, entry) => {
           (output[entry.field.name] ??= []).push({ value: entry.value, unit: entry.field.unit ?? "" });
           return output;

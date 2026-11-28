@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 
 import {
-  ProductExplorer,
   type ProductExplorerViewCategory,
 } from "@/components/products/ProductExplorer";
-import { ProductSearch } from "@/components/products/ProductSearch";
-import { ProductSelectionCenter } from "@/components/products/ProductSelectionCenter";
+import { ProductsMachineFinderExperience } from "@/components/products/ProductsMachineFinderExperience";
 import { elementTypographyOverrides } from "@/components/page-builder/PageRenderer";
 import { ManagedPageSections } from "@/components/site/ManagedPageSections";
 import {
@@ -19,17 +17,10 @@ import { listPublishedCategories } from "@/lib/repositories/category-repository"
 import { getPublishedPageBySlug } from "@/lib/repositories/page-repository";
 import { buildPublicCatalogueView } from "@/lib/repositories/public-catalogue-view";
 import { overlayPublishedSeo } from "@/lib/repositories/seo-repository";
-import {
-  alignProductSearchTypography,
-  buildProductSearchIndex,
-  DEFAULT_PRODUCT_SEARCH_CONTENT,
-  productSearchContentSchema,
-} from "@/lib/product-search/config";
-import {
-  buildProductSelectionIndex,
-  DEFAULT_PRODUCT_SELECTION_CONTENT,
-  productSelectionContentSchema,
-} from "@/lib/product-selection/config";
+import { buildProductSelectionIndex } from "@/lib/product-selection/config";
+import type { MachineFinderItem, MachineSelectionField } from "@/lib/machine-finder/types";
+import { machineCapabilityEnvelopeSchema, machineSelectionFieldOptionsSchema } from "@/lib/machine-finder/config";
+import { getPublishedMachineFinderData } from "@/lib/repositories/machine-finder-repository";
 
 export const dynamic = "force-dynamic";
 
@@ -49,24 +40,18 @@ function safeJsonLd(value: object) {
 }
 
 export default async function ProductsPage() {
-  const [publishedCategories, publishedPage] = await Promise.all([
+  const [publishedCategories, publishedPage, finderData] = await Promise.all([
     listPublishedCategories(),
     getPublishedPageBySlug("products"),
+    getPublishedMachineFinderData(),
   ]);
   const explorerNode = publishedPage?.nodes.find((node) => node.type === "PRODUCT_EXPLORER");
-  const searchNode = publishedPage?.nodes.find((node) => node.type === "PRODUCT_SEARCH");
-  const selectionNode = publishedPage?.nodes.find((node) => node.type === "PRODUCT_SELECTION_CENTER");
   const parsedContent = productExplorerContentSchema.safeParse(explorerNode?.content);
   const content = parsedContent.success ? parsedContent.data : DEFAULT_PRODUCT_EXPLORER_CONTENT;
-  const parsedSearch = productSearchContentSchema.safeParse(searchNode?.content);
-  const searchContent = alignProductSearchTypography(parsedSearch.success ? parsedSearch.data : DEFAULT_PRODUCT_SEARCH_CONTENT);
-  const parsedSelection = productSelectionContentSchema.safeParse(selectionNode?.content);
-  const selectionContent = parsedSelection.success ? parsedSelection.data : DEFAULT_PRODUCT_SELECTION_CONTENT;
   const resolved = resolveProductExplorerData(content, publishedCategories);
   const { categories: publicCategories, products: publicProducts } = buildPublicCatalogueView(publishedCategories);
-  const searchIndex = buildProductSearchIndex(publishedCategories, publicProducts, searchContent);
   const selectionIndex = buildProductSelectionIndex(publishedCategories, publicProducts);
-  const selectionCategories = publicCategories.map((category) => ({ slug: category.id, name: category.name }));
+  const categoryKeyBySlug = new Map(resolved.flatMap((slot) => slot.databaseCategory ? [[slot.databaseCategory.slug, slot.key] as const] : []));
 
   const categories: ProductExplorerViewCategory[] = resolved.map((slot) => {
     const databaseCategory = slot.databaseCategory;
@@ -91,6 +76,54 @@ export default async function ProductsPage() {
       categoryHref: databaseCategory ? `/products/series/${databaseCategory.slug}` : slot.seriesHref,
       products,
     };
+  });
+
+  const finderItems: MachineFinderItem[] = selectionIndex.flatMap((item) => {
+    const categoryKey = categoryKeyBySlug.get(item.categorySlug);
+    if (!categoryKey) return [];
+    const publishedFinderConfig = item.finderConfig?.enabled && item.finderConfig.status === "PUBLISHED" ? item.finderConfig : null;
+    const selectionFields: MachineSelectionField[] = publishedFinderConfig?.fields.map((field) => {
+      const parsedOptions = machineSelectionFieldOptionsSchema.safeParse(field.options);
+      return {
+        id: field.id,
+        key: field.key,
+        label: field.label,
+        type: field.type === "SELECT" || field.type === "NUMBER" ? field.type : "TEXT",
+        unit: field.unit,
+        required: field.required,
+        options: parsedOptions.success ? parsedOptions.data : [],
+        placeholder: field.placeholder,
+        position: field.position,
+      };
+    }) ?? [];
+    return [{
+      id: item.id,
+      slug: item.slug,
+      name: publishedFinderConfig?.title || item.name,
+      summary: publishedFinderConfig?.description || item.summary,
+      categoryKey,
+      categorySlug: item.categorySlug,
+      categoryName: item.categoryName,
+      image: publishedFinderConfig?.imagePath || item.image,
+      imageAlt: item.imageAlt,
+      position: item.position,
+      aliases: finderData.aliases.filter((alias) => alias.targetType === "PRODUCT" && alias.targetId === item.id).map((alias) => alias.alias),
+      selectionFields,
+      models: item.models.map((model, index) => ({
+        id: model.id,
+        productId: item.id,
+        productSlug: item.slug,
+        productName: item.name,
+        name: model.name,
+        sku: model.sku,
+        priority: index,
+        active: true,
+        envelopes: (model.capabilityEnvelopes ?? []).flatMap((envelope) => {
+          const parsed = machineCapabilityEnvelopeSchema.safeParse(envelope);
+          return parsed.success ? [parsed.data] : [];
+        }),
+      })),
+    }];
   });
 
   const itemList = categories.flatMap((category) => category.products).map((product, index) => ({
@@ -129,21 +162,12 @@ export default async function ProductsPage() {
       />
       <ManagedPageSections slug="products" placement="BEFORE_LEGACY" />
       {explorerTypography ? <style>{explorerTypography}</style> : null}
-      <ProductExplorer
+      <ProductsMachineFinderExperience
         content={content}
         categories={categories}
+        items={finderItems}
+        finderContent={finderData.content}
         nodeId={explorerNode?.id ?? "products-explorer-default"}
-      />
-      <ProductSearch
-        content={searchContent}
-        index={searchIndex}
-        nodeId={searchNode?.id ?? "products-premium-search"}
-      />
-      <ProductSelectionCenter
-        content={selectionContent}
-        items={selectionIndex}
-        categories={selectionCategories}
-        nodeId={selectionNode?.id ?? "product-selection-center"}
       />
       <ManagedPageSections slug="products" placement="AFTER_LEGACY" />
     </main>
