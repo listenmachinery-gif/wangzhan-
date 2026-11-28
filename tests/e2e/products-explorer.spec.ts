@@ -21,6 +21,11 @@ test("matches the interactive product explorer structure and preserves real link
   const tabs = page.getByRole("tablist", { name: "Machine categories" }).getByRole("tab");
   await expect(tabs).toHaveCount(8);
   await expect(page.getByRole("tab", { name: "02 Bending" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("[data-machine-finder]")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: /Find the Right Machine/ })).toBeVisible();
+  await expect(page.locator("#machine-series")).toHaveCount(0);
+  await expect(page.locator("[data-product-search]")).toHaveCount(0);
+  await expect(page.locator("[data-product-selection-center]")).toHaveCount(0);
 
   const background = page.locator("[data-explorer-background] img");
   const initialBackgroundSource = await background.getAttribute("src");
@@ -45,6 +50,7 @@ test("matches the interactive product explorer structure and preserves real link
     "href",
     "/products/series/shearing-machines",
   );
+  await expect(page.locator("[data-machine-finder]").getByText(/All published machines in the selected category/)).toBeVisible();
 
   for (const tabName of [
     "01 Shearing",

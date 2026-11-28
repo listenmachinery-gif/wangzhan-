@@ -132,6 +132,12 @@ enum AnalyticsEventType {
   CHAT_MESSAGE_SENT
 }
 
+enum MachineFinderRecordStatus {
+  DRAFT
+  VERIFIED
+  DISABLED
+}
+
 enum ChatConversationStatus {
   OPEN
   PENDING
@@ -297,29 +303,30 @@ model ProductCategory {
 }
 
 model Product {
-  id                 String              @id @default(cuid())
-  categoryId         String
-  name               String
-  slug               String              @unique
-  summary            String
-  description        String?
-  status             PublicationStatus   @default(DRAFT)
-  position           Int                 @default(0)
-  version            Int                 @default(1)
-  slugLocked         Boolean             @default(true)
-  registeredWidget   String?
-  publishedAt        DateTime?
-  archivedAt         DateTime?
-  createdAt          DateTime            @default(now())
-  updatedAt          DateTime            @updatedAt
-  category           ProductCategory     @relation(fields: [categoryId], references: [id], onDelete: Restrict)
-  sections           ProductSection[]
-  models             ProductModel[]
-  leads              Lead[]
-  seoRecords         SeoRecord[]
-  analyticsPageViews AnalyticsPageView[]
-  analyticsEvents    AnalyticsEvent[]
-  shippingHighlights ShippingHighlight[] @relation("ShippingHighlightProduct")
+  id                  String                      @id @default(cuid())
+  categoryId          String
+  name                String
+  slug                String                      @unique
+  summary             String
+  description         String?
+  status              PublicationStatus           @default(DRAFT)
+  position            Int                         @default(0)
+  version             Int                         @default(1)
+  slugLocked          Boolean                     @default(true)
+  registeredWidget    String?
+  publishedAt         DateTime?
+  archivedAt          DateTime?
+  createdAt           DateTime                    @default(now())
+  updatedAt           DateTime                    @updatedAt
+  category            ProductCategory             @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  sections            ProductSection[]
+  models              ProductModel[]
+  leads               Lead[]
+  seoRecords          SeoRecord[]
+  analyticsPageViews  AnalyticsPageView[]
+  analyticsEvents     AnalyticsEvent[]
+  shippingHighlights  ShippingHighlight[]         @relation("ShippingHighlightProduct")
+  machineFinderConfig MachineFinderProductConfig?
 
   @@index([categoryId, status, position])
   @@index([status, publishedAt])
@@ -337,24 +344,135 @@ model ProductSection {
   updatedAt DateTime           @updatedAt
   product   Product            @relation(fields: [productId], references: [id], onDelete: Cascade)
 
-  @@index([productId, type])
   @@unique([productId, position])
+  @@index([productId, type])
 }
 
 model ProductModel {
-  id        String               @id @default(cuid())
-  productId String
-  name      String
-  sku       String?
-  position  Int                  @default(0)
-  active    Boolean              @default(true)
-  createdAt DateTime             @default(now())
-  updatedAt DateTime             @updatedAt
-  product   Product              @relation(fields: [productId], references: [id], onDelete: Cascade)
-  values    SpecificationValue[]
+  id                  String                      @id @default(cuid())
+  productId           String
+  name                String
+  sku                 String?
+  position            Int                         @default(0)
+  active              Boolean                     @default(true)
+  createdAt           DateTime                    @default(now())
+  updatedAt           DateTime                    @updatedAt
+  product             Product                     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  values              SpecificationValue[]
+  capabilityEnvelopes MachineCapabilityEnvelope[]
 
   @@unique([productId, name])
   @@unique([productId, position])
+}
+
+model MachineFinderSettings {
+  id               String            @id @default(cuid())
+  key              String            @unique @default("products")
+  status           PublicationStatus @default(DRAFT)
+  draftContent     Json
+  publishedContent Json?
+  version          Int               @default(1)
+  publishedVersion Int?
+  publishedAt      DateTime?
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  @@index([status, updatedAt])
+}
+
+model MachineFinderProductConfig {
+  id          String                  @id @default(cuid())
+  productId   String                  @unique
+  enabled     Boolean                 @default(false)
+  status      PublicationStatus       @default(DRAFT)
+  title       String?
+  description String?
+  imagePath   String?
+  version     Int                     @default(1)
+  publishedAt DateTime?
+  createdAt   DateTime                @default(now())
+  updatedAt   DateTime                @updatedAt
+  product     Product                 @relation(fields: [productId], references: [id], onDelete: Cascade)
+  fields      MachineSelectionField[]
+
+  @@index([status, enabled, updatedAt])
+}
+
+model MachineSelectionField {
+  id          String                     @id @default(cuid())
+  configId    String
+  key         String
+  label       String
+  type        String
+  unit        String                     @default("")
+  operator    String
+  required    Boolean                    @default(true)
+  options     Json
+  placeholder String                     @default("")
+  position    Int                        @default(0)
+  status      MachineFinderRecordStatus  @default(DRAFT)
+  version     Int                        @default(1)
+  createdAt   DateTime                   @default(now())
+  updatedAt   DateTime                   @updatedAt
+  config      MachineFinderProductConfig @relation(fields: [configId], references: [id], onDelete: Cascade)
+
+  @@unique([configId, key])
+  @@unique([configId, position])
+  @@index([configId, status, position])
+}
+
+model MachineCapabilityEnvelope {
+  id         String                    @id @default(cuid())
+  modelId    String
+  name       String
+  context    Json
+  criteria   Json
+  status     MachineFinderRecordStatus @default(DRAFT)
+  evidence   Json?
+  priority   Int                       @default(0)
+  version    Int                       @default(1)
+  verifiedAt DateTime?
+  createdAt  DateTime                  @default(now())
+  updatedAt  DateTime                  @updatedAt
+  model      ProductModel              @relation(fields: [modelId], references: [id], onDelete: Cascade)
+
+  @@unique([modelId, name])
+  @@index([modelId, status, priority])
+}
+
+model MachineSearchAlias {
+  id              String                    @id @default(cuid())
+  targetType      String
+  targetId        String
+  alias           String
+  normalizedAlias String
+  status          MachineFinderRecordStatus @default(DRAFT)
+  position        Int                       @default(0)
+  version         Int                       @default(1)
+  createdAt       DateTime                  @default(now())
+  updatedAt       DateTime                  @updatedAt
+
+  @@unique([targetType, targetId, normalizedAlias])
+  @@index([targetType, targetId, status, position])
+}
+
+model MachineFinderEvent {
+  id          String   @id @default(cuid())
+  eventKey    String   @unique
+  sessionHash String?
+  type        String
+  categoryKey String?
+  productId   String?
+  modelId     String?
+  query       String?
+  input       Json?
+  result      Json?
+  occurredAt  DateTime @default(now())
+  createdAt   DateTime @default(now())
+
+  @@index([type, occurredAt])
+  @@index([categoryKey, occurredAt])
+  @@index([productId, occurredAt])
 }
 
 model SpecificationTemplate {

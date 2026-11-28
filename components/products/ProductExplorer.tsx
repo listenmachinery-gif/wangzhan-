@@ -38,6 +38,11 @@ type ProductExplorerProps = {
   content: ProductExplorerContent;
   categories: ProductExplorerViewCategory[];
   nodeId: string;
+  activeCategoryKey?: ProductExplorerCategoryKey;
+  onCategoryChange?: (category: ProductExplorerViewCategory) => void;
+  showProductCards?: boolean;
+  onExploreMachines?: () => void;
+  onFindMachine?: () => void;
 };
 
 type ExplorerCss = CSSProperties & Record<`--${string}`, string | number>;
@@ -46,11 +51,21 @@ function mediaNeedsUnoptimized(src: string) {
   return src.startsWith("/api/media/");
 }
 
-export function ProductExplorer({ content, categories, nodeId }: ProductExplorerProps) {
+export function ProductExplorer({
+  content,
+  categories,
+  nodeId,
+  activeCategoryKey,
+  onCategoryChange,
+  showProductCards = true,
+  onExploreMachines,
+  onFindMachine,
+}: ProductExplorerProps) {
   const initialKey = categories.some((category) => category.key === content.defaultCategoryKey)
     ? content.defaultCategoryKey
     : categories[0]?.key;
-  const [activeKey, setActiveKey] = useState<ProductExplorerCategoryKey | undefined>(initialKey);
+  const [internalActiveKey, setInternalActiveKey] = useState<ProductExplorerCategoryKey | undefined>(initialKey);
+  const activeKey = activeCategoryKey ?? internalActiveKey;
   const [progress, setProgress] = useState(0);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -96,7 +111,8 @@ export function ProductExplorer({ content, categories, nodeId }: ProductExplorer
   };
 
   function selectCategory(category: ProductExplorerViewCategory, index: number, focus = false) {
-    setActiveKey(category.key);
+    setInternalActiveKey(category.key);
+    onCategoryChange?.(category);
     trackAnalyticsEvent("product_category_select", {
       category_id: category.key,
       category_name: category.categoryName,
@@ -156,14 +172,28 @@ export function ProductExplorer({ content, categories, nodeId }: ProductExplorer
             <p className={styles.subtitle} data-page-text="subtitle">{content.subtitle}</p>
             <p className={styles.description} data-page-text="description">{content.description}</p>
             <div className={styles.actions}>
-              <Link className={styles.primaryAction} href={content.primaryHref} data-page-text="primaryLabel">
+              <Link
+                className={styles.primaryAction}
+                href={content.primaryHref}
+                data-page-text="primaryLabel"
+                onClick={(event) => {
+                  if (!onExploreMachines) return;
+                  event.preventDefault();
+                  onExploreMachines();
+                }}
+              >
                 {content.primaryLabel}<ArrowRight aria-hidden="true" size={19} />
               </Link>
               <Link
                 className={styles.secondaryAction}
                 href={content.secondaryHref}
                 data-page-text="secondaryLabel"
-                onClick={() => trackAnalyticsEvent("find_my_machine_click", { link_path: content.secondaryHref, placement: "products_explorer_hero" })}
+                onClick={(event) => {
+                  trackAnalyticsEvent("find_my_machine_click", { link_path: content.secondaryHref, placement: "products_explorer_hero" });
+                  if (!onFindMachine) return;
+                  event.preventDefault();
+                  onFindMachine();
+                }}
               >
                 {content.secondaryLabel}<ArrowRight aria-hidden="true" size={19} />
               </Link>
@@ -208,7 +238,7 @@ export function ProductExplorer({ content, categories, nodeId }: ProductExplorer
                   id={`product-tab-${category.key}`}
                   aria-label={`${category.number} ${category.navLabel}`}
                   aria-selected={active}
-                  aria-controls="product-explorer-panel"
+                  aria-controls={showProductCards ? "product-explorer-panel" : "intelligent-machine-finder"}
                   tabIndex={active ? 0 : -1}
                   className={active ? styles.activeTab : styles.tab}
                   onClick={() => selectCategory(category, index)}
@@ -222,7 +252,7 @@ export function ProductExplorer({ content, categories, nodeId }: ProductExplorer
         </div>
       </div>
 
-      <div className={styles.products} id="machine-series">
+      {showProductCards ? <div className={styles.products} id="machine-series">
         <div className={styles.productsInner}>
           <div className={styles.productsHeader}>
             <h2 id="product-explorer-heading" data-page-text="productSectionTitle">
@@ -284,7 +314,7 @@ export function ProductExplorer({ content, categories, nodeId }: ProductExplorer
             <div className={styles.progress} aria-hidden="true"><span style={{ transform: `scaleX(${Math.max(0.08, progress)})` }} /></div>
           ) : null}
         </div>
-      </div>
+      </div> : null}
     </section>
   );
 }
