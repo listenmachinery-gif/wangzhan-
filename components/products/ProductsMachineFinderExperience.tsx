@@ -2,27 +2,27 @@
 
 import { useRef, useState } from "react";
 
-import { IntelligentMachineFinder } from "@/components/products/IntelligentMachineFinder";
+import { SmartMachineFinder } from "@/components/products/SmartMachineFinder";
 import {
   ProductExplorer,
   type ProductExplorerViewCategory,
 } from "@/components/products/ProductExplorer";
 import type { ProductExplorerCategoryKey, ProductExplorerContent } from "@/lib/product-explorer/config";
 import type { MachineFinderItem } from "@/lib/machine-finder/types";
-import type { MachineFinderContent } from "@/lib/machine-finder/config";
+import type { SmartFinderDocument } from "@/lib/machine-finder/smart-config";
 import { trackMachineFinderEvent } from "@/lib/machine-finder/events";
 
 export function ProductsMachineFinderExperience({
   content,
   categories,
   items,
-  finderContent,
+  finderDocument,
   nodeId,
 }: {
   content: ProductExplorerContent;
   categories: ProductExplorerViewCategory[];
   items: MachineFinderItem[];
-  finderContent: MachineFinderContent;
+  finderDocument: SmartFinderDocument;
   nodeId: string;
 }) {
   const initialKey = categories.some((category) => category.key === content.defaultCategoryKey)
@@ -57,12 +57,12 @@ export function ProductsMachineFinderExperience({
         onExploreMachines={() => scrollToFinder("CATEGORY")}
         onFindMachine={() => scrollToFinder("SEARCH")}
       />
-      <IntelligentMachineFinder
+      <SmartMachineFinder
         ref={finderRef}
         activeCategoryKey={activeCategoryKey}
         intent={finderIntent}
         items={items}
-        content={finderContent}
+        document={finderDocument}
       />
     </>
   );
