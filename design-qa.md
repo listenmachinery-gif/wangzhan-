@@ -34,3 +34,45 @@ Reference: `/Users/zhangmingwei/Desktop/5b239ca4-b367-460c-a02a-94118ff4c96d.png
 - `.superpowers/sdd/2026-11-29-featured-machines/mobile-featured-machines-studio-background.png`
 
 Result: PASS
+
+---
+
+# Products Applications — visual QA
+
+Reference: `/Users/zhangmingwei/Desktop/未命名文件夹/bf45b6e8-a03e-414c-85a8-92b162d31c51.png` (1717 × 916)
+
+Implementation capture: `artifacts/applications-desktop.png` (1717 × 1407, captured at a 1717 × 1050 viewport)
+
+Normalized side-by-side comparison: `artifacts/applications-comparison.png`
+
+Mobile capture: `artifacts/applications-mobile.png` (390 × 2465, captured at a 390 × 844 viewport)
+
+## Comparison history
+
+### Pass 1
+
+- The first crop left an abrupt edge between the metal header image and the dark module background.
+- The initial card ratio made the six-card grid visually taller than the reference.
+- Mobile title contrast was weaker over the metal background.
+
+### Pass 2 fixes
+
+- Rebuilt the header crop with a transparent fade so the steel texture blends into the module background.
+- Tightened the card image ratio and information rail while preserving readable English descriptions.
+- Increased the mobile background overlay to keep the heading legible without flattening the metal texture.
+- Removed all Chinese copy while retaining the reference hierarchy and industrial visual language.
+
+## Functional and visual checks
+
+- PASS — six application cards render on desktop and mobile.
+- PASS — the desktop grid is three columns by two rows; tablet and mobile collapse without horizontal overflow.
+- PASS — all user-provided images remain proportional and are framed consistently.
+- PASS — section typography follows the established Products-page scale and does not introduce another H1.
+- PASS — whole cards are semantic links with a visible keyboard focus state and pointer hover behavior.
+- PASS — all six links resolve to existing product-series routes.
+- PASS — no browser console or runtime errors were recorded in desktop or mobile capture runs.
+- PASS — English-only public-facing copy is rendered.
+- PASS — CMS fields cover section copy, appearance, images, alt text, card order, enable state, destinations, focal point, and image scale.
+- PASS — no remaining P0, P1, or P2 visual issues were found.
+
+Result: PASS

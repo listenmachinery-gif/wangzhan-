@@ -124,7 +124,7 @@ export const DEFAULT_PRODUCT_APPLICATIONS_CONTENT: ProductApplicationsContent = 
     cardGap: 24,
     desktopColumns: 3,
     tabletColumns: 2,
-    imageAspectRatio: 1.78,
+    imageAspectRatio: 2.05,
     cardRadius: 6,
     eyebrowSize: 14,
     titleSize: 60,

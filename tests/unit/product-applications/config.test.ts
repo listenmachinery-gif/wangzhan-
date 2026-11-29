@@ -18,6 +18,7 @@ describe("productApplicationsContentSchema", () => {
     expect(parsed.countLabel).toBe("06 APPLICATION AREAS");
     expect(parsed.appearance.maxWidth).toBe(1600);
     expect(parsed.appearance.desktopColumns).toBe(3);
+    expect(parsed.appearance.imageAspectRatio).toBe(2.05);
     expect(parsed.appearance.titleSize).toBe(60);
     expect(parsed.cards).toHaveLength(6);
     expect(parsed.cards.map((card) => card.title)).toEqual([

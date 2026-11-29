@@ -142,7 +142,7 @@
   display: grid;
   grid-template-columns: 58px 1px minmax(0, 1fr) 44px;
   align-items: center;
-  min-height: 104px;
+  min-height: 96px;
   padding: 16px 16px 16px 20px;
   background: var(--pa-overlay);
 }
@@ -174,14 +174,14 @@
 }
 
 .cardCopy > span {
-  display: block;
+  display: -webkit-box;
   margin-top: 7px;
   overflow: hidden;
   color: var(--pa-muted);
   font-size: var(--pa-card-description-size);
   line-height: 1.35;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .arrow {
@@ -307,6 +307,10 @@
     padding: 72px 16px;
     background-position: top right -180px;
     background-size: 760px auto;
+  }
+
+  .section::before {
+    background: rgb(8 12 16 / 64%);
   }
 
   .header {
