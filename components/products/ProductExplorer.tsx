@@ -238,7 +238,7 @@ export function ProductExplorer({
                   id={`product-tab-${category.key}`}
                   aria-label={`${category.number} ${category.navLabel}`}
                   aria-selected={active}
-                  aria-controls={showProductCards ? "product-explorer-panel" : "intelligent-machine-finder"}
+                  aria-controls={showProductCards ? "product-explorer-panel" : "smart-machine-finder"}
                   tabIndex={active ? 0 : -1}
                   className={active ? styles.activeTab : styles.tab}
                   onClick={() => selectCategory(category, index)}

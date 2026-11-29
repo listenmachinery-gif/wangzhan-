@@ -2,7 +2,10 @@ import { z } from "zod";
 
 export const machineFinderEventSchema = z.object({
   eventKey: z.string().min(8).max(120),
-  type: z.enum(["CATEGORY_SELECT", "NAME_SEARCH", "PRODUCT_SELECT", "MATCH", "NO_MATCH", "ENGINEERING_REVIEW", "QUOTE_CLICK"]),
+  type: z.enum([
+    "CATEGORY_SELECT", "NAME_SEARCH", "PRODUCT_SELECT", "MATCH", "NO_MATCH", "ENGINEERING_REVIEW", "QUOTE_CLICK",
+    "SEARCH", "DIMENSION_SELECT", "OPTION_SELECT", "MATCH_RESULTS", "PRODUCT_CLICK",
+  ]),
   categoryKey: z.string().max(80).optional(),
   productId: z.string().max(120).optional(),
   modelId: z.string().max(120).optional(),
