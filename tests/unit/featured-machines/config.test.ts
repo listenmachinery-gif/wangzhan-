@@ -53,6 +53,16 @@ describe("featuredMachinesContentSchema", () => {
     expect(featuredMachinesContentSchema.safeParse(unsafe).success).toBe(false);
   });
 
+  it("keeps the two secondary machine defaults inside their right-side safe area", () => {
+    const secondaryMachines = DEFAULT_FEATURED_MACHINES_CONTENT.machines.filter(
+      (machine) => machine.placement === "secondary",
+    );
+
+    expect(secondaryMachines).toHaveLength(2);
+    expect(secondaryMachines.every((machine) => machine.desktopScale <= 0.94)).toBe(true);
+    expect(secondaryMachines.every((machine) => machine.desktopX <= 0)).toBe(true);
+  });
+
   it("normalizes order and guarantees one flagship machine", () => {
     const input = structuredClone(DEFAULT_FEATURED_MACHINES_CONTENT);
     input.machines = [
