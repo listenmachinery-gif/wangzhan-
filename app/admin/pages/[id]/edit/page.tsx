@@ -10,12 +10,20 @@ import { ProductAdminService } from "@/lib/services/product-admin-service";
 import { alignProductSearchTypography, DEFAULT_PRODUCT_SEARCH_CONTENT, productSearchContentSchema } from "@/lib/product-search/config";
 import { DEFAULT_PRODUCT_SELECTION_CONTENT } from "@/lib/product-selection/config";
 import { ensureFeaturedMachinesNode } from "@/lib/featured-machines/config";
+import { ensureProductApplicationsNode } from "@/lib/product-applications/config";
 
 export const dynamic = "force-dynamic";
 
-export default async function PageEditorPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function PageEditorPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ node?: string }>;
+}) {
   const principal = await requirePermission("page.read");
   const { id } = await params;
+  const { node: initialSelectedId } = await searchParams;
   try {
     const [page, categoryResult, publishedCategories] = await Promise.all([
       new PageService().get(principal, id),
@@ -49,7 +57,7 @@ export default async function PageEditorPage({ params }: { params: Promise<{ id:
       }),
     };
     const document = page.slug === "products"
-      ? ensureFeaturedMachinesNode({
+      ? ensureProductApplicationsNode(ensureFeaturedMachinesNode({
           ...storedDocument,
           nodes: [
             ...storedDocument.nodes,
@@ -60,8 +68,8 @@ export default async function PageEditorPage({ params }: { params: Promise<{ id:
               ? [{ id: "product-selection-center", type: "PRODUCT_SELECTION_CENTER" as const, placement: "REPLACE_LEGACY" as const, content: DEFAULT_PRODUCT_SELECTION_CONTENT }]
               : []),
           ],
-        })
+        }))
       : storedDocument;
-    return <PageBuilder page={{ id: page.id, name: page.name, slug: page.slug, status: page.status, version: page.version, document }} canPublish={can(principal, "page.publish")} categoryOptions={categoryOptions} productOptions={productOptions} />;
+    return <PageBuilder page={{ id: page.id, name: page.name, slug: page.slug, status: page.status, version: page.version, document }} canPublish={can(principal, "page.publish")} categoryOptions={categoryOptions} productOptions={productOptions} initialSelectedId={initialSelectedId} />;
   } catch (error) { if (error instanceof PageNotFoundError) notFound(); throw error; }
 }

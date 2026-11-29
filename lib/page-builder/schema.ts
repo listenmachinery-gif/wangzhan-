@@ -56,6 +56,7 @@ export const PAGE_COMPONENT_TYPES = [
   "PRODUCT_SEARCH",
   "PRODUCT_SELECTION_CENTER",
   "FEATURED_MACHINES",
+  "PRODUCT_APPLICATIONS",
 ] as const;
 
 export type PageComponentType = (typeof PAGE_COMPONENT_TYPES)[number];

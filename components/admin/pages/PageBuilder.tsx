@@ -32,6 +32,7 @@ import {
 import { ProductSearchEditor } from "@/components/admin/pages/ProductSearchEditor";
 import { ProductSelectionEditor } from "@/components/admin/pages/ProductSelectionEditor";
 import { FeaturedMachinesEditor } from "@/components/admin/pages/FeaturedMachinesEditor";
+import { ProductApplicationsEditor } from "@/components/admin/pages/ProductApplicationsEditor";
 import { PageRenderer } from "@/components/page-builder/PageRenderer";
 import { INDUSTRIAL_PAGE_TEMPLATES } from "@/lib/page-builder/industrial-templates";
 import { HARSLE_LAYOUT_TEMPLATES } from "@/lib/page-builder/harsle-layout-templates";
@@ -52,6 +53,7 @@ import { productExplorerContentSchema } from "@/lib/product-explorer/config";
 import { productSearchContentSchema } from "@/lib/product-search/config";
 import { productSelectionContentSchema } from "@/lib/product-selection/config";
 import { featuredMachinesContentSchema } from "@/lib/featured-machines/config";
+import { productApplicationsContentSchema } from "@/lib/product-applications/config";
 
 type Device = "desktop" | "tablet" | "mobile";
 type BuilderPage = {
@@ -498,19 +500,23 @@ export function PageBuilder({
   onPersist,
   categoryOptions = [],
   productOptions = [],
+  initialSelectedId,
 }: {
   page: BuilderPage;
   canPublish: boolean;
   onPersist?: Persist;
   categoryOptions?: ProductExplorerCategoryOption[];
   productOptions?: ProductExplorerProductOption[];
+  initialSelectedId?: string;
 }) {
   const [document, setDocument] = useState(() => clone(page.document));
   const [templateChoice, setTemplateChoice] = useState("home");
   const [past, setPast] = useState<PageDocument[]>([]);
   const [future, setFuture] = useState<PageDocument[]>([]);
   const [selectedId, setSelectedId] = useState(
-    page.document.nodes[0]?.id ?? "",
+    page.document.nodes.some((node) => node.id === initialSelectedId)
+      ? initialSelectedId ?? ""
+      : page.document.nodes[0]?.id ?? "",
   );
   const [device, setDevice] = useState<Device>("desktop");
   const [version, setVersion] = useState(page.version);
@@ -666,7 +672,7 @@ export function PageBuilder({
       id: createId(definition.type),
       type: definition.type,
       content: clone(definition.defaultContent),
-      ...(["PRODUCT_EXPLORER", "PRODUCT_SEARCH", "PRODUCT_SELECTION_CENTER", "FEATURED_MACHINES"].includes(definition.type) ? { placement: "REPLACE_LEGACY" as const } : {}),
+      ...(["PRODUCT_EXPLORER", "PRODUCT_SEARCH", "PRODUCT_SELECTION_CENTER", "FEATURED_MACHINES", "PRODUCT_APPLICATIONS"].includes(definition.type) ? { placement: "REPLACE_LEGACY" as const } : {}),
     } as PageNode;
     commit({ ...document, nodes: [...document.nodes, node] }, node.id);
   }
@@ -1180,6 +1186,15 @@ export function PageBuilder({
                   <FeaturedMachinesEditor
                     content={featuredMachinesContentSchema.parse(selected.content)}
                     productOptions={productOptions}
+                    onChange={(content) => {
+                      const nodes = [...document.nodes];
+                      nodes[selectedIndex] = { ...selected, content } as PageNode;
+                      commit({ ...document, nodes });
+                    }}
+                  />
+                ) : selected.type === "PRODUCT_APPLICATIONS" && productApplicationsContentSchema.safeParse(selected.content).success ? (
+                  <ProductApplicationsEditor
+                    content={productApplicationsContentSchema.parse(selected.content)}
                     onChange={(content) => {
                       const nodes = [...document.nodes];
                       nodes[selectedIndex] = { ...selected, content } as PageNode;
