@@ -29,20 +29,17 @@ export function ProductsMachineFinderExperience({
     ? content.defaultCategoryKey
     : categories[0]?.key;
   const [activeCategoryKey, setActiveCategoryKey] = useState<ProductExplorerCategoryKey | undefined>(initialKey);
-  const [finderIntent, setFinderIntent] = useState<"CATEGORY" | "SPECIFICATIONS">("CATEGORY");
-  const [requestedProductId, setRequestedProductId] = useState("");
+  const [finderIntent, setFinderIntent] = useState<"CATEGORY" | "SEARCH">("CATEGORY");
   const finderRef = useRef<HTMLElement>(null);
 
-  function scrollToFinder(intent: "CATEGORY" | "SPECIFICATIONS") {
+  function scrollToFinder(intent: "CATEGORY" | "SEARCH") {
     setFinderIntent(intent);
-    if (intent === "CATEGORY") setRequestedProductId("");
     requestAnimationFrame(() => finderRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   }
 
   function changeCategory(category: ProductExplorerViewCategory) {
     setActiveCategoryKey(category.key);
     setFinderIntent("CATEGORY");
-    setRequestedProductId("");
     trackMachineFinderEvent({ type: "CATEGORY_SELECT", categoryKey: category.key });
   }
 
@@ -58,7 +55,7 @@ export function ProductsMachineFinderExperience({
         onCategoryChange={changeCategory}
         showProductCards={false}
         onExploreMachines={() => scrollToFinder("CATEGORY")}
-        onFindMachine={() => scrollToFinder("SPECIFICATIONS")}
+        onFindMachine={() => scrollToFinder("SEARCH")}
       />
       <IntelligentMachineFinder
         ref={finderRef}
@@ -66,13 +63,6 @@ export function ProductsMachineFinderExperience({
         intent={finderIntent}
         items={items}
         content={finderContent}
-        requestedProductId={requestedProductId}
-        onProductRequest={(item) => {
-          setActiveCategoryKey(item.categoryKey as ProductExplorerCategoryKey);
-          setRequestedProductId(item.id);
-          setFinderIntent("SPECIFICATIONS");
-          trackMachineFinderEvent({ type: "PRODUCT_SELECT", categoryKey: item.categoryKey, productId: item.id });
-        }}
       />
     </>
   );

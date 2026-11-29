@@ -2,7 +2,7 @@
 
 import "@testing-library/jest-dom/vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 
 import { IntelligentMachineFinder } from "@/components/products/IntelligentMachineFinder";
 import { defaultMachineFinderContent } from "@/lib/machine-finder/config";
@@ -30,21 +30,15 @@ const items: MachineFinderItem[] = [{
 afterEach(cleanup);
 
 describe("IntelligentMachineFinder", () => {
-  it("shows every product in the active category and searches exact products", () => {
-    const onProductRequest = vi.fn();
-    render(<IntelligentMachineFinder activeCategoryKey="shearing" intent="CATEGORY" requestedProductId="" items={items} content={defaultMachineFinderContent} onProductRequest={onProductRequest} />);
-    expect(screen.getByText("Electric Shearing Machine")).toBeInTheDocument();
-    fireEvent.change(screen.getByRole("textbox", { name: /search machines/i }), { target: { value: "Electric Shearing Machine" } });
+  it("shows the active category on the right and narrows it by machine name", () => {
+    render(<IntelligentMachineFinder activeCategoryKey="shearing" intent="CATEGORY" items={items} content={defaultMachineFinderContent} />);
+    expect(screen.getByTestId("machine-name-search-results")).toContainElement(screen.getByText("Electric Shearing Machine"));
+    expect(screen.getByTestId("product-result-card-electric-shear")).toHaveAttribute("href", "/products/electric-shearing-machine");
+    expect(screen.queryByRole("tablist", { name: /machine finder mode/i })).not.toBeInTheDocument();
+    fireEvent.change(screen.getByRole("textbox", { name: /search machines by name/i }), { target: { value: "Electric Shearing Machine" } });
     fireEvent.click(screen.getByRole("button", { name: "Find Machine" }));
-    expect(onProductRequest).toHaveBeenCalledWith(expect.objectContaining({ id: "electric-shear" }));
-    expect(screen.getByText("Configure Your Machine")).toBeInTheDocument();
-  });
-
-  it("renders one verified model and its explicit model line after matching", () => {
-    render(<IntelligentMachineFinder activeCategoryKey="shearing" intent="SPECIFICATIONS" requestedProductId="electric-shear" items={items} content={defaultMachineFinderContent} onProductRequest={vi.fn()} />);
-    fireEvent.change(screen.getByLabelText(/Sheet Thickness/), { target: { value: "2" } });
-    fireEvent.click(screen.getByRole("button", { name: /Find Matching Models/ }));
-    expect(screen.getByText(/Recommended model:/)).toHaveTextContent("Q11G-3 × 2000");
-    expect(screen.getByText("Matching Models (1)")).toBeInTheDocument();
+    expect(screen.getByTestId("machine-name-search-results")).toContainElement(screen.getByText("Electric Shearing Machine"));
+    expect(screen.queryByText("Q11G-3 × 2000")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Select by Specifications/i)).not.toBeInTheDocument();
   });
 });

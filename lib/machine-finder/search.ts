@@ -16,18 +16,14 @@ function scoreItem(item: MachineFinderItem, normalizedQuery: string) {
   if (!normalizedQuery) return 0;
   const productName = normalizeMachineFinderText(item.name);
   const aliases = item.aliases.map(normalizeMachineFinderText);
-  const models = item.models.flatMap((model) => [model.name, model.sku ?? ""]).map(normalizeMachineFinderText);
-  if (models.includes(normalizedQuery)) return 1_000;
   if (productName === normalizedQuery) return 900;
   if (aliases.includes(normalizedQuery)) return 800;
-  if (models.some((value) => value.startsWith(normalizedQuery))) return 700;
   if (productName.startsWith(normalizedQuery)) return 600;
   const haystack = normalizeMachineFinderText([
     item.name,
     item.summary,
     item.categoryName,
     ...item.aliases,
-    ...item.models.flatMap((model) => [model.name, model.sku ?? ""]),
   ].join(" "));
   const terms = normalizedQuery.split(" ").filter(Boolean);
   if (!terms.every((term) => haystack.includes(term))) return -1;

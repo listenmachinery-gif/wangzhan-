@@ -39,8 +39,8 @@ describe("searchMachineFinderItems", () => {
     expect(searchMachineFinderItems(items, { query: "", categoryKey: "shearing" }).map((item) => item.id)).toEqual(["electric-shear"]);
   });
 
-  it("ranks an exact model above product and alias matches", () => {
-    expect(searchMachineFinderItems(items, { query: "Q11G-3X2000", categoryKey: "" })[0]?.id).toBe("electric-shear");
+  it("does not expose model identifiers through the name-only search", () => {
+    expect(searchMachineFinderItems(items, { query: "Q11G-3X2000", categoryKey: "" })).toEqual([]);
   });
 
   it("matches managed aliases without inventing products", () => {
