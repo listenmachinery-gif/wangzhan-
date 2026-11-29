@@ -52,6 +52,19 @@ test("matches the interactive product explorer structure and preserves real link
   );
   await expect(page.locator("[data-machine-finder]").getByText(/All available machines in the selected category/)).toBeVisible();
 
+  const resultCards = page.locator('[data-testid^="product-result-card-"]');
+  expect(await resultCards.count()).toBeGreaterThanOrEqual(4);
+  const firstFourCardBoxes = await Promise.all(
+    Array.from({ length: 4 }, (_, index) => resultCards.nth(index).boundingBox()),
+  );
+  expect(firstFourCardBoxes.every(Boolean)).toBe(true);
+  const firstCardBox = firstFourCardBoxes[0]!;
+  for (const cardBox of firstFourCardBoxes.slice(1)) {
+    expect(cardBox!.x).toBeGreaterThan(firstCardBox.x);
+    expect(Math.abs(cardBox!.y - firstCardBox.y)).toBeLessThanOrEqual(1);
+  }
+  expect(firstFourCardBoxes.every((cardBox) => cardBox!.width <= 260)).toBe(true);
+
   for (const tabName of [
     "01 Shearing",
     "02 Bending",
