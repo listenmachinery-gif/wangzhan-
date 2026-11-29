@@ -17,6 +17,12 @@ describe("featuredMachinesContentSchema", () => {
     expect(parsed.appearance.primaryColumnPercent).toBe(56);
     expect(parsed.appearance.primaryCardHeight).toBe(640);
     expect(parsed.appearance.secondaryCardHeight).toBe(308);
+    expect(parsed.appearance.subtitleColor).toBe("#707780");
+    expect(parsed.appearance.subtitleWeight).toBe(400);
+    expect(parsed.appearance.productTitleColor).toBe("#20242A");
+    expect(parsed.appearance.productTitleWeight).toBe(700);
+    expect(parsed.appearance.descriptionColor).toBe("#707780");
+    expect(parsed.appearance.descriptionWeight).toBe(400);
     expect(parsed.machines).toHaveLength(3);
     expect(parsed.machines.map((machine) => machine.number)).toEqual(["01", "02", "03"]);
     expect(parsed.machines.filter((machine) => machine.placement === "primary")).toHaveLength(1);

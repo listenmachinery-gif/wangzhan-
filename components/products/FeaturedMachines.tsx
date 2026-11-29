@@ -116,10 +116,18 @@ export function FeaturedMachines({ content, products }: FeaturedMachinesProps) {
     "--fm-title-size": `${appearance.titleSize}px`,
     "--fm-title-weight": appearance.titleWeight,
     "--fm-subtitle-size": `${appearance.subtitleSize}px`,
+    "--fm-subtitle-color": appearance.subtitleColor,
+    "--fm-subtitle-weight": appearance.subtitleWeight,
     "--fm-product-title-size": `${appearance.productTitleSize}px`,
+    "--fm-product-title-color": appearance.productTitleColor,
+    "--fm-product-title-weight": appearance.productTitleWeight,
     "--fm-secondary-title-size": `${appearance.secondaryProductTitleSize}px`,
     "--fm-technical-size": `${appearance.technicalLabelSize}px`,
+    "--fm-technical-color": appearance.technicalLabelColor,
+    "--fm-technical-weight": appearance.technicalLabelWeight,
     "--fm-description-size": `${appearance.descriptionSize}px`,
+    "--fm-description-color": appearance.descriptionColor,
+    "--fm-description-weight": appearance.descriptionWeight,
     "--fm-text": appearance.textColor,
     "--fm-muted": appearance.mutedTextColor,
     "--fm-accent": appearance.accentColor,
@@ -133,6 +141,7 @@ export function FeaturedMachines({ content, products }: FeaturedMachinesProps) {
       className={styles.section}
       style={sectionStyle}
       data-testid="featured-machines"
+      data-button-style={appearance.buttonStyle}
       aria-labelledby="featured-machines-title"
     >
       <div className={styles.inner}>

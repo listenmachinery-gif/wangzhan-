@@ -63,8 +63,9 @@
 .subtitle {
   max-width: 940px;
   margin: 16px 0 0;
-  color: var(--fm-muted);
+  color: var(--fm-subtitle-color);
   font-size: var(--fm-subtitle-size);
+  font-weight: var(--fm-subtitle-weight);
   line-height: 1.42;
   letter-spacing: -0.015em;
 }
@@ -183,26 +184,27 @@
 
 .technicalLabel {
   margin: 0 0 13px;
-  color: var(--fm-muted);
+  color: var(--fm-technical-color);
   font-size: var(--fm-technical-size);
-  font-weight: 700;
+  font-weight: var(--fm-technical-weight);
   line-height: 1.3;
   letter-spacing: 0.19em;
 }
 
 .copy h3 {
   margin: 0;
-  color: var(--fm-text);
+  color: var(--fm-product-title-color);
   font-size: var(--fm-product-title-size);
-  font-weight: 700;
+  font-weight: var(--fm-product-title-weight);
   line-height: 1.02;
   letter-spacing: -0.04em;
 }
 
 .description {
   margin: 16px 0 0;
-  color: var(--fm-muted);
+  color: var(--fm-description-color);
   font-size: var(--fm-description-size);
+  font-weight: var(--fm-description-weight);
   line-height: 1.45;
 }
 
@@ -223,6 +225,28 @@
   color: var(--fm-accent);
   font-size: 21px;
   transition: transform var(--fm-duration) ease;
+}
+
+.section[data-button-style="solid"] .action,
+.section[data-button-style="outline"] .action {
+  min-height: 40px;
+  margin-top: 18px;
+  padding: 0 15px;
+  border: 1px solid var(--fm-accent);
+  border-radius: 3px;
+}
+
+.section[data-button-style="solid"] .action {
+  color: #101510;
+  background: var(--fm-accent);
+}
+
+.section[data-button-style="solid"] .action span {
+  color: #101510;
+}
+
+.section[data-button-style="outline"] .action {
+  background: rgb(255 255 255 / 20%);
 }
 
 .machineVisual {
@@ -344,7 +368,8 @@
   }
 
   .secondaryCard .machineVisual {
-    inset-left: 38%;
+    left: 38%;
+    right: 48px;
   }
 }
 

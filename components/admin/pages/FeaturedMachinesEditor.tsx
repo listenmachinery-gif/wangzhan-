@@ -90,12 +90,18 @@ export function FeaturedMachinesEditor({ content, productOptions, onChange }: Pr
     ["secondaryCardHeight", "次级卡片高度", 240, 380, 1],
     ["cardRadius", "卡片圆角", 0, 24, 1],
     ["eyebrowSize", "顶部小标题字号", 11, 20, 1],
+    ["eyebrowWeight", "顶部小标题字重", 400, 800, 50],
     ["titleSize", "主标题字号", 40, 72, 1],
+    ["titleWeight", "主标题字重", 400, 800, 50],
     ["subtitleSize", "副标题字号", 14, 28, 1],
+    ["subtitleWeight", "副标题字重", 300, 800, 50],
     ["productTitleSize", "主设备标题字号", 22, 44, 1],
+    ["productTitleWeight", "产品标题字重", 300, 800, 50],
     ["secondaryProductTitleSize", "次级设备标题字号", 18, 36, 1],
     ["technicalLabelSize", "技术标签字号", 10, 20, 1],
+    ["technicalLabelWeight", "技术标签字重", 300, 800, 50],
     ["descriptionSize", "描述文字字号", 12, 22, 1],
+    ["descriptionWeight", "描述文字字重", 300, 800, 50],
     ["animationDuration", "动画时间（毫秒）", 0, 1000, 10],
   ];
 
@@ -106,6 +112,10 @@ export function FeaturedMachinesEditor({ content, productOptions, onChange }: Pr
     ["cardBackgroundColor", "卡片背景颜色"],
     ["textColor", "主文字颜色"],
     ["mutedTextColor", "辅助文字颜色"],
+    ["subtitleColor", "副标题颜色"],
+    ["productTitleColor", "产品标题颜色"],
+    ["technicalLabelColor", "技术标签颜色"],
+    ["descriptionColor", "描述文字颜色"],
     ["accentColor", "品牌强调颜色"],
   ];
 
@@ -295,6 +305,8 @@ export function FeaturedMachinesEditor({ content, productOptions, onChange }: Pr
                   <label className="text-xs font-medium text-neutral-600">按钮文字<input aria-label={`设备 ${index + 1} 按钮文字`} value={machine.buttonLabel} onChange={(event) => updateMachine(index, { buttonLabel: event.target.value })} className={fieldClass} /></label>
                   <label className="text-xs font-medium text-neutral-600">自定义跳转链接<input aria-label={`设备 ${index + 1} 自定义跳转链接`} value={machine.customHref} onChange={(event) => updateMachine(index, { customHref: event.target.value })} className={fieldClass} /></label>
                 </div>
+                <label className="block text-xs font-medium text-neutral-600">卡片背景图片地址<input aria-label={`设备 ${index + 1} 卡片背景图片地址`} value={machine.cardBackground} onChange={(event) => updateMachine(index, { cardBackground: event.target.value })} className={fieldClass} /></label>
+                <MediaAssetPicker label={`设备 ${index + 1} 从媒体库选择卡片背景`} kind="image" onSelect={(media) => updateMachine(index, { cardBackground: media.url })} />
                 <label className="text-xs font-medium text-neutral-600">卡片背景颜色<input aria-label={`设备 ${index + 1} 卡片背景颜色`} value={machine.cardBackgroundColor} onChange={(event) => updateMachine(index, { cardBackgroundColor: event.target.value })} className={fieldClass} /></label>
               </div>
             </div>

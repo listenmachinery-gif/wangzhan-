@@ -69,9 +69,11 @@ describe("FeaturedMachinesEditor", () => {
     fireEvent.change(screen.getByRole("spinbutton", { name: "最大内容宽度" }), { target: { value: "1520" } });
     fireEvent.change(screen.getByRole("spinbutton", { name: "主卡片高度" }), { target: { value: "620" } });
     fireEvent.change(screen.getByRole("spinbutton", { name: "主标题字号" }), { target: { value: "58" } });
+    fireEvent.change(screen.getByRole("spinbutton", { name: "产品标题字重" }), { target: { value: "650" } });
     expect(screen.getByRole("spinbutton", { name: "最大内容宽度" })).toHaveValue(1520);
     expect(screen.getByRole("spinbutton", { name: "主卡片高度" })).toHaveValue(620);
     expect(screen.getByRole("spinbutton", { name: "主标题字号" })).toHaveValue(58);
+    expect(screen.getByRole("spinbutton", { name: "产品标题字重" })).toHaveValue(650);
 
     await user.click(screen.getByRole("checkbox", { name: "启用 Featured Machines 模块" }));
     expect(screen.getByRole("checkbox", { name: "启用 Featured Machines 模块" })).not.toBeChecked();
@@ -114,7 +116,7 @@ describe("FeaturedMachinesEditor", () => {
     expect(screen.getByRole("spinbutton", { name: "设备 1 手机水平偏移" })).toHaveValue(18);
 
     await user.click(screen.getByRole("button", { name: "恢复 Featured Machines 默认设置" }));
-    expect(screen.getByRole("spinbutton", { name: "设备 1 桌面缩放" })).toHaveValue(1.04);
+    expect(screen.getByRole("spinbutton", { name: "设备 1 桌面缩放" })).toHaveValue(0.92);
     expect(screen.getByRole("spinbutton", { name: "设备 1 手机水平偏移" })).toHaveValue(0);
   });
 
