@@ -162,7 +162,18 @@ export function FeaturedMachinesEditor({ content, productOptions, onChange }: Pr
           <label className="block text-xs font-medium text-neutral-600">模块背景图片
             <input aria-label="模块背景图片" value={content.backgroundImage} onChange={(event) => update("backgroundImage", event.target.value)} className={fieldClass} />
           </label>
-          <MediaAssetPicker label="从媒体库选择模块背景图片" kind="image" onSelect={(media) => update("backgroundImage", media.url)} />
+          <label className="block text-xs font-medium text-neutral-600">模块背景图片说明
+            <input aria-label="模块背景图片说明" value={content.backgroundImageAlt} onChange={(event) => update("backgroundImageAlt", event.target.value)} className={fieldClass} />
+          </label>
+          <MediaAssetPicker
+            label="从媒体库选择模块背景图片"
+            kind="image"
+            onSelect={(media) => onChange({
+              ...content,
+              backgroundImage: media.url,
+              backgroundImageAlt: media.altText || content.backgroundImageAlt,
+            })}
+          />
           <div className="grid grid-cols-2 gap-3">
             <label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={content.animationEnabled} onChange={(event) => update("animationEnabled", event.target.checked)} />启用模块动画</label>
             <label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={content.appearance.gradientEnabled} onChange={(event) => updateAppearance("gradientEnabled", event.target.checked)} />启用背景渐变</label>

@@ -1,8 +1,8 @@
 # ZYRON Products Featured Machines — Design Specification
 
-**Date:** 2026-11-29  
-**Status:** Proposed  
-**Target page:** `/products`  
+**Date:** 2026-11-29
+**Status:** Proposed
+**Target page:** `/products`
 **Admin entry:** Products page editor → Featured Machines
 
 ## 1. Objective and boundaries
@@ -58,16 +58,16 @@ Cards use a restrained `4–6px` radius, subtle border separation, no heavy shad
 
 ### Default cards
 
-1. **01 / PRECISION BENDING**  
-   `Electro-Hydraulic Servo CNC Press Brake`  
+1. **01 / PRECISION BENDING**
+   `Electro-Hydraulic Servo CNC Press Brake`
    `High-precision bending with advanced servo control and reliable performance.`
 
-2. **02 / PRECISION CUTTING**  
-   `Fiber Laser Cutting Machine`  
+2. **02 / PRECISION CUTTING**
+   `Fiber Laser Cutting Machine`
    `Efficient and accurate cutting for modern sheet metal manufacturing.`
 
-3. **03 / HEAVY-DUTY FORMING**  
-   `Hydraulic Four-Roll Plate Rolling Machine`  
+3. **03 / HEAVY-DUTY FORMING**
+   `Hydraulic Four-Roll Plate Rolling Machine`
    `Controlled plate rolling for demanding industrial forming applications.`
 
 All cards use `Discover Machine` by default and link to the associated published product page.
