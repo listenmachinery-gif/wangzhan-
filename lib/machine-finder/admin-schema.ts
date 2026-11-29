@@ -1,7 +1,6 @@
 import { z } from "zod";
 
 import { machineFinderContentSchema, machineFinderCriterionSchema } from "@/lib/machine-finder/config";
-import { smartFinderDocumentSchema } from "@/lib/machine-finder/smart-config";
 
 const recordStatus = z.enum(["DRAFT", "VERIFIED", "DISABLED"]);
 
@@ -49,22 +48,3 @@ export const machineFinderAdminSaveSchema = z.object({
 }).strict();
 
 export type MachineFinderAdminSaveInput = z.infer<typeof machineFinderAdminSaveSchema>;
-
-export const smartMachineFinderSaveSchema = z.object({
-  scope: z.literal("SMART_FINDER"),
-  version: z.number().int().positive().nullable(),
-  publish: z.boolean(),
-  document: smartFinderDocumentSchema,
-}).strict();
-
-export const machineFinderPresentationSaveSchema = z.object({
-  scope: z.literal("PRODUCT_PRESENTATION"),
-  productId: z.string().min(1),
-  version: z.number().int().positive().nullable(),
-  enabled: z.boolean(),
-  publish: z.boolean(),
-  title: z.string().max(240),
-  description: z.string().max(2_000),
-  imagePath: z.string().max(2_048).refine((value) => !value || (value.startsWith("/") && !value.startsWith("//"))),
-  aliases: z.array(z.string().trim().min(1).max(120)).max(100),
-}).strict();

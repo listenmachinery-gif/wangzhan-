@@ -20,7 +20,7 @@ import { overlayPublishedSeo } from "@/lib/repositories/seo-repository";
 import { buildProductSelectionIndex } from "@/lib/product-selection/config";
 import type { MachineFinderItem, MachineSelectionField } from "@/lib/machine-finder/types";
 import { machineCapabilityEnvelopeSchema, machineSelectionFieldOptionsSchema } from "@/lib/machine-finder/config";
-import { getPublishedMachineFinderData, getPublishedSmartMachineFinderData } from "@/lib/repositories/machine-finder-repository";
+import { getPublishedMachineFinderData } from "@/lib/repositories/machine-finder-repository";
 
 export const dynamic = "force-dynamic";
 
@@ -40,11 +40,10 @@ function safeJsonLd(value: object) {
 }
 
 export default async function ProductsPage() {
-  const [publishedCategories, publishedPage, finderData, finderDocument] = await Promise.all([
+  const [publishedCategories, publishedPage, finderData] = await Promise.all([
     listPublishedCategories(),
     getPublishedPageBySlug("products"),
     getPublishedMachineFinderData(),
-    getPublishedSmartMachineFinderData(),
   ]);
   const explorerNode = publishedPage?.nodes.find((node) => node.type === "PRODUCT_EXPLORER");
   const parsedContent = productExplorerContentSchema.safeParse(explorerNode?.content);
@@ -167,7 +166,7 @@ export default async function ProductsPage() {
         content={content}
         categories={categories}
         items={finderItems}
-        finderDocument={finderDocument}
+        finderContent={finderData.content}
         nodeId={explorerNode?.id ?? "products-explorer-default"}
       />
       <ManagedPageSections slug="products" placement="AFTER_LEGACY" />

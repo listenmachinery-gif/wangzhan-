@@ -6,8 +6,7 @@ import { revalidatePath } from "next/cache";
 import { can, type Principal } from "@/lib/auth/permissions";
 import { db } from "@/lib/db/client";
 import { defaultMachineFinderContent, machineFinderContentSchema } from "@/lib/machine-finder/config";
-import { machineFinderAdminSaveSchema, machineFinderPresentationSaveSchema, smartMachineFinderSaveSchema } from "@/lib/machine-finder/admin-schema";
-import { DEFAULT_SMART_FINDER_DOCUMENT, smartFinderDocumentSchema } from "@/lib/machine-finder/smart-config";
+import { machineFinderAdminSaveSchema } from "@/lib/machine-finder/admin-schema";
 import { normalizeMachineFinderText } from "@/lib/machine-finder/search";
 
 export class MachineFinderAdminError extends Error {}
@@ -19,9 +18,8 @@ export class MachineFinderAdminService {
 
   async get(principal: Principal) {
     if (!can(principal, "specification.read")) throw new MachineFinderAdminError("Missing specification.read permission.");
-    const [settings, smartSettings, products, aliases, events] = await Promise.all([
+    const [settings, products, aliases, events] = await Promise.all([
       this.database.machineFinderSettings.findUnique({ where: { key: "products" } }),
-      this.database.machineFinderSettings.findUnique({ where: { key: "smart-products" } }),
       this.database.product.findMany({
         where: { status: { not: "ARCHIVED" } },
         select: {
@@ -36,69 +34,13 @@ export class MachineFinderAdminService {
       this.database.machineFinderEvent.findMany({ select: { id: true, type: true, categoryKey: true, productId: true, modelId: true, query: true, result: true, occurredAt: true }, orderBy: { occurredAt: "desc" }, take: 50 }),
     ]);
     const content = machineFinderContentSchema.safeParse(settings?.draftContent);
-    const smartDocument = smartFinderDocumentSchema.safeParse(smartSettings?.draftContent);
     const aliasesByProduct = new Map<string, string[]>();
     for (const alias of aliases) (aliasesByProduct.get(alias.targetId) ?? aliasesByProduct.set(alias.targetId, []).get(alias.targetId)!).push(alias.alias);
     return {
       settings: { version: settings?.version ?? null, content: content.success ? content.data : defaultMachineFinderContent, published: settings?.status === "PUBLISHED" },
-      smartSettings: { version: smartSettings?.version ?? null, document: smartDocument.success ? smartDocument.data : DEFAULT_SMART_FINDER_DOCUMENT, published: smartSettings?.status === "PUBLISHED" },
       products: products.map((product) => ({ ...product, aliases: aliasesByProduct.get(product.id) ?? [] })),
       events,
     };
-  }
-
-  async saveSmart(principal: Principal, rawInput: unknown) {
-    if (!can(principal, "specification.write")) throw new MachineFinderAdminError("Missing specification.write permission.");
-    const parsed = smartMachineFinderSaveSchema.safeParse(rawInput);
-    if (!parsed.success) throw new MachineFinderAdminValidationError(parsed.error.issues.map((issue) => `${issue.path.join(".")}: ${issue.message}`).join("; "));
-    const input = parsed.data;
-    const relationProductIds = Array.from(new Set(input.document.dimensions.flatMap((dimension) => dimension.options.flatMap((option) => [...option.productIds, ...option.unsupportedProductIds]))));
-    const result = await this.database.$transaction(async (transaction) => {
-      const [current, existingProducts] = await Promise.all([
-        transaction.machineFinderSettings.findUnique({ where: { key: "smart-products" } }),
-        relationProductIds.length ? transaction.product.findMany({ where: { id: { in: relationProductIds }, status: { not: "ARCHIVED" } }, select: { id: true } }) : Promise.resolve([]),
-      ]);
-      if (current && input.version !== current.version) throw new MachineFinderAdminConflictError("Smart Machine Finder settings changed. Reload before saving.");
-      if (existingProducts.length !== relationProductIds.length) throw new MachineFinderAdminValidationError("One or more product relations are missing or archived.");
-      const document = input.document as Prisma.InputJsonValue;
-      const settings = current
-        ? await transaction.machineFinderSettings.update({
-            where: { id: current.id },
-            data: { draftContent: document, ...(input.publish ? { status: "PUBLISHED" as const, publishedContent: document, publishedAt: new Date(), publishedVersion: current.version + 1 } : {}), version: { increment: 1 } },
-          })
-        : await transaction.machineFinderSettings.create({ data: { key: "smart-products", draftContent: document, status: input.publish ? "PUBLISHED" : "DRAFT", publishedContent: input.publish ? document : Prisma.JsonNull, publishedAt: input.publish ? new Date() : null, publishedVersion: input.publish ? 1 : null } });
-      await transaction.auditLog.create({ data: { actorId: principal.id, action: input.publish ? "smart-machine-finder.publish" : "smart-machine-finder.save", entityType: "MachineFinderSettings", entityId: settings.id, before: current ? { version: current.version } : Prisma.JsonNull, after: { version: settings.version, dimensions: input.document.dimensions.length } } });
-      return { settingsVersion: settings.version };
-    });
-    revalidatePath("/products");
-    revalidatePath("/admin/machine-finder");
-    return result;
-  }
-
-  async savePresentation(principal: Principal, rawInput: unknown) {
-    if (!can(principal, "specification.write")) throw new MachineFinderAdminError("Missing specification.write permission.");
-    const parsed = machineFinderPresentationSaveSchema.safeParse(rawInput);
-    if (!parsed.success) throw new MachineFinderAdminValidationError(parsed.error.issues.map((issue) => `${issue.path.join(".")}: ${issue.message}`).join("; "));
-    const input = parsed.data;
-    const result = await this.database.$transaction(async (transaction) => {
-      const [product, current] = await Promise.all([
-        transaction.product.findUnique({ where: { id: input.productId }, select: { id: true } }),
-        transaction.machineFinderProductConfig.findUnique({ where: { productId: input.productId } }),
-      ]);
-      if (!product) throw new MachineFinderAdminValidationError("Product not found.");
-      if (current && input.version !== current.version) throw new MachineFinderAdminConflictError("Product presentation changed. Reload before saving.");
-      const config = current
-        ? await transaction.machineFinderProductConfig.update({ where: { id: current.id }, data: { enabled: input.enabled, status: input.publish ? "PUBLISHED" : "DRAFT", title: input.title || null, description: input.description || null, imagePath: input.imagePath || null, publishedAt: input.publish ? new Date() : null, version: { increment: 1 } } })
-        : await transaction.machineFinderProductConfig.create({ data: { productId: input.productId, enabled: input.enabled, status: input.publish ? "PUBLISHED" : "DRAFT", title: input.title || null, description: input.description || null, imagePath: input.imagePath || null, publishedAt: input.publish ? new Date() : null } });
-      await transaction.machineSearchAlias.deleteMany({ where: { targetType: "PRODUCT", targetId: input.productId } });
-      const uniqueAliases = Array.from(new Map(input.aliases.map((alias) => [normalizeMachineFinderText(alias), alias])).entries()).filter(([normalized]) => normalized);
-      if (uniqueAliases.length) await transaction.machineSearchAlias.createMany({ data: uniqueAliases.map(([normalizedAlias, alias], position) => ({ targetType: "PRODUCT", targetId: input.productId, alias, normalizedAlias, status: input.publish ? "VERIFIED" : "DRAFT", position })) });
-      await transaction.auditLog.create({ data: { actorId: principal.id, action: input.publish ? "machine-finder-product.publish" : "machine-finder-product.save", entityType: "MachineFinderProductConfig", entityId: config.id, before: current ? { version: current.version } : Prisma.JsonNull, after: { version: config.version, productId: input.productId } } });
-      return { productVersion: config.version };
-    });
-    revalidatePath("/products");
-    revalidatePath("/admin/machine-finder");
-    return result;
   }
 
   async save(principal: Principal, rawInput: unknown) {
