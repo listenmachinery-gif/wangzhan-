@@ -2,7 +2,6 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@prisma/client";
 
 import { defaultMachineFinderContent } from "../lib/machine-finder/config";
-import { DEFAULT_SMART_FINDER_DOCUMENT } from "../lib/machine-finder/smart-config";
 
 const apply = process.argv.includes("--apply");
 const connectionString = process.env.DATABASE_URL;
@@ -34,18 +33,6 @@ async function main() {
     await transaction.machineFinderSettings.upsert({
       where: { key: "products" },
       create: { key: "products", draftContent: defaultMachineFinderContent },
-      update: {},
-    });
-    await transaction.machineFinderSettings.upsert({
-      where: { key: "smart-products" },
-      create: {
-        key: "smart-products",
-        draftContent: DEFAULT_SMART_FINDER_DOCUMENT,
-        publishedContent: DEFAULT_SMART_FINDER_DOCUMENT,
-        status: "PUBLISHED",
-        publishedVersion: 1,
-        publishedAt: new Date(),
-      },
       update: {},
     });
     for (const product of pending) {
