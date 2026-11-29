@@ -60,10 +60,10 @@ test("matches the interactive product explorer structure and preserves real link
   expect(firstFourCardBoxes.every(Boolean)).toBe(true);
   const firstCardBox = firstFourCardBoxes[0]!;
   for (const cardBox of firstFourCardBoxes.slice(1)) {
-    expect(Math.abs(cardBox!.x - firstCardBox.x)).toBeLessThanOrEqual(1);
-    expect(cardBox!.y).toBeGreaterThan(firstCardBox.y);
+    expect(cardBox!.x).toBeGreaterThan(firstCardBox.x);
+    expect(Math.abs(cardBox!.y - firstCardBox.y)).toBeLessThanOrEqual(1);
   }
-  expect(firstFourCardBoxes.every((cardBox) => cardBox!.height <= 180)).toBe(true);
+  expect(firstFourCardBoxes.every((cardBox) => cardBox!.width <= 260)).toBe(true);
 
   for (const tabName of [
     "01 Shearing",
