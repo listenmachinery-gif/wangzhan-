@@ -66,6 +66,7 @@ describe("page builder component registry", () => {
     expect(within(explorer).getAllByRole("tab")).toHaveLength(8);
     expect(container.querySelector("[data-product-search]")).toBeInTheDocument();
     expect(container.querySelector("[data-product-selection-center]")).toBeInTheDocument();
+    expect(container.querySelector('[data-page-component="FEATURED_MACHINES"]')).toBeInTheDocument();
   });
 
   it("drops unknown or invalid nodes instead of rendering their content", () => {

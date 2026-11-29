@@ -4,6 +4,7 @@ import {
   type ProductExplorerViewCategory,
 } from "@/components/products/ProductExplorer";
 import { ProductsMachineFinderExperience } from "@/components/products/ProductsMachineFinderExperience";
+import { FeaturedMachines } from "@/components/products/FeaturedMachines";
 import { elementTypographyOverrides } from "@/components/page-builder/PageRenderer";
 import { ManagedPageSections } from "@/components/site/ManagedPageSections";
 import {
@@ -21,6 +22,11 @@ import { buildProductSelectionIndex } from "@/lib/product-selection/config";
 import type { MachineFinderItem, MachineSelectionField } from "@/lib/machine-finder/types";
 import { machineCapabilityEnvelopeSchema, machineSelectionFieldOptionsSchema } from "@/lib/machine-finder/config";
 import { getPublishedMachineFinderData } from "@/lib/repositories/machine-finder-repository";
+import {
+  DEFAULT_FEATURED_MACHINES_CONTENT,
+  featuredMachinesContentSchema,
+  type FeaturedMachineProductSource,
+} from "@/lib/featured-machines/config";
 
 export const dynamic = "force-dynamic";
 
@@ -46,11 +52,30 @@ export default async function ProductsPage() {
     getPublishedMachineFinderData(),
   ]);
   const explorerNode = publishedPage?.nodes.find((node) => node.type === "PRODUCT_EXPLORER");
+  const featuredNode = publishedPage?.nodes.find((node) => node.type === "FEATURED_MACHINES");
   const parsedContent = productExplorerContentSchema.safeParse(explorerNode?.content);
   const content = parsedContent.success ? parsedContent.data : DEFAULT_PRODUCT_EXPLORER_CONTENT;
+  const parsedFeaturedContent = featuredMachinesContentSchema.safeParse(featuredNode?.content);
+  const featuredContent = parsedFeaturedContent.success ? parsedFeaturedContent.data : DEFAULT_FEATURED_MACHINES_CONTENT;
   const resolved = resolveProductExplorerData(content, publishedCategories);
   const { categories: publicCategories, products: publicProducts } = buildPublicCatalogueView(publishedCategories);
   const selectionIndex = buildProductSelectionIndex(publishedCategories, publicProducts);
+  const publicProductBySlug = new Map(publicProducts.map((product) => [product.id, product]));
+  const featuredProducts: FeaturedMachineProductSource[] = publishedCategories.flatMap((category) =>
+    category.products.flatMap((product) => {
+      const publicProduct = publicProductBySlug.get(product.slug);
+      if (!publicProduct) return [];
+      return [{
+        id: product.id,
+        slug: product.slug,
+        name: product.name,
+        summary: product.summary,
+        image: publicProduct.image,
+        imageAlt: product.name,
+        published: true,
+      }];
+    }),
+  );
   const categoryKeyBySlug = new Map(resolved.flatMap((slot) => slot.databaseCategory ? [[slot.databaseCategory.slug, slot.key] as const] : []));
 
   const categories: ProductExplorerViewCategory[] = resolved.map((slot) => {
@@ -169,6 +194,7 @@ export default async function ProductsPage() {
         finderContent={finderData.content}
         nodeId={explorerNode?.id ?? "products-explorer-default"}
       />
+      <FeaturedMachines content={featuredContent} products={featuredProducts} />
       <ManagedPageSections slug="products" placement="AFTER_LEGACY" />
     </main>
   );

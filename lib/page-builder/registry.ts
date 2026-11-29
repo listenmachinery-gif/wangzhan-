@@ -15,6 +15,10 @@ import {
   DEFAULT_PRODUCT_SELECTION_CONTENT,
   productSelectionContentSchema,
 } from "@/lib/product-selection/config";
+import {
+  DEFAULT_FEATURED_MACHINES_CONTENT,
+  featuredMachinesContentSchema,
+} from "@/lib/featured-machines/config";
 
 export type EditorFieldKind = "text" | "textarea" | "url" | "number" | "boolean" | "list" | "json";
 
@@ -113,6 +117,21 @@ export const componentRegistry: ComponentDefinition[] = [
       { key: "title", label: "模块主标题", kind: "textarea" },
       { key: "subtitle", label: "模块副标题", kind: "textarea" },
       { key: "description", label: "模块介绍", kind: "textarea" },
+    ],
+  }),
+  define({
+    type: "FEATURED_MACHINES",
+    label: "产品总页精选设备",
+    group: "外贸业务",
+    description: "Products 页面不对称三设备旗舰展示模块",
+    defaultContent: DEFAULT_FEATURED_MACHINES_CONTENT,
+    contentSchema: featuredMachinesContentSchema,
+    editorFields: [
+      { key: "eyebrow", label: "顶部小标题", kind: "text" },
+      { key: "title", label: "模块主标题", kind: "text" },
+      { key: "subtitle", label: "模块副标题", kind: "textarea" },
+      { key: "topLinkLabel", label: "顶部链接文字", kind: "text" },
+      { key: "topLinkHref", label: "顶部链接地址", kind: "url" },
     ],
   }),
   define({ type: "SPECIFICATION_TABLE", label: "设备参数表", group: "外贸业务", description: "型号参数表", defaultContent: { heading: "Specifications", columns: ["Model", "Value"], rows: [["ZY-100", "Configured on request"]] }, contentSchema: z.object({ heading: shortText, columns: z.array(shortText).min(2).max(12), rows: z.array(z.array(shortText).min(1).max(12)).max(50) }).strict(), editorFields: [{ key: "heading", label: "标题", kind: "text" }, { key: "columns", label: "列", kind: "list" }, { key: "rows", label: "数据", kind: "json" }] }),

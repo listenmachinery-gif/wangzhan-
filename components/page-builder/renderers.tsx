@@ -32,6 +32,8 @@ import { ProductSearch } from "@/components/products/ProductSearch";
 import type { ProductSearchContent } from "@/lib/product-search/config";
 import { ProductSelectionCenter } from "@/components/products/ProductSelectionCenter";
 import type { ProductSelectionContent } from "@/lib/product-selection/config";
+import { FeaturedMachines } from "@/components/products/FeaturedMachines";
+import type { FeaturedMachinesContent } from "@/lib/featured-machines/config";
 
 type Content = Record<string, unknown>;
 type Item = { title: string; body?: string; description?: string; image?: string; href?: string };
@@ -80,6 +82,19 @@ export function renderNodeContent(type: PageComponentType, content: Content, chi
       return <ProductSearch content={content as ProductSearchContent} index={[]} nodeId="product-search-preview" />;
     case "PRODUCT_SELECTION_CENTER":
       return <ProductSelectionCenter content={content as ProductSelectionContent} items={[]} categories={[]} nodeId="product-selection-preview" />;
+    case "FEATURED_MACHINES": {
+      const featuredContent = content as FeaturedMachinesContent;
+      const previewProducts = featuredContent.machines.map((machine) => ({
+        id: machine.productId || `${machine.id}-preview-product`,
+        slug: machine.productSlug,
+        name: machine.customName || machine.productSlug,
+        summary: machine.customDescription,
+        image: machine.image,
+        imageAlt: machine.imageAlt,
+        published: true,
+      }));
+      return <FeaturedMachines content={featuredContent} products={previewProducts} />;
+    }
     case "ABOUT_HERO": return <AboutHeroSection content={content as AboutHeroContent} />;
     case "ABOUT_COMPANY_OVERVIEW": return <AboutCompanyOverviewSection content={content as AboutCompanyOverviewContent} />;
     case "ABOUT_MANUFACTURING": return <AboutManufacturingSection content={content as AboutManufacturingContent} />;
