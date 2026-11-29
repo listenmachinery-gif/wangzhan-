@@ -34,6 +34,8 @@ import { ProductSelectionCenter } from "@/components/products/ProductSelectionCe
 import type { ProductSelectionContent } from "@/lib/product-selection/config";
 import { FeaturedMachines } from "@/components/products/FeaturedMachines";
 import type { FeaturedMachinesContent } from "@/lib/featured-machines/config";
+import { ProductApplications } from "@/components/products/ProductApplications";
+import type { ProductApplicationsContent } from "@/lib/product-applications/config";
 
 type Content = Record<string, unknown>;
 type Item = { title: string; body?: string; description?: string; image?: string; href?: string };
@@ -95,6 +97,8 @@ export function renderNodeContent(type: PageComponentType, content: Content, chi
       }));
       return <FeaturedMachines content={featuredContent} products={previewProducts} />;
     }
+    case "PRODUCT_APPLICATIONS":
+      return <ProductApplications content={content as ProductApplicationsContent} />;
     case "ABOUT_HERO": return <AboutHeroSection content={content as AboutHeroContent} />;
     case "ABOUT_COMPANY_OVERVIEW": return <AboutCompanyOverviewSection content={content as AboutCompanyOverviewContent} />;
     case "ABOUT_MANUFACTURING": return <AboutManufacturingSection content={content as AboutManufacturingContent} />;

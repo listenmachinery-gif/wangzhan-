@@ -10,6 +10,7 @@ import { parsePageDocument, PageService } from "@/lib/services/page-service";
 import { alignProductSearchTypography, DEFAULT_PRODUCT_SEARCH_CONTENT, productSearchContentSchema } from "@/lib/product-search/config";
 import { DEFAULT_PRODUCT_SELECTION_CONTENT, productSelectionContentSchema } from "@/lib/product-selection/config";
 import { DEFAULT_FEATURED_MACHINES_CONTENT, featuredMachinesContentSchema } from "@/lib/featured-machines/config";
+import { DEFAULT_PRODUCT_APPLICATIONS_CONTENT, productApplicationsContentSchema } from "@/lib/product-applications/config";
 
 const RELEASE_APPROVAL = "APPROVED_2026_11_27";
 
@@ -91,8 +92,16 @@ export function buildProductsExplorerDocument(
     placement: "REPLACE_LEGACY",
     content: parsedFeatured.success ? parsedFeatured.data : DEFAULT_FEATURED_MACHINES_CONTENT,
   };
-  const preserved = existing.nodes.filter((node) => !["PRODUCT_EXPLORER", "PRODUCT_SEARCH", "PRODUCT_SELECTION_CENTER", "FEATURED_MACHINES"].includes(node.type));
-  return { schemaVersion: 1, renderMode: "REPLACE_LEGACY", nodes: [explorer, search, selection, featured, ...preserved] };
+  const existingApplications = existing.nodes.find((node) => node.type === "PRODUCT_APPLICATIONS");
+  const parsedApplications = productApplicationsContentSchema.safeParse(existingApplications?.content);
+  const applications: PageNode = {
+    id: existingApplications?.id ?? "products-applications",
+    type: "PRODUCT_APPLICATIONS",
+    placement: "REPLACE_LEGACY",
+    content: parsedApplications.success ? parsedApplications.data : DEFAULT_PRODUCT_APPLICATIONS_CONTENT,
+  };
+  const preserved = existing.nodes.filter((node) => !["PRODUCT_EXPLORER", "PRODUCT_SEARCH", "PRODUCT_SELECTION_CENTER", "FEATURED_MACHINES", "PRODUCT_APPLICATIONS"].includes(node.type));
+  return { schemaVersion: 1, renderMode: "REPLACE_LEGACY", nodes: [explorer, search, selection, featured, applications, ...preserved] };
 }
 
 async function productionPrincipal(database: PrismaClient, email: string): Promise<Principal> {

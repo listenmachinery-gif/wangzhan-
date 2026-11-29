@@ -5,6 +5,7 @@ import {
 } from "@/components/products/ProductExplorer";
 import { ProductsMachineFinderExperience } from "@/components/products/ProductsMachineFinderExperience";
 import { FeaturedMachines } from "@/components/products/FeaturedMachines";
+import { ProductApplications } from "@/components/products/ProductApplications";
 import { elementTypographyOverrides } from "@/components/page-builder/PageRenderer";
 import { ManagedPageSections } from "@/components/site/ManagedPageSections";
 import {
@@ -27,6 +28,10 @@ import {
   featuredMachinesContentSchema,
   type FeaturedMachineProductSource,
 } from "@/lib/featured-machines/config";
+import {
+  DEFAULT_PRODUCT_APPLICATIONS_CONTENT,
+  productApplicationsContentSchema,
+} from "@/lib/product-applications/config";
 
 export const dynamic = "force-dynamic";
 
@@ -53,10 +58,13 @@ export default async function ProductsPage() {
   ]);
   const explorerNode = publishedPage?.nodes.find((node) => node.type === "PRODUCT_EXPLORER");
   const featuredNode = publishedPage?.nodes.find((node) => node.type === "FEATURED_MACHINES");
+  const applicationsNode = publishedPage?.nodes.find((node) => node.type === "PRODUCT_APPLICATIONS");
   const parsedContent = productExplorerContentSchema.safeParse(explorerNode?.content);
   const content = parsedContent.success ? parsedContent.data : DEFAULT_PRODUCT_EXPLORER_CONTENT;
   const parsedFeaturedContent = featuredMachinesContentSchema.safeParse(featuredNode?.content);
   const featuredContent = parsedFeaturedContent.success ? parsedFeaturedContent.data : DEFAULT_FEATURED_MACHINES_CONTENT;
+  const parsedApplicationsContent = productApplicationsContentSchema.safeParse(applicationsNode?.content);
+  const applicationsContent = parsedApplicationsContent.success ? parsedApplicationsContent.data : DEFAULT_PRODUCT_APPLICATIONS_CONTENT;
   const resolved = resolveProductExplorerData(content, publishedCategories);
   const { categories: publicCategories, products: publicProducts } = buildPublicCatalogueView(publishedCategories);
   const selectionIndex = buildProductSelectionIndex(publishedCategories, publicProducts);
@@ -195,6 +203,7 @@ export default async function ProductsPage() {
         nodeId={explorerNode?.id ?? "products-explorer-default"}
       />
       <FeaturedMachines content={featuredContent} products={featuredProducts} />
+      <ProductApplications content={applicationsContent} />
       <ManagedPageSections slug="products" placement="AFTER_LEGACY" />
     </main>
   );
