@@ -31,6 +31,7 @@ import {
 } from "@/components/admin/pages/ProductExplorerEditor";
 import { ProductSearchEditor } from "@/components/admin/pages/ProductSearchEditor";
 import { ProductSelectionEditor } from "@/components/admin/pages/ProductSelectionEditor";
+import { FeaturedMachinesEditor } from "@/components/admin/pages/FeaturedMachinesEditor";
 import { PageRenderer } from "@/components/page-builder/PageRenderer";
 import { INDUSTRIAL_PAGE_TEMPLATES } from "@/lib/page-builder/industrial-templates";
 import { HARSLE_LAYOUT_TEMPLATES } from "@/lib/page-builder/harsle-layout-templates";
@@ -50,6 +51,7 @@ import type {
 import { productExplorerContentSchema } from "@/lib/product-explorer/config";
 import { productSearchContentSchema } from "@/lib/product-search/config";
 import { productSelectionContentSchema } from "@/lib/product-selection/config";
+import { featuredMachinesContentSchema } from "@/lib/featured-machines/config";
 
 type Device = "desktop" | "tablet" | "mobile";
 type BuilderPage = {
@@ -664,7 +666,7 @@ export function PageBuilder({
       id: createId(definition.type),
       type: definition.type,
       content: clone(definition.defaultContent),
-      ...(["PRODUCT_EXPLORER", "PRODUCT_SEARCH", "PRODUCT_SELECTION_CENTER"].includes(definition.type) ? { placement: "REPLACE_LEGACY" as const } : {}),
+      ...(["PRODUCT_EXPLORER", "PRODUCT_SEARCH", "PRODUCT_SELECTION_CENTER", "FEATURED_MACHINES"].includes(definition.type) ? { placement: "REPLACE_LEGACY" as const } : {}),
     } as PageNode;
     commit({ ...document, nodes: [...document.nodes, node] }, node.id);
   }
@@ -1167,6 +1169,16 @@ export function PageBuilder({
                 ) : selected.type === "PRODUCT_SELECTION_CENTER" && productSelectionContentSchema.safeParse(selected.content).success ? (
                   <ProductSelectionEditor
                     content={productSelectionContentSchema.parse(selected.content)}
+                    productOptions={productOptions}
+                    onChange={(content) => {
+                      const nodes = [...document.nodes];
+                      nodes[selectedIndex] = { ...selected, content } as PageNode;
+                      commit({ ...document, nodes });
+                    }}
+                  />
+                ) : selected.type === "FEATURED_MACHINES" && featuredMachinesContentSchema.safeParse(selected.content).success ? (
+                  <FeaturedMachinesEditor
+                    content={featuredMachinesContentSchema.parse(selected.content)}
                     productOptions={productOptions}
                     onChange={(content) => {
                       const nodes = [...document.nodes];

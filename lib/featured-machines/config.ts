@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import type { PageDocument, PageNode } from "@/lib/page-builder/schema";
+
 const shortText = z.string().max(240);
 const longText = z.string().max(5_000);
 const hexColor = z.string().regex(/^#[0-9a-fA-F]{6}$/);
@@ -229,6 +231,22 @@ export function normalizeFeaturedMachinesContent(content: FeaturedMachinesConten
       placement: index === 0 ? "primary" as const : "secondary" as const,
     }));
   return { ...content, machines };
+}
+
+export function ensureFeaturedMachinesNode(document: PageDocument): PageDocument {
+  if (document.nodes.some((node) => node.type === "FEATURED_MACHINES")) return document;
+  return {
+    ...document,
+    nodes: [
+      ...document.nodes,
+      {
+        id: "products-featured-machines",
+        type: "FEATURED_MACHINES",
+        placement: "REPLACE_LEGACY",
+        content: structuredClone(DEFAULT_FEATURED_MACHINES_CONTENT) as PageNode["content"],
+      },
+    ],
+  };
 }
 
 export type FeaturedMachineProductSource = {
