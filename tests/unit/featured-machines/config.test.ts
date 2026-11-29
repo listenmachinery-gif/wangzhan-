@@ -23,6 +23,8 @@ describe("featuredMachinesContentSchema", () => {
     expect(parsed.appearance.productTitleWeight).toBe(700);
     expect(parsed.appearance.descriptionColor).toBe("#707780");
     expect(parsed.appearance.descriptionWeight).toBe(400);
+    expect(parsed.backgroundImage).toBe("/products/featured-machines/backgrounds/industrial-section-background.webp");
+    expect(parsed.machines.every((machine) => machine.cardBackground === "/products/featured-machines/backgrounds/machinery-card-studio-background.webp")).toBe(true);
     expect(parsed.machines).toHaveLength(3);
     expect(parsed.machines.map((machine) => machine.number)).toEqual(["01", "02", "03"]);
     expect(parsed.machines.filter((machine) => machine.placement === "primary")).toHaveLength(1);

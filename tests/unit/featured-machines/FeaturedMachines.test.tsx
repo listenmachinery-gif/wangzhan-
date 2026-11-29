@@ -64,6 +64,7 @@ describe("FeaturedMachines", () => {
     expect(section.style.getPropertyValue("--fm-secondary-ratio")).toBe("44fr");
     expect(section.style.getPropertyValue("--fm-description-color")).toBe("#707780");
     expect(section).toHaveAttribute("data-button-style", "link");
+    expect(section).toHaveAttribute("data-has-background-image", "true");
     expect(screen.getAllByTestId("featured-machine-card").map((card) => card.dataset.placement)).toEqual([
       "primary",
       "secondary",

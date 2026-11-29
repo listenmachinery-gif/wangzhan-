@@ -13,6 +13,8 @@ Reference: `/Users/zhangmingwei/Desktop/5b239ca4-b367-460c-a02a-94118ff4c96d.png
 ## Visual checks
 
 - PASS — Products page first module remains unchanged and Featured Machines follows it.
+- PASS — The module uses a dedicated clean industrial studio background reconstructed from the approved reference direction.
+- PASS — Each machine card uses a separate clean wall-and-floor studio background with a restrained horizon and reflection zone.
 - PASS — Header hierarchy, spacing, light industrial background, and asymmetric card system match the approved reference direction.
 - PASS — All three user-supplied machine images preserve their original aspect ratio with `object-fit: contain`.
 - PASS — No machine is cropped at desktop, tablet, or mobile breakpoints.
@@ -27,5 +29,8 @@ Reference: `/Users/zhangmingwei/Desktop/5b239ca4-b367-460c-a02a-94118ff4c96d.png
 - `.superpowers/sdd/2026-11-29-featured-machines/desktop-featured-machines.png`
 - `.superpowers/sdd/2026-11-29-featured-machines/tablet-featured-machines.png`
 - `.superpowers/sdd/2026-11-29-featured-machines/mobile-featured-machines.png`
+- `.superpowers/sdd/2026-11-29-featured-machines/desktop-featured-machines-studio-background.png`
+- `.superpowers/sdd/2026-11-29-featured-machines/tablet-featured-machines-studio-background.png`
+- `.superpowers/sdd/2026-11-29-featured-machines/mobile-featured-machines-studio-background.png`
 
 Result: PASS

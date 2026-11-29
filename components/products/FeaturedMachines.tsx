@@ -142,6 +142,7 @@ export function FeaturedMachines({ content, products }: FeaturedMachinesProps) {
       style={sectionStyle}
       data-testid="featured-machines"
       data-button-style={appearance.buttonStyle}
+      data-has-background-image={normalized.backgroundImage ? "true" : "false"}
       aria-labelledby="featured-machines-title"
     >
       <div className={styles.inner}>
