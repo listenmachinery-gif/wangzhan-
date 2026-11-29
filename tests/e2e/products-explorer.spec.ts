@@ -50,7 +50,7 @@ test("matches the interactive product explorer structure and preserves real link
     "href",
     "/products/series/shearing-machines",
   );
-  await expect(page.locator("[data-machine-finder]").getByText(/All published machines in the selected category/)).toBeVisible();
+  await expect(page.locator("[data-machine-finder]").getByText(/All available machines in the selected category/)).toBeVisible();
 
   for (const tabName of [
     "01 Shearing",
