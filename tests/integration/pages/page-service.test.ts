@@ -11,6 +11,7 @@ import {
   PageValidationError,
 } from "@/lib/services/page-service";
 import { publicPathsForPageSlug } from "@/lib/services/page-service";
+import { DEFAULT_FEATURED_MACHINES_CONTENT, ensureFeaturedMachinesNode } from "@/lib/featured-machines/config";
 
 describe("PageService", () => {
   let editor: Principal;
@@ -85,6 +86,55 @@ describe("PageService", () => {
       expect.objectContaining({ version: 2, action: "SAVE", publishedAt: null }),
       expect.objectContaining({ version: 3, action: "PUBLISH", publishedAt: expect.any(Date) }),
     ]);
+  });
+
+  it("keeps Featured Machines drafts private, tracks nested media, and revalidates Products on publish", async () => {
+    const initial = ensureFeaturedMachinesNode({ schemaVersion: 1, renderMode: "REPLACE_LEGACY", nodes: [] });
+    const page = await service.create(editor, {
+      name: "Products",
+      slug: "products",
+      pageType: "PRODUCT_INDEX",
+      document: initial,
+    });
+    const firstPublication = await service.publish(editor, page.id, { version: page.version });
+    revalidated.length = 0;
+    const [background, mobile] = await Promise.all([
+      db.mediaAsset.create({ data: {
+        objectKey: "products/featured-background.webp", originalName: "featured-background.webp", mimeType: "image/webp",
+        byteSize: 100, checksum: "featured-background", usage: "EDITORIAL_IMAGE", uploadedById: editor.id,
+      } }),
+      db.mediaAsset.create({ data: {
+        objectKey: "products/featured-mobile.png", originalName: "featured-mobile.png", mimeType: "image/png",
+        byteSize: 100, checksum: "featured-mobile", usage: "PRODUCT_IMAGE", uploadedById: editor.id,
+      } }),
+    ]);
+    const featuredDraft = {
+      ...DEFAULT_FEATURED_MACHINES_CONTENT,
+      title: "Draft-only Featured Machines title",
+      backgroundImage: `/api/media/${background.id}`,
+      machines: DEFAULT_FEATURED_MACHINES_CONTENT.machines.map((machine, index) => index === 0
+        ? { ...machine, mobileImage: `/api/media/${mobile.id}` }
+        : machine),
+    };
+    const draft = {
+      ...initial,
+      nodes: initial.nodes.map((node) => node.type === "FEATURED_MACHINES" ? { ...node, content: featuredDraft } : node),
+    };
+
+    const saved = await service.saveDraft(editor, page.id, { version: firstPublication.version, document: draft });
+    const stored = await db.sitePage.findUniqueOrThrow({ where: { id: page.id } });
+    expect(JSON.stringify(stored.draftContent)).toContain("Draft-only Featured Machines title");
+    expect(JSON.stringify(stored.publishedContent)).not.toContain("Draft-only Featured Machines title");
+    await expect(db.mediaReference.findMany({
+      where: { entityType: "SitePage", entityId: page.id },
+      orderBy: { field: "asc" },
+    })).resolves.toEqual(expect.arrayContaining([
+      expect.objectContaining({ mediaAssetId: background.id, field: "draft:nodes.0.content.backgroundImage" }),
+      expect.objectContaining({ mediaAssetId: mobile.id, field: "draft:nodes.0.content.machines.0.mobileImage" }),
+    ]));
+
+    await service.publish(editor, page.id, { version: saved.version });
+    expect(revalidated).toEqual(["/products"]);
   });
 
   it("reconciles durable media ownership on create, save, and rollback", async () => {

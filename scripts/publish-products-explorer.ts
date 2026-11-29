@@ -9,6 +9,7 @@ import { DEFAULT_PRODUCT_EXPLORER_CONTENT, productExplorerContentSchema } from "
 import { parsePageDocument, PageService } from "@/lib/services/page-service";
 import { alignProductSearchTypography, DEFAULT_PRODUCT_SEARCH_CONTENT, productSearchContentSchema } from "@/lib/product-search/config";
 import { DEFAULT_PRODUCT_SELECTION_CONTENT, productSelectionContentSchema } from "@/lib/product-selection/config";
+import { DEFAULT_FEATURED_MACHINES_CONTENT, featuredMachinesContentSchema } from "@/lib/featured-machines/config";
 
 const RELEASE_APPROVAL = "APPROVED_2026_11_27";
 
@@ -82,8 +83,16 @@ export function buildProductsExplorerDocument(
     placement: "REPLACE_LEGACY",
     content: parsedSelection.success ? parsedSelection.data : DEFAULT_PRODUCT_SELECTION_CONTENT,
   };
-  const preserved = existing.nodes.filter((node) => !["PRODUCT_EXPLORER", "PRODUCT_SEARCH", "PRODUCT_SELECTION_CENTER"].includes(node.type));
-  return { schemaVersion: 1, renderMode: "REPLACE_LEGACY", nodes: [explorer, search, selection, ...preserved] };
+  const existingFeatured = existing.nodes.find((node) => node.type === "FEATURED_MACHINES");
+  const parsedFeatured = featuredMachinesContentSchema.safeParse(existingFeatured?.content);
+  const featured: PageNode = {
+    id: existingFeatured?.id ?? "products-featured-machines",
+    type: "FEATURED_MACHINES",
+    placement: "REPLACE_LEGACY",
+    content: parsedFeatured.success ? parsedFeatured.data : DEFAULT_FEATURED_MACHINES_CONTENT,
+  };
+  const preserved = existing.nodes.filter((node) => !["PRODUCT_EXPLORER", "PRODUCT_SEARCH", "PRODUCT_SELECTION_CENTER", "FEATURED_MACHINES"].includes(node.type));
+  return { schemaVersion: 1, renderMode: "REPLACE_LEGACY", nodes: [explorer, search, selection, featured, ...preserved] };
 }
 
 async function productionPrincipal(database: PrismaClient, email: string): Promise<Principal> {

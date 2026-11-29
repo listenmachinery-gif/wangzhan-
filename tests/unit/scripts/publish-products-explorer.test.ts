@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { DEFAULT_PRODUCT_EXPLORER_CONTENT } from "@/lib/product-explorer/config";
 import { DEFAULT_PRODUCT_SEARCH_CONTENT } from "@/lib/product-search/config";
+import { DEFAULT_FEATURED_MACHINES_CONTENT } from "@/lib/featured-machines/config";
 import { buildProductsExplorerDocument } from "@/scripts/publish-products-explorer";
 
 const categories = [
@@ -23,14 +24,16 @@ describe("Products explorer production publisher", () => {
     });
 
     expect(document.renderMode).toBe("REPLACE_LEGACY");
-    expect(document.nodes).toHaveLength(4);
+    expect(document.nodes).toHaveLength(5);
     expect(document.nodes[0]).toMatchObject({ id: "products-interactive-explorer", type: "PRODUCT_EXPLORER", placement: "REPLACE_LEGACY" });
     expect((document.nodes[0].content as { categories: Array<{ categoryId: string }> }).categories.map((item) => item.categoryId)).toEqual([
       "id-1", "id-2", "id-3", "id-4", "id-5", "id-6", "id-7", "id-8",
     ]);
     expect(document.nodes[1]).toMatchObject({ id: "products-premium-search", type: "PRODUCT_SEARCH", placement: "REPLACE_LEGACY" });
     expect(document.nodes[2]).toMatchObject({ id: "product-selection-center", type: "PRODUCT_SELECTION_CENTER", placement: "REPLACE_LEGACY" });
-    expect(document.nodes[3].id).toBe("after-copy");
+    expect(document.nodes[3]).toMatchObject({ id: "products-featured-machines", type: "FEATURED_MACHINES", placement: "REPLACE_LEGACY" });
+    expect(document.nodes[3].content).toEqual(DEFAULT_FEATURED_MACHINES_CONTENT);
+    expect(document.nodes[4].id).toBe("after-copy");
   });
 
   it("refuses publication when any required real category is missing", () => {
@@ -75,5 +78,27 @@ describe("Products explorer production publisher", () => {
       }],
     });
     expect(document.nodes[1].content).toMatchObject({ typography: { titleSize: 52, eyebrowSize: 14, descriptionSize: 16 } });
+  });
+
+  it("preserves an existing Featured Machines draft instead of replacing editor changes", () => {
+    const existingFeatured = {
+      ...DEFAULT_FEATURED_MACHINES_CONTENT,
+      title: "Editor controlled featured title",
+      backgroundImage: "/api/media/featured-background",
+      machines: DEFAULT_FEATURED_MACHINES_CONTENT.machines.map((machine, index) => index === 1
+        ? { ...machine, mobileImage: "/api/media/featured-mobile" }
+        : machine),
+    };
+    const document = buildProductsExplorerDocument(categories, {
+      schemaVersion: 1,
+      nodes: [{
+        id: "custom-featured-machines",
+        type: "FEATURED_MACHINES",
+        placement: "REPLACE_LEGACY",
+        content: existingFeatured,
+      }],
+    });
+
+    expect(document.nodes[3]).toMatchObject({ id: "custom-featured-machines", content: existingFeatured });
   });
 });
