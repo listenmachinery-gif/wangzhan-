@@ -61,6 +61,7 @@ describe("featuredMachinesContentSchema", () => {
     expect(secondaryMachines).toHaveLength(2);
     expect(secondaryMachines.every((machine) => machine.desktopScale <= 0.94)).toBe(true);
     expect(secondaryMachines.every((machine) => machine.desktopX <= 0)).toBe(true);
+    expect(secondaryMachines.every((machine) => machine.desktopY >= 24)).toBe(true);
   });
 
   it("normalizes order and guarantees one flagship machine", () => {

@@ -265,10 +265,24 @@
 }
 
 .secondaryCard .machineVisual {
-  inset: 16px 28px 0 35%;
+  inset: 16px 28px 0 40%;
+}
+
+.secondaryCard .machineVisual::after {
+  position: absolute;
+  right: 5%;
+  bottom: 10px;
+  left: 7%;
+  z-index: 0;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(37 43 50 / 24%) 0%, rgb(37 43 50 / 12%) 44%, transparent 74%);
+  filter: blur(5px);
+  content: "";
 }
 
 .machineImage {
+  z-index: 1;
   object-fit: contain;
   object-position: center;
   filter: drop-shadow(0 22px 18px rgb(31 38 45 / 14%));
@@ -277,9 +291,19 @@
   transition: transform var(--fm-duration) cubic-bezier(0.2, 0.65, 0.3, 1);
 }
 
+.secondaryCard .machineImage {
+  object-position: center bottom;
+  filter: drop-shadow(0 8px 8px rgb(31 38 45 / 16%));
+}
+
 .card:hover .machineImage,
 .card:focus-visible .machineImage {
   transform: translate(var(--machine-desktop-x), var(--machine-desktop-y)) scale(calc(var(--machine-desktop-scale) * 1.035));
+}
+
+.secondaryCard:hover .machineImage,
+.secondaryCard:focus-visible .machineImage {
+  transform: translate(var(--machine-desktop-x), var(--machine-desktop-y)) scale(calc(var(--machine-desktop-scale) * 1.015));
 }
 
 .secondaryCard .number {
@@ -372,7 +396,7 @@
   }
 
   .secondaryCard .machineVisual {
-    left: 38%;
+    left: 47%;
     right: 48px;
   }
 }
@@ -444,6 +468,10 @@
     inset: auto;
     grid-area: visual;
     min-height: 245px;
+  }
+
+  .secondaryCard .machineVisual::after {
+    display: none;
   }
 
   .machineImage,
