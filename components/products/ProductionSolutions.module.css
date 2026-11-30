@@ -211,18 +211,23 @@
   line-height: 1.08;
 }
 
-.annotation[data-dense="true"] {
-  width: min(9.2%, 145px);
-  min-height: 38px;
-  grid-template-columns: 24px minmax(0, 1fr);
+.annotation[data-density="compact"] {
+  width: min(10%, 155px);
 }
 
-.annotation[data-dense="true"] strong {
+.annotation[data-density="high"] {
+  width: min(7.4%, 116px);
+  min-height: 38px;
+  grid-template-columns: 20px minmax(0, 1fr);
+}
+
+.annotation[data-density="compact"] strong,
+.annotation[data-density="high"] strong {
   padding: 5px 5px;
   font-size: max(9px, calc(var(--ps-annotation-size) - 2px));
 }
 
-.annotation[data-dense="true"] > span {
+.annotation[data-density="high"] > span {
   font-size: 8px;
 }
 

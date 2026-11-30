@@ -41,10 +41,12 @@ describe("ProductionSolutions", () => {
     expect(within(activePanel()).getByRole("heading", { level: 3, name: "Automated Laser Cutting Solution" })).toBeInTheDocument();
     expect(within(activePanel()).getByText(/flexible manufacturing system integrating automatic storage/i)).toBeInTheDocument();
     expect(within(activePanel()).getAllByTestId("production-solution-annotation")).toHaveLength(10);
+    expect(within(activePanel()).getAllByTestId("production-solution-annotation")[0]).toHaveAttribute("data-density", "high");
     expect(within(activePanel()).getAllByText("FMS Control System")).toHaveLength(2);
 
     await user.click(screen.getByRole("button", { name: "Next production solution" }));
     expect(within(activePanel()).getByRole("heading", { level: 3, name: "Automated Plate Rolling & Welding Solution" })).toBeInTheDocument();
+    expect(within(activePanel()).getAllByTestId("production-solution-annotation")[0]).toHaveAttribute("data-density", "compact");
     await user.click(screen.getByRole("button", { name: "Previous production solution" }));
     expect(within(activePanel()).getByRole("heading", { level: 3, name: "Automated Laser Cutting Solution" })).toBeInTheDocument();
   });

@@ -28,10 +28,10 @@ type AnnotationCssProperties = CSSProperties & Record<`--annotation-${string}`, 
 
 function AnnotationLayer({
   annotations,
-  dense,
+  density,
 }: {
   annotations: ProductionSolutionAnnotation[];
-  dense: boolean;
+  density: "standard" | "compact" | "high";
 }) {
   const visible = annotations.filter((annotation) => annotation.enabled);
   return (
@@ -61,7 +61,7 @@ function AnnotationLayer({
               <div
                 className={styles.annotation}
                 style={annotationStyle}
-                data-dense={dense ? "true" : "false"}
+                data-density={density}
                 data-testid="production-solution-annotation"
               >
                 <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
@@ -86,6 +86,11 @@ function SolutionPanel({
   priority: boolean;
 }) {
   const visibleAnnotations = solution.annotations.filter((annotation) => annotation.enabled);
+  const annotationDensity = visibleAnnotations.length >= 9
+    ? "high"
+    : visibleAnnotations.length >= 8
+      ? "compact"
+      : "standard";
   return (
     <article
       id={`production-solution-panel-${solution.id}`}
@@ -107,7 +112,7 @@ function SolutionPanel({
           <span>{solution.number}</span>
           <h3>{solution.title}</h3>
         </div>
-        <AnnotationLayer annotations={solution.annotations} dense={visibleAnnotations.length >= 9} />
+        <AnnotationLayer annotations={solution.annotations} density={annotationDensity} />
       </div>
       <div className={styles.solutionSummary}>
         <div>
