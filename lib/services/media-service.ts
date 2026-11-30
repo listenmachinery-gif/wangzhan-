@@ -59,6 +59,10 @@ function objectKeyFor(filename: string) {
   return `media/${date}/${randomUUID()}${extension}`;
 }
 
+function releasedDeletedChecksum(checksum: string, mediaId: string) {
+  return `${checksum}:deleted:${mediaId}`;
+}
+
 export class MediaService {
   constructor(
     private readonly storage: StorageAdapter,
@@ -70,9 +74,11 @@ export class MediaService {
     const inspection = await inspectMediaUpload(input);
     const duplicate = await this.database.mediaAsset.findUnique({
       where: { checksum: inspection.checksum },
-      select: { id: true },
+      select: { id: true, lifecycleStatus: true },
     });
-    if (duplicate) throw new DuplicateMediaError(inspection.checksum);
+    if (duplicate && duplicate.lifecycleStatus !== "DELETED") {
+      throw new DuplicateMediaError(inspection.checksum);
+    }
     const objectKey = objectKeyFor(input.filename);
 
     await this.storage.put({
@@ -84,6 +90,16 @@ export class MediaService {
 
     try {
       return await this.database.$transaction(async (transaction) => {
+        if (duplicate?.lifecycleStatus === "DELETED") {
+          await transaction.mediaAsset.updateMany({
+            where: {
+              id: duplicate.id,
+              checksum: inspection.checksum,
+              lifecycleStatus: "DELETED",
+            },
+            data: { checksum: releasedDeletedChecksum(inspection.checksum, duplicate.id) },
+          });
+        }
         const asset = await transaction.mediaAsset.create({
           data: {
             objectKey,

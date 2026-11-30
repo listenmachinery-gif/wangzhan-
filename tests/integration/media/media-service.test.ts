@@ -230,6 +230,41 @@ describe("MediaService", () => {
     ).resolves.toMatchObject({ actorId: administrator.id });
   });
 
+  it("allows the same file to be uploaded again after its previous asset was deleted", async () => {
+    const first = await service.createUpload(administrator, {
+      filename: "machine-original.png",
+      declaredMime: "image/png",
+      bytes: png,
+      altText: "Original machine",
+      usage: "EDITORIAL_IMAGE",
+    });
+    await service.deleteUnreferenced(administrator, first.id);
+
+    const second = await service.createUpload(administrator, {
+      filename: "machine-restored.png",
+      declaredMime: "image/png",
+      bytes: png,
+      altText: "Restored machine",
+      category: "factory",
+      usage: "EDITORIAL_IMAGE",
+    });
+
+    expect(second.id).not.toBe(first.id);
+    expect(second).toMatchObject({
+      originalName: "machine-restored.png",
+      checksum: first.checksum,
+      lifecycleStatus: "ACTIVE",
+      altText: "Restored machine",
+      category: "factory",
+    });
+    expect(storage.objects.has(first.objectKey)).toBe(false);
+    expect(storage.objects.has(second.objectKey)).toBe(true);
+    await expect(db.mediaAsset.findUniqueOrThrow({ where: { id: first.id } })).resolves.toMatchObject({
+      lifecycleStatus: "DELETED",
+      checksum: expect.not.stringMatching(new RegExp(`^${first.checksum}$`)),
+    });
+  });
+
   it("records a durable tombstone before deletion and can retry cleanup", async () => {
     const asset = await service.createUpload(administrator, {
       filename: "retry.png",
