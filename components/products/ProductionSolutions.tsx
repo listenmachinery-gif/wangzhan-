@@ -143,6 +143,7 @@ export function ProductionSolutions({ content }: { content: ProductionSolutionsC
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const pointerStartX = useRef<number | null>(null);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const safeActiveIndex = Math.min(activeIndex, Math.max(solutions.length - 1, 0));
 
   const showPrevious = useCallback(() => {
@@ -189,13 +190,13 @@ export function ProductionSolutions({ content }: { content: ProductionSolutionsC
   };
 
   function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      showPrevious();
-    }
-    if (event.key === "ArrowRight") {
-      event.preventDefault();
-      showNext();
+    const direction = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
+    if (!direction) return;
+    event.preventDefault();
+    const nextIndex = (safeActiveIndex + direction + solutions.length) % solutions.length;
+    setActiveIndex(nextIndex);
+    if (event.target instanceof HTMLElement && event.target.getAttribute("role") === "tab") {
+      tabRefs.current[nextIndex]?.focus();
     }
   }
 
@@ -268,6 +269,7 @@ export function ProductionSolutions({ content }: { content: ProductionSolutionsC
           {solutions.map((solution, index) => (
             <button
               key={solution.id}
+              ref={(element) => { tabRefs.current[index] = element; }}
               id={`production-solution-tab-${solution.id}`}
               type="button"
               role="tab"

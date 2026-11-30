@@ -51,14 +51,18 @@ describe("ProductionSolutions", () => {
     expect(within(activePanel()).getByRole("heading", { level: 3, name: "Automated Laser Cutting Solution" })).toBeInTheDocument();
   });
 
-  it("supports keyboard arrows and horizontal pointer swipes", () => {
+  it("supports keyboard arrows with synchronized tab focus and horizontal pointer swipes", () => {
     render(<ProductionSolutions content={DEFAULT_PRODUCTION_SOLUTIONS_CONTENT} />);
     const section = screen.getByTestId("production-solutions");
+    const firstTab = screen.getByRole("tab", { name: /01 Automated Shearing/ });
 
-    fireEvent.keyDown(section, { key: "ArrowRight" });
+    firstTab.focus();
+    fireEvent.keyDown(firstTab, { key: "ArrowRight" });
     expect(within(activePanel()).getByRole("heading", { level: 3, name: "Automated Bending Solution" })).toBeInTheDocument();
-    fireEvent.keyDown(section, { key: "ArrowLeft" });
+    expect(screen.getByRole("tab", { name: /02 Automated Bending/ })).toHaveFocus();
+    fireEvent.keyDown(screen.getByRole("tab", { name: /02 Automated Bending/ }), { key: "ArrowLeft" });
     expect(within(activePanel()).getByRole("heading", { level: 3, name: "Automated Shearing Line Solution" })).toBeInTheDocument();
+    expect(firstTab).toHaveFocus();
 
     fireEvent.pointerDown(section, { clientX: 500, pointerType: "touch" });
     fireEvent.pointerUp(section, { clientX: 320, pointerType: "touch" });
