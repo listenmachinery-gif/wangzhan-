@@ -68,6 +68,14 @@ describe("admin navigation", () => {
     expect(getAdminNavigation(productEditor).map((item) => item.label)).not.toContain("页面设计");
   });
 
+  it("uses one Products page editor entry instead of separate module entries", () => {
+    const navigation = getAdminNavigation(contentEditor);
+    expect(navigation.map((item) => item.label)).toContain("产品总页");
+    expect(navigation.map((item) => item.label)).not.toContain("Applications 管理");
+    expect(navigation.map((item) => item.label)).not.toContain("完整生产解决方案");
+    expect(navigation.find((item) => item.label === "产品总页")?.href).toBe("/admin/products-page");
+  });
+
   it("shows navigation management only to principals with navigation.read", () => {
     expect(getAdminNavigation(contentEditor).map((item) => item.label)).toContain("导航管理");
     expect(getAdminNavigation(admin).map((item) => item.label)).toContain("导航管理");

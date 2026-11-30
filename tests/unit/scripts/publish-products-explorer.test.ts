@@ -5,6 +5,8 @@ import { DEFAULT_PRODUCT_SEARCH_CONTENT } from "@/lib/product-search/config";
 import { DEFAULT_FEATURED_MACHINES_CONTENT } from "@/lib/featured-machines/config";
 import { DEFAULT_PRODUCT_APPLICATIONS_CONTENT } from "@/lib/product-applications/config";
 import { DEFAULT_PRODUCTION_SOLUTIONS_CONTENT } from "@/lib/production-solutions/config";
+import { DEFAULT_ENGINEERING_SUPPORT_CONTENT } from "@/lib/engineering-support/config";
+import { DEFAULT_PRODUCT_INQUIRY_CONTENT } from "@/lib/product-inquiry/config";
 import { buildProductsExplorerDocument } from "@/scripts/publish-products-explorer";
 
 const categories = [
@@ -26,7 +28,7 @@ describe("Products explorer production publisher", () => {
     });
 
     expect(document.renderMode).toBe("REPLACE_LEGACY");
-    expect(document.nodes).toHaveLength(7);
+    expect(document.nodes).toHaveLength(9);
     expect(document.nodes[0]).toMatchObject({ id: "products-interactive-explorer", type: "PRODUCT_EXPLORER", placement: "REPLACE_LEGACY" });
     expect((document.nodes[0].content as { categories: Array<{ categoryId: string }> }).categories.map((item) => item.categoryId)).toEqual([
       "id-1", "id-2", "id-3", "id-4", "id-5", "id-6", "id-7", "id-8",
@@ -39,7 +41,11 @@ describe("Products explorer production publisher", () => {
     expect(document.nodes[4].content).toEqual(DEFAULT_PRODUCT_APPLICATIONS_CONTENT);
     expect(document.nodes[5]).toMatchObject({ id: "products-production-solutions", type: "PRODUCT_PRODUCTION_SOLUTIONS", placement: "REPLACE_LEGACY" });
     expect(document.nodes[5].content).toEqual(DEFAULT_PRODUCTION_SOLUTIONS_CONTENT);
-    expect(document.nodes[6].id).toBe("after-copy");
+    expect(document.nodes[6]).toMatchObject({ id: "products-engineering-support", type: "PRODUCT_ENGINEERING_SUPPORT", placement: "REPLACE_LEGACY" });
+    expect(document.nodes[6].content).toEqual(DEFAULT_ENGINEERING_SUPPORT_CONTENT);
+    expect(document.nodes[7]).toMatchObject({ id: "products-inquiry", type: "PRODUCT_INQUIRY", placement: "REPLACE_LEGACY" });
+    expect(document.nodes[7].content).toEqual(DEFAULT_PRODUCT_INQUIRY_CONTENT);
+    expect(document.nodes[8].id).toBe("after-copy");
   });
 
   it("refuses publication when any required real category is missing", () => {

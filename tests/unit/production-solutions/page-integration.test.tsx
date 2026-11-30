@@ -55,11 +55,11 @@ describe("Production Solutions page-builder integration", () => {
     expect(source).toContain("productionSolutionsContentSchema.safeParse");
   });
 
-  it("exposes a direct admin entry and a sidebar shortcut", () => {
+  it("redirects the legacy module route into the unified Products page editor", () => {
     const route = readFileSync(join(process.cwd(), "app/admin/production-solutions/page.tsx"), "utf8");
     const sidebar = readFileSync(join(process.cwd(), "components/admin/AdminSidebar.tsx"), "utf8");
 
-    expect(route).toContain("node=products-production-solutions");
-    expect(sidebar).toContain('/admin/production-solutions');
+    expect(route).toContain('redirect("/admin/products-page")');
+    expect(sidebar).toContain('href: "/admin/products-page"');
   });
 });

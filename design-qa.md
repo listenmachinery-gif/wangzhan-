@@ -118,3 +118,40 @@ Result: PASS
 - Deployment-size audit: passed; no exact duplicate public assets found.
 
 final result: passed
+
+---
+
+# Products Final Modules — Design QA
+
+## Reference and implementation
+
+- Source document: `/Users/zhangmingwei/Desktop/参考图.docx`.
+- Extracted Engineering & Support reference: `/tmp/zyron-products-ref-image1.png` (1268 × 634).
+- Extracted Product Inquiry reference: `/tmp/zyron-products-ref-image2.png` (1267 × 845).
+- Desktop implementation captures: `products-engineering-support-desktop-final.png` (1440 × 702) and `products-inquiry-desktop-final.png` (1440 × 1011).
+- Mobile implementation captures: `products-engineering-support-mobile-final.png` and `products-inquiry-mobile-final.png` at a 390 px viewport.
+- Normalized comparisons: `engineering-support-comparison.png` and `product-inquiry-comparison.png` in `/Users/zhangmingwei/.codex/visualizations/2026/11/14/01a1d9f5-6fe8-7d23-861e-24764e9c9ebb/`.
+
+## Iteration history
+
+1. The first Engineering & Support pass was visually too tall because the section padding, service introduction height, and bullet spacing compounded vertically.
+2. The section was compacted while preserving the established 60 px Products-page H2 scale. Its normalized height is now within 3% of the supplied reference.
+3. The inquiry section's excessive outer padding was reduced while retaining the complete supplied copy and a production-ready form.
+4. Desktop and mobile captures were repeated after the spacing adjustments.
+
+## Visual and functional checks
+
+- PASS — both modules render after Complete Production Solutions without modifying the earlier Products modules.
+- PASS — heading scale and hierarchy follow the preceding Products module.
+- PASS — Engineering & Support retains the supplied four-column desktop composition and collapses to a clear single column on mobile.
+- PASS — the light industrial background is a raster asset, with no CSS-drawn substitute artwork.
+- PASS — the inquiry module follows the supplied two-column desktop composition and stacks content before the form on mobile.
+- PASS — the form uses semantic labels, visible focus states, required-field validation, loading/success/error states, and the existing inquiry endpoint.
+- PASS — no page-level horizontal overflow at 1440 px or 390 px.
+- PASS — desktop and mobile browser capture recorded zero console errors.
+- PASS — public-facing copy remains English-only.
+- PASS — all module copy, service rows, field labels/options, colors, sizing, visibility, and ordering are editable inside the unified Products page editor.
+- PASS — legacy standalone Applications and Production Solutions admin routes redirect to the unified Products page editor.
+- PASS — no remaining P0, P1, or P2 visual issues were found.
+
+Final result: PASS

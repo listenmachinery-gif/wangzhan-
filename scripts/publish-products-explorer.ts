@@ -12,6 +12,8 @@ import { DEFAULT_PRODUCT_SELECTION_CONTENT, productSelectionContentSchema } from
 import { DEFAULT_FEATURED_MACHINES_CONTENT, featuredMachinesContentSchema } from "@/lib/featured-machines/config";
 import { DEFAULT_PRODUCT_APPLICATIONS_CONTENT, productApplicationsContentSchema } from "@/lib/product-applications/config";
 import { DEFAULT_PRODUCTION_SOLUTIONS_CONTENT, productionSolutionsContentSchema } from "@/lib/production-solutions/config";
+import { DEFAULT_ENGINEERING_SUPPORT_CONTENT, engineeringSupportContentSchema } from "@/lib/engineering-support/config";
+import { DEFAULT_PRODUCT_INQUIRY_CONTENT, productInquiryContentSchema } from "@/lib/product-inquiry/config";
 
 const RELEASE_APPROVAL = "APPROVED_2026_11_27";
 
@@ -109,8 +111,24 @@ export function buildProductsExplorerDocument(
     placement: "REPLACE_LEGACY",
     content: parsedProductionSolutions.success ? parsedProductionSolutions.data : DEFAULT_PRODUCTION_SOLUTIONS_CONTENT,
   };
-  const preserved = existing.nodes.filter((node) => !["PRODUCT_EXPLORER", "PRODUCT_SEARCH", "PRODUCT_SELECTION_CENTER", "FEATURED_MACHINES", "PRODUCT_APPLICATIONS", "PRODUCT_PRODUCTION_SOLUTIONS"].includes(node.type));
-  return { schemaVersion: 1, renderMode: "REPLACE_LEGACY", nodes: [explorer, search, selection, featured, applications, productionSolutions, ...preserved] };
+  const existingEngineeringSupport = existing.nodes.find((node) => node.type === "PRODUCT_ENGINEERING_SUPPORT");
+  const parsedEngineeringSupport = engineeringSupportContentSchema.safeParse(existingEngineeringSupport?.content);
+  const engineeringSupport: PageNode = {
+    id: existingEngineeringSupport?.id ?? "products-engineering-support",
+    type: "PRODUCT_ENGINEERING_SUPPORT",
+    placement: "REPLACE_LEGACY",
+    content: parsedEngineeringSupport.success ? parsedEngineeringSupport.data : DEFAULT_ENGINEERING_SUPPORT_CONTENT,
+  };
+  const existingProductInquiry = existing.nodes.find((node) => node.type === "PRODUCT_INQUIRY");
+  const parsedProductInquiry = productInquiryContentSchema.safeParse(existingProductInquiry?.content);
+  const productInquiry: PageNode = {
+    id: existingProductInquiry?.id ?? "products-inquiry",
+    type: "PRODUCT_INQUIRY",
+    placement: "REPLACE_LEGACY",
+    content: parsedProductInquiry.success ? parsedProductInquiry.data : DEFAULT_PRODUCT_INQUIRY_CONTENT,
+  };
+  const preserved = existing.nodes.filter((node) => !["PRODUCT_EXPLORER", "PRODUCT_SEARCH", "PRODUCT_SELECTION_CENTER", "FEATURED_MACHINES", "PRODUCT_APPLICATIONS", "PRODUCT_PRODUCTION_SOLUTIONS", "PRODUCT_ENGINEERING_SUPPORT", "PRODUCT_INQUIRY"].includes(node.type));
+  return { schemaVersion: 1, renderMode: "REPLACE_LEGACY", nodes: [explorer, search, selection, featured, applications, productionSolutions, engineeringSupport, productInquiry, ...preserved] };
 }
 
 async function productionPrincipal(database: PrismaClient, email: string): Promise<Principal> {

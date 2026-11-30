@@ -27,6 +27,14 @@ import {
   DEFAULT_PRODUCTION_SOLUTIONS_CONTENT,
   productionSolutionsContentSchema,
 } from "@/lib/production-solutions/config";
+import {
+  DEFAULT_ENGINEERING_SUPPORT_CONTENT,
+  engineeringSupportContentSchema,
+} from "@/lib/engineering-support/config";
+import {
+  DEFAULT_PRODUCT_INQUIRY_CONTENT,
+  productInquiryContentSchema,
+} from "@/lib/product-inquiry/config";
 
 export type EditorFieldKind = "text" | "textarea" | "url" | "number" | "boolean" | "list" | "json";
 
@@ -170,6 +178,35 @@ export const componentRegistry: ComponentDefinition[] = [
       { key: "description", label: "模块说明", kind: "textarea" },
       { key: "ctaLabel", label: "按钮文字", kind: "text" },
       { key: "ctaHref", label: "按钮链接", kind: "url" },
+    ],
+  }),
+  define({
+    type: "PRODUCT_ENGINEERING_SUPPORT",
+    label: "Products 工程与服务保障",
+    group: "外贸业务",
+    description: "Products 页面四栏工程质量、配置、技术支持与备件保障模块",
+    defaultContent: DEFAULT_ENGINEERING_SUPPORT_CONTENT,
+    contentSchema: engineeringSupportContentSchema,
+    editorFields: [
+      { key: "sectionNumber", label: "模块编号", kind: "text" },
+      { key: "eyebrow", label: "顶部小标题", kind: "text" },
+      { key: "heading", label: "模块主标题", kind: "text" },
+      { key: "subtitle", label: "模块副标题", kind: "textarea" },
+    ],
+  }),
+  define({
+    type: "PRODUCT_INQUIRY",
+    label: "Products 询盘与工程建议",
+    group: "营销",
+    description: "Products 页面工程建议与真实 CRM 询盘表单",
+    defaultContent: DEFAULT_PRODUCT_INQUIRY_CONTENT,
+    contentSchema: productInquiryContentSchema,
+    editorFields: [
+      { key: "eyebrow", label: "顶部小标题", kind: "text" },
+      { key: "headingPrefix", label: "主标题前缀", kind: "text" },
+      { key: "headingAccent", label: "绿色强调文字", kind: "text" },
+      { key: "headingSuffix", label: "主标题后缀", kind: "text" },
+      { key: "description", label: "模块说明", kind: "textarea" },
     ],
   }),
   define({ type: "SPECIFICATION_TABLE", label: "设备参数表", group: "外贸业务", description: "型号参数表", defaultContent: { heading: "Specifications", columns: ["Model", "Value"], rows: [["ZY-100", "Configured on request"]] }, contentSchema: z.object({ heading: shortText, columns: z.array(shortText).min(2).max(12), rows: z.array(z.array(shortText).min(1).max(12)).max(50) }).strict(), editorFields: [{ key: "heading", label: "标题", kind: "text" }, { key: "columns", label: "列", kind: "list" }, { key: "rows", label: "数据", kind: "json" }] }),

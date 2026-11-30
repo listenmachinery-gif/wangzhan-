@@ -38,6 +38,10 @@ import { ProductApplications } from "@/components/products/ProductApplications";
 import type { ProductApplicationsContent } from "@/lib/product-applications/config";
 import { ProductionSolutions } from "@/components/products/ProductionSolutions";
 import type { ProductionSolutionsContent } from "@/lib/production-solutions/config";
+import { EngineeringSupport } from "@/components/products/EngineeringSupport";
+import type { EngineeringSupportContent } from "@/lib/engineering-support/config";
+import { ProductInquiry } from "@/components/products/ProductInquiry";
+import type { ProductInquiryContent } from "@/lib/product-inquiry/config";
 
 type Content = Record<string, unknown>;
 type Item = { title: string; body?: string; description?: string; image?: string; href?: string };
@@ -103,6 +107,10 @@ export function renderNodeContent(type: PageComponentType, content: Content, chi
       return <ProductApplications content={content as ProductApplicationsContent} />;
     case "PRODUCT_PRODUCTION_SOLUTIONS":
       return <ProductionSolutions content={content as ProductionSolutionsContent} />;
+    case "PRODUCT_ENGINEERING_SUPPORT":
+      return <EngineeringSupport content={content as EngineeringSupportContent} />;
+    case "PRODUCT_INQUIRY":
+      return <ProductInquiry content={content as ProductInquiryContent} />;
     case "ABOUT_HERO": return <AboutHeroSection content={content as AboutHeroContent} />;
     case "ABOUT_COMPANY_OVERVIEW": return <AboutCompanyOverviewSection content={content as AboutCompanyOverviewContent} />;
     case "ABOUT_MANUFACTURING": return <AboutManufacturingSection content={content as AboutManufacturingContent} />;
