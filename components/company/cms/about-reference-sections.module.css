@@ -376,7 +376,7 @@
 }
 
 .deliveryCards article { min-width: 0; }
-.deliveryImage { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #171b20; border-radius: 4px; }
+.deliveryImage { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #171b20; border-radius: 4px; }
 .deliveryImage img { object-fit: cover; transition: transform 450ms cubic-bezier(.22, 1, .36, 1); }
 .deliveryImage:hover img { transform: scale(1.03); }
 .deliveryCards article > p { margin: 17px 0 0; color: var(--green); font-size: .82rem; letter-spacing: .08em; }

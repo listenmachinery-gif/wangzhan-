@@ -1,5 +1,7 @@
 // @vitest-environment jsdom
 
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -86,6 +88,17 @@ describe("About ZYRON PageBuilder rendering", () => {
     expect(screen.getByRole("heading", { level: 4, name: "Final Inspection" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 4, name: "Export Packing" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 4, name: "Shipping Coordination" })).toBeInTheDocument();
+  });
+
+  it("keeps all six delivery images in a 4:3 upload-friendly frame", () => {
+    const stylesheet = readFileSync(
+      resolve(process.cwd(), "components/company/cms/about-reference-sections.module.css"),
+      "utf8",
+    );
+    const deliveryImageRule = stylesheet.match(/\.deliveryImage\s*\{[^}]+\}/)?.[0] ?? "";
+
+    expect(deliveryImageRule).toContain("aspect-ratio: 4 / 3");
+    expect(deliveryImageRule).not.toContain("aspect-ratio: 16 / 9");
   });
 
   it("bypasses Next image optimization for a media-library map redirect", () => {
