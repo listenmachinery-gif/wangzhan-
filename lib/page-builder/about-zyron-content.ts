@@ -1,4 +1,5 @@
 import type { PageDocument } from "@/lib/page-builder/schema";
+import { ADDITIONAL_ABOUT_DELIVERY_PROCESSES } from "@/lib/page-builder/about-delivery-processes";
 
 const heroImage = "/images/about/zyron-factory-exterior.webp";
 
@@ -189,6 +190,7 @@ export const aboutZyronDocument: PageDocument = {
           { number: "01", title: "Configuration Confirmation", description: "Review the selected model, options, voltage and destination requirements.", src: "/images/about/press-brake-workshop.webp", alt: "Press brake machinery prepared in a production workshop", href: "/products", focus: "center" },
           { number: "02", title: "Delivery Preparation", description: "Coordinate functional checks, accessories, packing details and order documents.", src: "/images/about/power-press-workshop.webp", alt: "Mechanical press machines protected during delivery preparation", href: "/contact", focus: "center" },
           { number: "03", title: "Technical Follow-Up", description: "Maintain clear communication for installation, operation and support questions.", src: "/images/about/shearing-machine-workshop.webp", alt: "Shearing machinery arranged inside an industrial workshop", href: "/contact", focus: "center" },
+          ...ADDITIONAL_ABOUT_DELIVERY_PROCESSES,
         ],
         viewAllLabel: "Explore All Machines",
         viewAllHref: "/products",

@@ -74,6 +74,9 @@ describe("About ZYRON CMS document", () => {
       mapImageAlt: expect.any(String),
       mapImageFocus: expect.any(String),
     });
+    expect((global.content as { items: Array<{ number: string }> }).items.map((item) => item.number)).toEqual([
+      "01", "02", "03", "04", "05", "06",
+    ]);
   });
 
   it("keeps the previously published global delivery document renderable during deployment", () => {
