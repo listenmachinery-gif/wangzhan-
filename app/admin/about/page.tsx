@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export default async function AdminAboutPage() {
   const principal = await requirePermission("page.read");
   const page = await new PageService().getBySlug(principal, "company");
-  if (page) redirect(`/admin/pages/${page.id}/edit`);
+  if (page) redirect(`/admin/pages/${page.id}/edit?node=about-global-delivery`);
 
   return (
     <section className="mx-auto max-w-3xl rounded-admin border border-neutral-200 bg-white p-8 shadow-admin-sm">

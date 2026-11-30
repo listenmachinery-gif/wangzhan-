@@ -34,6 +34,7 @@ import { ProductSelectionEditor } from "@/components/admin/pages/ProductSelectio
 import { FeaturedMachinesEditor } from "@/components/admin/pages/FeaturedMachinesEditor";
 import { ProductApplicationsEditor } from "@/components/admin/pages/ProductApplicationsEditor";
 import { PageRenderer } from "@/components/page-builder/PageRenderer";
+import { ensureSixAboutDeliveryProcesses } from "@/lib/page-builder/about-delivery-processes";
 import { INDUSTRIAL_PAGE_TEMPLATES } from "@/lib/page-builder/industrial-templates";
 import { HARSLE_LAYOUT_TEMPLATES } from "@/lib/page-builder/harsle-layout-templates";
 import { formatAdminEnum } from "@/lib/admin/localization";
@@ -509,7 +510,9 @@ export function PageBuilder({
   productOptions?: ProductExplorerProductOption[];
   initialSelectedId?: string;
 }) {
-  const [document, setDocument] = useState(() => clone(page.document));
+  const [document, setDocument] = useState(() =>
+    clone(ensureSixAboutDeliveryProcesses(page.document)),
+  );
   const [templateChoice, setTemplateChoice] = useState("home");
   const [past, setPast] = useState<PageDocument[]>([]);
   const [future, setFuture] = useState<PageDocument[]>([]);

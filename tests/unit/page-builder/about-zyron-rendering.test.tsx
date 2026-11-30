@@ -75,6 +75,19 @@ describe("About ZYRON PageBuilder rendering", () => {
     expect(screen.getByRole("img", { name: /global machinery project support/i })).toBeInTheDocument();
   });
 
+  it("renders six editable delivery processes as two desktop rows of three cards", () => {
+    const { container } = render(<PageRenderer document={aboutZyronDocument} />);
+    const section = container.querySelector('[data-company-section="about-cms-global-delivery"]')!;
+
+    expect(section.querySelectorAll("article")).toHaveLength(6);
+    expect(section).toHaveTextContent("04 / PROCESS");
+    expect(section).toHaveTextContent("05 / PROCESS");
+    expect(section).toHaveTextContent("06 / PROCESS");
+    expect(screen.getByRole("heading", { level: 4, name: "Final Inspection" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 4, name: "Export Packing" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 4, name: "Shipping Coordination" })).toBeInTheDocument();
+  });
+
   it("bypasses Next image optimization for a media-library map redirect", () => {
     const global = aboutZyronDocument.nodes[6];
     const document = {

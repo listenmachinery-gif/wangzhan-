@@ -230,6 +230,42 @@ describe("PageBuilder", () => {
     fetchMock.mockRestore();
   });
 
+  it("upgrades a legacy delivery section to six editable text and image cards", async () => {
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(JSON.stringify({
+      items: [{ id: "delivery-six", originalName: "delivery-six.jpg", mimeType: "image/jpeg", altText: "International machine shipping coordination", category: "Factory", previewUrl: "https://preview.example/delivery-six.jpg" }],
+      nextCursor: null,
+    })));
+    const onPersist = vi.fn().mockResolvedValue({ version: 2 });
+    const user = userEvent.setup();
+    const legacyDocument = structuredClone(aboutZyronDocument);
+    const global = legacyDocument.nodes.find((node) => node.type === "ABOUT_GLOBAL_DELIVERY")!;
+    const globalContent = global.content as Record<string, unknown> & { items: unknown[] };
+    globalContent.items = globalContent.items.slice(0, 3);
+    const aboutPage = { ...page, id: "about-page", slug: "company", document: legacyDocument };
+
+    render(<PageBuilder page={aboutPage} canPublish onPersist={onPersist} initialSelectedId="about-global-delivery" />);
+
+    expect(screen.getByText("共 6 个媒体位，可分别替换")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "从媒体库替换第 6 张图片" })).toBeInTheDocument();
+    const sixthTitle = screen.getByRole("textbox", { name: "第 6 项 标题" });
+    await user.clear(sixthTitle);
+    await user.type(sixthTitle, "Worldwide Dispatch Coordination");
+    await user.click(screen.getByRole("button", { name: "从媒体库替换第 6 张图片" }));
+    await user.click(await screen.findByRole("button", { name: /delivery-six\.jpg/ }));
+    await user.click(screen.getByRole("button", { name: "保存草稿" }));
+    await waitFor(() => expect(onPersist).toHaveBeenCalledTimes(1));
+
+    const savedGlobal = onPersist.mock.calls[0][0].document.nodes.find((node: { type: string }) => node.type === "ABOUT_GLOBAL_DELIVERY");
+    const savedItems = savedGlobal.content.items;
+    expect(savedItems).toHaveLength(6);
+    expect(savedItems[5]).toMatchObject({
+      title: "Worldwide Dispatch Coordination",
+      src: "/api/media/delivery-six",
+      alt: "International machine shipping coordination",
+    });
+    fetchMock.mockRestore();
+  });
+
   it("serializes and coalesces concurrent saves for the same edit revision", async () => {
     let finishSave: (value: { version: number }) => void = () => undefined;
     const onPersist = vi.fn(

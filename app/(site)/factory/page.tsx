@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CompanyStructuredData } from "@/components/company/CompanyStructuredData";
 import { PageRenderer } from "@/components/page-builder/PageRenderer";
+import { ensureSixAboutDeliveryProcesses } from "@/lib/page-builder/about-delivery-processes";
 import { aboutZyronDocument } from "@/lib/page-builder/about-zyron-content";
 import { getPublishedPageBySlug } from "@/lib/repositories/page-repository";
 import { overlayPublishedSeo } from "@/lib/repositories/seo-repository";
@@ -47,9 +48,11 @@ export function generateMetadata() {
 
 export default async function FactoryPage() {
   const managed = await getPublishedPageBySlug("company");
-  const document = managed?.nodes.some((node) => node.type === "ABOUT_HERO")
-    ? managed
-    : aboutZyronDocument;
+  const document = ensureSixAboutDeliveryProcesses(
+    managed?.nodes.some((node) => node.type === "ABOUT_HERO")
+      ? managed
+      : aboutZyronDocument,
+  );
   return (
     <main data-about-zyron-page className="overflow-x-hidden bg-white text-[#101214]">
       <CompanyStructuredData />
