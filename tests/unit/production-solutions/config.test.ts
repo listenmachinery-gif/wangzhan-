@@ -30,6 +30,20 @@ const expectedImages = [
   "/products/production-solutions/automated-shredding.webp",
 ];
 
+const retiredLaserMarker = {
+  id: "fms-control-system",
+  enabled: true,
+  order: 9,
+  label: "FMS Control System",
+  labelZh: "智能控制系统",
+  labelX: 61,
+  labelY: 72,
+  lineStartX: 61,
+  lineStartY: 72,
+  anchorX: 60.5,
+  anchorY: 80,
+};
+
 describe("productionSolutionsContentSchema", () => {
   it("provides six approved solutions with the exact process counts and shared typography scale", () => {
     const parsed = productionSolutionsContentSchema.parse(DEFAULT_PRODUCTION_SOLUTIONS_CONTENT);
@@ -45,7 +59,8 @@ describe("productionSolutionsContentSchema", () => {
     expect(parsed.appearance.descriptionSize).toBe(21);
     expect(parsed.solutions.map((solution) => solution.title)).toEqual(expectedTitles);
     expect(parsed.solutions.map((solution) => solution.image)).toEqual(expectedImages);
-    expect(parsed.solutions.map((solution) => solution.annotations.length)).toEqual([6, 6, 10, 8, 7, 8]);
+    expect(parsed.solutions.map((solution) => solution.annotations.length)).toEqual([6, 6, 9, 8, 7, 8]);
+    expect(parsed.solutions[2].annotations.map((annotation) => annotation.id)).not.toContain("fms-control-system");
     expect(parsed.solutions.every((solution) => solution.titleZh && solution.descriptionZh)).toBe(true);
     expect(parsed.solutions.flatMap((solution) => solution.annotations).every((annotation) => annotation.labelZh)).toBe(true);
   });
@@ -116,6 +131,16 @@ describe("productionSolutionsContentSchema", () => {
     expect(normalized.solutions[2].annotations.map((annotation) => annotation.order)).toEqual([0, 1]);
   });
 
+  it("removes the retired laser FMS control marker from previously saved content", () => {
+    const input = structuredClone(DEFAULT_PRODUCTION_SOLUTIONS_CONTENT);
+    input.solutions[2].annotations.push(retiredLaserMarker);
+
+    const normalized = normalizeProductionSolutionsContent(input);
+
+    expect(normalized.solutions[2].annotations).toHaveLength(9);
+    expect(normalized.solutions[2].annotations.map((annotation) => annotation.id)).not.toContain("fms-control-system");
+  });
+
   it("injects one production solutions node and remains idempotent", () => {
     const document: PageDocument = { schemaVersion: 1, nodes: [] };
     const once = ensureProductionSolutionsNode(document);
@@ -128,6 +153,26 @@ describe("productionSolutionsContentSchema", () => {
       placement: "REPLACE_LEGACY",
     });
     expect(twice.nodes).toHaveLength(1);
+  });
+
+  it("cleans the retired laser marker when opening an existing production solutions node", () => {
+    const legacyContent = structuredClone(DEFAULT_PRODUCTION_SOLUTIONS_CONTENT);
+    legacyContent.solutions[2].annotations.push(retiredLaserMarker);
+    const document: PageDocument = {
+      schemaVersion: 1,
+      nodes: [{
+        id: "products-production-solutions",
+        type: "PRODUCT_PRODUCTION_SOLUTIONS",
+        placement: "REPLACE_LEGACY",
+        content: legacyContent,
+      }],
+    };
+
+    const ensured = ensureProductionSolutionsNode(document);
+    const parsed = productionSolutionsContentSchema.parse(ensured.nodes[0].content);
+
+    expect(parsed.solutions[2].annotations).toHaveLength(9);
+    expect(parsed.solutions[2].annotations.map((annotation) => annotation.id)).not.toContain("fms-control-system");
   });
 
   it("ships six optimized 1920 by 682 production-line images", async () => {

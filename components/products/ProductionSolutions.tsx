@@ -108,7 +108,7 @@ function SolutionPanel({
           sizes="(max-width: 767px) 100vw, (max-width: 1280px) 94vw, 1680px"
           className={styles.image}
         />
-        <div className={styles.solutionBadge}>
+        <div className={styles.solutionBadge} data-placement="bottom-left">
           <span>{solution.number}</span>
           <h3>{solution.title}</h3>
         </div>

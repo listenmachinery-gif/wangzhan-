@@ -199,7 +199,6 @@ export const DEFAULT_PRODUCTION_SOLUTIONS_CONTENT: ProductionSolutionsContent = 
         { id: "skeleton-separator", enabled: true, order: 6, label: "Skeleton Separator", labelZh: "骨架分离机", labelX: 72, labelY: 9, lineStartX: 72, lineStartY: 18, anchorX: 72, anchorY: 49 },
         { id: "robotic-sorting", enabled: true, order: 7, label: "Robotic Sorting", labelZh: "机器人分拣", labelX: 83, labelY: 9, lineStartX: 83, lineStartY: 18, anchorX: 83.5, anchorY: 45 },
         { id: "automatic-palletizer", enabled: true, order: 8, label: "Automatic Palletizer", labelZh: "自动码垛机", labelX: 95, labelY: 9, lineStartX: 95, lineStartY: 18, anchorX: 95, anchorY: 38 },
-        { id: "fms-control-system", enabled: true, order: 9, label: "FMS Control System", labelZh: "智能控制系统", labelX: 61, labelY: 72, lineStartX: 61, lineStartY: 72, anchorX: 60.5, anchorY: 80 },
       ],
     },
     {
@@ -286,7 +285,8 @@ export function normalizeProductionSolutionsContent(
       .map((solution, solutionIndex) => ({
         ...solution,
         order: solutionIndex,
-        annotations: [...solution.annotations]
+        annotations: solution.annotations
+          .filter((annotation) => !(solution.id === "automated-laser-cutting" && annotation.id === "fms-control-system"))
           .sort((left, right) => left.order - right.order)
           .map((annotation, annotationIndex) => ({ ...annotation, order: annotationIndex })),
       })),
@@ -294,7 +294,20 @@ export function normalizeProductionSolutionsContent(
 }
 
 export function ensureProductionSolutionsNode(document: PageDocument): PageDocument {
-  if (document.nodes.some((node) => node.type === "PRODUCT_PRODUCTION_SOLUTIONS" as PageNode["type"])) return document;
+  const existingNode = document.nodes.find((node) => node.type === "PRODUCT_PRODUCTION_SOLUTIONS" as PageNode["type"]);
+  if (existingNode) {
+    const parsed = productionSolutionsContentSchema.safeParse(existingNode.content);
+    if (!parsed.success) return document;
+    return {
+      ...document,
+      nodes: document.nodes.map((node) => node.id === existingNode.id
+        ? {
+            ...node,
+            content: structuredClone(normalizeProductionSolutionsContent(parsed.data)) as PageNode["content"],
+          }
+        : node),
+    };
+  }
   return {
     ...document,
     nodes: [

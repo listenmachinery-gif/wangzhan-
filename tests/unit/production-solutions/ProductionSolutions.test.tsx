@@ -24,7 +24,9 @@ describe("ProductionSolutions", () => {
     expect(screen.getByText("Integrated Automation. Seamless Production. Greater Efficiency.")).toBeInTheDocument();
     expect(screen.getAllByRole("tab")).toHaveLength(6);
     expect(screen.getByRole("tab", { name: /01 Automated Shearing/ })).toHaveAttribute("aria-selected", "true");
-    expect(within(activePanel()).getByRole("heading", { level: 3, name: "Automated Shearing Line Solution" })).toBeInTheDocument();
+    const solutionTitle = within(activePanel()).getByRole("heading", { level: 3, name: "Automated Shearing Line Solution" });
+    expect(solutionTitle).toBeInTheDocument();
+    expect(solutionTitle.parentElement).toHaveAttribute("data-placement", "bottom-left");
     expect(within(activePanel()).getByRole("img", { name: DEFAULT_PRODUCTION_SOLUTIONS_CONTENT.solutions[0].imageAlt })).toBeInTheDocument();
     expect(within(activePanel()).getAllByTestId("production-solution-annotation")).toHaveLength(6);
     expect(within(activePanel()).getAllByTestId("production-solution-mobile-step")).toHaveLength(6);
@@ -40,9 +42,9 @@ describe("ProductionSolutions", () => {
     expect(screen.getByRole("tab", { name: /03 Automated Laser Cutting/ })).toHaveAttribute("aria-selected", "true");
     expect(within(activePanel()).getByRole("heading", { level: 3, name: "Automated Laser Cutting Solution" })).toBeInTheDocument();
     expect(within(activePanel()).getByText(/flexible manufacturing system integrating automatic storage/i)).toBeInTheDocument();
-    expect(within(activePanel()).getAllByTestId("production-solution-annotation")).toHaveLength(10);
+    expect(within(activePanel()).getAllByTestId("production-solution-annotation")).toHaveLength(9);
     expect(within(activePanel()).getAllByTestId("production-solution-annotation")[0]).toHaveAttribute("data-density", "high");
-    expect(within(activePanel()).getAllByText("FMS Control System")).toHaveLength(2);
+    expect(within(activePanel()).queryByText("FMS Control System")).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Next production solution" }));
     expect(within(activePanel()).getByRole("heading", { level: 3, name: "Automated Plate Rolling & Welding Solution" })).toBeInTheDocument();
