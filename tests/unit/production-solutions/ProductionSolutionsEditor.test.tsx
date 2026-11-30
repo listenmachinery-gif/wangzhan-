@@ -12,12 +12,16 @@ vi.mock("@/components/admin/pages/MediaAssetPicker", () => ({
     </button>
   ),
 }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 
 import { ProductionSolutionsEditor } from "@/components/admin/pages/ProductionSolutionsEditor";
+import { PageBuilder } from "@/components/admin/pages/PageBuilder";
 import {
   DEFAULT_PRODUCTION_SOLUTIONS_CONTENT,
+  ensureProductionSolutionsNode,
   type ProductionSolutionsContent,
 } from "@/lib/production-solutions/config";
+import type { PageDocument } from "@/lib/page-builder/schema";
 
 afterEach(cleanup);
 
@@ -147,5 +151,23 @@ describe("ProductionSolutionsEditor", () => {
     await user.click(screen.getByRole("button", { name: "Restore Production Solutions defaults" }));
     expect(screen.getByRole("textbox", { name: "Module title" })).toHaveValue("Complete Production Solutions");
     expect(solutionIds()).toHaveLength(6);
+  });
+
+  it("opens the dedicated editor as the requested PageBuilder node", () => {
+    const base: PageDocument = {
+      schemaVersion: 1,
+      renderMode: "REPLACE_LEGACY",
+      nodes: [{ id: "intro-heading", type: "HEADING", content: { text: "Intro", level: 2 } }],
+    };
+    render(
+      <PageBuilder
+        page={{ id: "products-page", name: "Products", slug: "products", status: "DRAFT", version: 1, document: ensureProductionSolutionsNode(base) }}
+        canPublish
+        onPersist={vi.fn()}
+        initialSelectedId="products-production-solutions"
+      />,
+    );
+
+    expect(document.querySelector("[data-production-solutions-editor]")).toBeInTheDocument();
   });
 });

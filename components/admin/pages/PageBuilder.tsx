@@ -33,6 +33,7 @@ import { ProductSearchEditor } from "@/components/admin/pages/ProductSearchEdito
 import { ProductSelectionEditor } from "@/components/admin/pages/ProductSelectionEditor";
 import { FeaturedMachinesEditor } from "@/components/admin/pages/FeaturedMachinesEditor";
 import { ProductApplicationsEditor } from "@/components/admin/pages/ProductApplicationsEditor";
+import { ProductionSolutionsEditor } from "@/components/admin/pages/ProductionSolutionsEditor";
 import { PageRenderer } from "@/components/page-builder/PageRenderer";
 import { ensureSixAboutDeliveryProcesses } from "@/lib/page-builder/about-delivery-processes";
 import { INDUSTRIAL_PAGE_TEMPLATES } from "@/lib/page-builder/industrial-templates";
@@ -55,6 +56,7 @@ import { productSearchContentSchema } from "@/lib/product-search/config";
 import { productSelectionContentSchema } from "@/lib/product-selection/config";
 import { featuredMachinesContentSchema } from "@/lib/featured-machines/config";
 import { productApplicationsContentSchema } from "@/lib/product-applications/config";
+import { productionSolutionsContentSchema } from "@/lib/production-solutions/config";
 
 type Device = "desktop" | "tablet" | "mobile";
 type BuilderPage = {
@@ -675,7 +677,7 @@ export function PageBuilder({
       id: createId(definition.type),
       type: definition.type,
       content: clone(definition.defaultContent),
-      ...(["PRODUCT_EXPLORER", "PRODUCT_SEARCH", "PRODUCT_SELECTION_CENTER", "FEATURED_MACHINES", "PRODUCT_APPLICATIONS"].includes(definition.type) ? { placement: "REPLACE_LEGACY" as const } : {}),
+      ...(["PRODUCT_EXPLORER", "PRODUCT_SEARCH", "PRODUCT_SELECTION_CENTER", "FEATURED_MACHINES", "PRODUCT_APPLICATIONS", "PRODUCT_PRODUCTION_SOLUTIONS"].includes(definition.type) ? { placement: "REPLACE_LEGACY" as const } : {}),
     } as PageNode;
     commit({ ...document, nodes: [...document.nodes, node] }, node.id);
   }
@@ -1198,6 +1200,15 @@ export function PageBuilder({
                 ) : selected.type === "PRODUCT_APPLICATIONS" && productApplicationsContentSchema.safeParse(selected.content).success ? (
                   <ProductApplicationsEditor
                     content={productApplicationsContentSchema.parse(selected.content)}
+                    onChange={(content) => {
+                      const nodes = [...document.nodes];
+                      nodes[selectedIndex] = { ...selected, content } as PageNode;
+                      commit({ ...document, nodes });
+                    }}
+                  />
+                ) : selected.type === "PRODUCT_PRODUCTION_SOLUTIONS" && productionSolutionsContentSchema.safeParse(selected.content).success ? (
+                  <ProductionSolutionsEditor
+                    content={productionSolutionsContentSchema.parse(selected.content)}
                     onChange={(content) => {
                       const nodes = [...document.nodes];
                       nodes[selectedIndex] = { ...selected, content } as PageNode;

@@ -11,6 +11,7 @@ import { alignProductSearchTypography, DEFAULT_PRODUCT_SEARCH_CONTENT, productSe
 import { DEFAULT_PRODUCT_SELECTION_CONTENT } from "@/lib/product-selection/config";
 import { ensureFeaturedMachinesNode } from "@/lib/featured-machines/config";
 import { ensureProductApplicationsNode } from "@/lib/product-applications/config";
+import { ensureProductionSolutionsNode } from "@/lib/production-solutions/config";
 
 export const dynamic = "force-dynamic";
 
@@ -57,7 +58,7 @@ export default async function PageEditorPage({
       }),
     };
     const document = page.slug === "products"
-      ? ensureProductApplicationsNode(ensureFeaturedMachinesNode({
+      ? ensureProductionSolutionsNode(ensureProductApplicationsNode(ensureFeaturedMachinesNode({
           ...storedDocument,
           nodes: [
             ...storedDocument.nodes,
@@ -68,7 +69,7 @@ export default async function PageEditorPage({
               ? [{ id: "product-selection-center", type: "PRODUCT_SELECTION_CENTER" as const, placement: "REPLACE_LEGACY" as const, content: DEFAULT_PRODUCT_SELECTION_CONTENT }]
               : []),
           ],
-        }))
+        })))
       : storedDocument;
     return <PageBuilder page={{ id: page.id, name: page.name, slug: page.slug, status: page.status, version: page.version, document }} canPublish={can(principal, "page.publish")} categoryOptions={categoryOptions} productOptions={productOptions} initialSelectedId={initialSelectedId} />;
   } catch (error) { if (error instanceof PageNotFoundError) notFound(); throw error; }

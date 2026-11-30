@@ -4,6 +4,7 @@ import { DEFAULT_PRODUCT_EXPLORER_CONTENT } from "@/lib/product-explorer/config"
 import { DEFAULT_PRODUCT_SEARCH_CONTENT } from "@/lib/product-search/config";
 import { DEFAULT_FEATURED_MACHINES_CONTENT } from "@/lib/featured-machines/config";
 import { DEFAULT_PRODUCT_APPLICATIONS_CONTENT } from "@/lib/product-applications/config";
+import { DEFAULT_PRODUCTION_SOLUTIONS_CONTENT } from "@/lib/production-solutions/config";
 import { buildProductsExplorerDocument } from "@/scripts/publish-products-explorer";
 
 const categories = [
@@ -25,7 +26,7 @@ describe("Products explorer production publisher", () => {
     });
 
     expect(document.renderMode).toBe("REPLACE_LEGACY");
-    expect(document.nodes).toHaveLength(6);
+    expect(document.nodes).toHaveLength(7);
     expect(document.nodes[0]).toMatchObject({ id: "products-interactive-explorer", type: "PRODUCT_EXPLORER", placement: "REPLACE_LEGACY" });
     expect((document.nodes[0].content as { categories: Array<{ categoryId: string }> }).categories.map((item) => item.categoryId)).toEqual([
       "id-1", "id-2", "id-3", "id-4", "id-5", "id-6", "id-7", "id-8",
@@ -36,7 +37,9 @@ describe("Products explorer production publisher", () => {
     expect(document.nodes[3].content).toEqual(DEFAULT_FEATURED_MACHINES_CONTENT);
     expect(document.nodes[4]).toMatchObject({ id: "products-applications", type: "PRODUCT_APPLICATIONS", placement: "REPLACE_LEGACY" });
     expect(document.nodes[4].content).toEqual(DEFAULT_PRODUCT_APPLICATIONS_CONTENT);
-    expect(document.nodes[5].id).toBe("after-copy");
+    expect(document.nodes[5]).toMatchObject({ id: "products-production-solutions", type: "PRODUCT_PRODUCTION_SOLUTIONS", placement: "REPLACE_LEGACY" });
+    expect(document.nodes[5].content).toEqual(DEFAULT_PRODUCTION_SOLUTIONS_CONTENT);
+    expect(document.nodes[6].id).toBe("after-copy");
   });
 
   it("refuses publication when any required real category is missing", () => {
@@ -124,5 +127,26 @@ describe("Products explorer production publisher", () => {
     });
 
     expect(document.nodes[4]).toMatchObject({ id: "custom-products-applications", content: existingApplications });
+  });
+
+  it("preserves an existing Production Solutions draft instead of replacing editor changes", () => {
+    const existingSolutions = {
+      ...DEFAULT_PRODUCTION_SOLUTIONS_CONTENT,
+      title: "Editor controlled production solutions title",
+      solutions: DEFAULT_PRODUCTION_SOLUTIONS_CONTENT.solutions.map((solution, index) => index === 0
+        ? { ...solution, image: "/api/media/custom-production-line", title: "Custom shearing line" }
+        : solution),
+    };
+    const document = buildProductsExplorerDocument(categories, {
+      schemaVersion: 1,
+      nodes: [{
+        id: "custom-production-solutions",
+        type: "PRODUCT_PRODUCTION_SOLUTIONS" as never,
+        placement: "REPLACE_LEGACY",
+        content: existingSolutions,
+      }],
+    });
+
+    expect(document.nodes[5]).toMatchObject({ id: "custom-production-solutions", content: existingSolutions });
   });
 });

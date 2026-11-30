@@ -6,6 +6,7 @@ import {
 import { ProductsMachineFinderExperience } from "@/components/products/ProductsMachineFinderExperience";
 import { FeaturedMachines } from "@/components/products/FeaturedMachines";
 import { ProductApplications } from "@/components/products/ProductApplications";
+import { ProductionSolutions } from "@/components/products/ProductionSolutions";
 import { elementTypographyOverrides } from "@/components/page-builder/PageRenderer";
 import { ManagedPageSections } from "@/components/site/ManagedPageSections";
 import {
@@ -32,6 +33,10 @@ import {
   DEFAULT_PRODUCT_APPLICATIONS_CONTENT,
   productApplicationsContentSchema,
 } from "@/lib/product-applications/config";
+import {
+  DEFAULT_PRODUCTION_SOLUTIONS_CONTENT,
+  productionSolutionsContentSchema,
+} from "@/lib/production-solutions/config";
 
 export const dynamic = "force-dynamic";
 
@@ -59,12 +64,15 @@ export default async function ProductsPage() {
   const explorerNode = publishedPage?.nodes.find((node) => node.type === "PRODUCT_EXPLORER");
   const featuredNode = publishedPage?.nodes.find((node) => node.type === "FEATURED_MACHINES");
   const applicationsNode = publishedPage?.nodes.find((node) => node.type === "PRODUCT_APPLICATIONS");
+  const productionSolutionsNode = publishedPage?.nodes.find((node) => node.type === "PRODUCT_PRODUCTION_SOLUTIONS");
   const parsedContent = productExplorerContentSchema.safeParse(explorerNode?.content);
   const content = parsedContent.success ? parsedContent.data : DEFAULT_PRODUCT_EXPLORER_CONTENT;
   const parsedFeaturedContent = featuredMachinesContentSchema.safeParse(featuredNode?.content);
   const featuredContent = parsedFeaturedContent.success ? parsedFeaturedContent.data : DEFAULT_FEATURED_MACHINES_CONTENT;
   const parsedApplicationsContent = productApplicationsContentSchema.safeParse(applicationsNode?.content);
   const applicationsContent = parsedApplicationsContent.success ? parsedApplicationsContent.data : DEFAULT_PRODUCT_APPLICATIONS_CONTENT;
+  const parsedProductionSolutionsContent = productionSolutionsContentSchema.safeParse(productionSolutionsNode?.content);
+  const productionSolutionsContent = parsedProductionSolutionsContent.success ? parsedProductionSolutionsContent.data : DEFAULT_PRODUCTION_SOLUTIONS_CONTENT;
   const resolved = resolveProductExplorerData(content, publishedCategories);
   const { categories: publicCategories, products: publicProducts } = buildPublicCatalogueView(publishedCategories);
   const selectionIndex = buildProductSelectionIndex(publishedCategories, publicProducts);
@@ -204,6 +212,7 @@ export default async function ProductsPage() {
       />
       <FeaturedMachines content={featuredContent} products={featuredProducts} />
       <ProductApplications content={applicationsContent} />
+      <ProductionSolutions content={productionSolutionsContent} />
       <ManagedPageSections slug="products" placement="AFTER_LEGACY" />
     </main>
   );

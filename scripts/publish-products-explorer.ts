@@ -11,6 +11,7 @@ import { alignProductSearchTypography, DEFAULT_PRODUCT_SEARCH_CONTENT, productSe
 import { DEFAULT_PRODUCT_SELECTION_CONTENT, productSelectionContentSchema } from "@/lib/product-selection/config";
 import { DEFAULT_FEATURED_MACHINES_CONTENT, featuredMachinesContentSchema } from "@/lib/featured-machines/config";
 import { DEFAULT_PRODUCT_APPLICATIONS_CONTENT, productApplicationsContentSchema } from "@/lib/product-applications/config";
+import { DEFAULT_PRODUCTION_SOLUTIONS_CONTENT, productionSolutionsContentSchema } from "@/lib/production-solutions/config";
 
 const RELEASE_APPROVAL = "APPROVED_2026_11_27";
 
@@ -100,8 +101,16 @@ export function buildProductsExplorerDocument(
     placement: "REPLACE_LEGACY",
     content: parsedApplications.success ? parsedApplications.data : DEFAULT_PRODUCT_APPLICATIONS_CONTENT,
   };
-  const preserved = existing.nodes.filter((node) => !["PRODUCT_EXPLORER", "PRODUCT_SEARCH", "PRODUCT_SELECTION_CENTER", "FEATURED_MACHINES", "PRODUCT_APPLICATIONS"].includes(node.type));
-  return { schemaVersion: 1, renderMode: "REPLACE_LEGACY", nodes: [explorer, search, selection, featured, applications, ...preserved] };
+  const existingProductionSolutions = existing.nodes.find((node) => node.type === "PRODUCT_PRODUCTION_SOLUTIONS");
+  const parsedProductionSolutions = productionSolutionsContentSchema.safeParse(existingProductionSolutions?.content);
+  const productionSolutions: PageNode = {
+    id: existingProductionSolutions?.id ?? "products-production-solutions",
+    type: "PRODUCT_PRODUCTION_SOLUTIONS",
+    placement: "REPLACE_LEGACY",
+    content: parsedProductionSolutions.success ? parsedProductionSolutions.data : DEFAULT_PRODUCTION_SOLUTIONS_CONTENT,
+  };
+  const preserved = existing.nodes.filter((node) => !["PRODUCT_EXPLORER", "PRODUCT_SEARCH", "PRODUCT_SELECTION_CENTER", "FEATURED_MACHINES", "PRODUCT_APPLICATIONS", "PRODUCT_PRODUCTION_SOLUTIONS"].includes(node.type));
+  return { schemaVersion: 1, renderMode: "REPLACE_LEGACY", nodes: [explorer, search, selection, featured, applications, productionSolutions, ...preserved] };
 }
 
 async function productionPrincipal(database: PrismaClient, email: string): Promise<Principal> {
