@@ -559,14 +559,19 @@
   }
 
   .imageStage {
-    min-height: 172px;
-    aspect-ratio: 1920 / 682;
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .image {
+    object-position: center top;
   }
 
   .solutionBadge {
     bottom: 8px;
     left: 8px;
-    max-width: calc(100% - 62px);
+    max-width: calc(100% - 112px);
     min-height: 34px;
   }
 
@@ -643,13 +648,14 @@
   }
 
   .arrow {
-    top: 86px;
-    width: 38px;
-    height: 38px;
+    top: calc(56.25vw - 48px);
+    width: 34px;
+    height: 34px;
   }
 
   .previous {
-    left: 8px;
+    right: 50px;
+    left: auto;
   }
 
   .next {
