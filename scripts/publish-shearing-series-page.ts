@@ -17,8 +17,8 @@ const requiredProductSlugs = [
   "hydraulic-guillotine-shear",
   "hydraulic-swing-beam-shear",
   "energy-saving-electric-shearing-machine",
-  "small-electric-shearing-machine",
-  "foot-operated-shearing-machine",
+  "compact-electric-shearing-machine",
+  "foot-shear",
 ] as const;
 
 type PublishEnvironment = Record<string, string | undefined>;

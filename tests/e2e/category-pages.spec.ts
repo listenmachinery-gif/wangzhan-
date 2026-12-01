@@ -81,7 +81,7 @@ test.afterAll(async () => {
   await db.$disconnect();
 });
 
-test("all eight category routes use the shared twelve-module template", async ({ page }) => {
+test("all eight category routes use the shared category template", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   for (const slug of categorySlugs) {
     const response = await page.goto(`/products/series/${slug}`, { waitUntil: "domcontentloaded" });
@@ -105,26 +105,25 @@ const viewports = [
 for (const [name, width, height] of viewports) {
   test(`shearing category has no horizontal overflow at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height });
+    await page.context().addCookies([{ name: "zyron_analytics_consent", value: "rejected", domain: "127.0.0.1", path: "/" }]);
     await page.goto("/products/series/shearing-machines", { waitUntil: "domcontentloaded" });
-    await expect(page.getByRole("heading", { level: 1, name: /Shearing Machine Series/ })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: /Industrial Shearing Machines/ })).toBeVisible();
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+    for (const section of await page.locator("main section").all()) await section.scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: `.playwright/screenshots/category-pages/${name}.png`, fullPage: true });
   });
 }
 
-test("category interactions keep navigation, tabs, FAQ and quote context working", async ({ page }) => {
+test("shearing navigation, comparison and selection links work", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/products/series/shearing-machines", { waitUntil: "domcontentloaded" });
-  await page.getByRole("tab", { name: "Global Market Experience" }).click();
-  await expect(page.getByRole("tabpanel")).toContainText("Global Market Experience");
-  const firstFaq = page.locator("#faq article").first();
-  await firstFaq.getByRole("button").click();
-  await expect(firstFaq.getByText(/Share the material/)).toBeVisible();
-  await page.getByRole("button", { name: /Request a Quote for E2E Shearing Machines/ }).click();
-  await expect(page.getByRole("combobox", { name: "Product Interest" })).toHaveValue("E2E Shearing Machines");
-  await expect(page.locator('input[name="productSlug"]')).toHaveValue("e2e-shearing-machines");
-  await page.getByRole("tab", { name: "Customer Stories" }).click();
-  await expect(page.getByText(/No published customer stories/)).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Category sections" }).getByRole("link"))
+    .toHaveText(["Hero", "Overview", "Product Range", "Machine Comparison", "Engineering & Core Technical Advantages", "Industry Applications", "Selection Guide"]);
+  await expect(page.getByRole("table")).toBeVisible();
+  await expect(page.getByRole("link", { name: "CONSULT OUR ENGINEERS" })).toHaveAttribute("href", "/contact?category=shearing-machines");
+  await page.getByRole("link", { name: "Selection Guide" }).click();
+  await expect(page.locator("#selection-guide")).toBeInViewport();
 });
 
 test("category builder saves a private duplicated module, publishes it, and restores history", async ({ page }) => {
@@ -138,9 +137,9 @@ test("category builder saves a private duplicated module, publishes it, and rest
   await page.getByRole("button", { name: "手机预览" }).click();
   await expect(page.getByTestId("page-canvas")).toHaveAttribute("data-device", "mobile");
   await page.getByRole("button", { name: "选择 设备概览" }).click();
-  await page.getByLabel("模块标题").fill("E2E Draft Category Overview");
+  await page.getByLabel("模块标题").first().fill("E2E Draft Category Overview");
   await page.getByRole("button", { name: "复制当前组件" }).click();
-  await expect(page.getByTestId("page-layer")).toHaveCount(13);
+  await expect(page.getByTestId("page-layer")).toHaveCount(9);
   await page.getByRole("button", { name: "下移 设备概览" }).last().click();
   await page.getByRole("button", { name: "保存草稿" }).click();
   await expect(page.getByText(/草稿已保存|已自动保存/)).toBeVisible();
