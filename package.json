@@ -46,6 +46,7 @@
     "verify:hydraulic-swing-beam-seo": "node scripts/verify-hydraulic-swing-beam-shear-page.mjs",
     "db:backfill:crm": "tsx scripts/backfill-crm-foundation.ts",
     "machine-finder:seed": "tsx scripts/seed-machine-finder-drafts.ts",
+    "category-pages:seed": "dotenv run -f .env.local -- node --conditions=react-server --import tsx scripts/seed-category-page-drafts.ts",
     "machine-finder:excel:preflight": "tsx scripts/preflight-machine-finder-excel.ts"
   },
   "dependencies": {
