@@ -1,0 +1,81 @@
+// @vitest-environment jsdom
+
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
+import { CategoryPageList } from "@/components/admin/category-pages/CategoryPageList";
+import { CategoryModuleEditor } from "@/components/admin/category-pages/CategoryModuleEditor";
+import { getAdminNavigation } from "@/components/admin/AdminSidebar";
+import { createDefaultCategoryPageDocument } from "@/lib/category-page/defaults";
+import { createCategoryBuilderNode, getCategoryModuleDefinitions } from "@/lib/category-page/admin";
+import type { CategoryPageCategory } from "@/lib/category-page/types";
+import type { Principal } from "@/lib/auth/permissions";
+
+const principal: Principal = {
+  id: "admin-1",
+  name: "Admin",
+  email: "admin@example.com",
+  roles: ["SUPER_ADMIN"],
+};
+
+const category: CategoryPageCategory = {
+  id: "category-1",
+  slug: "shearing-machines",
+  name: "Shearing Machines",
+  summary: "Cutting equipment",
+  description: "Cutting equipment",
+  heroImage: "/products/product-center-hero.png",
+  capability: "Precision Cutting",
+};
+
+describe("category page administration", () => {
+  it("adds a dedicated category-page entry to the existing CMS navigation", () => {
+    expect(getAdminNavigation(principal)).toEqual(expect.arrayContaining([
+      expect.objectContaining({ href: "/admin/category-pages", label: "产品类目页面" }),
+    ]));
+  });
+
+  it("limits the module library to category modules and protects single-instance modules", () => {
+    const document = createDefaultCategoryPageDocument(category, []);
+    const definitions = getCategoryModuleDefinitions(document);
+
+    expect(definitions.every((definition) => definition.type.startsWith("CATEGORY_"))).toBe(true);
+    expect(definitions.some((definition) => definition.type === "CATEGORY_HERO")).toBe(false);
+    expect(definitions.some((definition) => definition.type === "CATEGORY_STICKY_NAV")).toBe(false);
+    expect(definitions.some((definition) => definition.type === "CATEGORY_FAQ")).toBe(true);
+  });
+
+  it("creates unique ids and anchors when a repeatable category module is added", () => {
+    const document = createDefaultCategoryPageDocument(category, []);
+    const definition = getCategoryModuleDefinitions(document).find((item) => item.type === "CATEGORY_FAQ")!;
+    const node = createCategoryBuilderNode(definition, document);
+
+    expect(document.nodes.some((existing) => existing.id === node.id)).toBe(false);
+    expect(document.nodes.some((existing) => (existing.content as Record<string, unknown>).anchorId === (node.content as Record<string, unknown>).anchorId)).toBe(false);
+    expect((node.content as Record<string, unknown>).anchorId).toMatch(/^faq-\d+$/);
+  });
+
+  it("renders structured category controls without a raw JSON editor", () => {
+    const document = createDefaultCategoryPageDocument(category, []);
+    const node = document.nodes.find((item) => item.type === "CATEGORY_PRODUCT_SERIES")!;
+    render(<CategoryModuleEditor node={node} onChange={vi.fn()} />);
+
+    expect(screen.getByLabelText("模块标题")).toHaveValue("Shearing Machines Solutions");
+    expect(screen.getByLabelText("数据来源")).toHaveValue("AUTO");
+    expect(screen.queryByLabelText(/JSON/i)).not.toBeInTheDocument();
+  });
+
+  it("lists all category records together with independent page state", () => {
+    render(<CategoryPageList items={Array.from({ length: 8 }, (_, index) => ({
+      id: `category-${index + 1}`,
+      slug: `category-${index + 1}`,
+      name: `Category ${index + 1}`,
+      productCount: index,
+      page: index === 0 ? { id: "page-1", status: "PUBLISHED", version: 3, updatedAt: "2026-12-01T00:00:00.000Z" } : null,
+    }))} canWrite />);
+
+    expect(screen.getAllByTestId("category-page-row")).toHaveLength(8);
+    expect(screen.getByRole("link", { name: "编辑 Category 1" })).toHaveAttribute("href", "/admin/category-pages/category-1");
+    expect(screen.getAllByRole("button", { name: /初始化/ })).toHaveLength(7);
+  });
+});

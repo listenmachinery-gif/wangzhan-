@@ -36,6 +36,8 @@ import { ProductApplicationsEditor } from "@/components/admin/pages/ProductAppli
 import { ProductionSolutionsEditor } from "@/components/admin/pages/ProductionSolutionsEditor";
 import { EngineeringSupportEditor } from "@/components/admin/pages/EngineeringSupportEditor";
 import { ProductInquiryEditor } from "@/components/admin/pages/ProductInquiryEditor";
+import { CategoryModuleEditor } from "@/components/admin/category-pages/CategoryModuleEditor";
+import { CategoryPageTemplate } from "@/components/category-page/CategoryPageTemplate";
 import { PageRenderer } from "@/components/page-builder/PageRenderer";
 import { ensureSixAboutDeliveryProcesses } from "@/lib/page-builder/about-delivery-processes";
 import { INDUSTRIAL_PAGE_TEMPLATES } from "@/lib/page-builder/industrial-templates";
@@ -61,6 +63,8 @@ import { productApplicationsContentSchema } from "@/lib/product-applications/con
 import { productionSolutionsContentSchema } from "@/lib/production-solutions/config";
 import { engineeringSupportContentSchema } from "@/lib/engineering-support/config";
 import { productInquiryContentSchema } from "@/lib/product-inquiry/config";
+import { createCategoryBuilderNode, getCategoryModuleDefinitions } from "@/lib/category-page/admin";
+import type { CategoryPageRenderContext } from "@/lib/category-page/context";
 
 type Device = "desktop" | "tablet" | "mobile";
 type BuilderPage = {
@@ -508,6 +512,8 @@ export function PageBuilder({
   categoryOptions = [],
   productOptions = [],
   initialSelectedId,
+  mode = "generic",
+  categoryContext,
 }: {
   page: BuilderPage;
   canPublish: boolean;
@@ -515,9 +521,12 @@ export function PageBuilder({
   categoryOptions?: ProductExplorerCategoryOption[];
   productOptions?: ProductExplorerProductOption[];
   initialSelectedId?: string;
+  mode?: "generic" | "category";
+  categoryContext?: CategoryPageRenderContext;
 }) {
+  const isCategoryPage = mode === "category" || page.slug.startsWith("series-");
   const [document, setDocument] = useState(() =>
-    clone(ensureSixAboutDeliveryProcesses(page.document)),
+    clone(isCategoryPage ? page.document : ensureSixAboutDeliveryProcesses(page.document)),
   );
   const [templateChoice, setTemplateChoice] = useState("home");
   const isManagedProductsPage = page.slug === "products";
@@ -678,7 +687,7 @@ export function PageBuilder({
   }, [dirty, onPersist, persist]);
 
   function add(definition: ComponentDefinition) {
-    const node = {
+    const node = isCategoryPage ? createCategoryBuilderNode(definition, document) : {
       id: createId(definition.type),
       type: definition.type,
       content: clone(definition.defaultContent),
@@ -688,7 +697,17 @@ export function PageBuilder({
   }
   function duplicate() {
     if (!selected) return;
+    if (isCategoryPage && ["CATEGORY_HERO", "CATEGORY_STICKY_NAV"].includes(selected.type)) return;
     const copy = { ...clone(selected), id: createId(selected.type) };
+    if (isCategoryPage) {
+      const definition = getComponentDefinition(copy.type);
+      if (definition) {
+        const generated = createCategoryBuilderNode(definition, document);
+        const original = copy.content as Record<string, unknown>;
+        const generatedContent = generated.content as Record<string, unknown>;
+        copy.content = { ...original, anchorId: generatedContent.anchorId } as PageNode["content"];
+      }
+    }
     const nodes = [...document.nodes];
     nodes.splice(selectedIndex + 1, 0, copy);
     commit({ ...document, nodes }, copy.id);
@@ -782,12 +801,13 @@ export function PageBuilder({
   }
 
   const groups = useMemo(
-    () =>
-      ["基础", "外贸业务", "营销"].map((group) => ({
+    () => isCategoryPage
+      ? [{ group: "产品类目", definitions: getCategoryModuleDefinitions(document) }]
+      : ["基础", "外贸业务", "营销"].map((group) => ({
         group,
         definitions: componentRegistry.filter((item) => item.group === group),
       })),
-    [],
+    [document, isCategoryPage],
   );
   const canvasWidth =
     device === "desktop" ? "100%" : device === "tablet" ? "768px" : "390px";
@@ -863,6 +883,10 @@ export function PageBuilder({
       {isManagedProductsPage ? (
         <div className="border-b border-neutral-200 bg-lime-50 px-4 py-3 text-sm font-medium text-[#385600]">
           产品总页模块已与前台同步，请直接从页面结构选择模块进行编辑。
+        </div>
+      ) : isCategoryPage ? (
+        <div className="border-b border-neutral-200 bg-lime-50 px-4 py-3 text-sm font-medium text-[#385600]">
+          产品类目页面使用独立草稿与发布版本；吸顶导航会根据已显示模块自动更新。
         </div>
       ) : (
         <div className="flex flex-wrap items-center gap-3 border-b border-neutral-200 bg-white px-4 py-2">
@@ -1067,7 +1091,9 @@ export function PageBuilder({
             style={{ width: canvasWidth, maxWidth: "100%" }}
           >
             <style>{previewSimulationCss}</style>
-            <PageRenderer document={previewDocument} />
+            {isCategoryPage && categoryContext
+              ? <CategoryPageTemplate document={previewDocument} context={categoryContext} />
+              : <PageRenderer document={previewDocument} />}
           </div>
         </section>
         <aside
@@ -1094,7 +1120,8 @@ export function PageBuilder({
                   type="button"
                   aria-label="复制当前组件"
                   onClick={duplicate}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold"
+                  disabled={isCategoryPage && ["CATEGORY_HERO", "CATEGORY_STICKY_NAV"].includes(selected.type)}
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-35"
                 >
                   <Copy size={14} />
                   复制
@@ -1137,7 +1164,7 @@ export function PageBuilder({
                 </div>
               ) : null}
               <div className="mt-6 border-t pt-5">
-                {!isManagedProductsPage ? (
+                {!isManagedProductsPage && !isCategoryPage ? (
                 <label className="mb-5 block text-xs font-semibold text-neutral-600">
                   旧版内容插槽
                   <select
@@ -1171,7 +1198,16 @@ export function PageBuilder({
                 <h3 className="mb-4 text-xs font-bold uppercase tracking-wider text-neutral-500">
                   内容
                 </h3>
-                {selected.type === "PRODUCT_EXPLORER" && productExplorerContentSchema.safeParse(selected.content).success ? (
+                {isCategoryPage ? (
+                  <CategoryModuleEditor
+                    node={selected}
+                    onChange={(content) => {
+                      const nodes = [...document.nodes];
+                      nodes[selectedIndex] = { ...selected, content } as PageNode;
+                      commit({ ...document, nodes });
+                    }}
+                  />
+                ) : selected.type === "PRODUCT_EXPLORER" && productExplorerContentSchema.safeParse(selected.content).success ? (
                   <ProductExplorerEditor
                     content={productExplorerContentSchema.parse(selected.content)}
                     categoryOptions={categoryOptions}

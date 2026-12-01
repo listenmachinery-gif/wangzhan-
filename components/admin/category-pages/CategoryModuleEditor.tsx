@@ -1,0 +1,56 @@
+"use client";
+
+import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
+import { MediaAssetPicker } from "@/components/admin/pages/MediaAssetPicker";
+import type { PageNode } from "@/lib/page-builder/schema";
+
+const labels: Record<string, string> = {
+  enabled: "显示模块", anchorId: "页内锚点", navigationLabel: "导航名称", showInNavigation: "显示在吸顶导航",
+  categoryLabel: "类目标签", title: "模块标题", highlight: "强调文字", description: "说明文字", image: "图片", imageAlt: "图片替代文字",
+  backgroundImage: "背景图片", videoUrl: "视频链接", primaryLabel: "主按钮文字", primaryHref: "主按钮链接", secondaryLabel: "次按钮文字", secondaryHref: "次按钮链接",
+  eyebrow: "顶部小标题", definition: "设备定义", workingPrinciple: "工作原理", advantages: "优势", applications: "应用", facts: "技术数据",
+  imageCaption: "图片说明", sourceMode: "数据来源", manualItems: "手动项目", quoteLabel: "询盘按钮文字", detailsLabel: "详情按钮文字",
+  items: "内容项目", exploreLabel: "查看按钮文字", namingTitle: "型号说明标题", namingDescription: "型号说明", factors: "选型因素", tips: "技术提示",
+  comparison: "对比表", documentLinks: "文档链接", stats: "数据指标", tabs: "内容标签", showFilters: "显示筛选", pageSize: "每页数量",
+  expandLabel: "全部展开文字", collapseLabel: "全部收起文字", askLabel: "咨询按钮文字", askHref: "咨询按钮链接", services: "服务项目",
+  submitLabel: "提交按钮文字", successMessage: "成功提示", fallbackHref: "备用链接", stickyOffset: "吸顶距离",
+  id: "内部标识", name: "名称", label: "标签", subtitle: "副标题", href: "链接", productId: "关联产品 ID", highlights: "亮点",
+  icon: "图标", points: "要点", value: "数值", headers: "表头", rows: "表格行", question: "问题", answer: "回答", visible: "显示",
+  type: "资源类型", country: "国家", equipment: "设备", date: "日期", quote: "客户评价",
+};
+
+const mediaKeys = new Set(["image", "backgroundImage"]);
+
+function itemTemplate(path: string): unknown {
+  if (path.includes("CATEGORY_GLOBAL_STORIES") && path.endsWith("manualItems")) return { id: `story-${Date.now()}`, title: "New story", description: "", country: "", equipment: "", date: "", image: "", imageAlt: "New story", videoUrl: "", quote: "", href: "" };
+  if (path.endsWith("manualItems")) return { id: `item-${Date.now()}`, productId: "", label: "", name: "New item", subtitle: "", description: "", image: "", imageAlt: "New item", videoUrl: "", highlights: [], href: "" };
+  if (path.endsWith("items")) return { id: `item-${Date.now()}`, title: "New item", description: "" };
+  if (path.endsWith("stats")) return { id: `stat-${Date.now()}`, value: "", label: "" };
+  if (path.endsWith("facts")) return { id: `fact-${Date.now()}`, label: "", value: "" };
+  if (path.endsWith("documentLinks")) return { id: `link-${Date.now()}`, label: "New link", href: "" };
+  if (path.endsWith("rows")) return [];
+  return "";
+}
+
+function Field({ fieldKey, value, path, onChange }: { fieldKey: string; value: unknown; path: string; onChange(value: unknown): void }) {
+  const label = labels[fieldKey] ?? fieldKey;
+  if (typeof value === "boolean") return <label className="flex items-center gap-2 text-xs font-semibold"><input type="checkbox" aria-label={label} checked={value} onChange={(event) => onChange(event.target.checked)} />{label}</label>;
+  if (typeof value === "number") return <label className="block text-xs font-semibold">{label}<input type="number" aria-label={label} value={value} onChange={(event) => onChange(event.target.valueAsNumber)} className="mt-1 h-9 w-full rounded border px-2 font-normal" /></label>;
+  if (typeof value === "string") {
+    if (fieldKey === "sourceMode") return <label className="block text-xs font-semibold">{label}<select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border bg-white px-2 font-normal"><option value="AUTO">自动读取真实数据</option><option value="MANUAL">手动配置</option></select></label>;
+    if (fieldKey === "type") return <label className="block text-xs font-semibold">{label}<select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border bg-white px-2 font-normal"><option value="ARTICLE">文章</option><option value="GUIDE">指南</option><option value="MANUAL">说明书</option><option value="VIDEO">视频</option></select></label>;
+    const multiline = ["description", "definition", "workingPrinciple", "answer", "quote", "namingDescription", "successMessage"].includes(fieldKey);
+    return <label className="block text-xs font-semibold">{label}{multiline ? <textarea aria-label={label} value={value} rows={4} onChange={(event) => onChange(event.target.value)} className="mt-1 w-full rounded border px-2 py-1.5 font-normal" /> : <input aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border px-2 font-normal" />}{mediaKeys.has(fieldKey) ? <span className="mt-2 block"><MediaAssetPicker label={`从媒体库选择${label}`} kind="image" onSelect={(media) => onChange(media.url)} /></span> : null}</label>;
+  }
+  if (Array.isArray(value)) {
+    if (value.every((entry) => typeof entry === "string")) return <label className="block text-xs font-semibold">{label}<textarea aria-label={label} value={value.join("\n")} rows={Math.max(3, value.length)} onChange={(event) => onChange(event.target.value.split("\n").filter(Boolean))} className="mt-1 w-full rounded border px-2 py-1.5 font-normal" /></label>;
+    return <fieldset className="space-y-3 rounded-lg border border-neutral-200 p-3"><legend className="px-1 text-xs font-semibold">{label}</legend>{value.map((item, index) => <div key={index} className="rounded border bg-neutral-50 p-3"><div className="mb-3 flex items-center justify-between"><strong className="text-xs">第 {index + 1} 项</strong><div className="flex gap-1"><button type="button" aria-label={`上移第 ${index + 1} 项`} disabled={index === 0} onClick={() => { const next = [...value]; [next[index - 1], next[index]] = [next[index], next[index - 1]]; onChange(next); }} className="rounded border bg-white p-1 disabled:opacity-30"><ArrowUp size={13} /></button><button type="button" aria-label={`下移第 ${index + 1} 项`} disabled={index === value.length - 1} onClick={() => { const next = [...value]; [next[index + 1], next[index]] = [next[index], next[index + 1]]; onChange(next); }} className="rounded border bg-white p-1 disabled:opacity-30"><ArrowDown size={13} /></button><button type="button" aria-label={`删除第 ${index + 1} 项`} onClick={() => onChange(value.filter((_, itemIndex) => itemIndex !== index))} className="rounded border border-red-200 bg-white p-1 text-red-700"><Trash2 size={13} /></button></div></div><Field fieldKey={String(index + 1)} value={item} path={`${path}.${index}`} onChange={(nextItem) => onChange(value.map((entry, itemIndex) => itemIndex === index ? nextItem : entry))} /></div>)}<button type="button" onClick={() => onChange([...value, structuredClone(value.at(-1) ?? itemTemplate(path))])} className="inline-flex w-full items-center justify-center gap-2 rounded border border-dashed px-3 py-2 text-xs font-semibold"><Plus size={14} />添加{label}</button></fieldset>;
+  }
+  if (value && typeof value === "object") return <fieldset className="space-y-3 rounded-lg border border-neutral-200 p-3"><legend className="px-1 text-xs font-semibold">{label}</legend>{Object.entries(value as Record<string, unknown>).map(([key, child]) => <Field key={key} fieldKey={key} value={child} path={`${path}.${key}`} onChange={(nextChild) => onChange({ ...(value as Record<string, unknown>), [key]: nextChild })} />)}</fieldset>;
+  return null;
+}
+
+export function CategoryModuleEditor({ node, onChange }: { node: PageNode; onChange(content: Record<string, unknown>): void }) {
+  const content = node.content as Record<string, unknown>;
+  return <div className="space-y-4" data-category-module-editor>{Object.entries(content).map(([key, value]) => <Field key={key} fieldKey={key} value={value} path={`${node.type}.${key}`} onChange={(nextValue) => onChange({ ...content, [key]: nextValue })} />)}</div>;
+}
