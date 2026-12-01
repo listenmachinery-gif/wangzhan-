@@ -21,14 +21,14 @@ const categories = [
 ].map(([id, slug], position) => ({ id, slug, name: slug, position }));
 
 describe("Products explorer production publisher", () => {
-  it("maps all eight fixed slots to real ids and preserves unrelated managed modules", () => {
+  it("maps all eight fixed slots to real ids and removes modules not rendered by the Products page", () => {
     const document = buildProductsExplorerDocument(categories, {
       schemaVersion: 1,
       nodes: [{ id: "after-copy", type: "PARAGRAPH", placement: "AFTER_LEGACY", content: { text: "Keep me" } }],
     });
 
     expect(document.renderMode).toBe("REPLACE_LEGACY");
-    expect(document.nodes).toHaveLength(9);
+    expect(document.nodes).toHaveLength(8);
     expect(document.nodes[0]).toMatchObject({ id: "products-interactive-explorer", type: "PRODUCT_EXPLORER", placement: "REPLACE_LEGACY" });
     expect((document.nodes[0].content as { categories: Array<{ categoryId: string }> }).categories.map((item) => item.categoryId)).toEqual([
       "id-1", "id-2", "id-3", "id-4", "id-5", "id-6", "id-7", "id-8",
@@ -45,7 +45,7 @@ describe("Products explorer production publisher", () => {
     expect(document.nodes[6].content).toEqual(DEFAULT_ENGINEERING_SUPPORT_CONTENT);
     expect(document.nodes[7]).toMatchObject({ id: "products-inquiry", type: "PRODUCT_INQUIRY", placement: "REPLACE_LEGACY" });
     expect(document.nodes[7].content).toEqual(DEFAULT_PRODUCT_INQUIRY_CONTENT);
-    expect(document.nodes[8].id).toBe("after-copy");
+    expect(document.nodes.some((node) => node.id === "after-copy")).toBe(false);
   });
 
   it("refuses publication when any required real category is missing", () => {

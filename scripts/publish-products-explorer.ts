@@ -14,6 +14,7 @@ import { DEFAULT_PRODUCT_APPLICATIONS_CONTENT, productApplicationsContentSchema 
 import { DEFAULT_PRODUCTION_SOLUTIONS_CONTENT, productionSolutionsContentSchema } from "@/lib/production-solutions/config";
 import { DEFAULT_ENGINEERING_SUPPORT_CONTENT, engineeringSupportContentSchema } from "@/lib/engineering-support/config";
 import { DEFAULT_PRODUCT_INQUIRY_CONTENT, productInquiryContentSchema } from "@/lib/product-inquiry/config";
+import { sanitizeProductsPageDocument } from "@/lib/products-page/document";
 
 const RELEASE_APPROVAL = "APPROVED_2026_11_27";
 
@@ -127,8 +128,11 @@ export function buildProductsExplorerDocument(
     placement: "REPLACE_LEGACY",
     content: parsedProductInquiry.success ? parsedProductInquiry.data : DEFAULT_PRODUCT_INQUIRY_CONTENT,
   };
-  const preserved = existing.nodes.filter((node) => !["PRODUCT_EXPLORER", "PRODUCT_SEARCH", "PRODUCT_SELECTION_CENTER", "FEATURED_MACHINES", "PRODUCT_APPLICATIONS", "PRODUCT_PRODUCTION_SOLUTIONS", "PRODUCT_ENGINEERING_SUPPORT", "PRODUCT_INQUIRY"].includes(node.type));
-  return { schemaVersion: 1, renderMode: "REPLACE_LEGACY", nodes: [explorer, search, selection, featured, applications, productionSolutions, engineeringSupport, productInquiry, ...preserved] };
+  return sanitizeProductsPageDocument({
+    schemaVersion: 1,
+    renderMode: "REPLACE_LEGACY",
+    nodes: [explorer, search, selection, featured, applications, productionSolutions, engineeringSupport, productInquiry],
+  });
 }
 
 async function productionPrincipal(database: PrismaClient, email: string): Promise<Principal> {

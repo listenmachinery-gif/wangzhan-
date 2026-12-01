@@ -14,6 +14,7 @@ import { ensureProductApplicationsNode } from "@/lib/product-applications/config
 import { ensureProductionSolutionsNode } from "@/lib/production-solutions/config";
 import { ensureEngineeringSupportNode } from "@/lib/engineering-support/config";
 import { ensureProductInquiryNode } from "@/lib/product-inquiry/config";
+import { sanitizeProductsPageDocument } from "@/lib/products-page/document";
 
 export const dynamic = "force-dynamic";
 
@@ -60,7 +61,7 @@ export default async function PageEditorPage({
       }),
     };
     const document = page.slug === "products"
-      ? ensureProductInquiryNode(ensureEngineeringSupportNode(ensureProductionSolutionsNode(ensureProductApplicationsNode(ensureFeaturedMachinesNode({
+      ? sanitizeProductsPageDocument(ensureProductInquiryNode(ensureEngineeringSupportNode(ensureProductionSolutionsNode(ensureProductApplicationsNode(ensureFeaturedMachinesNode({
           ...storedDocument,
           nodes: [
             ...storedDocument.nodes,
@@ -71,7 +72,7 @@ export default async function PageEditorPage({
               ? [{ id: "product-selection-center", type: "PRODUCT_SELECTION_CENTER" as const, placement: "REPLACE_LEGACY" as const, content: DEFAULT_PRODUCT_SELECTION_CONTENT }]
               : []),
           ],
-        })))))
+        }))))))
       : storedDocument;
     return <PageBuilder page={{ id: page.id, name: page.name, slug: page.slug, status: page.status, version: page.version, document }} canPublish={can(principal, "page.publish")} categoryOptions={categoryOptions} productOptions={productOptions} initialSelectedId={initialSelectedId} />;
   } catch (error) { if (error instanceof PageNotFoundError) notFound(); throw error; }

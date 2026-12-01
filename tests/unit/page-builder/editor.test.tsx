@@ -14,6 +14,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { PageBuilder } from "@/components/admin/pages/PageBuilder";
 import { defaultHomepageDocument, homepageRedesignDocument } from "@/lib/page-builder/default-homepage";
 import { aboutZyronDocument } from "@/lib/page-builder/about-zyron-content";
+import { DEFAULT_ENGINEERING_SUPPORT_CONTENT } from "@/lib/engineering-support/config";
 
 const page = {
   id: "home-page",
@@ -49,6 +50,31 @@ describe("PageBuilder", () => {
       }],
     },
   };
+
+  it("keeps the Products editor focused on the modules rendered by the public page", () => {
+    const productsPage = {
+      ...page,
+      id: "products-page",
+      name: "产品总页",
+      slug: "products",
+      document: {
+        schemaVersion: 1 as const,
+        nodes: [{
+          id: "products-engineering-support",
+          type: "PRODUCT_ENGINEERING_SUPPORT" as const,
+          placement: "REPLACE_LEGACY" as const,
+          content: DEFAULT_ENGINEERING_SUPPORT_CONTENT,
+        }],
+      },
+    };
+
+    render(<PageBuilder page={productsPage} canPublish onPersist={vi.fn()} />);
+
+    expect(screen.getByText("产品总页模块已与前台同步，请直接从页面结构选择模块进行编辑。")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "添加 标题" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "复制当前组件" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "删除当前组件" })).not.toBeInTheDocument();
+  });
 
   it("adds, selects, duplicates, and deletes real registered components", async () => {
     const user = userEvent.setup();

@@ -520,6 +520,7 @@ export function PageBuilder({
     clone(ensureSixAboutDeliveryProcesses(page.document)),
   );
   const [templateChoice, setTemplateChoice] = useState("home");
+  const isManagedProductsPage = page.slug === "products";
   const [past, setPast] = useState<PageDocument[]>([]);
   const [future, setFuture] = useState<PageDocument[]>([]);
   const [selectedId, setSelectedId] = useState(
@@ -859,29 +860,35 @@ export function PageBuilder({
 
   return (
     <div className="-m-4 min-h-[calc(100vh-4rem)] bg-[#ECEFF1] sm:-m-6 lg:-m-8">
-      <div className="flex flex-wrap items-center gap-3 border-b border-neutral-200 bg-white px-4 py-2">
-        <label htmlFor="industrial-template-select" className="text-xs font-semibold text-neutral-600">页面模板</label>
-        <select id="industrial-template-select" value={templateChoice} onChange={(event) => setTemplateChoice(event.target.value)} className="h-9 rounded border border-neutral-300 px-2 text-sm">
-          {Object.entries({ ...INDUSTRIAL_PAGE_TEMPLATES, ...HARSLE_LAYOUT_TEMPLATES }).map(([key, preset]) => <option key={key} value={key}>{preset.label}</option>)}
-        </select>
-        <button type="button" onClick={applyTemplate} className="rounded border border-neutral-300 px-3 py-2 text-xs font-semibold hover:border-[#76B900]">应用模板到草稿</button>
-        <label className="flex items-center gap-2 text-xs font-semibold text-neutral-600">
-          前台呈现
-          <select
-            aria-label="前台呈现模式"
-            value={document.renderMode ?? "AUGMENT_LEGACY"}
-            onChange={(event) => commit({
-              ...document,
-              renderMode: event.target.value as PageDocument["renderMode"],
-            })}
-            className="h-9 rounded border border-neutral-300 px-2 text-sm"
-          >
-            <option value="AUGMENT_LEGACY">兼容旧页面并插入模块</option>
-            <option value="REPLACE_LEGACY">CMS 模块整页接管</option>
+      {isManagedProductsPage ? (
+        <div className="border-b border-neutral-200 bg-lime-50 px-4 py-3 text-sm font-medium text-[#385600]">
+          产品总页模块已与前台同步，请直接从页面结构选择模块进行编辑。
+        </div>
+      ) : (
+        <div className="flex flex-wrap items-center gap-3 border-b border-neutral-200 bg-white px-4 py-2">
+          <label htmlFor="industrial-template-select" className="text-xs font-semibold text-neutral-600">页面模板</label>
+          <select id="industrial-template-select" value={templateChoice} onChange={(event) => setTemplateChoice(event.target.value)} className="h-9 rounded border border-neutral-300 px-2 text-sm">
+            {Object.entries({ ...INDUSTRIAL_PAGE_TEMPLATES, ...HARSLE_LAYOUT_TEMPLATES }).map(([key, preset]) => <option key={key} value={key}>{preset.label}</option>)}
           </select>
-        </label>
-        <span className="text-xs text-neutral-500">模块可继续增加、排序、复制、删除；应用模板不会自动发布。</span>
-      </div>
+          <button type="button" onClick={applyTemplate} className="rounded border border-neutral-300 px-3 py-2 text-xs font-semibold hover:border-[#76B900]">应用模板到草稿</button>
+          <label className="flex items-center gap-2 text-xs font-semibold text-neutral-600">
+            前台呈现
+            <select
+              aria-label="前台呈现模式"
+              value={document.renderMode ?? "AUGMENT_LEGACY"}
+              onChange={(event) => commit({
+                ...document,
+                renderMode: event.target.value as PageDocument["renderMode"],
+              })}
+              className="h-9 rounded border border-neutral-300 px-2 text-sm"
+            >
+              <option value="AUGMENT_LEGACY">兼容旧页面并插入模块</option>
+              <option value="REPLACE_LEGACY">CMS 模块整页接管</option>
+            </select>
+          </label>
+          <span className="text-xs text-neutral-500">模块可继续增加、排序、复制、删除；应用模板不会自动发布。</span>
+        </div>
+      )}
       <header className="sticky top-16 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 bg-white px-4 py-3">
         <div>
           <div className="flex items-center gap-2">
@@ -996,7 +1003,9 @@ export function PageBuilder({
             <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-500">
               组件库
             </h2>
-            {groups.map(({ group, definitions }) => (
+            {isManagedProductsPage ? (
+              <p className="mt-3 text-xs leading-5 text-neutral-500">仅保留与产品总页前台一致的正式模块，避免旧模板或重复模块再次进入页面。</p>
+            ) : groups.map(({ group, definitions }) => (
               <div key={group} className="mt-4">
                 <p className="text-xs font-semibold text-neutral-500">
                   {group}
@@ -1080,7 +1089,7 @@ export function PageBuilder({
                 </div>
                 <ChevronRight size={18} className="text-neutral-400" />
               </div>
-              <div className="mt-4 grid grid-cols-3 gap-2">
+              {!isManagedProductsPage ? <div className="mt-4 grid grid-cols-3 gap-2">
                 <button
                   type="button"
                   aria-label="复制当前组件"
@@ -1107,7 +1116,7 @@ export function PageBuilder({
                   <Trash2 size={14} />
                   删除
                 </button>
-              </div>
+              </div> : null}
               {editableTextKeys.length ? (
                 <div className="mt-6 border-t pt-5">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-500">单独文字样式</h3>
@@ -1128,6 +1137,7 @@ export function PageBuilder({
                 </div>
               ) : null}
               <div className="mt-6 border-t pt-5">
+                {!isManagedProductsPage ? (
                 <label className="mb-5 block text-xs font-semibold text-neutral-600">
                   旧版内容插槽
                   <select
@@ -1157,6 +1167,7 @@ export function PageBuilder({
                     <option value="PRODUCT_BEFORE_INQUIRY">询盘行动之前</option>
                   </select>
                 </label>
+                ) : null}
                 <h3 className="mb-4 text-xs font-bold uppercase tracking-wider text-neutral-500">
                   内容
                 </h3>

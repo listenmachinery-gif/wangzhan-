@@ -58,8 +58,10 @@ describe("Production Solutions page-builder integration", () => {
   it("redirects the legacy module route into the unified Products page editor", () => {
     const route = readFileSync(join(process.cwd(), "app/admin/production-solutions/page.tsx"), "utf8");
     const sidebar = readFileSync(join(process.cwd(), "components/admin/AdminSidebar.tsx"), "utf8");
+    const editorRoute = readFileSync(join(process.cwd(), "app/admin/pages/[id]/edit/page.tsx"), "utf8");
 
     expect(route).toContain('redirect("/admin/products-page")');
     expect(sidebar).toContain('href: "/admin/products-page"');
+    expect(editorRoute).toContain("sanitizeProductsPageDocument");
   });
 });
