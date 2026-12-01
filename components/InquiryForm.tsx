@@ -17,6 +17,11 @@ type InquiryFormProps = {
   headingLevel?: "h2" | "h3";
   submitLabel?: string;
   textKeys?: Partial<Record<"eyebrow" | "heading" | "description" | "privacy" | "submit", string>>;
+  inquiryContext?: {
+    categorySlug: string;
+    categoryName: string;
+    productSlug?: string;
+  };
 };
 
 type SubmitState = "idle" | "sending" | "success" | "error";
@@ -30,6 +35,9 @@ function buildMailto(formData: FormData) {
   const email = getText(formData.get("email") ?? undefined);
   const whatsapp = getText(formData.get("whatsapp") ?? undefined);
   const productInterest = getText(formData.get("productInterest") ?? undefined);
+  const categoryName = getText(formData.get("categoryName") ?? undefined);
+  const categorySlug = getText(formData.get("categorySlug") ?? undefined);
+  const productSlug = getText(formData.get("productSlug") ?? undefined);
   const destinationCountry = getText(formData.get("destinationCountry") ?? undefined);
   const requirement = getText(formData.get("requirement") ?? undefined);
   const subject = `New ZYRON inquiry from ${name || "website visitor"}`;
@@ -38,6 +46,8 @@ function buildMailto(formData: FormData) {
     `Email: ${email}`,
     `WhatsApp / Phone: ${whatsapp || "-"}`,
     `Product Interest: ${productInterest || "-"}`,
+    `Category: ${categoryName || "-"}${categorySlug ? ` (${categorySlug})` : ""}`,
+    `Product Slug: ${productSlug || "-"}`,
     `Destination Country: ${destinationCountry || "-"}`,
     "",
     "Production Requirement:",
@@ -59,6 +69,7 @@ export function InquiryForm({
   headingLevel = "h2",
   submitLabel = "Send Inquiry",
   textKeys,
+  inquiryContext,
 }: InquiryFormProps) {
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
   const [message, setMessage] = useState("");
@@ -107,6 +118,11 @@ export function InquiryForm({
 
   return (
     <form onSubmit={handleSubmit} onFocusCapture={trackStart} className={`rounded-md bg-white p-7 text-neutral-950 shadow-sm lg:p-9 ${homepage ? "border border-white/10" : ""}`}>
+      {inquiryContext ? <>
+        <input type="hidden" name="categorySlug" value={inquiryContext.categorySlug} />
+        <input type="hidden" name="categoryName" value={inquiryContext.categoryName} />
+        {inquiryContext.productSlug ? <input type="hidden" name="productSlug" value={inquiryContext.productSlug} /> : null}
+      </> : null}
       {eyebrow ? <p data-page-text={textKeys?.eyebrow} className="text-sm font-semibold uppercase tracking-[0.18em] text-ignition">{eyebrow}</p> : null}
       <Heading data-page-text={textKeys?.heading} className={`${eyebrow ? "mt-3" : ""} text-3xl font-semibold text-neutral-950`}>{heading}</Heading>
       {description ? <p data-page-text={textKeys?.description} className="mt-3 text-sm leading-6 text-neutral-600">{description}</p> : null}

@@ -34,4 +34,24 @@ describe("inquiry and CRM route errors", () => {
     expect(response.status).toBe(400);
     await expect(response.json()).resolves.toMatchObject({ code: "INVALID_LEAD" });
   });
+
+  it("rejects unsafe category context before inquiry storage", async () => {
+    const response = await submitInquiry(new Request("http://localhost/api/inquiry", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        name: "Ada Buyer",
+        email: "ada@example.com",
+        categorySlug: "https://untrusted.example/category",
+        categoryName: "Shearing Machines",
+        requirement: "Please review our cutting application.",
+        website: "",
+      }),
+    }));
+
+    expect(response.status).toBe(400);
+    await expect(response.json()).resolves.toEqual({
+      message: "Please check the inquiry details and try again.",
+    });
+  });
 });

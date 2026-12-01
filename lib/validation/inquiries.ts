@@ -37,6 +37,10 @@ const normalizedPhone = z.preprocess(
   z.string().min(1).max(80).optional(),
 );
 const email = z.string().trim().toLowerCase().email().max(254);
+const optionalSlug = z.preprocess(
+  (value) => typeof value === "string" && value.trim() === "" ? undefined : value,
+  z.string().trim().min(1).max(160).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).optional(),
+);
 
 const sharedFields = {
   email,
@@ -54,6 +58,9 @@ const standardInquirySchema = z.object({
   name: normalizedText(160),
   company: optionalText(200),
   productInterest: optionalText(200),
+  categorySlug: optionalSlug,
+  categoryName: optionalText(200),
+  productSlug: optionalSlug,
   material: optionalText(200),
   thicknessRange: optionalText(100),
   workingLength: optionalText(100),
@@ -80,6 +87,9 @@ export type NormalizedInquiry = {
   whatsapp: string | null;
   country: string | null;
   productInterest: string | null;
+  categorySlug: string | null;
+  categoryName: string | null;
+  productSlug: string | null;
   material: string | null;
   thickness: string | null;
   workingLength: string | null;
@@ -114,6 +124,9 @@ export function parseInquiryPayload(payload: unknown): NormalizedInquiry {
       whatsapp: nullable(input.whatsapp),
       country: nullable(input.country ?? input.destinationCountry),
       productInterest: "Small Electric Shearing Machine",
+      categorySlug: null,
+      categoryName: null,
+      productSlug: null,
       material: input.material,
       thickness: `${input.cuttingThickness} mm`,
       workingLength: `${input.cuttingWidth} mm`,
@@ -143,6 +156,9 @@ export function parseInquiryPayload(payload: unknown): NormalizedInquiry {
     whatsapp: nullable(input.whatsapp),
     country: nullable(input.country ?? input.destinationCountry),
     productInterest: nullable(input.productInterest),
+    categorySlug: nullable(input.categorySlug),
+    categoryName: nullable(input.categoryName),
+    productSlug: nullable(input.productSlug),
     material: nullable(input.material),
     thickness: nullable(input.thicknessRange),
     workingLength: nullable(input.workingLength),

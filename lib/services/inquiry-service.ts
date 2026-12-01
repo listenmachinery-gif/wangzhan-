@@ -73,9 +73,12 @@ export class InquiryService {
 
     const now = context.now ?? new Date();
     if ((await this.rateLimit.consume(context.networkKey, now)).limited) return receipt(null);
-    const message = input.kind === "STANDARD" && input.productInterest
-      ? `Product interest: ${input.productInterest}\n\n${input.message}`
-      : input.message;
+    const contextLines = input.kind === "STANDARD" ? [
+      input.categoryName ? `Category: ${input.categoryName}${input.categorySlug ? ` (${input.categorySlug})` : ""}` : null,
+      input.productInterest ? `Product interest: ${input.productInterest}` : null,
+      input.productSlug ? `Product slug: ${input.productSlug}` : null,
+    ].filter((line): line is string => Boolean(line)) : [];
+    const message = contextLines.length ? `${contextLines.join("\n")}\n\n${input.message}` : input.message;
 
     const { lead, notificationAttemptId } = await runSerializableWithRetry(this.database, async (transaction) => {
       const duplicate = await transaction.lead.findFirst({
