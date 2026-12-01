@@ -1,4 +1,52 @@
+import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaClient } from "@prisma/client";
 import { expect, test } from "@playwright/test";
+
+const fixtureSlugs = Array.from({ length: 4 }, (_, index) => `products-explorer-e2e-${index + 1}`);
+
+function database() {
+  const connectionString = process.env.DATABASE_URL ?? "";
+  if (!connectionString || connectionString !== process.env.TEST_DATABASE_URL || !new URL(connectionString).pathname.endsWith("_test")) {
+    throw new Error("Products explorer E2E requires the isolated _test database.");
+  }
+  return new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
+}
+
+test.beforeAll(async () => {
+  const db = database();
+  const category = await db.productCategory.upsert({
+    where: { slug: "shearing-machines" },
+    update: { status: "PUBLISHED", publishedAt: new Date() },
+    create: {
+      slug: "shearing-machines",
+      name: "Shearing Machines",
+      summary: "Published shearing machines for explorer testing.",
+      status: "PUBLISHED",
+      publishedAt: new Date(),
+      position: 0,
+    },
+  });
+  await Promise.all(fixtureSlugs.map((slug, index) => db.product.upsert({
+    where: { slug },
+    update: { categoryId: category.id, status: "PUBLISHED", publishedAt: new Date(), position: index },
+    create: {
+      categoryId: category.id,
+      slug,
+      name: `Products Explorer E2E ${index + 1}`,
+      summary: "Published product fixture for the product explorer.",
+      status: "PUBLISHED",
+      publishedAt: new Date(),
+      position: index,
+    },
+  })));
+  await db.$disconnect();
+});
+
+test.afterAll(async () => {
+  const db = database();
+  await db.product.deleteMany({ where: { slug: { in: fixtureSlugs } } });
+  await db.$disconnect();
+});
 
 const viewports = [
   { name: "desktop-1440", width: 1440, height: 1100 },
@@ -22,7 +70,7 @@ test("matches the interactive product explorer structure and preserves real link
   await expect(tabs).toHaveCount(8);
   await expect(page.getByRole("tab", { name: "02 Bending" })).toHaveAttribute("aria-selected", "true");
   await expect(page.locator("[data-machine-finder]")).toBeVisible();
-  await expect(page.getByRole("heading", { level: 2, name: /Find the Right Machine/ })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Find the Right Machine." })).toBeVisible();
   await expect(page.locator("#machine-series")).toHaveCount(0);
   await expect(page.locator("[data-product-search]")).toHaveCount(0);
   await expect(page.locator("[data-product-selection-center]")).toHaveCount(0);

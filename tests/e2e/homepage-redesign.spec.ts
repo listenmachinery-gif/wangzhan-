@@ -171,7 +171,7 @@ test("homepage manager supports media selection, draft publication and rollback"
 
   await page.getByRole("button", { name: "从媒体资源库替换" }).click();
   await page.getByLabel("搜索媒体").fill(mediaName);
-  await page.getByRole("button", { name: "搜索" }).click();
+  await page.getByRole("button", { name: "搜索", exact: true }).click();
   await page.getByRole("dialog", { name: "选择媒体库图片" }).getByRole("button", { name: new RegExp(mediaName) }).click();
   await expect(page.getByRole("textbox", { name: "设备图片（媒体库可替换）" })).toHaveValue(/\/api\/media\//);
   await page.getByRole("button", { name: "撤销" }).click();
