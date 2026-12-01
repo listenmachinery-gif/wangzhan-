@@ -5,6 +5,7 @@ import { Prisma, type PrismaClient } from "@prisma/client";
 import { z } from "zod";
 
 import { can, type Principal } from "@/lib/auth/permissions";
+import { CATEGORY_PAGE_COMPONENT_TYPES } from "@/lib/category-page/schemas";
 import { db } from "@/lib/db/client";
 import { getComponentDefinition } from "@/lib/page-builder/registry";
 import { pageDocumentSchema, type PageDocument, type PageNode } from "@/lib/page-builder/schema";
@@ -45,6 +46,39 @@ export function parsePageDocument(raw: unknown): PageDocument {
   const document = pageDocumentSchema.parse(raw);
   document.nodes.forEach(validateNode);
   return document;
+}
+
+const categoryPageComponentTypes = new Set<string>(CATEGORY_PAGE_COMPONENT_TYPES);
+
+export function validateCategoryPageDocument(document: PageDocument) {
+  const anchors = new Set<string>();
+  const componentTypes = new Set<string>();
+
+  for (const node of document.nodes) {
+    if (!categoryPageComponentTypes.has(node.type)) {
+      throw new PageValidationError(`Unsupported category page component: ${node.type}`);
+    }
+    if (node.children?.length) {
+      throw new PageValidationError("Category page modules cannot contain nested page modules.");
+    }
+    if (componentTypes.has(node.type)) {
+      throw new PageValidationError(`A category page may contain only one ${node.type} module.`);
+    }
+    componentTypes.add(node.type);
+
+    const anchorId = (node.content as { anchorId?: unknown }).anchorId;
+    if (typeof anchorId !== "string" || !anchorId) {
+      throw new PageValidationError(`Category page module ${node.type} requires an anchor.`);
+    }
+    if (anchors.has(anchorId)) {
+      throw new PageValidationError(`Duplicate category page anchor: ${anchorId}`);
+    }
+    anchors.add(anchorId);
+  }
+}
+
+function validateDocumentForPageType(pageType: string, document: PageDocument) {
+  if (pageType === "CATEGORY") validateCategoryPageDocument(document);
 }
 
 function json(document: PageDocument) {
@@ -162,6 +196,7 @@ export class PageService {
     if (!can(principal, "page.write")) throw new PagePermissionError("Page write permission is required.");
     const input = pageCreateSchema.parse(rawInput);
     const document = parsePageDocument(input.document);
+    validateDocumentForPageType(input.pageType, document);
     try {
       return await this.database.$transaction(async (transaction) => {
         const page = await transaction.sitePage.create({
@@ -186,6 +221,7 @@ export class PageService {
       return await this.database.$transaction(async (transaction) => {
       const current = await transaction.sitePage.findUnique({ where: { id } });
       if (!current) throw new PageNotFoundError("Page was not found.");
+      validateDocumentForPageType(current.pageType, document);
       const nextVersion = current.version + 1;
       const changed = await transaction.sitePage.updateMany({
         where: { id, version: input.version },
@@ -215,6 +251,7 @@ export class PageService {
       const current = await transaction.sitePage.findUnique({ where: { id } });
       if (!current) throw new PageNotFoundError("Page was not found.");
       const document = parsePageDocument(current.draftContent);
+      validateDocumentForPageType(current.pageType, document);
       const nextVersion = current.version + 1;
       const publishedAt = new Date();
       const changed = await transaction.sitePage.updateMany({
@@ -264,6 +301,7 @@ export class PageService {
       ]);
       if (!current || !target) throw new PageNotFoundError("Page or target version was not found.");
       const document = parsePageDocument(target.snapshot);
+      validateDocumentForPageType(current.pageType, document);
       const nextVersion = current.version + 1;
       const changed = await transaction.sitePage.updateMany({
         where: { id, version: input.version },
