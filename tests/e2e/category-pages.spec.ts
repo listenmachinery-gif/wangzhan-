@@ -1,0 +1,167 @@
+import { PrismaPg } from "@prisma/adapter-pg";
+import { Prisma, PrismaClient } from "@prisma/client";
+import { hash } from "argon2";
+import { expect, test } from "@playwright/test";
+
+import { productCategories } from "../../data/products";
+import { createDefaultCategoryPageDocument } from "../../lib/category-page/defaults";
+
+const adminEmail = "category-pages-e2e@zyron.test";
+const adminPassword = "category-pages-e2e-secure-password";
+const categorySlugs = productCategories.map((category) => category.id);
+let shearingCategoryId = "";
+let shearingPageId = "";
+
+function database() {
+  const connectionString = process.env.DATABASE_URL ?? "";
+  if (!connectionString || connectionString !== process.env.TEST_DATABASE_URL || !new URL(connectionString).pathname.endsWith("_test")) {
+    throw new Error("Category page E2E requires the isolated _test database.");
+  }
+  return new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
+}
+
+test.beforeAll(async () => {
+  const db = database();
+  const role = await db.role.upsert({ where: { key: "CONTENT_EDITOR" }, update: {}, create: { key: "CONTENT_EDITOR", name: "Content Editor" } });
+  const user = await db.user.upsert({
+    where: { email: adminEmail },
+    update: { passwordHash: await hash(adminPassword), isActive: true },
+    create: { email: adminEmail, name: "Category Pages E2E Editor", passwordHash: await hash(adminPassword) },
+  });
+  await db.userRole.upsert({ where: { userId_roleId: { userId: user.id, roleId: role.id } }, update: {}, create: { userId: user.id, roleId: role.id } });
+
+  const existingPages = await db.sitePage.findMany({ where: { slug: { in: categorySlugs.map((slug) => `series-${slug}`) } }, select: { id: true } });
+  if (existingPages.length) {
+    await db.auditLog.deleteMany({ where: { entityType: "SitePage", entityId: { in: existingPages.map(({ id }) => id) } } });
+    await db.sitePage.deleteMany({ where: { id: { in: existingPages.map(({ id }) => id) } } });
+  }
+
+  for (const [position, legacy] of productCategories.entries()) {
+    const category = await db.productCategory.upsert({
+      where: { slug: legacy.id },
+      update: { name: legacy.name, summary: legacy.summary, description: legacy.description, status: "PUBLISHED", publishedAt: new Date(), position },
+      create: { slug: legacy.id, name: legacy.name, summary: legacy.summary, description: legacy.description, status: "PUBLISHED", publishedAt: new Date(), position },
+    });
+    const product = await db.product.upsert({
+      where: { slug: `e2e-${legacy.id}` },
+      update: { categoryId: category.id, name: `E2E ${legacy.navLabel}`, summary: legacy.summary, status: "PUBLISHED", publishedAt: new Date(), position: 0 },
+      create: { categoryId: category.id, slug: `e2e-${legacy.id}`, name: `E2E ${legacy.navLabel}`, summary: legacy.summary, status: "PUBLISHED", publishedAt: new Date(), position: 0 },
+    });
+    const document = createDefaultCategoryPageDocument({
+      id: category.id,
+      slug: category.slug,
+      name: category.name,
+      summary: category.summary,
+      description: category.description,
+      heroImage: legacy.heroImage,
+      capability: legacy.capability,
+    }, [{ id: product.id, slug: product.slug, name: product.name, summary: product.summary, image: legacy.image }]);
+    const page = await db.sitePage.create({
+      data: {
+        name: `${category.name} Category Page`, slug: `series-${category.slug}`, pageType: "CATEGORY",
+        draftContent: document as unknown as Prisma.InputJsonValue,
+        publishedContent: document as unknown as Prisma.InputJsonValue,
+        status: "PUBLISHED", publishedVersion: 1, publishedAt: new Date(),
+      },
+    });
+    await db.pageVersion.create({ data: { pageId: page.id, version: 1, snapshot: document as unknown as Prisma.InputJsonValue, action: "PUBLISH", createdById: user.id, publishedAt: new Date() } });
+    if (legacy.id === "shearing-machines") {
+      shearingCategoryId = category.id;
+      shearingPageId = page.id;
+    }
+  }
+  await db.$disconnect();
+});
+
+test.afterAll(async () => {
+  const db = database();
+  const pages = await db.sitePage.findMany({ where: { slug: { in: categorySlugs.map((slug) => `series-${slug}`) } }, select: { id: true } });
+  await db.auditLog.deleteMany({ where: { entityType: "SitePage", entityId: { in: pages.map(({ id }) => id) } } });
+  await db.sitePage.deleteMany({ where: { id: { in: pages.map(({ id }) => id) } } });
+  await db.$disconnect();
+});
+
+test("all eight category routes use the shared twelve-module template", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  for (const slug of categorySlugs) {
+    const response = await page.goto(`/products/series/${slug}`, { waitUntil: "domcontentloaded" });
+    expect(response?.ok(), slug).toBe(true);
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator("main.categoryPage")).toBeVisible();
+    await expect(page.locator('[data-page-node="category-hero"]')).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "Category sections" })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), slug).toBe(true);
+  }
+});
+
+const viewports = [
+  ["desktop-1920", 1920, 1080],
+  ["desktop-1440", 1440, 900],
+  ["desktop-1280", 1280, 800],
+  ["tablet-768", 768, 1024],
+  ["mobile-390", 390, 844],
+] as const;
+
+for (const [name, width, height] of viewports) {
+  test(`shearing category has no horizontal overflow at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/products/series/shearing-machines", { waitUntil: "domcontentloaded" });
+    await expect(page.getByRole("heading", { level: 1, name: /Shearing Machine Series/ })).toBeVisible();
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+    await page.screenshot({ path: `.playwright/screenshots/category-pages/${name}.png`, fullPage: true });
+  });
+}
+
+test("category interactions keep navigation, tabs, FAQ and quote context working", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/products/series/shearing-machines", { waitUntil: "domcontentloaded" });
+  await page.getByRole("tab", { name: "Global Market Experience" }).click();
+  await expect(page.getByRole("tabpanel")).toContainText("Global Market Experience");
+  const firstFaq = page.locator("#faq article").first();
+  await firstFaq.getByRole("button").click();
+  await expect(firstFaq.getByText(/Share the material/)).toBeVisible();
+  await page.getByRole("button", { name: /Request a Quote for E2E Shearing Machines/ }).click();
+  await expect(page.getByRole("combobox", { name: "Product Interest" })).toHaveValue("E2E Shearing Machines");
+  await expect(page.locator('input[name="productSlug"]')).toHaveValue("e2e-shearing-machines");
+  await page.getByRole("tab", { name: "Customer Stories" }).click();
+  await expect(page.getByText(/No published customer stories/)).toBeVisible();
+});
+
+test("category builder saves a private duplicated module, publishes it, and restores history", async ({ page }) => {
+  await page.goto("/admin/login");
+  await page.getByLabel("管理员邮箱").fill(adminEmail);
+  await page.getByLabel("密码").fill(adminPassword);
+  await page.getByRole("button", { name: "登录 ZYRON CMS" }).click();
+  await expect(page).toHaveURL(/\/admin$/);
+  await page.goto(`/admin/category-pages/${shearingCategoryId}`);
+  await expect(page.getByRole("heading", { name: /Shearing Machine Series Category Page/ })).toBeVisible();
+  await page.getByRole("button", { name: "手机预览" }).click();
+  await expect(page.getByTestId("page-canvas")).toHaveAttribute("data-device", "mobile");
+  await page.getByRole("button", { name: "选择 设备概览" }).click();
+  await page.getByLabel("模块标题").fill("E2E Draft Category Overview");
+  await page.getByRole("button", { name: "复制当前组件" }).click();
+  await expect(page.getByTestId("page-layer")).toHaveCount(13);
+  await page.getByRole("button", { name: "下移 设备概览" }).last().click();
+  await page.getByRole("button", { name: "保存草稿" }).click();
+  await expect(page.getByText(/草稿已保存|已自动保存/)).toBeVisible();
+
+  await page.goto("/products/series/shearing-machines");
+  await expect(page.getByText("E2E Draft Category Overview", { exact: true })).toHaveCount(0);
+  await page.goto(`/admin/pages/${shearingPageId}/preview`);
+  await expect(page.getByText("E2E Draft Category Overview", { exact: true })).toHaveCount(2);
+
+  await page.goto(`/admin/category-pages/${shearingCategoryId}`);
+  await page.getByRole("button", { name: "发布", exact: true }).click();
+  await expect(page.getByText("已发布到前台")).toBeVisible();
+  await page.goto("/products/series/shearing-machines");
+  await expect(page.getByText("E2E Draft Category Overview", { exact: true })).toHaveCount(2);
+
+  await page.goto(`/admin/category-pages/${shearingCategoryId}`);
+  await page.getByRole("button", { name: "历史" }).click();
+  await page.getByRole("article").filter({ hasText: "v1" }).getByRole("button", { name: "恢复为草稿" }).click();
+  await expect(page.getByText(/已恢复 v1 为新草稿/)).toBeVisible();
+  await page.getByRole("button", { name: "发布", exact: true }).click();
+  await expect(page.getByText("已发布到前台")).toBeVisible();
+  await page.goto("/products/series/shearing-machines");
+  await expect(page.getByText("E2E Draft Category Overview", { exact: true })).toHaveCount(0);
+});

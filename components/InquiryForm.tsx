@@ -1,8 +1,9 @@
 "use client";
 
-import { FormEvent, useState, type Ref } from "react";
+import { FormEvent, useEffect, useState, type Ref } from "react";
 import { Send } from "lucide-react";
 import { useInquiryTracking } from "@/components/analytics/useInquiryTracking";
+import { CATEGORY_QUOTE_EVENT, type CategoryQuoteDetail } from "@/components/category-page/CategoryInteractive";
 import type { ProductCategory } from "@/data/products";
 
 type InquiryFormProps = {
@@ -20,7 +21,9 @@ type InquiryFormProps = {
   inquiryContext?: {
     categorySlug: string;
     categoryName: string;
+    productId?: string;
     productSlug?: string;
+    productName?: string;
   };
 };
 
@@ -38,6 +41,8 @@ function buildMailto(formData: FormData) {
   const categoryName = getText(formData.get("categoryName") ?? undefined);
   const categorySlug = getText(formData.get("categorySlug") ?? undefined);
   const productSlug = getText(formData.get("productSlug") ?? undefined);
+  const productId = getText(formData.get("productId") ?? undefined);
+  const productName = getText(formData.get("productName") ?? undefined);
   const destinationCountry = getText(formData.get("destinationCountry") ?? undefined);
   const requirement = getText(formData.get("requirement") ?? undefined);
   const subject = `New ZYRON inquiry from ${name || "website visitor"}`;
@@ -48,6 +53,8 @@ function buildMailto(formData: FormData) {
     `Product Interest: ${productInterest || "-"}`,
     `Category: ${categoryName || "-"}${categorySlug ? ` (${categorySlug})` : ""}`,
     `Product Slug: ${productSlug || "-"}`,
+    `Product ID: ${productId || "-"}`,
+    `Product Name: ${productName || "-"}`,
     `Destination Country: ${destinationCountry || "-"}`,
     "",
     "Production Requirement:",
@@ -77,6 +84,23 @@ export function InquiryForm({
   const homepage = variant === "homepage";
   const Heading = headingLevel;
   const options = productOptions ?? productCategories.map((category) => category.name);
+  const defaultProductName = inquiryContext?.productName || (homepage ? "" : options[0] || "");
+  const [selectedProduct, setSelectedProduct] = useState({
+    id: inquiryContext?.productId || "",
+    slug: inquiryContext?.productSlug || "",
+    name: defaultProductName,
+  });
+
+  useEffect(() => {
+    if (!inquiryContext) return;
+    const handleQuote = (event: Event) => {
+      const detail = (event as CustomEvent<CategoryQuoteDetail>).detail;
+      if (!detail || detail.categorySlug !== inquiryContext.categorySlug) return;
+      setSelectedProduct({ id: detail.productId, slug: detail.productSlug, name: detail.productName });
+    };
+    window.addEventListener(CATEGORY_QUOTE_EVENT, handleQuote);
+    return () => window.removeEventListener(CATEGORY_QUOTE_EVENT, handleQuote);
+  }, [inquiryContext]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -107,6 +131,7 @@ export function InquiryForm({
       setMessage(result.message || "Inquiry sent successfully. Our team will reply soon.");
       trackSuccessfulSubmit(honeypot);
       form.reset();
+      setSelectedProduct({ id: "", slug: "", name: homepage ? "" : options[0] || "" });
     } catch {
       setSubmitState("error");
       setMessage(
@@ -121,7 +146,9 @@ export function InquiryForm({
       {inquiryContext ? <>
         <input type="hidden" name="categorySlug" value={inquiryContext.categorySlug} />
         <input type="hidden" name="categoryName" value={inquiryContext.categoryName} />
-        {inquiryContext.productSlug ? <input type="hidden" name="productSlug" value={inquiryContext.productSlug} /> : null}
+        <input type="hidden" name="productId" value={selectedProduct.id} />
+        <input type="hidden" name="productSlug" value={selectedProduct.slug} />
+        <input type="hidden" name="productName" value={selectedProduct.name} />
       </> : null}
       {eyebrow ? <p data-page-text={textKeys?.eyebrow} className="text-sm font-semibold uppercase tracking-[0.18em] text-ignition">{eyebrow}</p> : null}
       <Heading data-page-text={textKeys?.heading} className={`${eyebrow ? "mt-3" : ""} text-3xl font-semibold text-neutral-950`}>{heading}</Heading>
@@ -162,7 +189,8 @@ export function InquiryForm({
           <select
             name="productInterest"
             required={homepage}
-            defaultValue={homepage ? "" : undefined}
+            value={selectedProduct.name}
+            onChange={(event) => setSelectedProduct((current) => ({ ...current, name: event.target.value }))}
             className="h-11 rounded-sm border border-neutral-200 px-3 font-normal outline-none transition focus:border-ignition"
           >
             {homepage ? <option value="" disabled>Select a machine category</option> : null}

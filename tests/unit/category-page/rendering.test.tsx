@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { CategoryPageTemplate } from "@/components/category-page/CategoryPageTemplate";
@@ -58,12 +58,20 @@ describe("category page rendering", () => {
     expect(screen.getByText(/Share the material, maximum thickness/)).toBeInTheDocument();
   });
 
-  it("uses real product links and makes the entire product card navigable", () => {
-    renderCategory();
+  it("uses real product links and carries product context into the quote form", () => {
+    const { container } = renderCategory();
 
-    const card = screen.getByRole("link", { name: /Small Electric Shearing Machine/ });
-    expect(card).toHaveAttribute("href", "/products/small-electric-shearing-machine");
-    expect(card).toHaveAttribute("data-category-product-card");
+    const card = container.querySelector("[data-category-product-card]");
+    expect(card).toBeInTheDocument();
+    expect(within(card as HTMLElement).getByRole("link", { name: /View Small Electric Shearing Machine details/ })).toHaveAttribute(
+      "href",
+      "/products/small-electric-shearing-machine",
+    );
+    fireEvent.click(within(card as HTMLElement).getByRole("button", { name: /Request a Quote for Small Electric Shearing Machine/ }));
+    expect(screen.getByRole("combobox", { name: "Product Interest" })).toHaveValue("Small Electric Shearing Machine");
+    expect(container.querySelector('input[name="productId"]')).toHaveValue("product-electric-shear");
+    expect(container.querySelector('input[name="productSlug"]')).toHaveValue("small-electric-shearing-machine");
+    expect(container.querySelector('input[name="productName"]')).toHaveValue("Small Electric Shearing Machine");
   });
 
   it("builds sticky navigation from enabled visible modules in document order", () => {

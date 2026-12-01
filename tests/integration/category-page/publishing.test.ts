@@ -200,4 +200,32 @@ describe("category page publishing", () => {
       document: mixedDocument,
     })).rejects.toBeInstanceOf(PageValidationError);
   });
+
+  it("allows repeatable category modules when every copy has its own id and anchor", async () => {
+    const document = createDefaultCategoryPageDocument(shearingCategory, []);
+    const overview = document.nodes.find((node) => node.type === "CATEGORY_OVERVIEW");
+    expect(overview).toBeDefined();
+    const repeatedDocument = {
+      ...document,
+      nodes: [
+        ...document.nodes,
+        {
+          ...overview!,
+          id: "category-overview-secondary",
+          content: {
+            ...(overview!.content as Record<string, unknown>),
+            anchorId: "overview-secondary",
+            navigationLabel: "More Overview",
+          },
+        },
+      ],
+    };
+
+    await expect(service.create(editor, {
+      name: "Repeatable Overview",
+      slug: "series-repeatable-overview",
+      pageType: "CATEGORY",
+      document: repeatedDocument,
+    })).resolves.toMatchObject({ pageType: "CATEGORY", status: "DRAFT" });
+  });
 });

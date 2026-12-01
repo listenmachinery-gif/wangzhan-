@@ -76,6 +76,8 @@ export class InquiryService {
     const contextLines = input.kind === "STANDARD" ? [
       input.categoryName ? `Category: ${input.categoryName}${input.categorySlug ? ` (${input.categorySlug})` : ""}` : null,
       input.productInterest ? `Product interest: ${input.productInterest}` : null,
+      input.productName ? `Product name: ${input.productName}` : null,
+      input.productId ? `Product ID: ${input.productId}` : null,
       input.productSlug ? `Product slug: ${input.productSlug}` : null,
     ].filter((line): line is string => Boolean(line)) : [];
     const message = contextLines.length ? `${contextLines.join("\n")}\n\n${input.message}` : input.message;

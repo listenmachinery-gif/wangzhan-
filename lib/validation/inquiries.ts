@@ -60,7 +60,9 @@ const standardInquirySchema = z.object({
   productInterest: optionalText(200),
   categorySlug: optionalSlug,
   categoryName: optionalText(200),
+  productId: optionalText(200),
   productSlug: optionalSlug,
+  productName: optionalText(200),
   material: optionalText(200),
   thicknessRange: optionalText(100),
   workingLength: optionalText(100),
@@ -89,7 +91,9 @@ export type NormalizedInquiry = {
   productInterest: string | null;
   categorySlug: string | null;
   categoryName: string | null;
+  productId: string | null;
   productSlug: string | null;
+  productName: string | null;
   material: string | null;
   thickness: string | null;
   workingLength: string | null;
@@ -126,7 +130,9 @@ export function parseInquiryPayload(payload: unknown): NormalizedInquiry {
       productInterest: "Small Electric Shearing Machine",
       categorySlug: null,
       categoryName: null,
+      productId: null,
       productSlug: null,
+      productName: null,
       material: input.material,
       thickness: `${input.cuttingThickness} mm`,
       workingLength: `${input.cuttingWidth} mm`,
@@ -158,7 +164,9 @@ export function parseInquiryPayload(payload: unknown): NormalizedInquiry {
     productInterest: nullable(input.productInterest),
     categorySlug: nullable(input.categorySlug),
     categoryName: nullable(input.categoryName),
+    productId: nullable(input.productId),
     productSlug: nullable(input.productSlug),
+    productName: nullable(input.productName),
     material: nullable(input.material),
     thickness: nullable(input.thicknessRange),
     workingLength: nullable(input.workingLength),
