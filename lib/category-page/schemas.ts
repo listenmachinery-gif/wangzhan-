@@ -1,0 +1,247 @@
+import { z } from "zod";
+
+export const CATEGORY_PAGE_COMPONENT_TYPES = [
+  "CATEGORY_HERO",
+  "CATEGORY_STICKY_NAV",
+  "CATEGORY_OVERVIEW",
+  "CATEGORY_PRODUCT_SERIES",
+  "CATEGORY_ADVANTAGES",
+  "CATEGORY_APPLICATIONS",
+  "CATEGORY_SELECTION_GUIDE",
+  "CATEGORY_ACCESSORIES",
+  "CATEGORY_GLOBAL_STORIES",
+  "CATEGORY_FAQ",
+  "CATEGORY_RESOURCES",
+  "CATEGORY_INQUIRY",
+] as const;
+
+export type CategoryPageComponentType = (typeof CATEGORY_PAGE_COMPONENT_TYPES)[number];
+
+const text = z.string().max(5_000).refine((value) => !/<\/?script\b/i.test(value), "Script markup is not allowed.");
+const shortText = z.string().max(240).refine((value) => !/<\/?script\b/i.test(value), "Script markup is not allowed.");
+const requiredShortText = shortText.trim().min(1);
+const anchor = z.string().trim().min(1).max(80).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const mediaPath = z.string().max(2_048).refine((value) => value === "" || (value.startsWith("/") && !value.startsWith("//")), "Use a site-relative media path.");
+const safeUrl = z.string().max(2_048).refine((value) => value === "" || value.startsWith("#") || (value.startsWith("/") && !value.startsWith("//")) || value.startsWith("https://"), "Use an anchor, site-relative path, or HTTPS URL.");
+
+const moduleBase = z.object({
+  enabled: z.boolean().default(true),
+  anchorId: anchor,
+  navigationLabel: requiredShortText,
+  showInNavigation: z.boolean().default(true),
+}).strict();
+
+const sectionHeading = {
+  eyebrow: shortText,
+  title: requiredShortText,
+  description: text,
+};
+
+const statSchema = z.object({ id: requiredShortText, value: requiredShortText, label: requiredShortText }).strict();
+const linkSchema = z.object({ id: requiredShortText, label: requiredShortText, href: safeUrl }).strict();
+const factSchema = z.object({ id: requiredShortText, label: requiredShortText, value: requiredShortText }).strict();
+const textItemSchema = z.object({ id: requiredShortText, title: requiredShortText, description: text }).strict();
+
+export const categoryHeroContentSchema = moduleBase.extend({
+  categoryLabel: requiredShortText,
+  title: requiredShortText,
+  highlight: shortText,
+  description: text,
+  image: mediaPath,
+  imageAlt: requiredShortText,
+  backgroundImage: mediaPath,
+  videoUrl: safeUrl,
+  primaryLabel: requiredShortText,
+  primaryHref: safeUrl,
+  secondaryLabel: shortText,
+  secondaryHref: safeUrl,
+  stats: z.array(statSchema).max(8),
+}).strict();
+
+export const categoryStickyNavContentSchema = moduleBase.extend({
+  stickyOffset: z.number().int().min(0).max(200),
+  quoteLabel: shortText,
+}).strict();
+
+export const categoryOverviewContentSchema = moduleBase.extend({
+  ...sectionHeading,
+  definition: text,
+  workingPrinciple: text,
+  advantages: z.array(requiredShortText).max(12),
+  applications: z.array(requiredShortText).max(12),
+  facts: z.array(factSchema).max(16),
+  image: mediaPath,
+  imageAlt: requiredShortText,
+  imageCaption: shortText,
+}).strict();
+
+export const categoryProductCardSchema = z.object({
+  id: requiredShortText,
+  productId: shortText,
+  label: shortText,
+  name: requiredShortText,
+  subtitle: shortText,
+  description: text,
+  image: mediaPath,
+  imageAlt: requiredShortText,
+  videoUrl: safeUrl,
+  highlights: z.array(requiredShortText).max(8),
+  href: safeUrl,
+}).strict();
+
+export const categoryProductSeriesContentSchema = moduleBase.extend({
+  ...sectionHeading,
+  sourceMode: z.enum(["AUTO", "MANUAL"]),
+  manualItems: z.array(categoryProductCardSchema).max(24),
+  quoteLabel: requiredShortText,
+  detailsLabel: requiredShortText,
+}).strict();
+
+const advantageSchema = textItemSchema.extend({
+  icon: z.enum(["quality", "global", "engineering", "custom", "delivery", "support"]),
+  subtitle: shortText,
+  image: mediaPath,
+  imageAlt: shortText,
+  points: z.array(textItemSchema).max(8),
+}).strict();
+
+export const categoryAdvantagesContentSchema = moduleBase.extend({
+  ...sectionHeading,
+  items: z.array(advantageSchema).min(1).max(12),
+}).strict();
+
+const applicationSchema = textItemSchema.extend({
+  image: mediaPath,
+  imageAlt: requiredShortText,
+  icon: shortText,
+  href: safeUrl,
+}).strict();
+
+export const categoryApplicationsContentSchema = moduleBase.extend({
+  ...sectionHeading,
+  items: z.array(applicationSchema).max(24),
+  exploreLabel: requiredShortText,
+}).strict();
+
+const factorSchema = textItemSchema.extend({ value: shortText }).strict();
+const tableSchema = z.object({
+  headers: z.array(requiredShortText).min(1).max(10),
+  rows: z.array(z.array(shortText).min(1).max(10)).max(30),
+}).strict().superRefine((table, context) => {
+  table.rows.forEach((row, index) => {
+    if (row.length !== table.headers.length) context.addIssue({ code: "custom", path: ["rows", index], message: "Every table row must match the header count." });
+  });
+});
+
+export const categorySelectionGuideContentSchema = moduleBase.extend({
+  ...sectionHeading,
+  namingTitle: shortText,
+  namingDescription: text,
+  factors: z.array(factorSchema).max(20),
+  tips: z.array(requiredShortText).max(12),
+  comparison: tableSchema,
+  documentLinks: z.array(linkSchema).max(12),
+}).strict();
+
+const accessorySchema = textItemSchema.extend({
+  image: mediaPath,
+  imageAlt: requiredShortText,
+  videoUrl: safeUrl,
+  highlights: z.array(requiredShortText).max(8),
+  href: safeUrl,
+}).strict();
+
+export const categoryAccessoriesContentSchema = moduleBase.extend({
+  ...sectionHeading,
+  items: z.array(accessorySchema).max(20),
+  quoteLabel: requiredShortText,
+}).strict();
+
+const storySchema = z.object({
+  id: requiredShortText,
+  title: requiredShortText,
+  description: text,
+  country: shortText,
+  equipment: shortText,
+  date: shortText,
+  image: mediaPath,
+  imageAlt: requiredShortText,
+  videoUrl: safeUrl,
+  quote: text,
+  href: safeUrl,
+}).strict();
+
+export const categoryGlobalStoriesContentSchema = moduleBase.extend({
+  ...sectionHeading,
+  sourceMode: z.enum(["AUTO", "MANUAL"]),
+  manualItems: z.array(storySchema).max(24),
+  stats: z.array(statSchema).max(8),
+  tabs: z.array(z.enum(["SHIPMENTS", "STORIES", "REVIEWS"])).min(1).max(3),
+  showFilters: z.boolean(),
+  pageSize: z.number().int().min(1).max(24),
+}).strict();
+
+const faqSchema = z.object({ id: requiredShortText, question: requiredShortText, answer: text.min(1), visible: z.boolean() }).strict();
+
+export const categoryFaqContentSchema = moduleBase.extend({
+  ...sectionHeading,
+  items: z.array(faqSchema).max(40),
+  expandLabel: requiredShortText,
+  collapseLabel: requiredShortText,
+  askLabel: requiredShortText,
+  askHref: safeUrl,
+}).strict();
+
+const resourceSchema = z.object({
+  id: requiredShortText,
+  type: z.enum(["ARTICLE", "GUIDE", "MANUAL", "VIDEO"]),
+  title: requiredShortText,
+  description: text,
+  image: mediaPath,
+  imageAlt: requiredShortText,
+  href: safeUrl,
+}).strict();
+
+export const categoryResourcesContentSchema = moduleBase.extend({
+  ...sectionHeading,
+  sourceMode: z.enum(["AUTO", "MANUAL"]),
+  items: z.array(resourceSchema).max(24),
+}).strict();
+
+export const categoryInquiryContentSchema = moduleBase.extend({
+  ...sectionHeading,
+  services: z.array(textItemSchema).max(8),
+  submitLabel: requiredShortText,
+  successMessage: requiredShortText,
+  fallbackHref: safeUrl,
+}).strict();
+
+export const categoryPageContentSchemas = {
+  CATEGORY_HERO: categoryHeroContentSchema,
+  CATEGORY_STICKY_NAV: categoryStickyNavContentSchema,
+  CATEGORY_OVERVIEW: categoryOverviewContentSchema,
+  CATEGORY_PRODUCT_SERIES: categoryProductSeriesContentSchema,
+  CATEGORY_ADVANTAGES: categoryAdvantagesContentSchema,
+  CATEGORY_APPLICATIONS: categoryApplicationsContentSchema,
+  CATEGORY_SELECTION_GUIDE: categorySelectionGuideContentSchema,
+  CATEGORY_ACCESSORIES: categoryAccessoriesContentSchema,
+  CATEGORY_GLOBAL_STORIES: categoryGlobalStoriesContentSchema,
+  CATEGORY_FAQ: categoryFaqContentSchema,
+  CATEGORY_RESOURCES: categoryResourcesContentSchema,
+  CATEGORY_INQUIRY: categoryInquiryContentSchema,
+} as const;
+
+export const CATEGORY_PAGE_MODULE_LABELS: Record<CategoryPageComponentType, { label: string; description: string }> = {
+  CATEGORY_HERO: { label: "类目首屏", description: "类目 H1、设备主图、视频、按钮与真实数据" },
+  CATEGORY_STICKY_NAV: { label: "类目吸顶导航", description: "根据已启用模块自动生成页内导航" },
+  CATEGORY_OVERVIEW: { label: "设备概览", description: "设备定义、工作原理、优势、应用和技术数据" },
+  CATEGORY_PRODUCT_SERIES: { label: "产品系列", description: "自动读取或手动选择当前类目产品" },
+  CATEGORY_ADVANTAGES: { label: "ZYRON 优势", description: "可切换的制造、工程、配置与支持优势" },
+  CATEGORY_APPLICATIONS: { label: "行业应用", description: "当前设备的工业应用场景与解决方案链接" },
+  CATEGORY_SELECTION_GUIDE: { label: "选型指南", description: "选型因素、技术提示、对比表和文档" },
+  CATEGORY_ACCESSORIES: { label: "工具与配件", description: "当前类目的刀具、模具和可选配件" },
+  CATEGORY_GLOBAL_STORIES: { label: "全球交付案例", description: "复用真实发货、案例和评价资料" },
+  CATEGORY_FAQ: { label: "技术 FAQ", description: "服务器渲染的技术问答手风琴" },
+  CATEGORY_RESOURCES: { label: "知识中心", description: "文章、指南、说明书与视频资源" },
+  CATEGORY_INQUIRY: { label: "类目询盘", description: "携带类目和产品上下文的询盘表单" },
+};

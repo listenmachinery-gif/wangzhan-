@@ -35,6 +35,12 @@ import {
   DEFAULT_PRODUCT_INQUIRY_CONTENT,
   productInquiryContentSchema,
 } from "@/lib/product-inquiry/config";
+import { createDefaultCategoryPageDocument } from "@/lib/category-page/defaults";
+import {
+  CATEGORY_PAGE_COMPONENT_TYPES,
+  CATEGORY_PAGE_MODULE_LABELS,
+  categoryPageContentSchemas,
+} from "@/lib/category-page/schemas";
 
 export type EditorFieldKind = "text" | "textarea" | "url" | "number" | "boolean" | "list" | "json";
 
@@ -801,6 +807,35 @@ componentRegistry.push(
     ],
   }),
 );
+
+const genericCategoryDefaults = createDefaultCategoryPageDocument({
+  id: "category-template",
+  slug: "category-template",
+  name: "Machine Category",
+  summary: "Industrial machinery configured around real production requirements.",
+  description: "Industrial machinery configured around real production requirements.",
+  heroImage: "/products/product-center-hero.png",
+  capability: "Industrial production",
+}, []);
+
+componentRegistry.push(...CATEGORY_PAGE_COMPONENT_TYPES.map((type) => {
+  const metadata = CATEGORY_PAGE_MODULE_LABELS[type];
+  const defaultNode = genericCategoryDefaults.nodes.find((node) => node.type === type);
+  return define({
+    type: type as PageComponentType,
+    label: metadata.label,
+    group: "外贸业务",
+    description: metadata.description,
+    defaultContent: (defaultNode?.content ?? {}) as Record<string, unknown>,
+    contentSchema: categoryPageContentSchemas[type],
+    editorFields: [
+      { key: "enabled", label: "显示模块", kind: "boolean" },
+      { key: "anchorId", label: "页内锚点", kind: "text" },
+      { key: "navigationLabel", label: "导航名称", kind: "text" },
+      { key: "showInNavigation", label: "显示在吸顶导航", kind: "boolean" },
+    ],
+  });
+}));
 
 const registryByType = new Map(componentRegistry.map((definition) => [definition.type, definition]));
 
