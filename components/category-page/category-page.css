@@ -1,0 +1,103 @@
+.categoryPage {
+  --category-green: #80c900;
+  --category-green-dark: #5f9500;
+  --category-ink: #20242a;
+  --category-muted: #68707a;
+  color: var(--category-ink);
+  background: #fff;
+}
+
+.categoryPage * {
+  box-sizing: border-box;
+}
+
+.categoryPageSection {
+  scroll-margin-top: 132px;
+}
+
+.categoryPageShell {
+  width: min(100% - 40px, 1440px);
+  margin-inline: auto;
+}
+
+.categoryPageEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--category-green-dark);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.categoryPageEyebrow::before {
+  width: 42px;
+  height: 4px;
+  content: "";
+  background: var(--category-green);
+}
+
+.categoryPageHeading {
+  max-width: 900px;
+  margin-top: 16px;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+}
+
+.categoryPageDescription {
+  max-width: 780px;
+  margin-top: 18px;
+  color: var(--category-muted);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.categoryPageCard {
+  border: 1px solid #dfe3e7;
+  border-radius: 5px;
+  background: #fff;
+}
+
+.categoryPageCardLink {
+  transition: border-color 320ms ease, background-color 320ms ease, transform 320ms ease;
+}
+
+.categoryPageCardLink:hover {
+  border-color: var(--category-green);
+  background: #fbfcfa;
+  transform: translateY(-2px);
+}
+
+.categoryPage :where(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid var(--category-green);
+  outline-offset: 3px;
+}
+
+.categoryPageMedia {
+  position: relative;
+  overflow: hidden;
+  background: #eceff1;
+}
+
+.categoryPageMedia img {
+  object-fit: contain;
+  transition: transform 360ms ease;
+}
+
+.categoryPageCardLink:hover .categoryPageMedia img {
+  transform: scale(1.035);
+}
+
+@media (max-width: 767px) {
+  .categoryPageShell { width: min(100% - 32px, 1440px); }
+  .categoryPageSection { scroll-margin-top: 104px; }
+  .categoryPageDescription { font-size: 15px; line-height: 1.7; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .categoryPageCardLink,
+  .categoryPageMedia img { transition: none; }
+}

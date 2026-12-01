@@ -33,6 +33,18 @@ export type CategoryPageProduct = {
   image: string;
 };
 
+export type CategoryShippingHighlight = {
+  id: string;
+  slug: string;
+  title: string;
+  summary: string;
+  countryCode: string;
+  shipmentDate: string;
+  equipmentName: string;
+  image: string;
+  imageAlt: string;
+};
+
 export type CategoryHeroContent = z.infer<typeof categoryHeroContentSchema>;
 export type CategoryStickyNavContent = z.infer<typeof categoryStickyNavContentSchema>;
 export type CategoryOverviewContent = z.infer<typeof categoryOverviewContentSchema>;
