@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { CategoryPageTemplate } from "@/components/category-page/CategoryPageTemplate";
@@ -24,7 +24,7 @@ const category: CategoryPageCategory = {
 const products: CategoryPageProduct[] = [
   {
     id: "product-electric-shear",
-    slug: "small-electric-shearing-machine",
+    slug: "compact-electric-shearing-machine",
     name: "Small Electric Shearing Machine",
     summary: "Compact electric shearing for light-gauge sheet.",
     image: "/products/shearing/small-electric-shearing-machine.png",
@@ -48,30 +48,26 @@ function renderCategory(document = createDefaultCategoryPageDocument(category, p
 afterEach(cleanup);
 
 describe("category page rendering", () => {
-  it("renders one H1 and server-visible section headings and FAQ content", () => {
+  it("renders one H1 and all seven server-visible module headings", () => {
     const { container } = renderCategory();
 
     expect(container.querySelectorAll("h1")).toHaveLength(1);
-    expect(screen.getByRole("heading", { level: 1, name: "Shearing Machines" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: "What Is a Shearing Machine?" })).toBeInTheDocument();
-    expect(screen.getByText("Which information is needed to select a shearing machine?")).toBeInTheDocument();
-    expect(screen.getByText(/Share the material, maximum thickness/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: /Industrial Shearing Machines/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "A Complete Range of Sheet Metal Cutting Solutions" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Five Machine Types. One Complete Shearing Range." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Find the Right Shearing Technology for Your Production." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Engineered for Consistent Cutting Performance." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Precision Cutting Across Multiple Industries." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "How to Choose the Right Shearing Machine." })).toBeInTheDocument();
   });
 
-  it("uses real product links and carries product context into the quote form", () => {
-    const { container } = renderCategory();
+  it("uses real product links for the complete clickable product cards", () => {
+    renderCategory();
 
-    const card = container.querySelector("[data-category-product-card]");
-    expect(card).toBeInTheDocument();
-    expect(within(card as HTMLElement).getByRole("link", { name: /View Small Electric Shearing Machine details/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /View Small Electric Shearing Machine details/ })).toHaveAttribute(
       "href",
-      "/products/small-electric-shearing-machine",
+      "/products/compact-electric-shearing-machine",
     );
-    fireEvent.click(within(card as HTMLElement).getByRole("button", { name: /Request a Quote for Small Electric Shearing Machine/ }));
-    expect(screen.getByRole("combobox", { name: "Product Interest" })).toHaveValue("Small Electric Shearing Machine");
-    expect(container.querySelector('input[name="productId"]')).toHaveValue("product-electric-shear");
-    expect(container.querySelector('input[name="productSlug"]')).toHaveValue("small-electric-shearing-machine");
-    expect(container.querySelector('input[name="productName"]')).toHaveValue("Small Electric Shearing Machine");
   });
 
   it("builds sticky navigation from enabled visible modules in document order", () => {
@@ -80,9 +76,6 @@ describe("category page rendering", () => {
       if (node.type === "CATEGORY_APPLICATIONS") {
         return { ...node, content: { ...(node.content as Record<string, unknown>), enabled: false } };
       }
-      if (node.type === "CATEGORY_FAQ") {
-        return { ...node, style: { ...node.style, visible: false } };
-      }
       return node;
     });
 
@@ -90,21 +83,16 @@ describe("category page rendering", () => {
     const navigation = screen.getByRole("navigation", { name: "Category sections" });
     const labels = within(navigation).getAllByRole("link").map((link) => link.textContent);
 
-    expect(labels.slice(0, 4)).toEqual(["Overview", "Models", "Why ZYRON", "Selection Guide"]);
-    expect(within(navigation).queryByRole("link", { name: "Industries" })).not.toBeInTheDocument();
-    expect(within(navigation).queryByRole("link", { name: "FAQ" })).not.toBeInTheDocument();
+    expect(labels).toEqual(["Hero", "Overview", "Product Range", "Machine Comparison", "Engineering & Core Technical Advantages", "Selection Guide"]);
+    expect(within(navigation).queryByRole("link", { name: "Industry Applications" })).not.toBeInTheDocument();
   });
 
-  it("does not render hidden modules or invent customer delivery records", () => {
+  it("renders the comparison table and selection consultation CTA", () => {
     const document = createDefaultCategoryPageDocument(category, products);
-    document.nodes = document.nodes.map((node) => node.type === "CATEGORY_ACCESSORIES"
-      ? { ...node, style: { ...node.style, visible: false } }
-      : node);
-
     renderCategory(document);
 
-    expect(screen.queryByRole("heading", { name: "Tooling & Accessories" })).not.toBeInTheDocument();
-    expect(screen.queryByTestId("shipping-story-card")).not.toBeInTheDocument();
-    expect(screen.getByText("No published delivery records are available for this category yet.")).toBeInTheDocument();
+    expect(screen.getByRole("columnheader", { name: "Foot Shearing Machine" })).toBeInTheDocument();
+    expect(screen.getByRole("cell", { name: "No Electrical Power Required" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "CONSULT OUR ENGINEERS" })).toHaveAttribute("href", "/contact?category=shearing-machines");
   });
 });

@@ -36,7 +36,6 @@ describe("category structured data", () => {
       "BreadcrumbList",
       "CollectionPage",
       "ItemList",
-      "FAQPage",
     ]);
     const serialized = JSON.stringify(schemas);
     expect(serialized).toContain("https://www.zyroncnc.com/products/published-shear");

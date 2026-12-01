@@ -345,7 +345,7 @@ function createShearingCategoryPageDocument(category: CategoryPageCategory, prod
     }, { backgroundColor: "#20252B", textColor: "#FFFFFF", minHeight: 720, paddingY: 76 }),
     node("CATEGORY_STICKY_NAV", "category-sticky-navigation", {
       enabled: true, anchorId: "section-navigation", navigationLabel: "Navigation", showInNavigation: false,
-      stickyOffset: 64, quoteLabel: "Talk to an Engineer",
+      stickyOffset: 64, quoteLabel: "",
     }, { backgroundColor: "#FFFFFF" }),
     node("CATEGORY_OVERVIEW", "category-overview", {
       enabled: true, anchorId: "overview", navigationLabel: "Overview", showInNavigation: true,

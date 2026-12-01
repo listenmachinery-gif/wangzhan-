@@ -91,13 +91,33 @@
   transform: scale(1.035);
 }
 
+.categoryProductShowcaseCard {
+  transition: border-color 360ms ease, background-color 360ms ease;
+}
+
+.categoryProductShowcaseCard:hover {
+  border-color: var(--category-green);
+  background: #353c44;
+}
+
+.categoryProductShowcaseCard:hover .categoryPageMedia img {
+  transform: scale(1.035);
+}
+
+.categoryProductShowcase {
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: 1px;
+}
+
 @media (max-width: 767px) {
   .categoryPageShell { width: min(100% - 32px, 1440px); }
   .categoryPageSection { scroll-margin-top: 104px; }
   .categoryPageDescription { font-size: 15px; line-height: 1.7; }
+  .categoryProductShowcaseCard { min-width: 94%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .categoryPageCardLink,
+  .categoryProductShowcaseCard,
   .categoryPageMedia img { transition: none; }
 }
