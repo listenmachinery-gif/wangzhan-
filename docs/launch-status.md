@@ -1,6 +1,19 @@
 # ZYRON 生产上线状态
 
-最后更新：2026-11-15（Asia/Shanghai）
+最后更新：2026-12-01（Asia/Shanghai）
+
+## 2026-12-01 八大产品类目页生产发布
+
+- 人工批准：用户于 2026-12-01 明确要求“正式发布部署”。
+- 发布分支：`codex/featured-machines`。
+- 已验收功能提交：`546361f982cf7774800552bacb6fd64a57bd68ff`。
+- 生产基线：`bc7cd93ae9c3308848a198cb9e11cf139947a65b`。
+- Preview：`dpl_AyiqFPhwADmLFXxhbrtb3xUBFKD3`，状态 `READY`。
+- Preview 运行验收：首页、产品总页、八个产品类目页、后台登录、后台类目入口、robots 与 sitemap 均返回预期结果；受保护后台入口正确重定向登录页。
+- 数据库：本功能复用 `SitePage`、`PageVersion`、产品、媒体与询盘数据结构，无 Prisma migration，不自动写入或覆盖生产内容。
+- 风险控制：公开类目页在没有已发布页面文档时使用内置安全默认文档；草稿不影响前台；发布与历史回滚沿用现有页面服务。
+- 发布前生产回滚点：`dpl_5rGFxPJaMi2pUHrCV6HYYhYresAL`，状态 `READY`。
+- 回滚方案：若生产冒烟失败，将正式别名恢复到上述部署；本次无数据库结构变更，不需要反向迁移。
 
 ## 当前判定
 
