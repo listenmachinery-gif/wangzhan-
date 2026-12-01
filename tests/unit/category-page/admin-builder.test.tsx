@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { CategoryPageList } from "@/components/admin/category-pages/CategoryPageList";
@@ -46,7 +46,7 @@ describe("category page administration", () => {
   });
 
   it("creates unique ids and anchors when a repeatable category module is added", () => {
-    const document = createDefaultCategoryPageDocument(category, []);
+    const document = createDefaultCategoryPageDocument({ ...category, slug: "bending-machines" }, []);
     const definition = getCategoryModuleDefinitions(document).find((item) => item.type === "CATEGORY_FAQ")!;
     const node = createCategoryBuilderNode(definition, document);
 
@@ -60,9 +60,20 @@ describe("category page administration", () => {
     const node = document.nodes.find((item) => item.type === "CATEGORY_PRODUCT_SERIES")!;
     render(<CategoryModuleEditor node={node} onChange={vi.fn()} />);
 
-    expect(screen.getByLabelText("模块标题")).toHaveValue("Shearing Machines Solutions");
-    expect(screen.getByLabelText("数据来源")).toHaveValue("AUTO");
+    expect(screen.getByLabelText("模块标题")).toHaveValue("Five Machine Types. One Complete Shearing Range.");
+    expect(screen.getByLabelText("数据来源")).toHaveValue("MANUAL");
     expect(screen.queryByLabelText(/JSON/i)).not.toBeInTheDocument();
+  });
+
+  it("provides a valid editable default for the machine comparison module", () => {
+    const genericDocument = createDefaultCategoryPageDocument({ ...category, slug: "bending-machines" }, []);
+    const definition = getCategoryModuleDefinitions(genericDocument).find((item) => item.type === "CATEGORY_COMPARISON")!;
+    const node = createCategoryBuilderNode(definition, genericDocument);
+
+    expect(definition.contentSchema.safeParse(node.content).success).toBe(true);
+    const { container } = render(<CategoryModuleEditor node={node} onChange={vi.fn()} />);
+    expect(within(container).getByLabelText("模块标题")).toHaveValue("Compare Machine Types");
+    expect(within(container).getByText("对比产品")).toBeInTheDocument();
   });
 
   it("lists all category records together with independent page state", () => {

@@ -7,10 +7,13 @@ import type { PageNode } from "@/lib/page-builder/schema";
 const labels: Record<string, string> = {
   enabled: "显示模块", anchorId: "页内锚点", navigationLabel: "导航名称", showInNavigation: "显示在吸顶导航",
   categoryLabel: "类目标签", title: "模块标题", highlight: "强调文字", description: "说明文字", image: "图片", imageAlt: "图片替代文字",
+  secondaryDescription: "补充说明", tags: "类型标签", emphasis: "强调文案",
   backgroundImage: "背景图片", videoUrl: "视频链接", primaryLabel: "主按钮文字", primaryHref: "主按钮链接", secondaryLabel: "次按钮文字", secondaryHref: "次按钮链接",
   eyebrow: "顶部小标题", definition: "设备定义", workingPrinciple: "工作原理", advantages: "优势", applications: "应用", facts: "技术数据",
+  paragraphs: "正文段落", applicationCards: "应用卡片", principleImage: "工作原理图片", principleImageAlt: "工作原理图片替代文字",
   imageCaption: "图片说明", sourceMode: "数据来源", manualItems: "手动项目", quoteLabel: "询盘按钮文字", detailsLabel: "详情按钮文字",
   items: "内容项目", exploreLabel: "查看按钮文字", namingTitle: "型号说明标题", namingDescription: "型号说明", factors: "选型因素", tips: "技术提示",
+  products: "对比产品", disclaimer: "技术说明", secondaryDisclaimer: "补充技术说明", ctaTitle: "咨询标题", ctaDescription: "咨询说明", ctaLabel: "咨询按钮文字", ctaHref: "咨询按钮链接", layout: "展示布局", introParagraphs: "介绍段落", options: "选项",
   comparison: "对比表", documentLinks: "文档链接", stats: "数据指标", tabs: "内容标签", showFilters: "显示筛选", pageSize: "每页数量",
   expandLabel: "全部展开文字", collapseLabel: "全部收起文字", askLabel: "咨询按钮文字", askHref: "咨询按钮链接", services: "服务项目",
   submitLabel: "提交按钮文字", successMessage: "成功提示", fallbackHref: "备用链接", stickyOffset: "吸顶距离",
@@ -19,7 +22,7 @@ const labels: Record<string, string> = {
   type: "资源类型", country: "国家", equipment: "设备", date: "日期", quote: "客户评价",
 };
 
-const mediaKeys = new Set(["image", "backgroundImage"]);
+const mediaKeys = new Set(["image", "backgroundImage", "principleImage"]);
 
 function itemTemplate(path: string): unknown {
   if (path.includes("CATEGORY_GLOBAL_STORIES") && path.endsWith("manualItems")) return { id: `story-${Date.now()}`, title: "New story", description: "", country: "", equipment: "", date: "", image: "", imageAlt: "New story", videoUrl: "", quote: "", href: "" };

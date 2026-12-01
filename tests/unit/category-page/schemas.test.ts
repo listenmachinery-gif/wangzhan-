@@ -30,8 +30,8 @@ const products = [
 ];
 
 describe("category page contracts", () => {
-  it("registers and validates all twelve category module types", () => {
-    expect(CATEGORY_PAGE_COMPONENT_TYPES).toHaveLength(12);
+  it("registers and validates all category module types", () => {
+    expect(CATEGORY_PAGE_COMPONENT_TYPES).toHaveLength(13);
 
     for (const type of CATEGORY_PAGE_COMPONENT_TYPES) {
       expect(categoryPageContentSchemas[type]).toBeDefined();
@@ -47,27 +47,23 @@ describe("category page contracts", () => {
     expect(() => pageDocumentSchema.parse(document)).not.toThrow();
     expect(() => parsePageDocument(document)).not.toThrow();
     expect(document.renderMode).toBe("REPLACE_LEGACY");
-    expect(document.nodes).toHaveLength(12);
-    expect(new Set(document.nodes.map((node) => node.id)).size).toBe(12);
+    expect(document.nodes).toHaveLength(8);
+    expect(new Set(document.nodes.map((node) => node.id)).size).toBe(8);
 
     const anchors = document.nodes.map((node) => {
       const content = node.content as { anchorId: string };
       return content.anchorId;
     });
-    expect(new Set(anchors).size).toBe(12);
+    expect(new Set(anchors).size).toBe(8);
     expect(anchors).toEqual([
-      "top",
+      "hero",
       "section-navigation",
       "overview",
-      "models",
-      "why-zyron",
-      "industries",
+      "product-range",
+      "machine-comparison",
+      "engineering",
+      "industry-applications",
       "selection-guide",
-      "tooling-accessories",
-      "customers",
-      "faq",
-      "knowledge-center",
-      "get-a-quote",
     ]);
   });
 
@@ -94,7 +90,7 @@ describe("category page contracts", () => {
     )?.content as { factors: Array<{ title: string }> };
 
     expect(shearingSelection.factors.map((factor) => factor.title)).toContain(
-      "Cutting length",
+      "Cutting Length",
     );
     expect(bendingSelection.factors.map((factor) => factor.title)).toContain(
       "Bending tonnage",

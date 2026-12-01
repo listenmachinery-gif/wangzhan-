@@ -818,6 +818,24 @@ const genericCategoryDefaults = createDefaultCategoryPageDocument({
   capability: "Industrial production",
 }, []);
 
+const genericCategoryComparisonDefault = {
+  enabled: true,
+  anchorId: "machine-comparison",
+  navigationLabel: "Machine Comparison",
+  showInNavigation: true,
+  eyebrow: "MACHINE COMPARISON",
+  title: "Compare Machine Types",
+  description: "Compare the available machine types against your production requirements.",
+  products: [{ id: "comparison-product", name: "Machine Type", image: "", imageAlt: "Machine type", href: "" }],
+  comparison: { headers: ["Comparison", "Machine Type"], rows: [["Drive Type", "Confirm configuration"]] },
+  disclaimer: "Actual specifications depend on the selected model and confirmed configuration.",
+  secondaryDisclaimer: "",
+  ctaTitle: "Need help choosing a machine?",
+  ctaDescription: "Share your production requirements with our engineering team.",
+  ctaLabel: "GET MACHINE RECOMMENDATION",
+  ctaHref: "/contact",
+};
+
 componentRegistry.push(...CATEGORY_PAGE_COMPONENT_TYPES.map((type) => {
   const metadata = CATEGORY_PAGE_MODULE_LABELS[type];
   const defaultNode = genericCategoryDefaults.nodes.find((node) => node.type === type);
@@ -826,7 +844,7 @@ componentRegistry.push(...CATEGORY_PAGE_COMPONENT_TYPES.map((type) => {
     label: metadata.label,
     group: "外贸业务",
     description: metadata.description,
-    defaultContent: (defaultNode?.content ?? {}) as Record<string, unknown>,
+    defaultContent: (defaultNode?.content ?? (type === "CATEGORY_COMPARISON" ? genericCategoryComparisonDefault : {})) as Record<string, unknown>,
     contentSchema: categoryPageContentSchemas[type],
     editorFields: [
       { key: "enabled", label: "显示模块", kind: "boolean" },
