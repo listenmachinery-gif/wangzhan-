@@ -252,10 +252,209 @@ function node(type: PageNode["type"], id: string, content: Record<string, unknow
   return { id, type, placement: "REPLACE_LEGACY", content, style } as PageNode;
 }
 
+const shearingProductDefinitions = [
+  {
+    slug: "hydraulic-guillotine-shear",
+    name: "Hydraulic Guillotine Shearing Machine",
+    positioning: "Heavy-Duty Plate Cutting",
+    description: "Developed for demanding sheet and plate processing, the hydraulic guillotine shearing machine combines a rigid machine frame with guided blade movement and hydraulic cutting force. It provides a dependable solution for industrial manufacturers requiring stable and consistent plate cutting.",
+    image: "/products/shearing/hydraulic-guillotine-shearing-machine-transparent.png",
+    alt: "ZYRON hydraulic guillotine shearing machine for industrial metal plate cutting",
+    highlights: ["Rigid Welded Machine Frame", "Guided Guillotine Cutting", "Industrial Plate Processing"],
+  },
+  {
+    slug: "hydraulic-swing-beam-shear",
+    name: "Hydraulic Swing Beam Shearing Machine",
+    positioning: "Reliable Hydraulic Cutting",
+    description: "The hydraulic swing beam shearing machine provides reliable straight-line cutting for general sheet metal fabrication. Its arc-motion cutting beam, hydraulic drive and adjustable blade clearance support stable production across compatible material thicknesses.",
+    image: "/products/shearing/hydraulic-swing-beam-shearing-machine-transparent.png",
+    alt: "ZYRON hydraulic swing beam shearing machine for sheet metal fabrication",
+    highlights: ["Hydraulic Drive System", "Swing-Beam Cutting Structure", "Adjustable Blade Clearance"],
+  },
+  {
+    slug: "energy-saving-electric-shearing-machine",
+    name: "Energy-Saving Electric Shearing Machine",
+    positioning: "Energy-Efficient Electric Cutting",
+    description: "Engineered for regular sheet metal production, the energy-saving electric shearing machine combines a mechanical electric drive with practical operating efficiency. Its drive system avoids unnecessary power consumption when the machine is not performing a cutting cycle.",
+    image: "/products/shearing/energy-saving-electric-shearing-machine-transparent.png",
+    alt: "ZYRON energy-saving electric shearing machine for daily sheet metal cutting",
+    highlights: ["Energy-Conscious Operation", "Low-Noise Mechanical Drive", "Reliable Daily Sheet Cutting"],
+  },
+  {
+    slug: "compact-electric-shearing-machine",
+    name: "Small Electric Shearing Machine",
+    positioning: "Compact Powered Cutting",
+    description: "Compact and efficient, the small electric shearing machine is designed for workshops requiring convenient powered cutting of thin metal sheets. Its compact structure makes it suitable for small factories, repair facilities and light sheet metal production.",
+    image: "/products/shearing/small-electric-shearing-machine-transparent.png",
+    alt: "ZYRON small electric sheet metal shearing machine for compact workshops",
+    highlights: ["Compact Machine Design", "Electric Mechanical Drive", "Flexible Small-Batch Production"],
+  },
+  {
+    slug: "foot-shear",
+    name: "Foot Shearing Machine",
+    positioning: "Manual Sheet Metal Cutting",
+    description: "Designed for light-gauge sheet metal cutting, the foot-operated shearing machine provides a simple and practical solution for workshops requiring manual operation without electrical power.",
+    image: "/products/shearing/foot-operated-shearing-machine-transparent.png",
+    alt: "ZYRON foot-operated sheet metal shear for manual cutting",
+    highlights: ["Manual Foot-Pedal Operation", "Simple Mechanical Structure", "Suitable for Light Sheet Processing"],
+  },
+] as const;
+
+function createShearingCategoryPageDocument(category: CategoryPageCategory, products: CategoryPageProduct[]): PageDocument {
+  const productsBySlug = new Map(products.map((product) => [product.slug, product]));
+  const manualItems = shearingProductDefinitions.map((definition) => {
+    const product = productsBySlug.get(definition.slug);
+    return {
+      id: product?.id ?? `shearing-${definition.slug}`,
+      productId: product?.id ?? "",
+      label: definition.positioning,
+      name: definition.name,
+      subtitle: definition.positioning,
+      description: definition.description,
+      image: definition.image,
+      imageAlt: definition.alt,
+      videoUrl: "",
+      highlights: [...definition.highlights],
+      href: `/products/${definition.slug}`,
+    };
+  });
+  const comparisonProducts = [...shearingProductDefinitions].reverse().map((definition) => ({
+    id: `compare-${definition.slug}`,
+    name: definition.name,
+    image: definition.image,
+    imageAlt: definition.alt,
+    href: `/products/${definition.slug}`,
+  }));
+
+  const nodes: PageNode[] = [
+    node("CATEGORY_HERO", "category-hero", {
+      enabled: true, anchorId: "hero", navigationLabel: "Hero", showInNavigation: true,
+      categoryLabel: "SHEET METAL CUTTING SOLUTIONS",
+      title: "Industrial Shearing Machines",
+      highlight: "for Accurate Sheet Metal Cutting",
+      description: "From foot-operated shears and compact electric machines to advanced hydraulic swing-beam and guillotine systems, ZYRON provides practical sheet metal cutting solutions for different production requirements.",
+      secondaryDescription: "Designed around material thickness, cutting length, production volume and operational needs, our shearing machines help manufacturers achieve clean, consistent and reliable cutting performance.",
+      tags: ["Manual", "Electric", "Hydraulic"],
+      emphasis: "Five Machine Types. One Complete Shearing Range.",
+      image: "/products/shearing/hydraulic-guillotine-shearing-machine-transparent.png",
+      imageAlt: "ZYRON hydraulic guillotine shearing machine for accurate sheet metal cutting",
+      backgroundImage: "", videoUrl: "",
+      primaryLabel: "EXPLORE OUR MACHINES", primaryHref: "#product-range",
+      secondaryLabel: "TALK TO AN ENGINEER", secondaryHref: "#selection-guide",
+      stats: [],
+    }, { backgroundColor: "#20252B", textColor: "#FFFFFF", minHeight: 720, paddingY: 76 }),
+    node("CATEGORY_STICKY_NAV", "category-sticky-navigation", {
+      enabled: true, anchorId: "section-navigation", navigationLabel: "Navigation", showInNavigation: false,
+      stickyOffset: 64, quoteLabel: "Talk to an Engineer",
+    }, { backgroundColor: "#FFFFFF" }),
+    node("CATEGORY_OVERVIEW", "category-overview", {
+      enabled: true, anchorId: "overview", navigationLabel: "Overview", showInNavigation: true,
+      eyebrow: "OVERVIEW", title: "A Complete Range of Sheet Metal Cutting Solutions", description: "",
+      definition: "", workingPrinciple: "", advantages: [], applications: [], facts: [],
+      paragraphs: [
+        "A shearing machine is an essential piece of equipment in modern sheet metal fabrication. As a sheet metal cutting machine, it uses opposing cutting blades to separate metal sheets and plates along a straight line, preparing accurate blanks for subsequent manufacturing processes.",
+        "ZYRON offers a comprehensive range of sheet metal shearing machines, covering manual foot-operated, compact electric, energy-saving electric and hydraulic cutting technologies.",
+        "Each machine is designed for specific working conditions, from light-gauge sheet processing in small workshops to demanding metal plate cutting applications.",
+        "With different drive systems, machine structures and positioning configurations, manufacturers can select a suitable metal shearing machine according to their material, cutting capacity and production requirements.",
+      ],
+      applicationCards: [
+        { id: "overview-straight-cutting", title: "Straight Sheet Metal Cutting", description: "", icon: "cut" },
+        { id: "overview-blanking", title: "Metal Plate Blanking", description: "", icon: "layers" },
+        { id: "overview-bending-preparation", title: "Sheet Preparation for Bending", description: "", icon: "corner" },
+        { id: "overview-fabrication", title: "Industrial Metal Fabrication", description: "", icon: "factory" },
+      ],
+      image: "/products/shearing/small-electric/showcase/front-left.webp",
+      imageAlt: "ZYRON shearing machine for straight sheet metal cutting",
+      imageCaption: "Cutting Applications",
+      principleImage: "/products/shearing/small-electric/details/high-alloy-tool-steel-blade-clean.png",
+      principleImageAlt: "Close-up of ZYRON shearing machine cutting blade",
+    }, { backgroundColor: "#F3F5F6", paddingY: 104 }),
+    node("CATEGORY_PRODUCT_SERIES", "category-product-series", {
+      enabled: true, anchorId: "product-range", navigationLabel: "Product Range", showInNavigation: true,
+      eyebrow: "PRODUCT RANGE", title: "Five Machine Types. One Complete Shearing Range.",
+      description: "Explore ZYRON's complete range of sheet metal shearing machines, from manual and compact electric shears to advanced hydraulic cutting systems, designed for different materials, cutting capacities and production requirements.",
+      sourceMode: "MANUAL", manualItems, quoteLabel: "Request a Quote", detailsLabel: "View Machine", layout: "SHOWCASE",
+    }, { backgroundColor: "#20252B", textColor: "#FFFFFF", paddingY: 104 }),
+    node("CATEGORY_COMPARISON", "category-comparison", {
+      enabled: true, anchorId: "machine-comparison", navigationLabel: "Machine Comparison", showInNavigation: true,
+      eyebrow: "MACHINE COMPARISON", title: "Find the Right Shearing Technology for Your Production.",
+      description: "Compare our five shearing machine types, from manual foot-operated shears to electric and hydraulic shears, to identify the most suitable metal shearing equipment for your production requirements.",
+      products: comparisonProducts,
+      comparison: {
+        headers: ["Comparison", "Foot Shearing Machine", "Small Electric Shearing Machine", "Energy-Saving Electric Shearing Machine", "Hydraulic Swing Beam Shearing Machine", "Hydraulic Guillotine Shearing Machine"],
+        rows: [
+          ["Drive Type", "Manual", "Electric", "Electric", "Hydraulic", "Hydraulic"],
+          ["Operation", "Foot-Pedal", "Electromechanical", "Electromechanical", "Hydraulic", "Hydraulic"],
+          ["Typical Production", "Occasional Processing", "Small-Batch Production", "Daily Batch Production", "Regular Production", "Higher-Duty Production"],
+          ["Key Advantage", "No Electrical Power Required", "Compact Design", "Reduced Idle Energy Use*", "Versatile Hydraulic Cutting", "Guided Guillotine Structure"],
+          ["Typical Customers", "Small Workshops", "Small Factories", "Daily Processing Workshops", "Sheet Metal Fabrication Plants", "Industrial Plate Processing Plants"],
+        ],
+      },
+      disclaimer: "This table compares product positioning, not standardized performance specifications. Actual cutting capacity must be confirmed according to the specific machine model, material strength, thickness and cutting length.",
+      secondaryDisclaimer: "*Idle energy savings depend on the drive configuration and operating conditions.",
+      ctaTitle: "Not sure which machine fits your application?",
+      ctaDescription: "Compare your material, required cutting thickness, working width and production volume with our engineering team.",
+      ctaLabel: "GET MACHINE RECOMMENDATION", ctaHref: "#selection-guide",
+    }, { backgroundColor: "#FFFFFF", paddingY: 104 }),
+    node("CATEGORY_ADVANTAGES", "category-advantages", {
+      enabled: true, anchorId: "engineering", navigationLabel: "Engineering & Core Technical Advantages", showInNavigation: true,
+      eyebrow: "ENGINEERING", title: "Engineered for Consistent Cutting Performance.",
+      description: "Stable shearing performance depends on machine structure, blade condition, material holding and positioning configuration. Explore the engineering elements that contribute to reliable sheet metal cutting across different machine types.",
+      layout: "ENGINEERING_GRID",
+      disclaimer: "Feature availability and configurations vary by machine type and model. Please confirm the actual equipment specifications with ZYRON before ordering.",
+      items: [
+        { id: "rigid-welded-frame", icon: "quality", title: "Rigid Welded Frame", subtitle: "Structural Stability", description: "A robust welded steel structure provides the foundation for stable machine operation and consistent cutting performance. Proper structural design helps maintain frame rigidity under working loads.", image: "/products/shearing/small-electric/details/welded-steel-plate-construction-clean.png", imageAlt: "Welded steel plate construction of a ZYRON shearing machine", points: [] },
+        { id: "precision-blade-system", icon: "engineering", title: "Precision Blade System", subtitle: "Controlled Cutting", description: "Carefully selected cutting blades and appropriate blade clearance support clean cutting results and reliable tool life. Proper blade adjustment according to material type and thickness is essential for consistent sheet metal cutting.", image: "/products/shearing/small-electric/details/high-alloy-tool-steel-blade-clean.png", imageAlt: "Cutting blade system of a ZYRON shearing machine", points: [] },
+        { id: "reliable-holding-system", icon: "quality", title: "Reliable Holding System", subtitle: "Material Control", description: "Where fitted, the hold-down system secures sheet material during the cutting process, helping reduce material movement and maintain stable positioning throughout the cutting cycle.", image: "/products/shearing/small-electric/details/polyurethane-hold-down-system-clean.png", imageAlt: "Material hold-down system on a ZYRON shearing machine", points: [] },
+        { id: "accurate-backgauge-positioning", icon: "engineering", title: "Accurate Backgauge Positioning", subtitle: "Repeatable Positioning", description: "Manual, motorized or NC/CNC backgauge configurations support repeatable positioning for different production requirements, helping operators achieve consistent cutting dimensions.", image: "/products/shearing/small-electric/details/manual-backgauge-clean.png", imageAlt: "Backgauge positioning system on a ZYRON shearing machine", points: [] },
+      ],
+    }, { backgroundColor: "#20252B", textColor: "#FFFFFF", paddingY: 104 }),
+    node("CATEGORY_APPLICATIONS", "category-applications", {
+      enabled: true, anchorId: "industry-applications", navigationLabel: "Industry Applications", showInNavigation: true,
+      eyebrow: "INDUSTRY APPLICATIONS", title: "Precision Cutting Across Multiple Industries.",
+      description: "ZYRON shearing machines support a wide range of sheet metal fabrication applications, from HVAC ductwork and electrical enclosures to commercial kitchen equipment, construction and general machinery manufacturing. Explore how reliable metal sheet cutting supports different production processes and industrial applications.",
+      layout: "PHOTO_GRID", exploreLabel: "View Application",
+      items: [
+        { id: "sheet-metal-fabrication", title: "Sheet Metal Fabrication", description: "Preparing sheet blanks for bending, welding and assembly.", image: "/products/shearing/small-electric/industries/sheet-metal-fabrication-and-machinery-manufacturing.webp", imageAlt: "Sheet metal blanks prepared for industrial fabrication and further processing", icon: "", href: "" },
+        { id: "hvac-ventilation", title: "HVAC & Ventilation", description: "Cutting galvanized sheets for duct manufacturing.", image: "/products/shearing/small-electric/industries/hvac-and-ventilation-systems.webp", imageAlt: "Galvanized sheet metal components used in HVAC duct manufacturing", icon: "", href: "" },
+        { id: "electrical-enclosures", title: "Electrical Enclosures", description: "Producing cabinet panels, covers and housing components.", image: "/products/shearing/small-electric/industries/electrical-and-power-distribution-equipment-manufacturing.webp", imageAlt: "Sheet metal electrical enclosures and control cabinet housings", icon: "", href: "" },
+        { id: "commercial-kitchen", title: "Commercial Kitchen Equipment", description: "Preparing stainless steel sheets for cabinets and worktops.", image: "/products/shearing/small-electric/industries/commercial-kitchen-and-foodservice-equipment-manufacturing.webp", imageAlt: "Stainless steel sheets and fabricated components for commercial kitchen equipment", icon: "", href: "" },
+        { id: "construction-roofing", title: "Construction & Roofing", description: "Cutting metal sheets for roofing and architectural applications.", image: "/products/shearing/small-electric/industries/metal-building-envelopes-and-architectural-finishes.webp", imageAlt: "Metal roofing sheets and architectural sheet metal components", icon: "", href: "" },
+        { id: "machinery-manufacturing", title: "Machinery Manufacturing", description: "Preparing sheet metal covers, guards and structural components.", image: "/products/shearing/small-electric/industries/industrial-equipment-repair-and-retrofitting.webp", imageAlt: "Sheet metal machine housings guards and structural components for machinery manufacturing", icon: "", href: "" },
+      ],
+    }, { backgroundColor: "#F3F5F6", paddingY: 104 }),
+    node("CATEGORY_SELECTION_GUIDE", "category-selection-guide", {
+      enabled: true, anchorId: "selection-guide", navigationLabel: "Selection Guide", showInNavigation: true,
+      eyebrow: "SELECTION GUIDE", title: "How to Choose the Right Shearing Machine.", description: "",
+      introParagraphs: [
+        "Choosing the right sheet metal shearing machine starts with understanding your actual production requirements.",
+        "Material strength, maximum cutting thickness, working length, production frequency and positioning accuracy all influence the final machine configuration.",
+        "Our engineering team evaluates these factors to help you identify a suitable shearing machine for your workshop or manufacturing facility.",
+      ],
+      layout: "FACTOR_GRID", namingTitle: "", namingDescription: "", tips: [],
+      factors: [
+        { id: "material-type", title: "Material Type", question: "What material do you need to cut?", description: "", value: "", icon: "layers", options: ["Mild Steel", "Stainless Steel", "Galvanized Steel", "Aluminum", "Copper"] },
+        { id: "cutting-thickness", title: "Cutting Thickness", question: "What is your maximum material thickness?", description: "Confirm the actual material grade and tensile strength. Material strength and thickness both affect the required cutting capacity.", value: "", icon: "thickness", options: [] },
+        { id: "cutting-length", title: "Cutting Length", question: "What is the maximum sheet width you need to process?", description: "Specify the maximum working width required for your production.", value: "", icon: "ruler", options: [] },
+        { id: "production-volume", title: "Production Volume", question: "What is your typical production volume?", description: "", value: "", icon: "volume", options: ["Occasional Cutting", "Daily Production", "High-Volume Production"] },
+        { id: "positioning-accuracy", title: "Positioning Accuracy", question: "What kind of backgauge do you need?", description: "Choose a positioning configuration according to your production requirements and dimensional consistency needs.", value: "", icon: "target", options: ["Manual", "Motorized", "NC", "CNC"] },
+        { id: "machine-configuration", title: "Machine Configuration", question: "What configuration best fits your production?", description: "Drive system, cutting structure, feeding and support options.", value: "", icon: "settings", options: ["Drive System", "Cutting Structure", "Feeding Options", "Support Options"] },
+      ],
+      comparison: { headers: ["Selection factor"], rows: [] }, documentLinks: [],
+      ctaTitle: "Consult Our Engineers",
+      ctaDescription: "Get professional advice and a tailored shearing machine recommendation for your application.",
+      ctaLabel: "CONSULT OUR ENGINEERS", ctaHref: "/contact?category=shearing-machines",
+    }, { backgroundColor: "#F3F5F6", paddingY: 104 }),
+  ];
+
+  return { schemaVersion: 1, renderMode: "REPLACE_LEGACY", nodes };
+}
+
 export function createDefaultCategoryPageDocument(
   category: CategoryPageCategory,
   products: CategoryPageProduct[],
 ): PageDocument {
+  if (category.slug === "shearing-machines") return createShearingCategoryPageDocument(category, products);
   const profile = profiles[category.slug] ?? genericProfile;
   const description = category.description || category.summary || profile.definition;
   const manualItems = products.map((product) => ({

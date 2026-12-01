@@ -5,6 +5,7 @@ export const CATEGORY_PAGE_COMPONENT_TYPES = [
   "CATEGORY_STICKY_NAV",
   "CATEGORY_OVERVIEW",
   "CATEGORY_PRODUCT_SERIES",
+  "CATEGORY_COMPARISON",
   "CATEGORY_ADVANTAGES",
   "CATEGORY_APPLICATIONS",
   "CATEGORY_SELECTION_GUIDE",
@@ -47,6 +48,9 @@ export const categoryHeroContentSchema = moduleBase.extend({
   title: requiredShortText,
   highlight: shortText,
   description: text,
+  secondaryDescription: text.default(""),
+  tags: z.array(requiredShortText).max(8).default([]),
+  emphasis: shortText.default(""),
   image: mediaPath,
   imageAlt: requiredShortText,
   backgroundImage: mediaPath,
@@ -73,6 +77,10 @@ export const categoryOverviewContentSchema = moduleBase.extend({
   image: mediaPath,
   imageAlt: requiredShortText,
   imageCaption: shortText,
+  paragraphs: z.array(text).max(8).default([]),
+  applicationCards: z.array(textItemSchema.extend({ icon: shortText.default("") }).strict()).max(12).default([]),
+  principleImage: mediaPath.default(""),
+  principleImageAlt: shortText.default(""),
 }).strict();
 
 export const categoryProductCardSchema = z.object({
@@ -95,6 +103,36 @@ export const categoryProductSeriesContentSchema = moduleBase.extend({
   manualItems: z.array(categoryProductCardSchema).max(24),
   quoteLabel: requiredShortText,
   detailsLabel: requiredShortText,
+  layout: z.enum(["GRID", "SHOWCASE"]).default("GRID"),
+}).strict();
+
+const comparisonProductSchema = z.object({
+  id: requiredShortText,
+  name: requiredShortText,
+  image: mediaPath,
+  imageAlt: requiredShortText,
+  href: safeUrl,
+}).strict();
+
+const comparisonTableSchema = z.object({
+  headers: z.array(requiredShortText).min(2).max(10),
+  rows: z.array(z.array(shortText).min(2).max(10)).max(30),
+}).strict().superRefine((table, context) => {
+  table.rows.forEach((row, index) => {
+    if (row.length !== table.headers.length) context.addIssue({ code: "custom", path: ["rows", index], message: "Every table row must match the header count." });
+  });
+});
+
+export const categoryComparisonContentSchema = moduleBase.extend({
+  ...sectionHeading,
+  products: z.array(comparisonProductSchema).min(1).max(8),
+  comparison: comparisonTableSchema,
+  disclaimer: text,
+  secondaryDisclaimer: text.default(""),
+  ctaTitle: shortText,
+  ctaDescription: text,
+  ctaLabel: shortText,
+  ctaHref: safeUrl,
 }).strict();
 
 const advantageSchema = textItemSchema.extend({
@@ -108,6 +146,8 @@ const advantageSchema = textItemSchema.extend({
 export const categoryAdvantagesContentSchema = moduleBase.extend({
   ...sectionHeading,
   items: z.array(advantageSchema).min(1).max(12),
+  layout: z.enum(["TABS", "ENGINEERING_GRID"]).default("TABS"),
+  disclaimer: text.default(""),
 }).strict();
 
 const applicationSchema = textItemSchema.extend({
@@ -121,9 +161,15 @@ export const categoryApplicationsContentSchema = moduleBase.extend({
   ...sectionHeading,
   items: z.array(applicationSchema).max(24),
   exploreLabel: requiredShortText,
+  layout: z.enum(["CARDS", "PHOTO_GRID"]).default("CARDS"),
 }).strict();
 
-const factorSchema = textItemSchema.extend({ value: shortText }).strict();
+const factorSchema = textItemSchema.extend({
+  value: shortText,
+  question: shortText.default(""),
+  options: z.array(shortText).max(12).default([]),
+  icon: shortText.default(""),
+}).strict();
 const tableSchema = z.object({
   headers: z.array(requiredShortText).min(1).max(10),
   rows: z.array(z.array(shortText).min(1).max(10)).max(30),
@@ -141,6 +187,12 @@ export const categorySelectionGuideContentSchema = moduleBase.extend({
   tips: z.array(requiredShortText).max(12),
   comparison: tableSchema,
   documentLinks: z.array(linkSchema).max(12),
+  layout: z.enum(["GUIDE", "FACTOR_GRID"]).default("GUIDE"),
+  introParagraphs: z.array(text).max(6).default([]),
+  ctaTitle: shortText.default(""),
+  ctaDescription: text.default(""),
+  ctaLabel: shortText.default(""),
+  ctaHref: safeUrl.default(""),
 }).strict();
 
 const accessorySchema = textItemSchema.extend({
@@ -221,6 +273,7 @@ export const categoryPageContentSchemas = {
   CATEGORY_STICKY_NAV: categoryStickyNavContentSchema,
   CATEGORY_OVERVIEW: categoryOverviewContentSchema,
   CATEGORY_PRODUCT_SERIES: categoryProductSeriesContentSchema,
+  CATEGORY_COMPARISON: categoryComparisonContentSchema,
   CATEGORY_ADVANTAGES: categoryAdvantagesContentSchema,
   CATEGORY_APPLICATIONS: categoryApplicationsContentSchema,
   CATEGORY_SELECTION_GUIDE: categorySelectionGuideContentSchema,
@@ -236,6 +289,7 @@ export const CATEGORY_PAGE_MODULE_LABELS: Record<CategoryPageComponentType, { la
   CATEGORY_STICKY_NAV: { label: "类目吸顶导航", description: "根据已启用模块自动生成页内导航" },
   CATEGORY_OVERVIEW: { label: "设备概览", description: "设备定义、工作原理、优势、应用和技术数据" },
   CATEGORY_PRODUCT_SERIES: { label: "产品系列", description: "自动读取或手动选择当前类目产品" },
+  CATEGORY_COMPARISON: { label: "机器对比", description: "产品定位、驱动方式与适用生产条件对比" },
   CATEGORY_ADVANTAGES: { label: "ZYRON 优势", description: "可切换的制造、工程、配置与支持优势" },
   CATEGORY_APPLICATIONS: { label: "行业应用", description: "当前设备的工业应用场景与解决方案链接" },
   CATEGORY_SELECTION_GUIDE: { label: "选型指南", description: "选型因素、技术提示、对比表和文档" },
