@@ -22,7 +22,6 @@ const PAGE_PRODUCT_ALIASES: Record<string, string> = {
   "small-electric-shear": "compact-electric-shearing-machine",
   "energy-saving-electric-shear": "energy-saving-electric-shearing-machine",
   "foot-shear": "foot-shear",
-  "reel-shear-beading": "reel-shear-beading-machine",
   ...Object.fromEntries(legacyProductRedirects.map(({ source, destination }) => [
     source.replace(/^\/products\//, ""),
     destination.replace(/^\/products\//, ""),

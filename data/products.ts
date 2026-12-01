@@ -69,9 +69,9 @@ export const productCategories: ProductCategory[] = [
     id: "shearing-machines",
     name: "Shearing Machine Series",
     navLabel: "Shearing Machines",
-    summary: "Foot, slitting, compact electric, energy-saving electric, swing beam, and guillotine shears.",
+    summary: "Foot, compact electric, energy-saving electric, swing beam, and guillotine shears.",
     description:
-      "A complete sheet metal cutting range for trimming, slitting, light workshop production, and heavy-duty plate processing.",
+      "A complete sheet metal cutting range for trimming, light workshop production, and heavy-duty plate processing.",
     image: "/products/catalog/hydraulic-guillotine-shear.png",
     heroImage: "/products/series-heroes/shearing-machine-series.png",
     capability: "Sheet cutting and blanking",
@@ -257,41 +257,6 @@ const productSeeds: Record<string, ProductSeed[]> = {
       detailKey: "foot-operated-shearing-machine",
       legacyIds: ["foot-operated-shearing-machine"],
       seoTerms: ["Foot-Operated Sheet Metal Shear"],
-    },
-    {
-      name: "Reel Shear Beading Machine",
-      image: "/products/catalog/slitting-and-beading-machine.png",
-      tagline: "Compact cutting and beading solution for thin sheet metal and HVAC duct fabrication.",
-      legacyIds: ["slitting-and-beading-machine", "roller-shear-beading-machine"],
-      seoTerms: [
-        "Rolling Shear Beading Machine",
-        "Sheet Metal Beading and Cutting Machine",
-        "Duct Beading Machine",
-        "HVAC Duct Beading Machine",
-        "Sheet Metal Reinforcement Machine",
-        "Thin Sheet Cutting and Beading Machine",
-        "Duct Fabrication Machine",
-      ],
-      technicalParameters: {
-        columns: [
-          "Model",
-          "Sheet Thickness (mm)",
-          "Shape",
-          "Power (kW)",
-          "Weight (kg)",
-          "Dimensions L × W × H (mm)",
-        ],
-        rows: [
-          [
-            "LQ-15",
-            "0.5–1.2",
-            "Beading / slitting profiles",
-            "1.5",
-            "260",
-            "1600 × 630 × 1120",
-          ],
-        ],
-      },
     },
     {
       name: "Compact Electric Shearing Machine",

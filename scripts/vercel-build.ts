@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { shouldRunProductionMigrations } from "@/lib/deployment/production-migration-gate";
 import { shouldRunProductionPasswordReset } from "@/lib/deployment/production-password-reset-gate";
 import { shouldRunProductionProductsPublication } from "@/lib/deployment/production-products-publication-gate";
+import { shouldRunReelShearRemoval } from "@/lib/deployment/reel-shear-removal-gate";
 
 function run(command: string, args: string[]) {
   const result = spawnSync(command, args, { stdio: "inherit", env: process.env });
@@ -24,6 +25,11 @@ if (shouldRunProductionPasswordReset(process.env)) {
 }
 
 run("npm", ["run", "build"]);
+
+if (shouldRunReelShearRemoval(process.env)) {
+  console.log("Approved one-time Reel Shear Beading Machine removal gate is active.");
+  run("npx", ["tsx", "scripts/remove-reel-shear-product.ts", "--apply"]);
+}
 
 if (shouldRunProductionProductsPublication(process.env)) {
   console.log("Approved one-time Products page publication gate is active.");

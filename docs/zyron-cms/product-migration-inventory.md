@@ -4,12 +4,12 @@
 
 ## 口径与状态
 
-- 盘点范围：`data/products.ts` 中 8 个分类、53 个产品；旧路由和新路由必须完全一致。
+- 盘点范围：`data/products.ts` 中 8 个分类、52 个产品；旧路由和新路由必须完全一致。
 - 原文案、图片和参数的权威来源是 `data/products.ts` 与对应的 `data/*-page.ts`；表中的数量用于发现迁移丢失，不替代逐字段审阅。
 - SEO 基线来自产品路由的 metadata，已发布的数据库 SEO 记录只按同一路径覆盖；不得改变 canonical。
 - 数据库已发布产品由 `StandardProductPage` 渲染，并按 Hero、产品优势、应用场景、产品图集、型号参数、技术特性、选型指南、FAQ、询盘 CTA 九区块组织。
 - 旧组件仍作为显式兼容回退保留。只有逐页完成 URL、文案、图片、参数、Metadata、桌面端、移动端和询盘入口核验并经人工视觉确认后，状态才可改为“已验收”，旧组件才可删除。
-- 当前 dry-run：53 个产品映射为 1,272 个模块；470 个嵌套字段被记录为待核内容，0 个歧义、0 个跳过。待核不等于丢失，迁移器会保留报告且不编造内容。
+- 当前产品目录包含 52 个产品；迁移结果以最新 dry-run 报告为准。待核不等于丢失，迁移器会保留报告且不编造内容。
 
 ## 迁移清单
 
@@ -18,7 +18,6 @@
 | 产品名称 | 旧路由 | 新路由 | 原文案 | 原图片 | 参数表 | SEO Metadata | 当前渲染组件 | 迁移状态 |
 |---|---|---|---:|---:|---:|---|---|---|
 | Foot Shear | `/products/foot-shear` | 同旧路由 | 200 段 | 15 张/引用 | 4 项 + 3 行 | 路由 metadata + 发布覆盖 | FootShearSolutionPage → StandardProductPage | 已映射；35 项待核；视觉待确认 |
-| Reel Shear Beading Machine | `/products/reel-shear-beading-machine` | 同旧路由 | 145 段 | 1 张/引用 | 4 项 + 1 行 | 路由 metadata + 发布覆盖 | ReelShearBeadingSolutionPage → StandardProductPage | 已映射；14 项待核；视觉待确认 |
 | Compact Electric Shearing Machine | `/products/compact-electric-shearing-machine` | 同旧路由 | 345 段 | 58 张/引用 | 4 项 + 8 行 | 路由 metadata + 发布覆盖 | SmallElectricShearSolutionPage → StandardProductPage | 已映射；46 项待核；视觉待确认 |
 | Energy-Saving Electric Shearing Machine | `/products/energy-saving-electric-shearing-machine` | 同旧路由 | 254 段 | 1 张/引用 | 4 项 + 14 行 | 路由 metadata + 发布覆盖 | EnergySavingElectricShearSolutionPage → StandardProductPage | 已映射；29 项待核；视觉待确认 |
 | Hydraulic Swing Beam Shear | `/products/hydraulic-swing-beam-shear` | 同旧路由 | 235 段 | 1 张/引用 | 4 项 + 40 行 | 路由 metadata + 发布覆盖 | HydraulicSwingBeamShearSolutionPage → StandardProductPage | 已映射；29 项待核；视觉待确认 |

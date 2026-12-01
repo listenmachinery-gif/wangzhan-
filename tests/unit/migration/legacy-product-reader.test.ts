@@ -11,6 +11,6 @@ describe("legacy product reader", () => {
       title: "Foot Operated Shearing Machine",
       overview: { title: "Product Overview" },
     });
-    expect(catalogue.products.filter((product) => product.page)).toHaveLength(21);
+    expect(catalogue.products.filter((product) => product.page)).toHaveLength(20);
   });
 });

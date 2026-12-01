@@ -12,7 +12,7 @@ const readSource = (relativePath) => {
 };
 
 const productSource = readSource("data/products.ts");
-const routeSource = readSource("app/products/[id]/page.tsx");
+const routeSource = readSource("app/(site)/products/[id]/page.tsx");
 const profileSource = readSource("data/product-solution-profiles.ts");
 const componentSource = readSource("components/ProductSolutionPage.tsx");
 
@@ -25,7 +25,6 @@ const productCount = (productSeedSource.match(/^\s{6}name:/gm) ?? []).length;
 const dedicatedIds = [
   "electric-sheet-metal-folding-machine",
   "foot-shear",
-  "reel-shear-beading-machine",
   "manual-sheet-metal-folding-machine",
   "pneumatic-sheet-metal-folding-machine",
   "hydraulic-sheet-metal-folding-machine",
@@ -63,7 +62,7 @@ const requiredSections = [
   "cta",
 ];
 
-assert.equal(productCount, 53, "product seed count must stay at 53");
+assert.equal(productCount, 52, "product seed count must stay at 52");
 
 for (const productId of dedicatedIds) {
   assert.match(
@@ -123,7 +122,7 @@ for (const unsafeField of [
 }
 
 const sharedPageCount = productCount - dedicatedIds.length;
-assert.equal(dedicatedIds.length, 13);
+assert.equal(dedicatedIds.length, 12);
 assert.equal(sharedPageCount, 40);
 
 console.log(

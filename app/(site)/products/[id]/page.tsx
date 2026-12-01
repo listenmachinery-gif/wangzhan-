@@ -19,7 +19,6 @@ import ManualFoldingMachineSolutionPage from "@/components/ManualFoldingMachineS
 import NcHydraulicPressBrakeSolutionPage from "@/components/NcHydraulicPressBrakeSolutionPage";
 import PneumaticFoldingMachineSolutionPage from "@/components/PneumaticFoldingMachineSolutionPage";
 import ProductSolutionPage from "@/components/ProductSolutionPage";
-import ReelShearBeadingSolutionPage from "@/components/ReelShearBeadingSolutionPage";
 import SemiAutomaticThreeRollPlateRollingMachineSolutionPage from "@/components/SemiAutomaticThreeRollPlateRollingMachineSolutionPage";
 import SheetAndTubeFiberLaserCuttingMachineSolutionPage from "@/components/SheetAndTubeFiberLaserCuttingMachineSolutionPage";
 import SingleTableFiberLaserCuttingMachineSolutionPage from "@/components/SingleTableFiberLaserCuttingMachineSolutionPage";
@@ -714,37 +713,6 @@ async function fallbackProductMetadata({ params }: ProductDetailProps): Promise<
     };
   }
 
-  if (product.id === "reel-shear-beading-machine") {
-    const title = "Reel Shear Beading Machine for HVAC Duct | ZYRON";
-    const description =
-      "Reel shear beading machine for thin sheet metal cutting, slitting and reinforcement beading. Built for HVAC duct fabrication, galvanized sheet work and compact workshops.";
-
-    return {
-      title,
-      description,
-      alternates: {
-        canonical: `/products/${product.id}`,
-      },
-      openGraph: {
-        title,
-        description,
-        url: `/products/${product.id}`,
-        images: [
-          {
-            url: product.image,
-            alt: "reel shear beading machine for HVAC sheet metal fabrication",
-          },
-        ],
-      },
-      twitter: {
-        card: "summary_large_image",
-        title,
-        description,
-        images: [product.image],
-      },
-    };
-  }
-
   if (product.id === "foot-shear") {
     const title = "Foot Operated Shearing Machine for Sheet Metal | ZYRON";
     const description =
@@ -1067,10 +1035,6 @@ export default async function ProductDetailPage({ params }: ProductDetailProps) 
 
   if (product.id === "hydraulic-guillotine-shear") {
     return track(<HydraulicGuillotineShearSolutionPage product={product} />);
-  }
-
-  if (product.id === "reel-shear-beading-machine") {
-    return track(<ReelShearBeadingSolutionPage product={product} />);
   }
 
   if (product.id === "single-table-fiber-laser-cutting-machine") {
