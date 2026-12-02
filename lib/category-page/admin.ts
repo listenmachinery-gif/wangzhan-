@@ -2,7 +2,7 @@ import { CATEGORY_PAGE_COMPONENT_TYPES } from "@/lib/category-page/schemas";
 import { componentRegistry, type ComponentDefinition } from "@/lib/page-builder/registry";
 import type { PageDocument, PageNode } from "@/lib/page-builder/schema";
 
-const singleInstanceTypes = new Set(["CATEGORY_HERO", "CATEGORY_STICKY_NAV"]);
+const singleInstanceTypes = new Set(["CATEGORY_HERO", "CATEGORY_STICKY_NAV", "CATEGORY_SHEARING_SELECTOR"]);
 
 function clone<T>(value: T): T {
   return structuredClone(value);

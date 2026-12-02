@@ -11,6 +11,7 @@ import {
   categoryOverviewContentSchema,
   categoryProductSeriesContentSchema,
   categoryComparisonContentSchema,
+  categoryShearingSelectorContentSchema,
   categoryResourcesContentSchema,
   categorySelectionGuideContentSchema,
   categoryStickyNavContentSchema,
@@ -51,6 +52,7 @@ export type CategoryStickyNavContent = z.infer<typeof categoryStickyNavContentSc
 export type CategoryOverviewContent = z.infer<typeof categoryOverviewContentSchema>;
 export type CategoryProductSeriesContent = z.infer<typeof categoryProductSeriesContentSchema>;
 export type CategoryComparisonContent = z.infer<typeof categoryComparisonContentSchema>;
+export type CategoryShearingSelectorContent = z.infer<typeof categoryShearingSelectorContentSchema>;
 export type CategoryAdvantagesContent = z.infer<typeof categoryAdvantagesContentSchema>;
 export type CategoryApplicationsContent = z.infer<typeof categoryApplicationsContentSchema>;
 export type CategorySelectionGuideContent = z.infer<typeof categorySelectionGuideContentSchema>;

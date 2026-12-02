@@ -926,6 +926,511 @@
   background: var(--category-green);
 }
 
+.categoryShearingSelector {
+  overflow: hidden;
+  background: #eef1f3;
+  color: #25292e;
+}
+
+.categoryShearingSelectorShell {
+  width: min(100% - 64px, 1600px);
+  margin-inline: auto;
+}
+
+.categoryShearingSelectorHeader {
+  position: relative;
+  overflow: hidden;
+  padding: 88px 0 132px;
+  background: #20272e;
+  color: #fff;
+}
+
+.categoryShearingSelectorHeader::after {
+  position: absolute;
+  top: -120px;
+  right: 8%;
+  width: 86px;
+  height: 460px;
+  content: "";
+  background: rgba(128, 201, 0, .62);
+  box-shadow: 50px 0 0 rgba(128, 201, 0, .13);
+  transform: rotate(42deg);
+}
+
+.categoryShearingSelectorEyebrow {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: rgba(255, 255, 255, .82);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.categoryShearingSelectorEyebrow::before {
+  width: 42px;
+  height: 4px;
+  content: "";
+  background: var(--category-green);
+}
+
+.categoryShearingSelectorTitle {
+  position: relative;
+  z-index: 1;
+  max-width: 1040px;
+  margin: 16px 0 0;
+  font-size: clamp(45px, 3.15vw, 54px);
+  font-weight: 760;
+  line-height: 1.04;
+  letter-spacing: -.045em;
+}
+
+.categoryShearingSelectorDescription {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 18px 0 0;
+  color: rgba(255, 255, 255, .7);
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.categoryShearingSelectorBody {
+  padding-bottom: 104px;
+}
+
+.categorySelectorPanel {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(330px, .85fr);
+  gap: 24px;
+  margin-top: -68px;
+}
+
+.categorySelectorForm,
+.categorySelectorSteps {
+  border: 1px solid #d5d9dd;
+  border-radius: 6px;
+  box-shadow: 0 22px 58px rgba(30, 37, 44, .11);
+}
+
+.categorySelectorForm {
+  padding: clamp(28px, 3vw, 48px);
+  background: #fff;
+}
+
+.categorySelectorForm header h3 {
+  margin: 0;
+  color: #2b3138;
+  font-size: clamp(25px, 2vw, 32px);
+  font-weight: 760;
+  letter-spacing: -.025em;
+}
+
+.categorySelectorForm header p {
+  margin: 8px 0 0;
+  color: #7a828a;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.categorySelectorFields {
+  display: grid;
+  gap: 24px;
+  margin-top: 34px;
+}
+
+.categorySelectorFields label {
+  display: grid;
+  gap: 9px;
+  color: #2f353c;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.categorySelectorFields select,
+.categorySelectorFields input {
+  width: 100%;
+  height: 56px;
+  border: 1px solid #d7dbe0;
+  border-radius: 5px;
+  background: #f8f9fa;
+  color: #20252b;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.categorySelectorFields select {
+  appearance: none;
+  padding: 0 50px 0 16px;
+}
+
+.categorySelectorFields input {
+  padding: 0 86px 0 16px;
+}
+
+.categorySelectorFields select:focus,
+.categorySelectorFields input:focus {
+  border-color: var(--category-green);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(128, 201, 0, .16);
+}
+
+.categorySelectorFields select[aria-invalid="true"],
+.categorySelectorFields input[aria-invalid="true"] {
+  border-color: #c74444;
+}
+
+.categorySelectorFields small {
+  color: #a72f2f;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.categorySelectorSelectWrap,
+.categorySelectorNumberWrap {
+  position: relative;
+  display: block;
+}
+
+.categorySelectorSelectWrap svg {
+  position: absolute;
+  top: 50%;
+  right: 17px;
+  color: #4d555e;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.categorySelectorNumberWrap b {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  display: grid;
+  width: 72px;
+  height: 54px;
+  place-items: center;
+  border-left: 1px solid #d7dbe0;
+  border-radius: 0 4px 4px 0;
+  background: #e8ebee;
+  color: #333a42;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.categorySelectorSubmit {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 32px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--category-green);
+  color: #172008;
+  font-size: 15px;
+  font-weight: 760;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.categorySelectorSubmit:hover,
+.categorySelectorSubmit:focus-visible {
+  background: #91df0b;
+}
+
+.categorySelectorSubmit:active {
+  transform: translateY(1px);
+}
+
+.categorySelectorReset {
+  display: block;
+  margin: 18px auto 0;
+  border: 0;
+  background: transparent;
+  color: #7c848c;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.categorySelectorReset:hover,
+.categorySelectorReset:focus-visible {
+  color: #4e7d00;
+}
+
+.categorySelectorSteps {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(34px, 3.4vw, 56px);
+  background: #333c45;
+  color: #fff;
+}
+
+.categorySelectorStepsAccent {
+  display: block;
+  width: 44px;
+  height: 6px;
+  margin-bottom: 24px;
+  background: var(--category-green);
+  transform: skewX(-20deg);
+}
+
+.categorySelectorSteps article {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 15px;
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .18);
+}
+
+.categorySelectorSteps article:last-child {
+  border-bottom: 0;
+}
+
+.categorySelectorSteps article > span {
+  color: var(--category-green);
+  font-size: 34px;
+  font-weight: 780;
+  line-height: 1;
+}
+
+.categorySelectorSteps h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 760;
+}
+
+.categorySelectorSteps p {
+  margin: 15px 0 0;
+  color: rgba(255, 255, 255, .7);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.categorySelectorDialogBackdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 28px;
+  background: rgba(15, 20, 24, .72);
+  backdrop-filter: blur(5px);
+}
+
+.categorySelectorDialog {
+  width: min(100%, 1000px);
+  max-height: calc(100vh - 56px);
+  overflow-y: auto;
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .35);
+  color: #252b31;
+  padding: clamp(24px, 3vw, 42px);
+}
+
+.categorySelectorDialog > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.categorySelectorDialog > header h2 {
+  margin: 0;
+  font-size: clamp(27px, 2.6vw, 36px);
+  font-weight: 780;
+  letter-spacing: -.035em;
+}
+
+.categorySelectorDialog > header button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #46505a;
+  cursor: pointer;
+}
+
+.categorySelectorDialog > header button:hover,
+.categorySelectorDialog > header button:focus-visible {
+  background: #eef1f3;
+  color: #20252b;
+}
+
+.categorySelectorResults {
+  display: grid;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.categorySelectorResultCard {
+  position: relative;
+  border: 1px solid #d6dadd;
+  border-radius: 6px;
+  padding: 50px 28px 24px;
+  background: #fff;
+}
+
+.categorySelectorResultCardPrimary {
+  border-color: var(--category-green);
+}
+
+.categorySelectorResultBadge {
+  position: absolute;
+  top: 13px;
+  left: 18px;
+  min-width: 185px;
+  padding: 7px 24px 7px 16px;
+  background: #7c848c;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+
+.categorySelectorResultBadgePrimary {
+  background: #6da900;
+}
+
+.categorySelectorResultCard h3 {
+  margin: 0;
+  font-size: clamp(23px, 2vw, 29px);
+  font-weight: 780;
+  letter-spacing: -.025em;
+}
+
+.categorySelectorResultModel {
+  margin: 6px 0 0;
+  font-size: 16px;
+  font-weight: 760;
+}
+
+.categorySelectorResultModel span {
+  color: #9aa1a7;
+  font-weight: 550;
+}
+
+.categorySelectorResultSpecs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.categorySelectorResultSpecs > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  border-radius: 999px;
+  padding: 11px 14px;
+  background: #f0f2f4;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.categorySelectorResultSpecs i {
+  width: 3px;
+  height: 17px;
+  flex: 0 0 auto;
+  background: var(--category-green);
+}
+
+.categorySelectorResultSpecs strong {
+  font-weight: 780;
+}
+
+.categorySelectorSameCapacity {
+  margin: 14px 0 0;
+  color: #5f9500;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.categorySelectorSuccess {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 26px 0 0;
+  color: #58616a;
+  font-size: 14px;
+}
+
+.categorySelectorSuccess span {
+  display: grid;
+  width: 23px;
+  height: 23px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--category-green);
+  color: #fff;
+}
+
+.categorySelectorDialogActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.categorySelectorDialogActions a,
+.categorySelectorNoMatch a,
+.categorySelectorNoMatch button {
+  display: inline-flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #9ba2a9;
+  border-radius: 5px;
+  color: #30363c;
+  font-size: 14px;
+  font-weight: 780;
+  text-decoration: none;
+}
+
+.categorySelectorDialogActions a:last-child,
+.categorySelectorNoMatch a {
+  border-color: var(--category-green);
+  background: var(--category-green);
+  color: #172008;
+}
+
+.categorySelectorNoMatch {
+  display: grid;
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.categorySelectorNoMatch p {
+  margin: 0;
+  color: #68717a;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.categorySelectorNoMatch button {
+  background: #fff;
+  cursor: pointer;
+}
+
 @media (max-width: 1279px) {
   .categoryOverviewShowcaseInner {
     width: min(100% - 48px, 1180px);
@@ -959,6 +1464,10 @@
   .categoryComparisonMatrixShell {
     width: min(100% - 48px, 1180px);
   }
+
+  .categoryShearingSelectorShell {
+    width: min(100% - 48px, 1180px);
+  }
 }
 
 @media (max-width: 1023px) {
@@ -989,6 +1498,36 @@
 
   .categoryComparisonMatrixTable {
     min-width: 1250px;
+  }
+
+  .categorySelectorPanel {
+    grid-template-columns: 1fr;
+  }
+
+  .categorySelectorSteps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .categorySelectorStepsAccent {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+
+  .categorySelectorSteps article {
+    grid-template-columns: 1fr;
+    border-right: 1px solid rgba(255, 255, 255, .18);
+    border-bottom: 0;
+    padding: 10px 22px 10px 0;
+  }
+
+  .categorySelectorSteps article:last-child {
+    border-right: 0;
+  }
+
+  .categorySelectorResultSpecs {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1162,6 +1701,74 @@
 
   .categoryComparisonMatrixNote span {
     width: 28px;
+  }
+
+  .categoryShearingSelectorShell {
+    width: min(100% - 32px, 760px);
+  }
+
+  .categoryShearingSelectorHeader {
+    padding: 72px 0 104px;
+  }
+
+  .categoryShearingSelectorEyebrow {
+    font-size: 12px;
+    letter-spacing: .08em;
+  }
+
+  .categoryShearingSelectorTitle {
+    font-size: clamp(38px, 11vw, 50px);
+  }
+
+  .categoryShearingSelectorDescription {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .categoryShearingSelectorBody {
+    padding-bottom: 76px;
+  }
+
+  .categorySelectorPanel {
+    margin-top: -48px;
+  }
+
+  .categorySelectorForm,
+  .categorySelectorSteps {
+    padding: 26px 22px;
+  }
+
+  .categorySelectorSteps {
+    display: block;
+  }
+
+  .categorySelectorSteps article {
+    grid-template-columns: 48px 1fr;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .18);
+    padding: 25px 0;
+  }
+
+  .categorySelectorDialogBackdrop {
+    align-items: stretch;
+    padding: 0;
+  }
+
+  .categorySelectorDialog {
+    width: 100%;
+    min-height: 100dvh;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+    padding: 24px 18px 30px;
+  }
+
+  .categorySelectorDialogActions {
+    grid-template-columns: 1fr;
+  }
+
+  .categorySelectorResultCard {
+    padding: 50px 18px 20px;
   }
 
 }

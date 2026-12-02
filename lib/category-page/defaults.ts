@@ -2,6 +2,7 @@ import type { PageDocument, PageNode } from "@/lib/page-builder/schema";
 import type { CategoryPageCategory, CategoryPageProduct } from "@/lib/category-page/types";
 import { SHEARING_OVERVIEW_DESIGN_CONTENT } from "@/lib/category-page/shearing-overview";
 import { SHEARING_COMPARISON_DESIGN_CONTENT } from "@/lib/category-page/shearing-comparison";
+import { DEFAULT_SHEARING_SELECTOR_CONTENT } from "@/lib/category-page/shearing-selector";
 
 type Profile = {
   overviewTitle: string;
@@ -381,6 +382,9 @@ function createShearingCategoryPageDocument(category: CategoryPageCategory, prod
       ctaDescription: "Compare your material, required cutting thickness, working width and production volume with our engineering team.",
       ctaLabel: "GET MACHINE RECOMMENDATION", ctaHref: "#selection-guide",
     }, { backgroundColor: "#FFFFFF", paddingY: 104 }),
+    node("CATEGORY_SHEARING_SELECTOR", "category-shearing-selector", {
+      ...DEFAULT_SHEARING_SELECTOR_CONTENT,
+    }, { backgroundColor: "#EEF1F3", paddingY: 0 }),
     node("CATEGORY_ADVANTAGES", "category-advantages", {
       enabled: true, anchorId: "engineering", navigationLabel: "Engineering & Core Technical Advantages", showInNavigation: true,
       eyebrow: "ENGINEERING", title: "Engineered for Consistent Cutting Performance.",

@@ -48,7 +48,7 @@ function renderCategory(document = createDefaultCategoryPageDocument(category, p
 afterEach(cleanup);
 
 describe("category page rendering", () => {
-  it("renders one H1 and all seven server-visible module headings", () => {
+  it("renders one H1 and all server-visible module headings", () => {
     const { container } = renderCategory();
 
     expect(container.querySelectorAll("h1")).toHaveLength(1);
@@ -56,9 +56,19 @@ describe("category page rendering", () => {
     expect(screen.getByRole("heading", { level: 2, name: "What Is a Shearing Machine?" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Five Machine Types. One Complete Shearing Range." })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Find the Right Shearing Technology for Your Production." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Find the Right Shearing Machine for Your Production" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Engineered for Consistent Cutting Performance." })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Precision Cutting Across Multiple Industries." })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "How to Choose the Right Shearing Machine." })).toBeInTheDocument();
+  });
+
+  it("renders the selector with the requested cutting-length label", () => {
+    const { container } = renderCategory();
+    const selector = container.querySelector('[data-page-node="category-shearing-selector"]');
+
+    expect(selector).toBeInTheDocument();
+    expect(within(selector as HTMLElement).getByLabelText("Required Cutting Length")).toBeInTheDocument();
+    expect(within(selector as HTMLElement).queryByLabelText("Required Cutting Width")).not.toBeInTheDocument();
   });
 
   it("renders the shearing hero as the reference-style split showcase", () => {
@@ -137,7 +147,7 @@ describe("category page rendering", () => {
     const navigation = screen.getByRole("navigation", { name: "Category sections" });
     const labels = within(navigation).getAllByRole("link").map((link) => link.textContent);
 
-    expect(labels).toEqual(["Hero", "Overview", "Product Range", "Machine Comparison", "Engineering & Core Technical Advantages", "Selection Guide"]);
+    expect(labels).toEqual(["Hero", "Overview", "Product Range", "Machine Comparison", "Machine Selector", "Engineering & Core Technical Advantages", "Selection Guide"]);
     expect(within(navigation).queryByRole("link", { name: "Industry Applications" })).not.toBeInTheDocument();
   });
 

@@ -133,11 +133,32 @@ test("shearing navigation, comparison and selection links work", async ({ page }
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/products/series/shearing-machines", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("navigation", { name: "Category sections" }).getByRole("link"))
-    .toHaveText(["Hero", "Overview", "Product Range", "Machine Comparison", "Engineering & Core Technical Advantages", "Industry Applications", "Selection Guide"]);
+    .toHaveText(["Hero", "Overview", "Product Range", "Machine Comparison", "Machine Selector", "Engineering & Core Technical Advantages", "Industry Applications", "Selection Guide"]);
   await expect(page.getByRole("table")).toBeVisible();
   await expect(page.getByRole("link", { name: "CONSULT OUR ENGINEERS" })).toHaveAttribute("href", "/contact?category=shearing-machines");
   await page.getByRole("link", { name: "Selection Guide" }).click();
   await expect(page.locator("#selection-guide")).toBeInViewport();
+});
+
+test("shearing selector follows comparison and returns the supplied-data match", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/products/series/shearing-machines", { waitUntil: "domcontentloaded" });
+
+  const order = await page.locator("#machine-comparison, #machine-selector").evaluateAll((elements) =>
+    elements.map((element) => element.id),
+  );
+  expect(order).toEqual(["machine-comparison", "machine-selector"]);
+  await expect(page.getByRole("heading", { name: "Find the Right Shearing Machine for Your Production" })).toBeVisible();
+  await expect(page.getByLabel("Required Cutting Length")).toHaveValue("2500");
+
+  await page.getByRole("button", { name: "FIND MY MACHINE" }).click();
+  const dialog = page.getByRole("dialog", { name: "YOUR MACHINE MATCHES" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByText(/QC12Y-6X2500/)).toBeVisible();
+  await expect(dialog.getByText(/QC11K-6X2500/)).toBeVisible();
+  await expect(dialog.getByRole("link", { name: "VIEW MACHINE" })).toHaveAttribute("href", "/products/hydraulic-swing-beam-shear");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
 });
 
 test("category builder saves a private duplicated module, publishes it, and restores history", async ({ page }) => {
@@ -153,7 +174,7 @@ test("category builder saves a private duplicated module, publishes it, and rest
   await page.getByRole("button", { name: "选择 设备概览" }).click();
   await page.getByLabel("模块标题").first().fill("E2E Draft Category Overview");
   await page.getByRole("button", { name: "复制当前组件" }).click();
-  await expect(page.getByTestId("page-layer")).toHaveCount(9);
+  await expect(page.getByTestId("page-layer")).toHaveCount(10);
   await page.getByRole("button", { name: "下移 设备概览" }).last().click();
   await page.getByRole("button", { name: "保存草稿" }).click();
   await expect(page.getByText(/草稿已保存|已自动保存/)).toBeVisible();

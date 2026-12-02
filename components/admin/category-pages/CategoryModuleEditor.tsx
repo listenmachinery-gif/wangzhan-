@@ -20,6 +20,12 @@ const labels: Record<string, string> = {
   imageCaption: "图片说明", sourceMode: "数据来源", manualItems: "手动项目", quoteLabel: "询盘按钮文字", detailsLabel: "详情按钮文字",
   items: "内容项目", exploreLabel: "查看按钮文字", namingTitle: "型号说明标题", namingDescription: "型号说明", factors: "选型因素", tips: "技术提示",
   products: "对比产品", disclaimer: "技术说明", secondaryDisclaimer: "补充技术说明", ctaTitle: "咨询标题", ctaDescription: "咨询说明", ctaLabel: "咨询按钮文字", ctaHref: "咨询按钮链接", layout: "展示布局", introParagraphs: "介绍段落", options: "选项",
+  formTitle: "表单标题", formDescription: "表单说明", materialLabel: "材料字段名称", materialPlaceholder: "材料占位文字",
+  thicknessLabel: "切割厚度字段名称", thicknessPlaceholder: "厚度占位文字", lengthLabel: "切割长度字段名称", lengthPlaceholder: "长度占位文字",
+  resetLabel: "重置按钮文字", steps: "操作步骤", number: "步骤编号",
+  modalTitle: "结果弹窗标题", bestMatchLabel: "最佳匹配标签", alternativeLabel: "备选方案标签", modelLabel: "型号标签",
+  maxThicknessLabel: "最大厚度标签", maxWidthLabel: "最大宽度标签", sameCapacityLabel: "相同能力标签",
+  viewMachineLabel: "查看机器按钮文字", noMatchTitle: "无匹配标题", noMatchDescription: "无匹配说明", noMatchCtaLabel: "无匹配按钮文字", noMatchCtaHref: "无匹配按钮链接", quoteHref: "询盘链接",
   comparison: "对比表", documentLinks: "文档链接", stats: "数据指标", tabs: "内容标签", showFilters: "显示筛选", pageSize: "每页数量",
   expandLabel: "全部展开文字", collapseLabel: "全部收起文字", askLabel: "咨询按钮文字", askHref: "咨询按钮链接", services: "服务项目",
   submitLabel: "提交按钮文字", successMessage: "成功提示", fallbackHref: "备用链接", stickyOffset: "吸顶距离",
@@ -55,7 +61,7 @@ function Field({ fieldKey, value, path, onChange }: { fieldKey: string; value: u
     }
     if (fieldKey === "kind") return <label className="block text-xs font-semibold">{label}<select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border bg-white px-2 font-normal"><option value="CALLOUT">部件标注</option><option value="CAPTION">底部名称</option></select></label>;
     if (fieldKey === "align") return <label className="block text-xs font-semibold">{label}<select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border bg-white px-2 font-normal"><option value="LEFT">左对齐</option><option value="CENTER">居中</option><option value="RIGHT">右对齐</option></select></label>;
-    const multiline = ["description", "definition", "workingPrinciple", "answer", "quote", "namingDescription", "successMessage"].includes(fieldKey);
+    const multiline = ["description", "definition", "workingPrinciple", "answer", "quote", "namingDescription", "successMessage", "formDescription", "noMatchDescription"].includes(fieldKey);
     return <label className="block text-xs font-semibold">{label}{multiline ? <textarea aria-label={label} value={value} rows={4} onChange={(event) => onChange(event.target.value)} className="mt-1 w-full rounded border px-2 py-1.5 font-normal" /> : <input aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border px-2 font-normal" />}{mediaKeys.has(fieldKey) ? <span className="mt-2 block"><MediaAssetPicker label={`从媒体库选择${label}`} kind="image" onSelect={(media) => onChange(media.url)} /></span> : null}</label>;
   }
   if (Array.isArray(value)) {

@@ -23,6 +23,7 @@
     "homepage:publish": "node --conditions=react-server --import tsx scripts/publish-homepage-redesign.ts",
     "about:publish": "node --conditions=react-server --import tsx scripts/publish-about-zyron.ts",
     "products:publish": "node --conditions=react-server --import tsx scripts/publish-products-explorer.ts",
+    "shearing-selector:publish": "node --conditions=react-server --import tsx scripts/publish-shearing-selector.ts",
     "import:catalogue": "tsx scripts/import-legacy-catalogue.ts",
     "verify:catalogue": "tsx scripts/verify-catalogue-migration.ts",
     "verify:nc-press-brake": "node scripts/verify-nc-hydraulic-press-brake-page.mjs",

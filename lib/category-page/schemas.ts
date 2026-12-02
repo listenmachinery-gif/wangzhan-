@@ -6,6 +6,7 @@ export const CATEGORY_PAGE_COMPONENT_TYPES = [
   "CATEGORY_OVERVIEW",
   "CATEGORY_PRODUCT_SERIES",
   "CATEGORY_COMPARISON",
+  "CATEGORY_SHEARING_SELECTOR",
   "CATEGORY_ADVANTAGES",
   "CATEGORY_APPLICATIONS",
   "CATEGORY_SELECTION_GUIDE",
@@ -148,6 +149,43 @@ export const categoryComparisonContentSchema = moduleBase.extend({
   ctaHref: safeUrl,
 }).strict();
 
+const selectorStepSchema = z.object({
+  id: requiredShortText,
+  number: requiredShortText,
+  title: requiredShortText,
+  description: text,
+}).strict();
+
+export const categoryShearingSelectorContentSchema = moduleBase.extend({
+  ...sectionHeading,
+  formTitle: requiredShortText,
+  formDescription: text,
+  materialLabel: requiredShortText,
+  materialPlaceholder: requiredShortText,
+  thicknessLabel: requiredShortText,
+  thicknessPlaceholder: requiredShortText,
+  lengthLabel: requiredShortText,
+  lengthPlaceholder: requiredShortText,
+  submitLabel: requiredShortText,
+  resetLabel: requiredShortText,
+  steps: z.array(selectorStepSchema).length(3),
+  modalTitle: requiredShortText,
+  bestMatchLabel: requiredShortText,
+  alternativeLabel: requiredShortText,
+  modelLabel: requiredShortText,
+  maxThicknessLabel: requiredShortText,
+  maxWidthLabel: requiredShortText,
+  sameCapacityLabel: requiredShortText,
+  successMessage: requiredShortText,
+  viewMachineLabel: requiredShortText,
+  quoteLabel: requiredShortText,
+  quoteHref: safeUrl,
+  noMatchTitle: requiredShortText,
+  noMatchDescription: text,
+  noMatchCtaLabel: requiredShortText,
+  noMatchCtaHref: safeUrl,
+}).strict();
+
 const advantageSchema = textItemSchema.extend({
   icon: z.enum(["quality", "global", "engineering", "custom", "delivery", "support"]),
   subtitle: shortText,
@@ -287,6 +325,7 @@ export const categoryPageContentSchemas = {
   CATEGORY_OVERVIEW: categoryOverviewContentSchema,
   CATEGORY_PRODUCT_SERIES: categoryProductSeriesContentSchema,
   CATEGORY_COMPARISON: categoryComparisonContentSchema,
+  CATEGORY_SHEARING_SELECTOR: categoryShearingSelectorContentSchema,
   CATEGORY_ADVANTAGES: categoryAdvantagesContentSchema,
   CATEGORY_APPLICATIONS: categoryApplicationsContentSchema,
   CATEGORY_SELECTION_GUIDE: categorySelectionGuideContentSchema,
@@ -303,6 +342,7 @@ export const CATEGORY_PAGE_MODULE_LABELS: Record<CategoryPageComponentType, { la
   CATEGORY_OVERVIEW: { label: "设备概览", description: "设备定义、工作原理、优势、应用和技术数据" },
   CATEGORY_PRODUCT_SERIES: { label: "产品系列", description: "自动读取或手动选择当前类目产品" },
   CATEGORY_COMPARISON: { label: "机器对比", description: "产品定位、驱动方式与适用生产条件对比" },
+  CATEGORY_SHEARING_SELECTOR: { label: "智能剪板机选型", description: "根据材料、厚度和切割长度推荐真实剪板机型号" },
   CATEGORY_ADVANTAGES: { label: "ZYRON 优势", description: "可切换的制造、工程、配置与支持优势" },
   CATEGORY_APPLICATIONS: { label: "行业应用", description: "当前设备的工业应用场景与解决方案链接" },
   CATEGORY_SELECTION_GUIDE: { label: "选型指南", description: "选型因素、技术提示、对比表和文档" },

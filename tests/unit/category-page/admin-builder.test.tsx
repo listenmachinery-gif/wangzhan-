@@ -92,6 +92,18 @@ describe("category page administration", () => {
     expect(editor.getByText("对比表")).toBeInTheDocument();
   });
 
+  it("edits selector copy inside the existing Shearing category-page editor", () => {
+    const document = createDefaultCategoryPageDocument(category, []);
+    const node = document.nodes.find((item) => item.type === "CATEGORY_SHEARING_SELECTOR")!;
+
+    const { container } = render(<CategoryModuleEditor node={node} onChange={vi.fn()} />);
+    const editor = within(container);
+
+    expect(editor.getAllByLabelText("模块标题")[0]).toHaveValue("Find the Right Shearing Machine for Your Production");
+    expect(editor.getByLabelText("切割长度字段名称")).toHaveValue("Required Cutting Length");
+    expect(editor.getByLabelText("结果弹窗标题")).toHaveValue("YOUR MACHINE MATCHES");
+  });
+
   it("lists all category records together with independent page state", () => {
     render(<CategoryPageList items={Array.from({ length: 8 }, (_, index) => ({
       id: `category-${index + 1}`,

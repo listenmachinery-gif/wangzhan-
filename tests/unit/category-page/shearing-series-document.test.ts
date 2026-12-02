@@ -23,7 +23,7 @@ const products: CategoryPageProduct[] = [
 ].map(([slug, name, image]) => ({ id: `product-${slug}`, slug, name, image, summary: `${name} by ZYRON.` }));
 
 describe("shearing series page document", () => {
-  it("contains exactly the seven requested public modules and the sticky navigation", () => {
+  it("places the smart selector directly after machine comparison", () => {
     const document = createDefaultCategoryPageDocument(category, products);
     const parsed = pageDocumentSchema.parse(document);
 
@@ -33,6 +33,7 @@ describe("shearing series page document", () => {
       "CATEGORY_OVERVIEW",
       "CATEGORY_PRODUCT_SERIES",
       "CATEGORY_COMPARISON",
+      "CATEGORY_SHEARING_SELECTOR",
       "CATEGORY_ADVANTAGES",
       "CATEGORY_APPLICATIONS",
       "CATEGORY_SELECTION_GUIDE",
@@ -42,10 +43,26 @@ describe("shearing series page document", () => {
       "Overview",
       "Product Range",
       "Machine Comparison",
+      "Machine Selector",
       "Engineering & Core Technical Advantages",
       "Industry Applications",
       "Selection Guide",
     ]);
+  });
+
+  it("uses the requested selector copy and cutting-length field label", () => {
+    const document = createDefaultCategoryPageDocument(category, products);
+    const selector = document.nodes.find((node) => node.type === "CATEGORY_SHEARING_SELECTOR");
+
+    expect(selector?.content).toMatchObject({
+      eyebrow: "SMART MACHINE SELECTOR",
+      title: "Find the Right Shearing Machine for Your Production",
+      description: "Match your material, cutting thickness and working width with the right machine.",
+      formTitle: "YOUR CUTTING REQUIREMENTS",
+      lengthLabel: "Required Cutting Length",
+      submitLabel: "FIND MY MACHINE",
+      modalTitle: "YOUR MACHINE MATCHES",
+    });
   });
 
   it("keeps all five remaining shearing machines in the product range", () => {

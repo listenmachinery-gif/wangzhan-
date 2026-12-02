@@ -36,6 +36,7 @@ import {
   productInquiryContentSchema,
 } from "@/lib/product-inquiry/config";
 import { createDefaultCategoryPageDocument } from "@/lib/category-page/defaults";
+import { DEFAULT_SHEARING_SELECTOR_CONTENT } from "@/lib/category-page/shearing-selector";
 import {
   CATEGORY_PAGE_COMPONENT_TYPES,
   CATEGORY_PAGE_MODULE_LABELS,
@@ -844,7 +845,12 @@ componentRegistry.push(...CATEGORY_PAGE_COMPONENT_TYPES.map((type) => {
     label: metadata.label,
     group: "外贸业务",
     description: metadata.description,
-    defaultContent: (defaultNode?.content ?? (type === "CATEGORY_COMPARISON" ? genericCategoryComparisonDefault : {})) as Record<string, unknown>,
+    defaultContent: (defaultNode?.content
+      ?? (type === "CATEGORY_COMPARISON"
+        ? genericCategoryComparisonDefault
+        : type === "CATEGORY_SHEARING_SELECTOR"
+          ? DEFAULT_SHEARING_SELECTOR_CONTENT
+          : {})) as Record<string, unknown>,
     contentSchema: categoryPageContentSchemas[type],
     editorFields: [
       { key: "enabled", label: "显示模块", kind: "boolean" },
