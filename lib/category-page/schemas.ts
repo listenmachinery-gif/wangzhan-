@@ -42,6 +42,14 @@ const statSchema = z.object({ id: requiredShortText, value: requiredShortText, l
 const linkSchema = z.object({ id: requiredShortText, label: requiredShortText, href: safeUrl }).strict();
 const factSchema = z.object({ id: requiredShortText, label: requiredShortText, value: requiredShortText }).strict();
 const textItemSchema = z.object({ id: requiredShortText, title: requiredShortText, description: text }).strict();
+const diagramAnnotationSchema = z.object({
+  id: requiredShortText,
+  text: requiredShortText,
+  xPercent: z.number().min(0).max(100),
+  yPercent: z.number().min(0).max(100),
+  kind: z.enum(["CALLOUT", "CAPTION"]),
+  align: z.enum(["LEFT", "CENTER", "RIGHT"]),
+}).strict();
 
 export const categoryHeroContentSchema = moduleBase.extend({
   categoryLabel: requiredShortText,
@@ -81,6 +89,9 @@ export const categoryOverviewContentSchema = moduleBase.extend({
   applicationCards: z.array(textItemSchema.extend({ icon: shortText.default("") }).strict()).max(12).default([]),
   principleImage: mediaPath.default(""),
   principleImageAlt: shortText.default(""),
+  layout: z.enum(["DEFAULT", "SHEARING_DIAGRAM"]).default("DEFAULT"),
+  highlightTerms: z.array(requiredShortText).max(20).default([]),
+  diagramAnnotations: z.array(diagramAnnotationSchema).max(20).default([]),
 }).strict();
 
 export const categoryProductCardSchema = z.object({

@@ -1,5 +1,6 @@
 import type { PageDocument, PageNode } from "@/lib/page-builder/schema";
 import type { CategoryPageCategory, CategoryPageProduct } from "@/lib/category-page/types";
+import { SHEARING_OVERVIEW_DESIGN_CONTENT } from "@/lib/category-page/shearing-overview";
 
 type Profile = {
   overviewTitle: string;
@@ -349,25 +350,7 @@ function createShearingCategoryPageDocument(category: CategoryPageCategory, prod
     }, { backgroundColor: "#FFFFFF" }),
     node("CATEGORY_OVERVIEW", "category-overview", {
       enabled: true, anchorId: "overview", navigationLabel: "Overview", showInNavigation: true,
-      eyebrow: "OVERVIEW", title: "A Complete Range of Sheet Metal Cutting Solutions", description: "",
-      definition: "", workingPrinciple: "", advantages: [], applications: [], facts: [],
-      paragraphs: [
-        "A shearing machine is an essential piece of equipment in modern sheet metal fabrication. As a sheet metal cutting machine, it uses opposing cutting blades to separate metal sheets and plates along a straight line, preparing accurate blanks for subsequent manufacturing processes.",
-        "ZYRON offers a comprehensive range of sheet metal shearing machines, covering manual foot-operated, compact electric, energy-saving electric and hydraulic cutting technologies.",
-        "Each machine is designed for specific working conditions, from light-gauge sheet processing in small workshops to demanding metal plate cutting applications.",
-        "With different drive systems, machine structures and positioning configurations, manufacturers can select a suitable metal shearing machine according to their material, cutting capacity and production requirements.",
-      ],
-      applicationCards: [
-        { id: "overview-straight-cutting", title: "Straight Sheet Metal Cutting", description: "", icon: "cut" },
-        { id: "overview-blanking", title: "Metal Plate Blanking", description: "", icon: "layers" },
-        { id: "overview-bending-preparation", title: "Sheet Preparation for Bending", description: "", icon: "corner" },
-        { id: "overview-fabrication", title: "Industrial Metal Fabrication", description: "", icon: "factory" },
-      ],
-      image: "/products/shearing/small-electric/showcase/front-left.webp",
-      imageAlt: "ZYRON shearing machine for straight sheet metal cutting",
-      imageCaption: "Cutting Applications",
-      principleImage: "/products/shearing/small-electric/details/high-alloy-tool-steel-blade-clean.png",
-      principleImageAlt: "Close-up of ZYRON shearing machine cutting blade",
+      ...SHEARING_OVERVIEW_DESIGN_CONTENT,
     }, { backgroundColor: "#F3F5F6", paddingY: 104 }),
     node("CATEGORY_PRODUCT_SERIES", "category-product-series", {
       enabled: true, anchorId: "product-range", navigationLabel: "Product Range", showInNavigation: true,
