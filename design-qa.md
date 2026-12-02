@@ -24,13 +24,15 @@ Date: 2026-12-02
 
 - Title region: the first pass wrapped the H1 across four lines (P1). The copy column was widened and the display size was recalibrated to 54 px, producing the reference's two-line composition.
 - Machine region: the second pass placed the machine too low and too small (P2). The final asset is scaled and shifted upward while retaining its full height and a grounded floor relationship.
+- Final placement refinement: the desktop machine was shifted 3% to the right and reduced from 1.16× to 1.08×. Alpha-bound inspection and 1280/1717/1920 px captures confirm that the complete machine remains visible, including the far-right support, with no copy overlap.
 - Responsive region: 768 px and 390 px captures use a stacked layout, keep the full machine visible, and measured zero horizontal overflow.
 
 ## Interaction and browser checks
 
 - Both hero CTAs are real links. `EXPLORE OUR MACHINES` updates the hash to `#product-range`; `TALK TO AN ENGINEER` updates it to `#selection-guide`.
 - Desktop, tablet and mobile browser captures reported no console or page errors.
-- Measured document widths equal their viewports at 1717, 768 and 390 px.
+- Final evidence: `.playwright/screenshots/shearing-hero/final-desktop-1717.png`, `final-desktop-1920.png`, `final-desktop-1280.png`, `final-tablet-768.png`, and `final-mobile-390.png`.
+- Measured document widths equal their viewports at 1920, 1717, 1280, 768 and 390 px.
 - No P0, P1 or P2 differences remain. The different machine perspective and exact floor reflection are intrinsic to the user-supplied asset and are accepted source-material differences.
 
 final result: passed

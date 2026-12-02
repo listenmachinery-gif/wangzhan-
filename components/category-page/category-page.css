@@ -258,7 +258,7 @@
   object-fit: contain;
   object-position: right bottom;
   filter: drop-shadow(0 26px 30px rgba(0, 0, 0, .45));
-  transform: translateY(-10%) scale(1.16);
+  transform: translate(3%, -12%) scale(1.08);
   transform-origin: right bottom;
 }
 
