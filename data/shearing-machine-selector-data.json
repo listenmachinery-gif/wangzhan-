@@ -58,7 +58,7 @@
     {
       "id": "energy-saving-electric",
       "name": "Energy-Saving Electric Shearing Machine",
-      "modelCount": 14
+      "modelCount": 16
     },
     {
       "id": "hydraulic-swing-beam",
@@ -508,6 +508,94 @@
           "material": "Copper",
           "tensileStrengthMpa": 250,
           "maxThicknessMm": 1.6,
+          "maxWidthMm": 2500.0
+        }
+      }
+    },
+    {
+      "modelCode": "Q11G-2X2000",
+      "machineTypeId": "energy-saving-electric",
+      "nominalThicknessMm": 2.0,
+      "maxCuttingWidthMm": 2000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 2000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 2000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 2000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 1.0,
+          "maxWidthMm": 2000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 2000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 2000.0
+        }
+      }
+    },
+    {
+      "modelCode": "Q11G-2X2500",
+      "machineTypeId": "energy-saving-electric",
+      "nominalThicknessMm": 2.0,
+      "maxCuttingWidthMm": 2500,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 2500.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 2500.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 2500.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 1.0,
+          "maxWidthMm": 2500.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 2500.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 3.0,
           "maxWidthMm": 2500.0
         }
       }
@@ -3506,8 +3594,8 @@
     }
   ],
   "dataIntegrity": {
-    "modelCount": 78,
-    "materialCapacityRecordCount": 468,
+    "modelCount": 80,
+    "materialCapacityRecordCount": 480,
     "everyModelHasSixMaterialRecords": true,
     "modelWidthSuffixMatchesCapacityWidth": true,
     "mildSteelCapacityMatchesModelNominalThickness": true

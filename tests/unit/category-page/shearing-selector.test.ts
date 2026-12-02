@@ -10,12 +10,51 @@ describe("shearing machine selector", () => {
   it("loads the complete supplied capacity dataset without changing its records", () => {
     expect(SHEARING_SELECTOR_DATA.materials).toHaveLength(6);
     expect(SHEARING_SELECTOR_DATA.machineTypes).toHaveLength(5);
-    expect(SHEARING_SELECTOR_DATA.models).toHaveLength(78);
+    expect(SHEARING_SELECTOR_DATA.models).toHaveLength(80);
     expect(
       SHEARING_SELECTOR_DATA.models.flatMap((model) =>
         Object.values(model.materialCapacities),
       ),
-    ).toHaveLength(468);
+    ).toHaveLength(480);
+  });
+
+  it("adds only the two supplied Q11G-2 energy-saving models with six material capacities each", () => {
+    const models = SHEARING_SELECTOR_DATA.models.filter((model) =>
+      ["Q11G-2X2000", "Q11G-2X2500"].includes(model.modelCode),
+    );
+
+    expect(models).toEqual([
+      expect.objectContaining({
+        modelCode: "Q11G-2X2000",
+        machineTypeId: "energy-saving-electric",
+        nominalThicknessMm: 2,
+        maxCuttingWidthMm: 2000,
+        materialCapacities: {
+          "mild-steel": expect.objectContaining({ maxThicknessMm: 2, maxWidthMm: 2000 }),
+          "galvanized-steel": expect.objectContaining({ maxThicknessMm: 2, maxWidthMm: 2000 }),
+          "color-coated-steel": expect.objectContaining({ maxThicknessMm: 2, maxWidthMm: 2000 }),
+          "stainless-steel": expect.objectContaining({ maxThicknessMm: 1, maxWidthMm: 2000 }),
+          aluminum: expect.objectContaining({ maxThicknessMm: 3, maxWidthMm: 2000 }),
+          copper: expect.objectContaining({ maxThicknessMm: 3, maxWidthMm: 2000 }),
+        },
+      }),
+      expect.objectContaining({
+        modelCode: "Q11G-2X2500",
+        machineTypeId: "energy-saving-electric",
+        nominalThicknessMm: 2,
+        maxCuttingWidthMm: 2500,
+        materialCapacities: {
+          "mild-steel": expect.objectContaining({ maxThicknessMm: 2, maxWidthMm: 2500 }),
+          "galvanized-steel": expect.objectContaining({ maxThicknessMm: 2, maxWidthMm: 2500 }),
+          "color-coated-steel": expect.objectContaining({ maxThicknessMm: 2, maxWidthMm: 2500 }),
+          "stainless-steel": expect.objectContaining({ maxThicknessMm: 1, maxWidthMm: 2500 }),
+          aluminum: expect.objectContaining({ maxThicknessMm: 3, maxWidthMm: 2500 }),
+          copper: expect.objectContaining({ maxThicknessMm: 3, maxWidthMm: 2500 }),
+        },
+      }),
+    ]);
+
+    expect(SHEARING_SELECTOR_DATA.machineTypes.find((type) => type.id === "energy-saving-electric")?.modelCount).toBe(16);
   });
 
   it("returns the mandated stainless-steel match in deterministic order", () => {
@@ -38,6 +77,30 @@ describe("shearing machine selector", () => {
       maxWidthMm: 2500,
     });
     expect(result?.sameCuttingCapacity).toBe(true);
+  });
+
+  it("returns both newly supplied energy-saving models for their exact mild-steel requirements", () => {
+    expect(matchShearingMachines({
+      materialId: "mild-steel",
+      requiredThicknessMm: 2,
+      requiredCuttingLengthMm: 2000,
+    })?.recommended).toMatchObject({
+      modelCode: "Q11G-2X2000",
+      machineTypeId: "energy-saving-electric",
+      maxThicknessMm: 2,
+      maxWidthMm: 2000,
+    });
+
+    expect(matchShearingMachines({
+      materialId: "mild-steel",
+      requiredThicknessMm: 2,
+      requiredCuttingLengthMm: 2500,
+    })?.recommended).toMatchObject({
+      modelCode: "Q11G-2X2500",
+      machineTypeId: "energy-saving-electric",
+      maxThicknessMm: 2,
+      maxWidthMm: 2500,
+    });
   });
 
   it("requires one model to satisfy both thickness and cutting length", () => {
