@@ -2,6 +2,8 @@
 
 import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import { MediaAssetPicker } from "@/components/admin/pages/MediaAssetPicker";
+import { categoryOverviewContentSchema } from "@/lib/category-page/schemas";
+import { upgradeShearingOverviewContent } from "@/lib/category-page/shearing-overview";
 import type { PageNode } from "@/lib/page-builder/schema";
 
 const labels: Record<string, string> = {
@@ -11,6 +13,8 @@ const labels: Record<string, string> = {
   backgroundImage: "背景图片", videoUrl: "视频链接", primaryLabel: "主按钮文字", primaryHref: "主按钮链接", secondaryLabel: "次按钮文字", secondaryHref: "次按钮链接",
   eyebrow: "顶部小标题", definition: "设备定义", workingPrinciple: "工作原理", advantages: "优势", applications: "应用", facts: "技术数据",
   paragraphs: "正文段落", applicationCards: "应用卡片", principleImage: "工作原理图片", principleImageAlt: "工作原理图片替代文字",
+  diagramAnnotations: "图示文字标注", text: "标注文字",
+  xPercent: "横向位置（%）", yPercent: "纵向位置（%）", kind: "标注类型", align: "文字对齐",
   imageCaption: "图片说明", sourceMode: "数据来源", manualItems: "手动项目", quoteLabel: "询盘按钮文字", detailsLabel: "详情按钮文字",
   items: "内容项目", exploreLabel: "查看按钮文字", namingTitle: "型号说明标题", namingDescription: "型号说明", factors: "选型因素", tips: "技术提示",
   products: "对比产品", disclaimer: "技术说明", secondaryDisclaimer: "补充技术说明", ctaTitle: "咨询标题", ctaDescription: "咨询说明", ctaLabel: "咨询按钮文字", ctaHref: "咨询按钮链接", layout: "展示布局", introParagraphs: "介绍段落", options: "选项",
@@ -42,6 +46,9 @@ function Field({ fieldKey, value, path, onChange }: { fieldKey: string; value: u
   if (typeof value === "string") {
     if (fieldKey === "sourceMode") return <label className="block text-xs font-semibold">{label}<select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border bg-white px-2 font-normal"><option value="AUTO">自动读取真实数据</option><option value="MANUAL">手动配置</option></select></label>;
     if (fieldKey === "type") return <label className="block text-xs font-semibold">{label}<select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border bg-white px-2 font-normal"><option value="ARTICLE">文章</option><option value="GUIDE">指南</option><option value="MANUAL">说明书</option><option value="VIDEO">视频</option></select></label>;
+    if (fieldKey === "layout") return <label className="block text-xs font-semibold">{label}<select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border bg-white px-2 font-normal"><option value="DEFAULT">标准概览</option><option value="SHEARING_DIAGRAM">剪切原理图</option></select></label>;
+    if (fieldKey === "kind") return <label className="block text-xs font-semibold">{label}<select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border bg-white px-2 font-normal"><option value="CALLOUT">部件标注</option><option value="CAPTION">底部名称</option></select></label>;
+    if (fieldKey === "align") return <label className="block text-xs font-semibold">{label}<select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border bg-white px-2 font-normal"><option value="LEFT">左对齐</option><option value="CENTER">居中</option><option value="RIGHT">右对齐</option></select></label>;
     const multiline = ["description", "definition", "workingPrinciple", "answer", "quote", "namingDescription", "successMessage"].includes(fieldKey);
     return <label className="block text-xs font-semibold">{label}{multiline ? <textarea aria-label={label} value={value} rows={4} onChange={(event) => onChange(event.target.value)} className="mt-1 w-full rounded border px-2 py-1.5 font-normal" /> : <input aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border px-2 font-normal" />}{mediaKeys.has(fieldKey) ? <span className="mt-2 block"><MediaAssetPicker label={`从媒体库选择${label}`} kind="image" onSelect={(media) => onChange(media.url)} /></span> : null}</label>;
   }
@@ -54,6 +61,8 @@ function Field({ fieldKey, value, path, onChange }: { fieldKey: string; value: u
 }
 
 export function CategoryModuleEditor({ node, onChange }: { node: PageNode; onChange(content: Record<string, unknown>): void }) {
-  const content = node.content as Record<string, unknown>;
+  const upgraded = node.type === "CATEGORY_OVERVIEW" ? upgradeShearingOverviewContent(node.content) : node.content;
+  const parsedOverview = node.type === "CATEGORY_OVERVIEW" ? categoryOverviewContentSchema.safeParse(upgraded) : null;
+  const content = (parsedOverview?.success ? parsedOverview.data : upgraded) as Record<string, unknown>;
   return <div className="space-y-4" data-category-module-editor>{Object.entries(content).map(([key, value]) => <Field key={key} fieldKey={key} value={value} path={`${node.type}.${key}`} onChange={(nextValue) => onChange({ ...content, [key]: nextValue })} />)}</div>;
 }

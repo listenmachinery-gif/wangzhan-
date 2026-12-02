@@ -8,20 +8,6 @@ import type { CategoryPageRenderContext } from "@/lib/category-page/context";
 import type { PageNode } from "@/lib/page-builder/schema";
 import type { CategoryHeroContent, CategoryOverviewContent, CategoryProductSeriesContent } from "@/lib/category-page/types";
 
-function escapeRegExp(value: string) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
-function HighlightTerms({ text, terms }: { text: string; terms: string[] }) {
-  const normalized = terms.map((term) => term.trim()).filter(Boolean).sort((left, right) => right.length - left.length);
-  if (!normalized.length) return <>{text}</>;
-  const parts = text.split(new RegExp(`(${normalized.map(escapeRegExp).join("|")})`, "gi"));
-  const emphasized = new Set(normalized.map((term) => term.toLocaleLowerCase()));
-  return <>{parts.map((part, index) => emphasized.has(part.toLocaleLowerCase())
-    ? <strong key={`${part}-${index}`}>{part}</strong>
-    : part)}</>;
-}
-
 export function CategoryHeroSection({ node, content }: { node: PageNode; content: CategoryHeroContent }) {
   const isShearingShowcase = content.categoryLabel === "SHEET METAL CUTTING SOLUTIONS"
     && content.title === "Industrial Shearing Machines"
@@ -87,7 +73,7 @@ export function CategoryOverviewSection({ node, content }: { node: PageNode; con
             <h2 data-page-text="title" className="categoryOverviewShowcaseTitle">{content.title}</h2>
             <div className="categoryOverviewShowcaseRule" aria-hidden="true" />
             <div className="categoryOverviewShowcaseBody">
-              {content.paragraphs.map((paragraph, index) => <p key={index}><HighlightTerms text={paragraph} terms={content.highlightTerms} /></p>)}
+              {content.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
             </div>
           </div>
           <figure className={`categoryOverviewShowcaseDiagram ${emptyMediaClass(content.image)}`}>

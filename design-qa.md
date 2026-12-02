@@ -1,3 +1,26 @@
+# Shearing Machines overview — reference-image QA
+
+Date: 2026-12-02
+
+- Layout reference: `/Users/zhangmingwei/Desktop/3e74a3bf-fc1f-4d91-9752-38ec62b2934d.png`
+- Annotation reference: `/Users/zhangmingwei/Desktop/42bf8f08-e5ab-468f-9313-192dd22ca062.png`
+- Supplied diagram base: `/Users/zhangmingwei/Desktop/d281bba0-289a-44cb-b149-9f9ca5fe09b7.png`
+- Final desktop evidence: `.playwright/screenshots/shearing-overview/desktop-1672-final.png`
+- Final tablet evidence: `.playwright/screenshots/shearing-overview/tablet-768-final.png`
+- Final mobile evidence: `.playwright/screenshots/shearing-overview/mobile-390-final.png`
+
+## Visual checks
+
+- The module follows the reference's left-copy/right-diagram composition and reuses the established category hero typography scale.
+- Body paragraphs use regular font weight throughout, per the final content direction.
+- The diagram's outer white canvas has been removed. Only the two white card interiors, rounded edges, tight shadows, dark footer bands and green accents remain visible.
+- All ten labels are live HTML overlays and remain editable in the category page editor; none of the label text is baked into the image.
+- Desktop, tablet and mobile captures reported no console errors and no horizontal overflow.
+
+final result: passed
+
+---
+
 # Shearing Machines hero — reference-image QA
 
 Date: 2026-12-02

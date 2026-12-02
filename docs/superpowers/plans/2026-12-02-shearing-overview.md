@@ -4,7 +4,7 @@
 
 **Goal:** Deliver the reference-matched, CMS-editable Shearing Machines overview module.
 
-**Architecture:** Add backward-compatible overview schema fields and a legacy-content upgrade helper, render a dedicated diagram layout from the supplied asset, and expose every new field in the existing category page builder. The specialized path is activated only for the Shearing overview layout.
+**Architecture:** Add backward-compatible overview schema fields and a legacy-content upgrade helper, render a dedicated diagram layout from the supplied asset, and expose every new field in the existing category page builder. The specialized path is activated only for the Shearing overview layout and keeps body copy at regular weight.
 
 **Tech Stack:** Next.js 15, React, TypeScript, Zod, CSS, Vitest, Testing Library, Playwright.
 
@@ -37,7 +37,7 @@
 - Test: `tests/unit/category-page/shearing-overview.test.ts`
 
 **Interfaces:**
-- Produces: `upgradeShearingOverviewContent(raw: unknown): unknown` and schema fields `layout`, `highlightTerms`, `diagramAnnotations`.
+- Produces: `upgradeShearingOverviewContent(raw: unknown): unknown` and schema fields `layout`, `diagramAnnotations`.
 - Consumes: existing `CategoryOverviewContent` and the legacy Shearing overview title as the upgrade marker.
 
 - [ ] Write tests for safe legacy upgrade, preservation of intentional content, annotation bounds, and unchanged non-Shearing overview data.
@@ -73,7 +73,7 @@
 
 **Interfaces:**
 - Consumes: the schema and legacy upgrade helper from Task 1.
-- Produces: editable layout, diagram image, highlight terms, annotation text, type, alignment, and X/Y percentage fields through the existing editor callback.
+- Produces: editable layout, diagram image, annotation text, type, alignment, and X/Y percentage fields through the existing editor callback.
 
 - [ ] Add an editor test proving legacy Shearing content displays the upgraded fields and editing an annotation returns normalized content.
 - [ ] Run the focused editor test and confirm it fails.

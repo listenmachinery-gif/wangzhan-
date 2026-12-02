@@ -38,11 +38,6 @@ describe("shearing overview content", () => {
     expect(upgraded.title).toBe("What Is a Shearing Machine?");
     expect(upgraded.image).toBe("/products/shearing/overview/shearing-principle-diagram.png");
     expect(upgraded.paragraphs).toHaveLength(2);
-    expect(upgraded.highlightTerms).toEqual([
-      "sheet metal shear",
-      "metal shearing machine",
-      "metal shearing machines",
-    ]);
     expect(upgraded.diagramAnnotations).toHaveLength(10);
     expect(upgraded.diagramAnnotations).toEqual(expect.arrayContaining([
       expect.objectContaining({ id: "guillotine-caption", text: "Guillotine", kind: "CAPTION" }),

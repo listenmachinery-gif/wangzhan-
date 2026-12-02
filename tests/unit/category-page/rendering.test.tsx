@@ -101,6 +101,7 @@ describe("category page rendering", () => {
     expect(within(overview as HTMLElement).getByText("Guillotine")).toBeInTheDocument();
     expect(within(overview as HTMLElement).getByText("Swing beam shear")).toBeInTheDocument();
     expect(within(overview as HTMLElement).queryByText("Straight Sheet Metal Cutting")).not.toBeInTheDocument();
+    expect(overview?.querySelector(".categoryOverviewShowcaseBody strong")).not.toBeInTheDocument();
   });
 
   it("uses real product links for the complete clickable product cards", () => {

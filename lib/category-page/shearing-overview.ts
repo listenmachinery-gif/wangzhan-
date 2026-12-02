@@ -22,11 +22,6 @@ export const SHEARING_OVERVIEW_DESIGN_CONTENT = {
   principleImage: "",
   principleImageAlt: "",
   layout: "SHEARING_DIAGRAM" as const,
-  highlightTerms: [
-    "sheet metal shear",
-    "metal shearing machine",
-    "metal shearing machines",
-  ],
   diagramAnnotations: [
     { id: "guillotine-top-blade", text: "Top Blade", xPercent: 24.2, yPercent: 31.6, kind: "CALLOUT" as const, align: "LEFT" as const },
     { id: "guillotine-plate", text: "Plate", xPercent: 41.3, yPercent: 42.7, kind: "CALLOUT" as const, align: "LEFT" as const },

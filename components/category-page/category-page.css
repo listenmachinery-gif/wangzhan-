@@ -414,7 +414,7 @@
 
 .categoryOverviewShowcaseGrid {
   display: grid;
-  grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
+  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
   gap: clamp(38px, 4vw, 74px);
   margin-top: 45px;
   align-items: start;
@@ -448,10 +448,6 @@
   color: #30363d;
   font-size: 18px;
   line-height: 1.48;
-}
-
-.categoryOverviewShowcaseBody strong {
-  font-weight: 760;
 }
 
 .categoryOverviewShowcaseDiagram {
@@ -492,6 +488,10 @@
   color: #fff;
   font-size: clamp(14px, 2vw, 34px);
   letter-spacing: -.025em;
+}
+
+.categoryOverviewDiagramAnnotationCaption[data-align="CENTER"] {
+  transform: translate(-50%, -50%);
 }
 
 @media (max-width: 1279px) {

@@ -90,7 +90,6 @@ export const categoryOverviewContentSchema = moduleBase.extend({
   principleImage: mediaPath.default(""),
   principleImageAlt: shortText.default(""),
   layout: z.enum(["DEFAULT", "SHEARING_DIAGRAM"]).default("DEFAULT"),
-  highlightTerms: z.array(requiredShortText).max(20).default([]),
   diagramAnnotations: z.array(diagramAnnotationSchema).max(20).default([]),
 }).strict();
 

@@ -9,6 +9,7 @@ Rebuild the Shearing Machines `OVERVIEW` module from the three supplied referenc
 - Render a light, premium two-column overview with the eyebrow, large title, two English paragraphs, and the full two-card diagram.
 - Preserve the supplied third image without cropping or distortion.
 - Overlay editable HTML labels at the positions shown in the second reference.
+- Keep all overview body paragraphs at a consistent regular font weight; do not bold phrases inside the body copy.
 - Keep headings semantic and preserve the sticky `Overview` anchor.
 - Make the new fields available inside the existing Shearing Machines category-page editor and preserve draft/publish isolation.
 - Keep all other category pages and modules unchanged.
@@ -35,7 +36,7 @@ Rebuild the Shearing Machines `OVERVIEW` module from the three supplied referenc
 
 ## Architecture
 
-- Extend `CATEGORY_OVERVIEW` content with a layout mode, highlight terms, and typed diagram annotations.
+- Extend `CATEGORY_OVERVIEW` content with a layout mode and typed diagram annotations.
 - Add a narrowly scoped legacy upgrade helper so the currently published Shearing overview receives the new default copy and diagram until it is saved through the admin editor; intentional later edits remain authoritative.
 - Render the new layout only when `layout === "SHEARING_DIAGRAM"`.
 - Reuse the existing generic category module editor, adding friendly labels and controlled selects for the new fields.
