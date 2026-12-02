@@ -60,5 +60,22 @@ describe("shearing series page document", () => {
       "Small Electric Shearing Machine",
       "Foot Shearing Machine",
     ]);
+    expect(productRange?.content).toMatchObject({
+      eyebrow: "PRODUCT RANGE",
+      title: "Five Machine Types.",
+      highlight: "One Complete Shearing Range.",
+      description: "Explore manual, electric and hydraulic sheet metal shearing solutions for different production requirements.",
+      layout: "STACKED_GLASS",
+    });
+    expect((productRange?.content as { manualItems: Array<{ image: string; detailsLabel: string }> }).manualItems.map((item) => ({
+      image: item.image,
+      detailsLabel: item.detailsLabel,
+    }))).toEqual([
+      { image: "/products/shearing/hydraulic-guillotine-shearing-machine-hero.png", detailsLabel: "View Guillotine Shear" },
+      { image: "/products/shearing/product-range/hydraulic-swing-beam-shearing-machine.png", detailsLabel: "View Swing Beam Shear" },
+      { image: "/products/shearing/product-range/energy-saving-electric-shearing-machine.png", detailsLabel: "View Energy-Saving Shear" },
+      { image: "/products/shearing/product-range/small-electric-sheet-metal-shearing-machine.png", detailsLabel: "View Small Electric Shear" },
+      { image: "/products/shearing/product-range/foot-operated-sheet-metal-shear.png", detailsLabel: "View Foot Shear" },
+    ]);
   });
 });

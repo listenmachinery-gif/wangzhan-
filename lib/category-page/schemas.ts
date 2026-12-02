@@ -105,15 +105,17 @@ export const categoryProductCardSchema = z.object({
   videoUrl: safeUrl,
   highlights: z.array(requiredShortText).max(8),
   href: safeUrl,
+  detailsLabel: shortText.default(""),
 }).strict();
 
 export const categoryProductSeriesContentSchema = moduleBase.extend({
   ...sectionHeading,
+  highlight: shortText.default(""),
   sourceMode: z.enum(["AUTO", "MANUAL"]),
   manualItems: z.array(categoryProductCardSchema).max(24),
   quoteLabel: requiredShortText,
   detailsLabel: requiredShortText,
-  layout: z.enum(["GRID", "SHOWCASE"]).default("GRID"),
+  layout: z.enum(["GRID", "SHOWCASE", "STACKED_GLASS"]).default("GRID"),
 }).strict();
 
 const comparisonProductSchema = z.object({

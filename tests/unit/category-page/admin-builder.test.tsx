@@ -60,8 +60,12 @@ describe("category page administration", () => {
     const node = document.nodes.find((item) => item.type === "CATEGORY_PRODUCT_SERIES")!;
     render(<CategoryModuleEditor node={node} onChange={vi.fn()} />);
 
-    expect(screen.getByLabelText("模块标题")).toHaveValue("Five Machine Types. One Complete Shearing Range.");
+    expect(screen.getByLabelText("模块标题")).toHaveValue("Five Machine Types.");
+    expect(screen.getByLabelText("强调文字")).toHaveValue("One Complete Shearing Range.");
     expect(screen.getByLabelText("数据来源")).toHaveValue("MANUAL");
+    expect(screen.getByLabelText("展示布局")).toHaveValue("STACKED_GLASS");
+    expect(screen.getAllByLabelText("图片")).toHaveLength(5);
+    expect(screen.getAllByLabelText("详情按钮文字")[0]).toHaveValue("View Guillotine Shear");
     expect(screen.queryByLabelText(/JSON/i)).not.toBeInTheDocument();
   });
 

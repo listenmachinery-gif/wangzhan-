@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import { MediaAssetPicker } from "@/components/admin/pages/MediaAssetPicker";
 import { categoryOverviewContentSchema } from "@/lib/category-page/schemas";
 import { upgradeShearingOverviewContent } from "@/lib/category-page/shearing-overview";
+import { upgradeShearingProductRangeContent } from "@/lib/category-page/shearing-product-range";
 import type { PageNode } from "@/lib/page-builder/schema";
 
 const labels: Record<string, string> = {
@@ -30,7 +31,7 @@ const mediaKeys = new Set(["image", "backgroundImage", "principleImage"]);
 
 function itemTemplate(path: string): unknown {
   if (path.includes("CATEGORY_GLOBAL_STORIES") && path.endsWith("manualItems")) return { id: `story-${Date.now()}`, title: "New story", description: "", country: "", equipment: "", date: "", image: "", imageAlt: "New story", videoUrl: "", quote: "", href: "" };
-  if (path.endsWith("manualItems")) return { id: `item-${Date.now()}`, productId: "", label: "", name: "New item", subtitle: "", description: "", image: "", imageAlt: "New item", videoUrl: "", highlights: [], href: "" };
+  if (path.endsWith("manualItems")) return { id: `item-${Date.now()}`, productId: "", label: "", name: "New item", subtitle: "", description: "", image: "", imageAlt: "New item", videoUrl: "", highlights: [], href: "", detailsLabel: "View Machine" };
   if (path.endsWith("items")) return { id: `item-${Date.now()}`, title: "New item", description: "" };
   if (path.endsWith("stats")) return { id: `stat-${Date.now()}`, value: "", label: "" };
   if (path.endsWith("facts")) return { id: `fact-${Date.now()}`, label: "", value: "" };
@@ -46,7 +47,10 @@ function Field({ fieldKey, value, path, onChange }: { fieldKey: string; value: u
   if (typeof value === "string") {
     if (fieldKey === "sourceMode") return <label className="block text-xs font-semibold">{label}<select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border bg-white px-2 font-normal"><option value="AUTO">自动读取真实数据</option><option value="MANUAL">手动配置</option></select></label>;
     if (fieldKey === "type") return <label className="block text-xs font-semibold">{label}<select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border bg-white px-2 font-normal"><option value="ARTICLE">文章</option><option value="GUIDE">指南</option><option value="MANUAL">说明书</option><option value="VIDEO">视频</option></select></label>;
-    if (fieldKey === "layout") return <label className="block text-xs font-semibold">{label}<select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border bg-white px-2 font-normal"><option value="DEFAULT">标准概览</option><option value="SHEARING_DIAGRAM">剪切原理图</option></select></label>;
+    if (fieldKey === "layout") {
+      const productRange = path === "CATEGORY_PRODUCT_SERIES.layout";
+      return <label className="block text-xs font-semibold">{label}<select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border bg-white px-2 font-normal">{productRange ? <><option value="GRID">网格卡片</option><option value="SHOWCASE">横向展示</option><option value="STACKED_GLASS">透明玻璃纵向展示</option></> : <><option value="DEFAULT">标准概览</option><option value="SHEARING_DIAGRAM">剪切原理图</option></>}</select></label>;
+    }
     if (fieldKey === "kind") return <label className="block text-xs font-semibold">{label}<select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border bg-white px-2 font-normal"><option value="CALLOUT">部件标注</option><option value="CAPTION">底部名称</option></select></label>;
     if (fieldKey === "align") return <label className="block text-xs font-semibold">{label}<select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border bg-white px-2 font-normal"><option value="LEFT">左对齐</option><option value="CENTER">居中</option><option value="RIGHT">右对齐</option></select></label>;
     const multiline = ["description", "definition", "workingPrinciple", "answer", "quote", "namingDescription", "successMessage"].includes(fieldKey);
@@ -61,7 +65,11 @@ function Field({ fieldKey, value, path, onChange }: { fieldKey: string; value: u
 }
 
 export function CategoryModuleEditor({ node, onChange }: { node: PageNode; onChange(content: Record<string, unknown>): void }) {
-  const upgraded = node.type === "CATEGORY_OVERVIEW" ? upgradeShearingOverviewContent(node.content) : node.content;
+  const upgraded = node.type === "CATEGORY_OVERVIEW"
+    ? upgradeShearingOverviewContent(node.content)
+    : node.type === "CATEGORY_PRODUCT_SERIES"
+      ? upgradeShearingProductRangeContent(node.content)
+      : node.content;
   const parsedOverview = node.type === "CATEGORY_OVERVIEW" ? categoryOverviewContentSchema.safeParse(upgraded) : null;
   const content = (parsedOverview?.success ? parsedOverview.data : upgraded) as Record<string, unknown>;
   return <div className="space-y-4" data-category-module-editor>{Object.entries(content).map(([key, value]) => <Field key={key} fieldKey={key} value={value} path={`${node.type}.${key}`} onChange={(nextValue) => onChange({ ...content, [key]: nextValue })} />)}</div>;

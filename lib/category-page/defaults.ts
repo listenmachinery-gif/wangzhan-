@@ -260,7 +260,10 @@ const shearingProductDefinitions = [
     positioning: "Heavy-Duty Plate Cutting",
     description: "Developed for demanding sheet and plate processing, the hydraulic guillotine shearing machine combines a rigid machine frame with guided blade movement and hydraulic cutting force. It provides a dependable solution for industrial manufacturers requiring stable and consistent plate cutting.",
     image: "/products/shearing/hydraulic-guillotine-shearing-machine-transparent.png",
+    rangeImage: "/products/shearing/hydraulic-guillotine-shearing-machine-hero.png",
     alt: "ZYRON hydraulic guillotine shearing machine for industrial metal plate cutting",
+    rangeAlt: "ZYRON hydraulic guillotine shearing machine for precision sheet metal cutting",
+    detailsLabel: "View Guillotine Shear",
     highlights: ["Rigid Welded Machine Frame", "Guided Guillotine Cutting", "Industrial Plate Processing"],
   },
   {
@@ -269,7 +272,9 @@ const shearingProductDefinitions = [
     positioning: "Reliable Hydraulic Cutting",
     description: "The hydraulic swing beam shearing machine provides reliable straight-line cutting for general sheet metal fabrication. Its arc-motion cutting beam, hydraulic drive and adjustable blade clearance support stable production across compatible material thicknesses.",
     image: "/products/shearing/hydraulic-swing-beam-shearing-machine-transparent.png",
+    rangeImage: "/products/shearing/product-range/hydraulic-swing-beam-shearing-machine.png",
     alt: "ZYRON hydraulic swing beam shearing machine for sheet metal fabrication",
+    detailsLabel: "View Swing Beam Shear",
     highlights: ["Hydraulic Drive System", "Swing-Beam Cutting Structure", "Adjustable Blade Clearance"],
   },
   {
@@ -278,7 +283,9 @@ const shearingProductDefinitions = [
     positioning: "Energy-Efficient Electric Cutting",
     description: "Engineered for regular sheet metal production, the energy-saving electric shearing machine combines a mechanical electric drive with practical operating efficiency. Its drive system avoids unnecessary power consumption when the machine is not performing a cutting cycle.",
     image: "/products/shearing/energy-saving-electric-shearing-machine-transparent.png",
+    rangeImage: "/products/shearing/product-range/energy-saving-electric-shearing-machine.png",
     alt: "ZYRON energy-saving electric shearing machine for daily sheet metal cutting",
+    detailsLabel: "View Energy-Saving Shear",
     highlights: ["Energy-Conscious Operation", "Low-Noise Mechanical Drive", "Reliable Daily Sheet Cutting"],
   },
   {
@@ -287,7 +294,9 @@ const shearingProductDefinitions = [
     positioning: "Compact Powered Cutting",
     description: "Compact and efficient, the small electric shearing machine is designed for workshops requiring convenient powered cutting of thin metal sheets. Its compact structure makes it suitable for small factories, repair facilities and light sheet metal production.",
     image: "/products/shearing/small-electric-shearing-machine-transparent.png",
+    rangeImage: "/products/shearing/product-range/small-electric-sheet-metal-shearing-machine.png",
     alt: "ZYRON small electric sheet metal shearing machine for compact workshops",
+    detailsLabel: "View Small Electric Shear",
     highlights: ["Compact Machine Design", "Electric Mechanical Drive", "Flexible Small-Batch Production"],
   },
   {
@@ -296,7 +305,9 @@ const shearingProductDefinitions = [
     positioning: "Manual Sheet Metal Cutting",
     description: "Designed for light-gauge sheet metal cutting, the foot-operated shearing machine provides a simple and practical solution for workshops requiring manual operation without electrical power.",
     image: "/products/shearing/foot-operated-shearing-machine-transparent.png",
+    rangeImage: "/products/shearing/product-range/foot-operated-sheet-metal-shear.png",
     alt: "ZYRON foot-operated sheet metal shear for manual cutting",
+    detailsLabel: "View Foot Shear",
     highlights: ["Manual Foot-Pedal Operation", "Simple Mechanical Structure", "Suitable for Light Sheet Processing"],
   },
 ] as const;
@@ -312,11 +323,12 @@ function createShearingCategoryPageDocument(category: CategoryPageCategory, prod
       name: definition.name,
       subtitle: definition.positioning,
       description: definition.description,
-      image: definition.image,
-      imageAlt: definition.alt,
+      image: definition.rangeImage,
+      imageAlt: "rangeAlt" in definition ? definition.rangeAlt : definition.alt,
       videoUrl: "",
       highlights: [...definition.highlights],
       href: `/products/${definition.slug}`,
+      detailsLabel: definition.detailsLabel,
     };
   });
   const comparisonProducts = [...shearingProductDefinitions].reverse().map((definition) => ({
@@ -354,9 +366,9 @@ function createShearingCategoryPageDocument(category: CategoryPageCategory, prod
     }, { backgroundColor: "#F3F5F6", paddingY: 104 }),
     node("CATEGORY_PRODUCT_SERIES", "category-product-series", {
       enabled: true, anchorId: "product-range", navigationLabel: "Product Range", showInNavigation: true,
-      eyebrow: "PRODUCT RANGE", title: "Five Machine Types. One Complete Shearing Range.",
-      description: "Explore ZYRON's complete range of sheet metal shearing machines, from manual and compact electric shears to advanced hydraulic cutting systems, designed for different materials, cutting capacities and production requirements.",
-      sourceMode: "MANUAL", manualItems, quoteLabel: "Request a Quote", detailsLabel: "View Machine", layout: "SHOWCASE",
+      eyebrow: "PRODUCT RANGE", title: "Five Machine Types.", highlight: "One Complete Shearing Range.",
+      description: "Explore manual, electric and hydraulic sheet metal shearing solutions for different production requirements.",
+      sourceMode: "MANUAL", manualItems, quoteLabel: "Request a Quote", detailsLabel: "View Machine", layout: "STACKED_GLASS",
     }, { backgroundColor: "#20252B", textColor: "#FFFFFF", paddingY: 104 }),
     node("CATEGORY_COMPARISON", "category-comparison", {
       enabled: true, anchorId: "machine-comparison", navigationLabel: "Machine Comparison", showInNavigation: true,

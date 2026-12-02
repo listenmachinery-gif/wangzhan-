@@ -101,10 +101,53 @@ export function CategoryProductSeriesSection({ node, content, context }: { node:
     subtitle: context.category.name, description: product.summary, image: product.image,
     imageAlt: `${product.name} by ZYRON`, href: `/products/${product.slug}`,
     label: context.category.capability, highlights: [] as string[], videoUrl: "",
+    detailsLabel: "",
   })) : content.manualItems.map((item) => ({
     ...item,
     productSlug: item.href.startsWith("/products/") ? item.href.slice("/products/".length).split(/[?#]/)[0] : "",
   }));
+  if (content.layout === "STACKED_GLASS") {
+    return <CategorySection node={node} anchorId={content.anchorId} productLayout="stacked-glass" className="categoryProductRangeGlass">
+      <div className="categoryProductRangeGlassShell">
+        <header className="categoryProductRangeGlassHeader">
+          <p data-page-text="eyebrow" className="categoryProductRangeGlassEyebrow">{content.eyebrow}</p>
+          <h2 data-page-text="title" className="categoryProductRangeGlassTitle">
+            <span>{content.title}</span>{content.highlight ? <><br />{" "}<span className="categoryProductRangeGlassTitleAccent">{content.highlight}</span></> : null}
+          </h2>
+          {content.description ? <p data-page-text="description" className="categoryProductRangeGlassDescription">{content.description}</p> : null}
+        </header>
+        <div className="categoryProductRangeGlassBody">
+          <div className="categoryProductRangeGlassList">
+            {items.map((item, index) => {
+              const machineAnchor = `${content.anchorId}-machine-${index + 1}`;
+              return <article id={machineAnchor} key={item.id} data-category-product-card className="categoryProductRangeGlassCard group">
+                <div className={`categoryProductRangeGlassMedia ${emptyMediaClass(item.image)}`}>
+                  <span data-category-machine-glow className="categoryProductRangeGlassGlow" aria-hidden="true" />
+                  {item.image ? <Image src={item.image} alt={item.imageAlt} fill sizes="(min-width: 1024px) 46vw, 100vw" className="categoryProductRangeGlassMachine" /> : null}
+                </div>
+                <div className="categoryProductRangeGlassCopy">
+                  <div className="categoryProductRangeGlassNumber"><span>{String(index + 1).padStart(2, "0")}</span><span aria-hidden="true">/</span><span>{String(items.length).padStart(2, "0")}</span></div>
+                  <h3>{item.name}</h3>
+                  {item.subtitle || item.label ? <p className="categoryProductRangeGlassPositioning">{item.subtitle || item.label}</p> : null}
+                  <p className="categoryProductRangeGlassText">{item.description}</p>
+                  {item.highlights.length ? <ul>{item.highlights.map((highlight) => <li key={highlight}><CheckCircle2 size={18} aria-hidden="true" />{highlight}</li>)}</ul> : null}
+                  <div className="categoryProductRangeGlassActions">
+                    <CategoryProductQuoteButton detail={{ categorySlug: context.category.slug, productId: item.productId, productSlug: item.productSlug, productName: item.name }} label={content.quoteLabel} />
+                    <span className="categoryProductRangeGlassDetails">{item.detailsLabel || content.detailsLabel}<ArrowRight size={17} aria-hidden="true" /></span>
+                  </div>
+                </div>
+                <Link href={item.href || "#get-a-quote"} aria-label={`View ${item.name} details`} className="categoryProductRangeGlassCardLink" />
+              </article>;
+            })}
+          </div>
+          {items.length > 1 ? <nav className="categoryProductRangeGlassRail" aria-label="Product range machines">
+            {items.map((item, index) => <a key={item.id} href={`#${content.anchorId}-machine-${index + 1}`} aria-label={`Go to ${item.name}`}><span>{String(index + 1).padStart(2, "0")}</span></a>)}
+          </nav> : null}
+        </div>
+        {items.length === 0 ? <p className="categoryProductRangeGlassEmpty">No published products are available in this category yet.</p> : null}
+      </div>
+    </CategorySection>;
+  }
   if (content.layout === "SHOWCASE") {
     return <CategorySection node={node} anchorId={content.anchorId}><div className="categoryPageShell"><SectionHeader eyebrow={content.eyebrow} title={content.title} description={content.description} light /><div className="categoryProductShowcase mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:thin]">{items.map((item, index) => <article key={item.id} data-category-product-card className="categoryProductShowcaseCard group relative grid min-w-[88%] snap-start overflow-hidden border border-white/15 bg-[#30363E] md:min-w-[72%] lg:grid-cols-[.9fr_1.1fr] xl:min-w-[62%]"><div className="flex flex-col justify-between p-6 sm:p-8"><div><p className="text-sm font-semibold tabular-nums text-[#80C900]">{String(index + 1).padStart(2, "0")}</p><p className="mt-8 text-xs font-semibold uppercase tracking-[.16em] text-[#80C900]">{item.label}</p><h3 className="mt-3 text-3xl font-semibold leading-tight text-white">{item.name}</h3><p className="mt-5 text-sm leading-7 text-white/65">{item.description}</p>{item.highlights.length ? <ul className="mt-6 grid gap-2">{item.highlights.map((highlight) => <li key={highlight} className="flex gap-2 text-sm text-white/75"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#80C900]" />{highlight}</li>)}</ul> : null}</div><div className="relative z-10 mt-7 flex flex-wrap items-center gap-4"><Link href={`/contact?product=${encodeURIComponent(item.productSlug || item.name)}`} className="inline-flex min-h-11 items-center justify-center bg-[#80C900] px-4 text-sm font-semibold text-[#15191d]">{content.quoteLabel}</Link><span className="inline-flex items-center gap-2 border-b-2 border-[#80C900] pb-1 text-sm font-semibold text-white">{content.detailsLabel}<ArrowRight size={15} /></span></div></div><div className={`categoryPageMedia min-h-[340px] bg-[#e5e8ea] ${emptyMediaClass(item.image)}`}>{item.image ? <Image src={item.image} alt={item.imageAlt} fill sizes="(min-width: 1024px) 38vw, 88vw" className="p-6 sm:p-10" /> : null}</div><Link href={item.href || "#selection-guide"} aria-label={`View ${item.name} details`} className="absolute inset-0 z-[1]" /></article>)}</div>{items.length === 0 ? <p className="mt-10 border border-dashed border-white/25 p-10 text-center text-white/65">No published products are available in this category yet.</p> : null}</div></CategorySection>;
   }

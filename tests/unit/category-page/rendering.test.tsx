@@ -105,7 +105,18 @@ describe("category page rendering", () => {
   });
 
   it("uses real product links for the complete clickable product cards", () => {
-    renderCategory();
+    const { container } = renderCategory();
+
+    const productRange = container.querySelector('[data-page-node="category-product-series"]');
+    expect(productRange).toHaveAttribute("data-category-product-layout", "stacked-glass");
+    expect(productRange?.querySelectorAll("[data-category-product-card]")).toHaveLength(5);
+    expect(productRange?.querySelectorAll("[data-category-machine-glow]")).toHaveLength(5);
+    expect(within(productRange as HTMLElement).getByText("Explore manual, electric and hydraulic sheet metal shearing solutions for different production requirements.")).toBeInTheDocument();
+    expect(within(productRange as HTMLElement).getByRole("img", { name: "ZYRON hydraulic guillotine shearing machine for precision sheet metal cutting" })).toHaveAttribute(
+      "alt",
+      "ZYRON hydraulic guillotine shearing machine for precision sheet metal cutting",
+    );
+    expect(within(productRange as HTMLElement).getByText("View Guillotine Shear")).toBeInTheDocument();
 
     expect(screen.getByRole("link", { name: /View Small Electric Shearing Machine details/ })).toHaveAttribute(
       "href",

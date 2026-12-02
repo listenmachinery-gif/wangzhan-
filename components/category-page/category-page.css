@@ -494,6 +494,286 @@
   transform: translate(-50%, -50%);
 }
 
+.categoryProductRangeGlass {
+  position: relative;
+  overflow: clip;
+  background: #20252b;
+  color: #fff;
+}
+
+.categoryProductRangeGlassShell {
+  width: min(100% - 64px, 1600px);
+  margin-inline: auto;
+}
+
+.categoryProductRangeGlassHeader {
+  max-width: 980px;
+}
+
+.categoryProductRangeGlassEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0;
+  color: rgba(255, 255, 255, .78);
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.categoryProductRangeGlassEyebrow::before {
+  width: 58px;
+  height: 5px;
+  content: "";
+  background: var(--category-green);
+}
+
+.categoryProductRangeGlassTitle {
+  max-width: 900px;
+  margin: 35px 0 0;
+  font-size: clamp(45px, 3.15vw, 54px);
+  font-weight: 760;
+  line-height: 1.04;
+  letter-spacing: -.045em;
+}
+
+.categoryProductRangeGlassTitleAccent {
+  color: var(--category-green);
+}
+
+.categoryProductRangeGlassDescription {
+  max-width: 760px;
+  margin: 25px 0 0;
+  color: rgba(255, 255, 255, .66);
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.categoryProductRangeGlassBody {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px;
+  gap: 24px;
+  margin-top: 66px;
+}
+
+.categoryProductRangeGlassList {
+  display: grid;
+  gap: 26px;
+}
+
+.categoryProductRangeGlassCard {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 52fr) minmax(380px, 48fr);
+  min-height: 500px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .15);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .045);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 24px 70px rgba(0, 0, 0, .12);
+  backdrop-filter: blur(18px);
+  transition: border-color 360ms ease, background-color 360ms ease, transform 360ms ease;
+}
+
+.categoryProductRangeGlassCard:hover {
+  border-color: rgba(128, 201, 0, .7);
+  background: rgba(255, 255, 255, .065);
+  transform: translateY(-2px);
+}
+
+.categoryProductRangeGlassMedia {
+  position: relative;
+  min-height: 500px;
+  overflow: hidden;
+}
+
+.categoryProductRangeGlassGlow {
+  position: absolute;
+  inset: 16% 12% 8%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(128, 201, 0, .28) 0%, rgba(128, 201, 0, .11) 42%, rgba(128, 201, 0, 0) 73%);
+  filter: blur(20px);
+  opacity: .8;
+  transform: scale(.92);
+  transition: opacity 360ms ease, transform 360ms ease;
+}
+
+.categoryProductRangeGlassMachine {
+  z-index: 1;
+  object-fit: contain;
+  padding: clamp(22px, 3vw, 48px);
+  filter: drop-shadow(0 26px 28px rgba(0, 0, 0, .28));
+  transition: transform 380ms ease;
+}
+
+.categoryProductRangeGlassCard:hover .categoryProductRangeGlassMachine {
+  transform: scale(1.025);
+}
+
+.categoryProductRangeGlassCard:hover .categoryProductRangeGlassGlow {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.categoryProductRangeGlassCopy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(40px, 4vw, 70px);
+  border-left: 1px solid rgba(255, 255, 255, .1);
+}
+
+.categoryProductRangeGlassNumber {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--category-green);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.categoryProductRangeGlassNumber span:nth-child(n + 2) {
+  color: rgba(255, 255, 255, .36);
+  font-size: 12px;
+}
+
+.categoryProductRangeGlassCopy h3 {
+  max-width: 590px;
+  margin: 24px 0 0;
+  font-size: clamp(31px, 2.55vw, 44px);
+  font-weight: 720;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+}
+
+.categoryProductRangeGlassPositioning {
+  margin: 17px 0 0;
+  color: var(--category-green);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.categoryProductRangeGlassText {
+  max-width: 590px;
+  margin: 23px 0 0;
+  color: rgba(255, 255, 255, .67);
+  font-size: 16px;
+  line-height: 1.72;
+}
+
+.categoryProductRangeGlassCopy ul {
+  display: grid;
+  gap: 11px;
+  margin: 27px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.categoryProductRangeGlassCopy li {
+  display: flex;
+  gap: 11px;
+  color: rgba(255, 255, 255, .8);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.categoryProductRangeGlassCopy li svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--category-green);
+}
+
+.categoryProductRangeGlassActions {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 25px;
+  margin-top: 34px;
+}
+
+.categoryProductRangeGlassActions button {
+  min-height: 48px;
+  padding-inline: 23px;
+}
+
+.categoryProductRangeGlassDetails {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--category-green);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.categoryProductRangeGlassCardLink {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+
+.categoryProductRangeGlassRail {
+  position: sticky;
+  z-index: 4;
+  top: 146px;
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  display: grid;
+  width: 34px;
+  margin: 0;
+}
+
+.categoryProductRangeGlassRail a {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 52px;
+  color: rgba(255, 255, 255, .42);
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.categoryProductRangeGlassRail a::before {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  content: "";
+  background: rgba(255, 255, 255, .42);
+  transform: translateX(-24px);
+}
+
+.categoryProductRangeGlassRail a:hover,
+.categoryProductRangeGlassRail a:focus-visible {
+  color: var(--category-green);
+}
+
+.categoryProductRangeGlassRail a:hover::before,
+.categoryProductRangeGlassRail a:focus-visible::before {
+  background: var(--category-green);
+  box-shadow: 0 0 15px rgba(128, 201, 0, .65);
+}
+
+.categoryProductRangeGlassEmpty {
+  margin-top: 42px;
+  border: 1px dashed rgba(255, 255, 255, .25);
+  padding: 40px;
+  color: rgba(255, 255, 255, .65);
+  text-align: center;
+}
+
 @media (max-width: 1279px) {
   .categoryOverviewShowcaseInner {
     width: min(100% - 48px, 1180px);
@@ -506,6 +786,22 @@
 
   .categoryOverviewShowcaseBody {
     font-size: 17px;
+  }
+
+  .categoryProductRangeGlassShell {
+    width: min(100% - 48px, 1180px);
+  }
+
+  .categoryProductRangeGlassCard {
+    grid-template-columns: minmax(0, 48fr) minmax(360px, 52fr);
+  }
+
+  .categoryProductRangeGlassRail {
+    display: none;
+  }
+
+  .categoryProductRangeGlassBody {
+    display: block;
   }
 }
 
@@ -520,6 +816,19 @@
 
   .categoryOverviewShowcaseDiagram {
     margin-top: 6px;
+  }
+
+  .categoryProductRangeGlassCard {
+    grid-template-columns: 1fr;
+  }
+
+  .categoryProductRangeGlassMedia {
+    min-height: 460px;
+  }
+
+  .categoryProductRangeGlassCopy {
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    border-left: 0;
   }
 }
 
@@ -568,6 +877,71 @@
   .categoryOverviewDiagramAnnotationCaption {
     font-size: clamp(8px, 2vw, 14px);
   }
+
+  .categoryProductRangeGlassShell {
+    width: min(100% - 32px, 760px);
+  }
+
+  .categoryProductRangeGlassEyebrow {
+    gap: 12px;
+    font-size: 12px;
+    letter-spacing: .08em;
+  }
+
+  .categoryProductRangeGlassEyebrow::before {
+    width: 42px;
+    height: 4px;
+  }
+
+  .categoryProductRangeGlassTitle {
+    margin-top: 27px;
+    font-size: clamp(38px, 11vw, 50px);
+  }
+
+  .categoryProductRangeGlassDescription {
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .categoryProductRangeGlassBody {
+    margin-top: 40px;
+  }
+
+  .categoryProductRangeGlassList {
+    gap: 18px;
+  }
+
+  .categoryProductRangeGlassCard {
+    min-height: 0;
+    border-radius: 7px;
+  }
+
+  .categoryProductRangeGlassMedia {
+    min-height: 290px;
+  }
+
+  .categoryProductRangeGlassMachine {
+    padding: 18px;
+  }
+
+  .categoryProductRangeGlassCopy {
+    padding: 30px 24px 34px;
+  }
+
+  .categoryProductRangeGlassCopy h3 {
+    margin-top: 18px;
+    font-size: clamp(29px, 8.5vw, 38px);
+  }
+
+  .categoryProductRangeGlassText {
+    font-size: 15px;
+  }
+
+  .categoryProductRangeGlassActions {
+    align-items: flex-start;
+    gap: 20px;
+  }
 }
 
 .categoryPageCardLink:hover .categoryPageMedia img {
@@ -602,5 +976,8 @@
 @media (prefers-reduced-motion: reduce) {
   .categoryPageCardLink,
   .categoryProductShowcaseCard,
-  .categoryPageMedia img { transition: none; }
+  .categoryPageMedia img,
+  .categoryProductRangeGlassCard,
+  .categoryProductRangeGlassMachine,
+  .categoryProductRangeGlassGlow { transition: none; }
 }
