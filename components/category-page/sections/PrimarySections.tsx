@@ -8,6 +8,20 @@ import type { CategoryPageRenderContext } from "@/lib/category-page/context";
 import type { PageNode } from "@/lib/page-builder/schema";
 import type { CategoryHeroContent, CategoryOverviewContent, CategoryProductSeriesContent } from "@/lib/category-page/types";
 
+function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function HighlightTerms({ text, terms }: { text: string; terms: string[] }) {
+  const normalized = terms.map((term) => term.trim()).filter(Boolean).sort((left, right) => right.length - left.length);
+  if (!normalized.length) return <>{text}</>;
+  const parts = text.split(new RegExp(`(${normalized.map(escapeRegExp).join("|")})`, "gi"));
+  const emphasized = new Set(normalized.map((term) => term.toLocaleLowerCase()));
+  return <>{parts.map((part, index) => emphasized.has(part.toLocaleLowerCase())
+    ? <strong key={`${part}-${index}`}>{part}</strong>
+    : part)}</>;
+}
+
 export function CategoryHeroSection({ node, content }: { node: PageNode; content: CategoryHeroContent }) {
   const isShearingShowcase = content.categoryLabel === "SHEET METAL CUTTING SOLUTIONS"
     && content.title === "Industrial Shearing Machines"
@@ -64,6 +78,31 @@ export function CategoryHeroSection({ node, content }: { node: PageNode; content
 }
 
 export function CategoryOverviewSection({ node, content }: { node: PageNode; content: CategoryOverviewContent }) {
+  if (content.layout === "SHEARING_DIAGRAM") {
+    return <CategorySection node={node} anchorId={content.anchorId} overviewLayout="shearing-diagram" className="categoryOverviewShowcase">
+      <div className="categoryOverviewShowcaseInner">
+        <p data-page-text="eyebrow" className="categoryOverviewShowcaseEyebrow">{content.eyebrow}</p>
+        <div className="categoryOverviewShowcaseGrid">
+          <div className="categoryOverviewShowcaseCopy">
+            <h2 data-page-text="title" className="categoryOverviewShowcaseTitle">{content.title}</h2>
+            <div className="categoryOverviewShowcaseRule" aria-hidden="true" />
+            <div className="categoryOverviewShowcaseBody">
+              {content.paragraphs.map((paragraph, index) => <p key={index}><HighlightTerms text={paragraph} terms={content.highlightTerms} /></p>)}
+            </div>
+          </div>
+          <figure className={`categoryOverviewShowcaseDiagram ${emptyMediaClass(content.image)}`}>
+            {content.image ? <Image src={content.image} alt={content.imageAlt} fill sizes="(min-width: 1024px) 60vw, 100vw" className="categoryOverviewShowcaseDiagramImage" /> : null}
+            {content.diagramAnnotations.map((annotation) => <span
+              key={annotation.id}
+              className={`categoryOverviewDiagramAnnotation categoryOverviewDiagramAnnotation${annotation.kind === "CAPTION" ? "Caption" : "Callout"}`}
+              data-align={annotation.align}
+              style={{ left: `${annotation.xPercent}%`, top: `${annotation.yPercent}%` }}
+            >{annotation.text}</span>)}
+          </figure>
+        </div>
+      </div>
+    </CategorySection>;
+  }
   if (content.paragraphs.length || content.applicationCards.length) {
     return <CategorySection node={node} anchorId={content.anchorId}><div className="categoryPageShell"><SectionHeader eyebrow={content.eyebrow} title={content.title} description={content.description} /><div className="mt-12 grid gap-10 lg:grid-cols-[.92fr_1.08fr] lg:items-stretch"><div className="flex flex-col"><div className="grid gap-5 text-base leading-8 text-neutral-600">{content.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>{content.applicationCards.length ? <div className="mt-9"><p className="text-xs font-semibold uppercase tracking-[.15em] text-[#5F9500]">{content.imageCaption || "Cutting Applications"}</p><div className="mt-4 grid gap-3 sm:grid-cols-2">{content.applicationCards.map((item, index) => <article key={item.id} className="border border-neutral-200 bg-white p-4"><span className="text-xs font-semibold text-[#5F9500]">{String(index + 1).padStart(2, "0")}</span><h3 className="mt-2 text-base font-semibold">{item.title}</h3></article>)}</div></div> : null}</div><div className={`categoryPageMedia min-h-[420px] ${emptyMediaClass(content.image)}`}>{content.image ? <Image src={content.image} alt={content.imageAlt} fill sizes="(min-width: 1024px) 52vw, 100vw" className="!object-cover" /> : null}{content.principleImage ? <div className="absolute bottom-5 left-5 w-[38%] border border-white/50 bg-white p-2 shadow-lg"><div className="relative aspect-[4/3]"><Image src={content.principleImage} alt={content.principleImageAlt} fill sizes="240px" className="!object-cover" /></div></div> : null}</div></div></div></CategorySection>;
   }

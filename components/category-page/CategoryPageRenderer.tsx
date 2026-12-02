@@ -4,6 +4,7 @@ import { CategoryHeroSection, CategoryOverviewSection, CategoryProductSeriesSect
 import { CategoryFaqSection, CategoryGlobalStoriesSection, CategoryInquirySection, CategoryResourcesSection } from "@/components/category-page/sections/TrustSections";
 import { CATEGORY_PAGE_COMPONENT_TYPES, categoryAccessoriesContentSchema, categoryAdvantagesContentSchema, categoryApplicationsContentSchema, categoryComparisonContentSchema, categoryFaqContentSchema, categoryGlobalStoriesContentSchema, categoryHeroContentSchema, categoryInquiryContentSchema, categoryOverviewContentSchema, categoryProductSeriesContentSchema, categoryResourcesContentSchema, categorySelectionGuideContentSchema, categoryStickyNavContentSchema, type CategoryPageComponentType } from "@/lib/category-page/schemas";
 import type { CategoryPageRenderContext } from "@/lib/category-page/context";
+import { upgradeShearingOverviewContent } from "@/lib/category-page/shearing-overview";
 import type { PageDocument, PageNode } from "@/lib/page-builder/schema";
 
 const categoryTypes = new Set<string>(CATEGORY_PAGE_COMPONENT_TYPES);
@@ -31,7 +32,7 @@ function renderCategoryNode(node: PageNode, context: CategoryPageRenderContext) 
     case "CATEGORY_STICKY_NAV":
       return null;
     case "CATEGORY_OVERVIEW": {
-      const content = categoryOverviewContentSchema.safeParse(node.content);
+      const content = categoryOverviewContentSchema.safeParse(upgradeShearingOverviewContent(node.content));
       return content.success ? <CategoryOverviewSection key={node.id} node={node} content={content.data} /> : null;
     }
     case "CATEGORY_PRODUCT_SERIES": {

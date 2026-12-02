@@ -53,7 +53,7 @@ describe("category page rendering", () => {
 
     expect(container.querySelectorAll("h1")).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1, name: /Industrial Shearing Machines/ })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: "A Complete Range of Sheet Metal Cutting Solutions" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "What Is a Shearing Machine?" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Five Machine Types. One Complete Shearing Range." })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Find the Right Shearing Technology for Your Production." })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Engineered for Consistent Cutting Performance." })).toBeInTheDocument();
@@ -85,6 +85,22 @@ describe("category page rendering", () => {
 
     expect(hero?.querySelector('img[src*="hydraulic-guillotine-shearing-machine-hero"]')).toBeInTheDocument();
     expect(container.querySelector('[data-page-node="category-overview"]')).toBeInTheDocument();
+  });
+
+  it("renders the Shearing overview with the supplied annotated principle diagram", () => {
+    const { container } = renderCategory();
+
+    const overview = container.querySelector('[data-page-node="category-overview"]');
+    expect(overview).toHaveAttribute("data-category-overview-layout", "shearing-diagram");
+    expect(within(overview as HTMLElement).getByRole("heading", { level: 2, name: "What Is a Shearing Machine?" })).toBeInTheDocument();
+    expect(overview?.querySelector('img[src*="shearing-principle-diagram"]')).toHaveAttribute(
+      "alt",
+      "Comparison of guillotine and swing beam shear cutting principles",
+    );
+    expect(within(overview as HTMLElement).getAllByText("Top Blade")).toHaveLength(2);
+    expect(within(overview as HTMLElement).getByText("Guillotine")).toBeInTheDocument();
+    expect(within(overview as HTMLElement).getByText("Swing beam shear")).toBeInTheDocument();
+    expect(within(overview as HTMLElement).queryByText("Straight Sheet Metal Cutting")).not.toBeInTheDocument();
   });
 
   it("uses real product links for the complete clickable product cards", () => {
