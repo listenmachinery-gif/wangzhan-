@@ -115,6 +115,20 @@ for (const [name, width, height] of viewports) {
   });
 }
 
+test("shearing comparison table fits every desktop viewport without internal horizontal scrolling", async ({ page }) => {
+  for (const width of [1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/products/series/shearing-machines", { waitUntil: "domcontentloaded" });
+    const comparisonScroller = page.locator(".categoryComparisonMatrixScroller");
+    await expect(comparisonScroller).toBeVisible();
+    const metrics = await comparisonScroller.evaluate((element) => ({
+      clientWidth: element.clientWidth,
+      scrollWidth: element.scrollWidth,
+    }));
+    expect(metrics.scrollWidth, `${width}px comparison table`).toBeLessThanOrEqual(metrics.clientWidth + 1);
+  }
+});
+
 test("shearing navigation, comparison and selection links work", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/products/series/shearing-machines", { waitUntil: "domcontentloaded" });

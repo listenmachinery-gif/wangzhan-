@@ -843,7 +843,7 @@
 
 .categoryComparisonMatrixTable {
   width: 100%;
-  min-width: 1420px;
+  min-width: 100%;
   border-collapse: separate;
   border-spacing: 0;
   table-layout: fixed;
@@ -985,6 +985,10 @@
   .categoryProductRangeGlassCopy {
     border-top: 1px solid rgba(255, 255, 255, .1);
     border-left: 0;
+  }
+
+  .categoryComparisonMatrixTable {
+    min-width: 1250px;
   }
 }
 
