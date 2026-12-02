@@ -80,6 +80,18 @@ describe("category page administration", () => {
     expect(within(container).getByText("对比产品")).toBeInTheDocument();
   });
 
+  it("offers the reference comparison layout in the existing Shearing page editor", () => {
+    const document = createDefaultCategoryPageDocument(category, []);
+    const node = document.nodes.find((item) => item.type === "CATEGORY_COMPARISON")!;
+
+    const { container } = render(<CategoryModuleEditor node={node} onChange={vi.fn()} />);
+    const editor = within(container);
+
+    expect(editor.getByLabelText("展示布局")).toHaveValue("SHEARING_MATRIX");
+    expect(editor.getByLabelText("技术说明")).toHaveValue("Selection depends on material thickness, cutting length, accuracy and production demand.");
+    expect(editor.getByText("对比表")).toBeInTheDocument();
+  });
+
   it("lists all category records together with independent page state", () => {
     render(<CategoryPageList items={Array.from({ length: 8 }, (_, index) => ({
       id: `category-${index + 1}`,

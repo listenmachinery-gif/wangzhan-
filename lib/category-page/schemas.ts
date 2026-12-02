@@ -137,6 +137,7 @@ const comparisonTableSchema = z.object({
 
 export const categoryComparisonContentSchema = moduleBase.extend({
   ...sectionHeading,
+  layout: z.enum(["DEFAULT", "SHEARING_MATRIX"]).default("DEFAULT"),
   products: z.array(comparisonProductSchema).min(1).max(8),
   comparison: comparisonTableSchema,
   disclaimer: text,

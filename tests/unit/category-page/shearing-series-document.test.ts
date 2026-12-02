@@ -78,4 +78,29 @@ describe("shearing series page document", () => {
       { image: "/products/shearing/product-range/foot-operated-sheet-metal-shear.png", detailsLabel: "View Foot Shear" },
     ]);
   });
+
+  it("uses the supplied text-only comparison matrix copy", () => {
+    const document = createDefaultCategoryPageDocument(category, products);
+    const comparison = document.nodes.find((node) => node.type === "CATEGORY_COMPARISON");
+
+    expect(comparison?.content).toMatchObject({
+      eyebrow: "MACHINE COMPARISON",
+      title: "Find the Right Shearing Technology for Your Production.",
+      description: "Compare our five shearing machine types, from manual foot-operated shears to electric and hydraulic shears, to identify the most suitable metal shearing equipment for your production requirements.",
+      layout: "SHEARING_MATRIX",
+      disclaimer: "Selection depends on material thickness, cutting length, accuracy and production demand.",
+      secondaryDisclaimer: "",
+    });
+    expect((comparison?.content as { comparison: { headers: string[]; rows: string[][] } }).comparison).toEqual({
+      headers: ["COMPARISON ITEM", "Foot Shearing Machine", "Small Electric Shearing Machine", "Energy-Saving Electric Shearing Machine", "Hydraulic Swing Beam Shearing Machine", "Hydraulic Guillotine Shearing Machine"],
+      rows: [
+        ["Drive System", "Manual", "Motor Driven", "Efficient Motor Drive", "Hydraulic", "Hydraulic"],
+        ["Typical Capacity", "Thin Sheet / Short Length", "Light-Duty Sheet Metal", "Medium Sheet Metal", "Medium to Thick Plates", "Heavy-Duty Plates"],
+        ["Cutting Precision", "Basic", "Good", "Good to High", "Stable", "High"],
+        ["Production Volume", "Low", "Low to Medium", "Medium", "Medium to High", "High"],
+        ["Best For", "Simple Manual Cutting", "Small Workshops", "Efficient Daily Production", "General Industrial Use", "High-Accuracy Heavy Work"],
+        ["Key Advantage", "Compact & Economical", "Easy Operation", "Lower Energy Consumption", "Reliable & Versatile", "Powerful & Precise"],
+      ],
+    });
+  });
 });

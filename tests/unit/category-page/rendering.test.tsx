@@ -143,10 +143,16 @@ describe("category page rendering", () => {
 
   it("renders the comparison table and selection consultation CTA", () => {
     const document = createDefaultCategoryPageDocument(category, products);
-    renderCategory(document);
+    const { container } = renderCategory(document);
+
+    const comparison = container.querySelector('[data-page-node="category-comparison"]');
+    expect(comparison).toHaveAttribute("data-category-comparison-layout", "shearing-matrix");
+    expect(comparison?.querySelectorAll("tbody tr")).toHaveLength(6);
+    expect(comparison?.querySelector("table img")).not.toBeInTheDocument();
 
     expect(screen.getByRole("columnheader", { name: "Foot Shearing Machine" })).toBeInTheDocument();
-    expect(screen.getByRole("cell", { name: "No Electrical Power Required" })).toBeInTheDocument();
+    expect(screen.getByRole("cell", { name: "Compact & Economical" })).toBeInTheDocument();
+    expect(within(comparison as HTMLElement).getByText("Selection depends on material thickness, cutting length, accuracy and production demand.")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "CONSULT OUR ENGINEERS" })).toHaveAttribute("href", "/contact?category=shearing-machines");
   });
 });

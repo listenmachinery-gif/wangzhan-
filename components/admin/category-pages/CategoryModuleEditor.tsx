@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import { MediaAssetPicker } from "@/components/admin/pages/MediaAssetPicker";
 import { categoryOverviewContentSchema } from "@/lib/category-page/schemas";
 import { upgradeShearingOverviewContent } from "@/lib/category-page/shearing-overview";
+import { upgradeShearingComparisonContent } from "@/lib/category-page/shearing-comparison";
 import { upgradeShearingProductRangeContent } from "@/lib/category-page/shearing-product-range";
 import type { PageNode } from "@/lib/page-builder/schema";
 
@@ -49,7 +50,8 @@ function Field({ fieldKey, value, path, onChange }: { fieldKey: string; value: u
     if (fieldKey === "type") return <label className="block text-xs font-semibold">{label}<select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border bg-white px-2 font-normal"><option value="ARTICLE">文章</option><option value="GUIDE">指南</option><option value="MANUAL">说明书</option><option value="VIDEO">视频</option></select></label>;
     if (fieldKey === "layout") {
       const productRange = path === "CATEGORY_PRODUCT_SERIES.layout";
-      return <label className="block text-xs font-semibold">{label}<select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border bg-white px-2 font-normal">{productRange ? <><option value="GRID">网格卡片</option><option value="SHOWCASE">横向展示</option><option value="STACKED_GLASS">透明玻璃纵向展示</option></> : <><option value="DEFAULT">标准概览</option><option value="SHEARING_DIAGRAM">剪切原理图</option></>}</select></label>;
+      const comparison = path === "CATEGORY_COMPARISON.layout";
+      return <label className="block text-xs font-semibold">{label}<select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border bg-white px-2 font-normal">{productRange ? <><option value="GRID">网格卡片</option><option value="SHOWCASE">横向展示</option><option value="STACKED_GLASS">透明玻璃纵向展示</option></> : comparison ? <><option value="DEFAULT">标准对比表</option><option value="SHEARING_MATRIX">剪板机系列矩阵</option></> : <><option value="DEFAULT">标准概览</option><option value="SHEARING_DIAGRAM">剪切原理图</option></>}</select></label>;
     }
     if (fieldKey === "kind") return <label className="block text-xs font-semibold">{label}<select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border bg-white px-2 font-normal"><option value="CALLOUT">部件标注</option><option value="CAPTION">底部名称</option></select></label>;
     if (fieldKey === "align") return <label className="block text-xs font-semibold">{label}<select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border bg-white px-2 font-normal"><option value="LEFT">左对齐</option><option value="CENTER">居中</option><option value="RIGHT">右对齐</option></select></label>;
@@ -69,6 +71,8 @@ export function CategoryModuleEditor({ node, onChange }: { node: PageNode; onCha
     ? upgradeShearingOverviewContent(node.content)
     : node.type === "CATEGORY_PRODUCT_SERIES"
       ? upgradeShearingProductRangeContent(node.content)
+      : node.type === "CATEGORY_COMPARISON"
+        ? upgradeShearingComparisonContent(node.content)
       : node.content;
   const parsedOverview = node.type === "CATEGORY_OVERVIEW" ? categoryOverviewContentSchema.safeParse(upgraded) : null;
   const content = (parsedOverview?.success ? parsedOverview.data : upgraded) as Record<string, unknown>;

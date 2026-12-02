@@ -774,6 +774,158 @@
   text-align: center;
 }
 
+.categoryComparisonMatrix {
+  overflow: hidden;
+  background: #f3f5f6;
+  color: #20242a;
+}
+
+.categoryComparisonMatrixShell {
+  width: min(100% - 64px, 1600px);
+  margin-inline: auto;
+}
+
+.categoryComparisonMatrixHeader {
+  max-width: 980px;
+}
+
+.categoryComparisonMatrixEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: var(--category-green-dark);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.categoryComparisonMatrixEyebrow::before {
+  width: 42px;
+  height: 4px;
+  content: "";
+  background: var(--category-green);
+}
+
+.categoryComparisonMatrixTitle {
+  max-width: 920px;
+  margin: 16px 0 0;
+  font-size: clamp(45px, 3.15vw, 54px);
+  font-weight: 760;
+  line-height: 1.04;
+  letter-spacing: -.045em;
+}
+
+.categoryComparisonMatrixDescription {
+  max-width: 900px;
+  margin: 18px 0 0;
+  color: #69727b;
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.categoryComparisonMatrixScroller {
+  margin-top: 48px;
+  overflow-x: auto;
+  border: 1px solid #ccd1d6;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 16px 42px rgba(25, 31, 37, .08);
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+}
+
+.categoryComparisonMatrixScroller:focus-visible {
+  outline: 3px solid rgba(128, 201, 0, .52);
+  outline-offset: 4px;
+}
+
+.categoryComparisonMatrixTable {
+  width: 100%;
+  min-width: 1420px;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  color: #272c32;
+  font-size: 16px;
+  line-height: 1.32;
+  text-align: center;
+}
+
+.categoryComparisonMatrixTable th,
+.categoryComparisonMatrixTable td {
+  border-right: 1px solid #cbd0d5;
+  border-bottom: 1px solid #cbd0d5;
+  padding: 21px 18px;
+  vertical-align: middle;
+}
+
+.categoryComparisonMatrixTable tr > :last-child {
+  border-right: 0;
+}
+
+.categoryComparisonMatrixTable tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.categoryComparisonMatrixTable thead th {
+  height: 112px;
+  background: #6aa900;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 720;
+}
+
+.categoryComparisonMatrixTable thead .categoryComparisonMatrixCorner {
+  width: 240px;
+  background: #525b64;
+  font-size: 15px;
+  letter-spacing: .04em;
+}
+
+.categoryComparisonMatrixTable tbody th {
+  width: 240px;
+  background: #e2e5e8;
+  color: #30353b;
+  font-size: 16px;
+  font-weight: 720;
+  text-align: left;
+}
+
+.categoryComparisonMatrixTable tbody td {
+  background: #fff;
+  font-weight: 450;
+}
+
+.categoryComparisonMatrixTable tbody tr:nth-child(even) td {
+  background: #f0f2f4;
+}
+
+.categoryComparisonMatrixTable tbody tr:nth-child(even) th {
+  background: #d9dde1;
+}
+
+.categoryComparisonMatrixNote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  margin: 42px auto 0;
+  color: #4f5760;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.categoryComparisonMatrixNote span {
+  width: 58px;
+  height: 2px;
+  flex: 0 0 auto;
+  background: var(--category-green);
+}
+
 @media (max-width: 1279px) {
   .categoryOverviewShowcaseInner {
     width: min(100% - 48px, 1180px);
@@ -802,6 +954,10 @@
 
   .categoryProductRangeGlassBody {
     display: block;
+  }
+
+  .categoryComparisonMatrixShell {
+    width: min(100% - 48px, 1180px);
   }
 }
 
@@ -942,6 +1098,68 @@
     align-items: flex-start;
     gap: 20px;
   }
+
+  .categoryComparisonMatrixShell {
+    width: min(100% - 32px, 760px);
+  }
+
+  .categoryComparisonMatrixEyebrow {
+    gap: 12px;
+    font-size: 12px;
+    letter-spacing: .08em;
+  }
+
+  .categoryComparisonMatrixEyebrow::before {
+    width: 42px;
+    height: 4px;
+  }
+
+  .categoryComparisonMatrixTitle {
+    margin-top: 16px;
+    font-size: clamp(38px, 11vw, 50px);
+  }
+
+  .categoryComparisonMatrixDescription {
+    margin-top: 18px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .categoryComparisonMatrixScroller {
+    margin-top: 40px;
+  }
+
+  .categoryComparisonMatrixTable {
+    min-width: 1250px;
+    font-size: 14px;
+  }
+
+  .categoryComparisonMatrixTable th,
+  .categoryComparisonMatrixTable td {
+    padding: 17px 14px;
+  }
+
+  .categoryComparisonMatrixTable thead th {
+    height: 100px;
+    font-size: 16px;
+  }
+
+  .categoryComparisonMatrixTable thead .categoryComparisonMatrixCorner,
+  .categoryComparisonMatrixTable tbody th {
+    width: 190px;
+    font-size: 14px;
+  }
+
+  .categoryComparisonMatrixNote {
+    gap: 12px;
+    margin-top: 28px;
+    font-size: 13px;
+  }
+
+  .categoryComparisonMatrixNote span {
+    width: 28px;
+  }
+
 }
 
 .categoryPageCardLink:hover .categoryPageMedia img {

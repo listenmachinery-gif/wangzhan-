@@ -24,7 +24,31 @@ export function CategoryApplicationsSection({ node, content }: { node: PageNode;
   return <CategorySection node={node} anchorId={content.anchorId}><div className="categoryPageShell"><SectionHeader eyebrow={content.eyebrow} title={content.title} description={content.description} /><div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">{content.items.map((item) => <Link key={item.id} href={item.href || "#get-a-quote"} className="categoryPageCard categoryPageCardLink group overflow-hidden"><div className={`categoryPageMedia aspect-[4/3] ${emptyMediaClass(item.image)}`}>{item.image ? <Image src={item.image} alt={item.imageAlt} fill sizes="(min-width: 1280px) 24vw, (min-width: 768px) 50vw, 100vw" className="!object-cover" /> : null}</div><div className="p-5"><h3 className="text-xl font-semibold">{item.title}</h3><p className="mt-3 text-sm leading-6 text-neutral-600">{item.description}</p><span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#5F9500]">{content.exploreLabel}<ArrowRight size={15} /></span></div></Link>)}</div></div></CategorySection>;
 }
 
+function ComparisonCta({ content }: { content: CategoryComparisonContent }) {
+  if (!content.ctaTitle) return null;
+  return <div className="mt-10 flex flex-col gap-6 bg-[#20252B] p-6 text-white sm:p-8 lg:flex-row lg:items-center lg:justify-between"><div><h3 className="text-2xl font-semibold">{content.ctaTitle}</h3><p className="mt-3 max-w-3xl text-sm leading-7 text-white/65">{content.ctaDescription}</p></div>{content.ctaLabel && content.ctaHref ? <Link href={content.ctaHref} className="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 bg-[#80C900] px-6 text-sm font-semibold text-[#15191d]">{content.ctaLabel}<ArrowRight size={16} /></Link> : null}</div>;
+}
+
 export function CategoryComparisonSection({ node, content }: { node: PageNode; content: CategoryComparisonContent }) {
+  if (content.layout === "SHEARING_MATRIX") {
+    return <CategorySection node={node} anchorId={content.anchorId} comparisonLayout="shearing-matrix" className="categoryComparisonMatrix">
+      <div className="categoryComparisonMatrixShell">
+        <header className="categoryComparisonMatrixHeader">
+          <p data-page-text="eyebrow" className="categoryComparisonMatrixEyebrow">{content.eyebrow}</p>
+          <h2 data-page-text="title" className="categoryComparisonMatrixTitle">{content.title}</h2>
+          {content.description ? <p data-page-text="description" className="categoryComparisonMatrixDescription">{content.description}</p> : null}
+        </header>
+        <div className="categoryComparisonMatrixScroller" tabIndex={0} aria-label="Shearing machine comparison table">
+          <table className="categoryComparisonMatrixTable">
+            <thead><tr>{content.comparison.headers.map((header, index) => <th key={header} scope="col" className={index === 0 ? "categoryComparisonMatrixCorner" : undefined}>{header}</th>)}</tr></thead>
+            <tbody>{content.comparison.rows.map((row, rowIndex) => <tr key={rowIndex}>{row.map((cell, cellIndex) => cellIndex === 0 ? <th key={cellIndex} scope="row">{cell}</th> : <td key={cellIndex}>{cell}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+        {content.disclaimer ? <p className="categoryComparisonMatrixNote"><span aria-hidden="true" />{content.disclaimer}<span aria-hidden="true" /></p> : null}
+        <ComparisonCta content={content} />
+      </div>
+    </CategorySection>;
+  }
   return <CategorySection node={node} anchorId={content.anchorId}><div className="categoryPageShell"><SectionHeader eyebrow={content.eyebrow} title={content.title} description={content.description} /><div className="mt-12 overflow-x-auto border border-neutral-200 bg-white"><table className="min-w-[1180px] border-collapse text-left text-sm"><thead><tr>{content.comparison.headers.map((header, index) => <th key={header} scope="col" className={`border-b border-r border-neutral-200 p-4 align-bottom last:border-r-0 ${index === 0 ? "w-44 bg-[#20252B] text-white" : "min-w-48 bg-[#F3F5F6]"}`}>{index > 0 && content.products[index - 1] ? <Link href={content.products[index - 1].href || "#selection-guide"} aria-label={content.products[index - 1].name} className="group block"><span className="relative mx-auto block h-28 w-full"><Image src={content.products[index - 1].image} alt="" fill sizes="200px" className="!object-contain transition group-hover:scale-[1.035]" /></span><span aria-hidden="true" className="mt-3 block leading-6">{header}</span></Link> : header}</th>)}</tr></thead><tbody>{content.comparison.rows.map((row, rowIndex) => <tr key={rowIndex}>{row.map((cell, cellIndex) => cellIndex === 0 ? <th key={cellIndex} scope="row" className="border-b border-r border-neutral-200 bg-[#F3F5F6] px-4 py-4 font-semibold text-[#20242A]">{cell}</th> : <td key={cellIndex} className="border-b border-r border-neutral-200 px-4 py-4 leading-6 text-neutral-600 last:border-r-0">{cell}</td>)}</tr>)}</tbody></table></div><div className="mt-5 space-y-1 text-xs leading-6 text-neutral-500"><p>{content.disclaimer}</p>{content.secondaryDisclaimer ? <p>{content.secondaryDisclaimer}</p> : null}</div>{content.ctaTitle ? <div className="mt-10 flex flex-col gap-6 bg-[#20252B] p-6 text-white sm:p-8 lg:flex-row lg:items-center lg:justify-between"><div><h3 className="text-2xl font-semibold">{content.ctaTitle}</h3><p className="mt-3 max-w-3xl text-sm leading-7 text-white/65">{content.ctaDescription}</p></div>{content.ctaLabel && content.ctaHref ? <Link href={content.ctaHref} className="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 bg-[#80C900] px-6 text-sm font-semibold text-[#15191d]">{content.ctaLabel}<ArrowRight size={16} /></Link> : null}</div> : null}</div></CategorySection>;
 }
 

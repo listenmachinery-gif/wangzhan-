@@ -1,6 +1,7 @@
 import type { PageDocument, PageNode } from "@/lib/page-builder/schema";
 import type { CategoryPageCategory, CategoryPageProduct } from "@/lib/category-page/types";
 import { SHEARING_OVERVIEW_DESIGN_CONTENT } from "@/lib/category-page/shearing-overview";
+import { SHEARING_COMPARISON_DESIGN_CONTENT } from "@/lib/category-page/shearing-comparison";
 
 type Profile = {
   overviewTitle: string;
@@ -375,18 +376,7 @@ function createShearingCategoryPageDocument(category: CategoryPageCategory, prod
       eyebrow: "MACHINE COMPARISON", title: "Find the Right Shearing Technology for Your Production.",
       description: "Compare our five shearing machine types, from manual foot-operated shears to electric and hydraulic shears, to identify the most suitable metal shearing equipment for your production requirements.",
       products: comparisonProducts,
-      comparison: {
-        headers: ["Comparison", "Foot Shearing Machine", "Small Electric Shearing Machine", "Energy-Saving Electric Shearing Machine", "Hydraulic Swing Beam Shearing Machine", "Hydraulic Guillotine Shearing Machine"],
-        rows: [
-          ["Drive Type", "Manual", "Electric", "Electric", "Hydraulic", "Hydraulic"],
-          ["Operation", "Foot-Pedal", "Electromechanical", "Electromechanical", "Hydraulic", "Hydraulic"],
-          ["Typical Production", "Occasional Processing", "Small-Batch Production", "Daily Batch Production", "Regular Production", "Higher-Duty Production"],
-          ["Key Advantage", "No Electrical Power Required", "Compact Design", "Reduced Idle Energy Use*", "Versatile Hydraulic Cutting", "Guided Guillotine Structure"],
-          ["Typical Customers", "Small Workshops", "Small Factories", "Daily Processing Workshops", "Sheet Metal Fabrication Plants", "Industrial Plate Processing Plants"],
-        ],
-      },
-      disclaimer: "This table compares product positioning, not standardized performance specifications. Actual cutting capacity must be confirmed according to the specific machine model, material strength, thickness and cutting length.",
-      secondaryDisclaimer: "*Idle energy savings depend on the drive configuration and operating conditions.",
+      ...SHEARING_COMPARISON_DESIGN_CONTENT,
       ctaTitle: "Not sure which machine fits your application?",
       ctaDescription: "Compare your material, required cutting thickness, working width and production volume with our engineering team.",
       ctaLabel: "GET MACHINE RECOMMENDATION", ctaHref: "#selection-guide",

@@ -5,6 +5,7 @@ import { CategoryFaqSection, CategoryGlobalStoriesSection, CategoryInquirySectio
 import { CATEGORY_PAGE_COMPONENT_TYPES, categoryAccessoriesContentSchema, categoryAdvantagesContentSchema, categoryApplicationsContentSchema, categoryComparisonContentSchema, categoryFaqContentSchema, categoryGlobalStoriesContentSchema, categoryHeroContentSchema, categoryInquiryContentSchema, categoryOverviewContentSchema, categoryProductSeriesContentSchema, categoryResourcesContentSchema, categorySelectionGuideContentSchema, categoryStickyNavContentSchema, type CategoryPageComponentType } from "@/lib/category-page/schemas";
 import type { CategoryPageRenderContext } from "@/lib/category-page/context";
 import { upgradeShearingOverviewContent } from "@/lib/category-page/shearing-overview";
+import { upgradeShearingComparisonContent } from "@/lib/category-page/shearing-comparison";
 import { upgradeShearingProductRangeContent } from "@/lib/category-page/shearing-product-range";
 import type { PageDocument, PageNode } from "@/lib/page-builder/schema";
 
@@ -41,7 +42,7 @@ function renderCategoryNode(node: PageNode, context: CategoryPageRenderContext) 
       return content.success ? <CategoryProductSeriesSection key={node.id} node={node} content={content.data} context={context} /> : null;
     }
     case "CATEGORY_COMPARISON": {
-      const content = categoryComparisonContentSchema.safeParse(node.content);
+      const content = categoryComparisonContentSchema.safeParse(upgradeShearingComparisonContent(node.content));
       return content.success ? <CategoryComparisonSection key={node.id} node={node} content={content.data} /> : null;
     }
     case "CATEGORY_ADVANTAGES": {
