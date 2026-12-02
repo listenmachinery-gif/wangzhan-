@@ -336,7 +336,7 @@ function createShearingCategoryPageDocument(category: CategoryPageCategory, prod
       secondaryDescription: "Designed around material thickness, cutting length, production volume and operational needs, our shearing machines help manufacturers achieve clean, consistent and reliable cutting performance.",
       tags: ["Manual", "Electric", "Hydraulic"],
       emphasis: "Five Machine Types. One Complete Shearing Range.",
-      image: "/products/shearing/hydraulic-guillotine-shearing-machine-transparent.png",
+      image: "/products/shearing/hydraulic-guillotine-shearing-machine-hero.png",
       imageAlt: "ZYRON hydraulic guillotine shearing machine for accurate sheet metal cutting",
       backgroundImage: "", videoUrl: "",
       primaryLabel: "EXPLORE OUR MACHINES", primaryHref: "#product-range",

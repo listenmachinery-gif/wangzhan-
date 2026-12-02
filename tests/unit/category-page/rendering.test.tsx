@@ -61,6 +61,32 @@ describe("category page rendering", () => {
     expect(screen.getByRole("heading", { level: 2, name: "How to Choose the Right Shearing Machine." })).toBeInTheDocument();
   });
 
+  it("renders the shearing hero as the reference-style split showcase", () => {
+    const { container } = renderCategory();
+
+    const hero = container.querySelector('[data-page-node="category-hero"]');
+    expect(hero).toHaveAttribute("data-category-hero-variant", "shearing-showcase");
+    expect(hero?.querySelector('[data-category-hero-machine-stage]')).toBeInTheDocument();
+    expect(hero?.querySelector('img[src*="industrial-studio-background"]')).toBeInTheDocument();
+    expect(hero?.querySelector('img[src*="hydraulic-guillotine-shearing-machine-hero"]')).toHaveAttribute(
+      "alt",
+      "ZYRON hydraulic guillotine shearing machine for accurate sheet metal cutting",
+    );
+  });
+
+  it("upgrades the previously published shearing hero image without changing later modules", () => {
+    const document = createDefaultCategoryPageDocument(category, products);
+    document.nodes = document.nodes.map((node) => node.type === "CATEGORY_HERO"
+      ? { ...node, content: { ...(node.content as Record<string, unknown>), image: "/products/shearing/hydraulic-guillotine-shearing-machine-transparent.png" } }
+      : node);
+
+    const { container } = renderCategory(document);
+    const hero = container.querySelector('[data-page-node="category-hero"]');
+
+    expect(hero?.querySelector('img[src*="hydraulic-guillotine-shearing-machine-hero"]')).toBeInTheDocument();
+    expect(container.querySelector('[data-page-node="category-overview"]')).toBeInTheDocument();
+  });
+
   it("uses real product links for the complete clickable product cards", () => {
     renderCategory();
 

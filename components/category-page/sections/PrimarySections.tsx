@@ -9,7 +9,41 @@ import type { PageNode } from "@/lib/page-builder/schema";
 import type { CategoryHeroContent, CategoryOverviewContent, CategoryProductSeriesContent } from "@/lib/category-page/types";
 
 export function CategoryHeroSection({ node, content }: { node: PageNode; content: CategoryHeroContent }) {
+  const isShearingShowcase = content.categoryLabel === "SHEET METAL CUTTING SOLUTIONS"
+    && content.title === "Industrial Shearing Machines"
+    && Boolean(content.secondaryDescription && content.tags.length && content.emphasis);
   const heroImage = content.image || content.backgroundImage;
+  const shearingHeroImage = content.image === "/products/shearing/hydraulic-guillotine-shearing-machine-transparent.png"
+    ? "/products/shearing/hydraulic-guillotine-shearing-machine-hero.png"
+    : heroImage;
+  if (isShearingShowcase) {
+    return <CategorySection node={node} anchorId={content.anchorId} heroVariant="shearing-showcase" className="categoryHeroShowcase">
+      <Image src="/products/explorer/industrial-studio-background.webp" alt="" fill priority sizes="100vw" className="categoryHeroShowcaseBackground" />
+      <div className="categoryHeroShowcaseShade" aria-hidden="true" />
+      <div className="categoryHeroShowcaseInner">
+        <div className="categoryHeroShowcaseCopy">
+          <p data-page-text="categoryLabel" className="categoryHeroShowcaseEyebrow">{content.categoryLabel}</p>
+          <h1 data-page-text="title" className="categoryHeroShowcaseTitle">
+            <span>{content.title}</span>
+            {content.highlight ? <span className="categoryHeroShowcaseHighlight">{content.highlight}</span> : null}
+          </h1>
+          <div className="categoryHeroShowcaseDescriptions">
+            <p data-page-text="description">{content.description}</p>
+            {content.secondaryDescription ? <p data-page-text="secondaryDescription">{content.secondaryDescription}</p> : null}
+          </div>
+          <div className="categoryHeroShowcaseActions">
+            <Link href={content.primaryHref || "#get-a-quote"} className="categoryHeroShowcasePrimary">{content.primaryLabel}<ArrowRight size={18} /></Link>
+            {content.secondaryHref && content.secondaryLabel ? <Link href={content.secondaryHref} className="categoryHeroShowcaseSecondary">{content.secondaryLabel}</Link> : null}
+          </div>
+          {content.tags.length ? <div className="categoryHeroShowcaseTags">{content.tags.map((tag) => <span key={tag}>{tag}</span>)}</div> : null}
+          {content.emphasis ? <p className="categoryHeroShowcaseEmphasis">{content.emphasis}</p> : null}
+        </div>
+        <div data-category-hero-machine-stage className="categoryHeroShowcaseMachineStage">
+          {shearingHeroImage ? <Image src={shearingHeroImage} alt={content.imageAlt} fill priority sizes="(min-width: 1024px) 60vw, 100vw" className="categoryHeroShowcaseMachine" /> : null}
+        </div>
+      </div>
+    </CategorySection>;
+  }
   return <CategorySection node={node} anchorId={content.anchorId} className="relative isolate overflow-hidden bg-[#202328] text-white">
     {content.backgroundImage ? <Image src={content.backgroundImage} alt="" fill priority sizes="100vw" className="-z-30 object-cover" /> : null}
     <div className="absolute inset-0 -z-20 bg-[linear-gradient(90deg,rgba(18,21,24,.98)_0%,rgba(18,21,24,.88)_45%,rgba(18,21,24,.3)_100%)]" />

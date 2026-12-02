@@ -1,3 +1,42 @@
+# Shearing Machines hero — reference-image QA
+
+Date: 2026-12-02
+
+- Source visual truth: `/Users/zhangmingwei/Downloads/6fc5b9af-6fb7-4b1d-ae45-96c5da5600e9.png`
+- Supplied machine asset: `/Users/zhangmingwei/Desktop/外贸独立站图片素材/导航图片/hydraulic-guillotine-shearing-machine.png`
+- Final desktop implementation: `.playwright/screenshots/shearing-hero/desktop-reference.png`
+- Final tablet implementation: `.playwright/screenshots/shearing-hero/tablet-768.png`
+- Final mobile implementation: `.playwright/screenshots/shearing-hero/mobile-390.png`
+- Side-by-side evidence: `.playwright/screenshots/shearing-hero/design-qa-comparison-final.png`
+- Comparison viewport: 1717 × 916 CSS px, device scale factor 1.
+- Source pixels: 1717 × 916. Implementation hero pixels: 1717 × 840; the remaining 76 px were normalized with the following page background in the comparison canvas.
+- State: initial, no hover; analytics consent dismissed. The global chat launcher remains visible because it is an existing site control outside this module.
+
+## Full-view comparison
+
+- Fonts and typography: the desktop H1 resolves to 54 px / 56.16 px, keeps the same two-line hierarchy as the reference, and uses the Products hero's bold display scale. Eyebrow, body copy, buttons, category labels and the closing emphasis preserve the reference hierarchy.
+- Spacing and layout rhythm: the final desktop uses a 52/48 text-to-machine split, a 1600 px content maximum, and an 840 px hero. The machine is visually grounded on the existing studio floor; content and machine do not overlap.
+- Colors and visual tokens: white copy, ZYRON green emphasis, charcoal studio background and restrained outlines match the supplied direction and existing Products page tokens.
+- Image quality and asset fidelity: the user-supplied 1536 × 1024 RGBA machine PNG is rendered with `object-fit: contain`, without structural distortion. The existing industrial studio background supplies a real wall/floor plane rather than a placeholder.
+- Copy and content: all supplied English copy, two CTAs, Manual/Electric/Hydraulic labels and the closing range statement are preserved exactly.
+
+## Focused comparison
+
+- Title region: the first pass wrapped the H1 across four lines (P1). The copy column was widened and the display size was recalibrated to 54 px, producing the reference's two-line composition.
+- Machine region: the second pass placed the machine too low and too small (P2). The final asset is scaled and shifted upward while retaining its full height and a grounded floor relationship.
+- Responsive region: 768 px and 390 px captures use a stacked layout, keep the full machine visible, and measured zero horizontal overflow.
+
+## Interaction and browser checks
+
+- Both hero CTAs are real links. `EXPLORE OUR MACHINES` updates the hash to `#product-range`; `TALK TO AN ENGINEER` updates it to `#selection-guide`.
+- Desktop, tablet and mobile browser captures reported no console or page errors.
+- Measured document widths equal their viewports at 1717, 768 and 390 px.
+- No P0, P1 or P2 differences remain. The different machine perspective and exact floor reflection are intrinsic to the user-supplied asset and are accepted source-material differences.
+
+final result: passed
+
+---
+
 # Category pages design QA
 
 Date: 2026-12-01
