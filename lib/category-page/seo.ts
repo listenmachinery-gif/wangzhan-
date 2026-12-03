@@ -1,4 +1,4 @@
-import { categoryFaqContentSchema } from "@/lib/category-page/schemas";
+import { parseCategoryFaqContent } from "@/lib/category-page/shearing-faq";
 import type { CategoryPageCategory, CategoryPageProduct } from "@/lib/category-page/types";
 import type { PageDocument } from "@/lib/page-builder/schema";
 
@@ -41,9 +41,11 @@ export function buildCategoryStructuredData({ category, products, document }: { 
   ];
 
   const faqNode = document.nodes.find((node) => node.type === "CATEGORY_FAQ" && node.style?.visible !== false);
-  const parsedFaq = faqNode ? categoryFaqContentSchema.safeParse(faqNode.content) : null;
+  const parsedFaq = faqNode ? parseCategoryFaqContent(faqNode.content) : null;
   const faqItems = parsedFaq?.success && parsedFaq.data.enabled
-    ? parsedFaq.data.items.filter((item) => item.visible)
+    ? parsedFaq.data.categories
+      .filter((category) => category.enabled)
+      .flatMap((category) => category.items.filter((item) => item.enabled))
     : [];
   if (faqItems.length) {
     schemas.push({

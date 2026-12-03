@@ -34,6 +34,7 @@ describe("shearing series page document", () => {
       "CATEGORY_PRODUCT_SERIES",
       "CATEGORY_COMPARISON",
       "CATEGORY_SHEARING_SELECTOR",
+      "CATEGORY_FAQ",
       "CATEGORY_APPLICATIONS",
     ]);
     expect(parsed.nodes.filter((node) => node.type !== "CATEGORY_STICKY_NAV").map((node) => (node.content as Record<string, unknown>).navigationLabel)).toEqual([
@@ -42,6 +43,7 @@ describe("shearing series page document", () => {
       "Product Range",
       "Machine Comparison",
       "Machine Selector",
+      "FAQ",
       "Industry Applications",
     ]);
   });

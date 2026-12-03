@@ -147,7 +147,7 @@ describe("category page rendering", () => {
     const navigation = screen.getByRole("navigation", { name: "Category sections" });
     const labels = within(navigation).getAllByRole("link").map((link) => link.textContent);
 
-    expect(labels).toEqual(["Hero", "Overview", "Product Range", "Machine Comparison", "Machine Selector"]);
+    expect(labels).toEqual(["Hero", "Overview", "Product Range", "Machine Comparison", "Machine Selector", "FAQ"]);
     expect(within(navigation).queryByRole("link", { name: "Industry Applications" })).not.toBeInTheDocument();
   });
 

@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 
 import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
 import { CategoryPageList } from "@/components/admin/category-pages/CategoryPageList";
@@ -102,6 +103,33 @@ describe("category page administration", () => {
     expect(editor.getAllByLabelText("模块标题")[0]).toHaveValue("Find the Right Shearing Machine for Your Production");
     expect(editor.getByLabelText("切割长度字段名称")).toHaveValue("Required Cutting Length");
     expect(editor.getByLabelText("结果弹窗标题")).toHaveValue("YOUR MACHINE MATCHES");
+  });
+
+  it("edits, adds and keeps administrator-only FAQ fields in the existing page editor", async () => {
+    const user = userEvent.setup();
+    const document = createDefaultCategoryPageDocument(category, []);
+    const node = document.nodes.find((item) => item.type === "CATEGORY_FAQ")!;
+    const onChange = vi.fn();
+
+    const { container } = render(<CategoryModuleEditor node={node} onChange={onChange} />);
+    const editor = within(container);
+
+    expect(editor.getByLabelText("搜索框占位文字")).toHaveValue("Search technical questions...");
+    expect(editor.getAllByLabelText("问题")).toHaveLength(30);
+    expect(editor.getAllByLabelText("后台备注（仅管理员可见）")).toHaveLength(30);
+    expect(editor.getByDisplayValue(/authoritative model record/)).toBeInTheDocument();
+
+    await user.click(editor.getAllByRole("button", { name: "下移第 1 项" })[1]);
+    const reorderedContent = onChange.mock.calls.at(-1)?.[0] as {
+      categories: Array<{ items: Array<{ id: string; order: number }> }>;
+    };
+    expect(reorderedContent.categories[0].items.slice(0, 2).map((item) => item.id)).toEqual(["q02", "q01"]);
+    expect(reorderedContent.categories[0].items.map((item) => item.order)).toEqual([1, 2, 3, 4, 5]);
+
+    await user.click(editor.getAllByRole("button", { name: "添加FAQ 问题" })[0]);
+    const nextContent = onChange.mock.calls.at(-1)?.[0] as { categories: Array<{ items: Array<{ id: string }> }> };
+    expect(nextContent.categories[0].items).toHaveLength(6);
+    expect(new Set(nextContent.categories[0].items.map((item) => item.id)).size).toBe(6);
   });
 
   it("lists all category records together with independent page state", () => {

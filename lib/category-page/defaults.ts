@@ -3,6 +3,7 @@ import type { CategoryPageCategory, CategoryPageProduct } from "@/lib/category-p
 import { SHEARING_OVERVIEW_DESIGN_CONTENT } from "@/lib/category-page/shearing-overview";
 import { SHEARING_COMPARISON_DESIGN_CONTENT } from "@/lib/category-page/shearing-comparison";
 import { DEFAULT_SHEARING_SELECTOR_CONTENT } from "@/lib/category-page/shearing-selector";
+import { createShearingFaqNode } from "@/lib/category-page/shearing-faq-document";
 
 type Profile = {
   overviewTitle: string;
@@ -391,6 +392,7 @@ function createShearingCategoryPageDocument(category: CategoryPageCategory, prod
     node("CATEGORY_SHEARING_SELECTOR", "category-shearing-selector", {
       ...DEFAULT_SHEARING_SELECTOR_CONTENT,
     }, { backgroundColor: "#EEF1F3", paddingY: 0 }),
+    createShearingFaqNode(),
     node("CATEGORY_ADVANTAGES", "category-advantages", {
       enabled: true, anchorId: "engineering", navigationLabel: "Engineering & Core Technical Advantages", showInNavigation: true,
       eyebrow: "ENGINEERING", title: "Engineered for Consistent Cutting Performance.",
@@ -539,9 +541,24 @@ export function createDefaultCategoryPageDocument(
     }, { backgroundColor: "#F5F6F7", paddingY: 96 }),
     node("CATEGORY_FAQ", "category-faq", {
       enabled: true, anchorId: "faq", navigationLabel: "FAQ", showInNavigation: true,
-      eyebrow: "Technical FAQ", title: "Frequently Asked Questions", description: `Common questions about selecting and applying ${category.name.toLowerCase()}.`,
-      items: profile.faqs.map((item, index) => ({ id: `faq-${index + 1}`, ...item, visible: true })),
-      expandLabel: "Expand All", collapseLabel: "Collapse All", askLabel: "Ask Our Engineers", askHref: "#get-a-quote",
+      eyebrow: "Technical FAQ", title: "Frequently Asked Questions", subtitle: "Engineering Knowledge. Informed Decisions.",
+      description: `Common questions about selecting and applying ${category.name.toLowerCase()}.`,
+      searchPlaceholder: "Search technical questions...", defaultOpenItem: "faq-1",
+      expandLabel: "Expand All", collapseLabel: "Collapse All", noResultsLabel: "No matching questions found.",
+      resultSingularLabel: "question", resultPluralLabel: "questions",
+      categories: [{
+        id: "general", order: 1, title: "General Questions", enabled: true,
+        items: profile.faqs.map((item, index) => ({
+          id: `faq-${index + 1}`, order: index + 1, ...item, keywords: [], enabled: true,
+          internalNote: "", relatedLabel: "", relatedHref: "",
+        })),
+      }],
+      cta: {
+        heading: "Need a more specific answer?",
+        description: "Discuss your production requirements with our engineering team.",
+        primaryLabel: "Ask Our Engineers", primaryHref: "#get-a-quote",
+        secondaryLabel: "Explore Products", secondaryHref: "#product-range",
+      },
     }, { backgroundColor: "#FFFFFF", paddingY: 96 }),
     node("CATEGORY_RESOURCES", "category-resources", {
       enabled: true, anchorId: "knowledge-center", navigationLabel: "Knowledge Center", showInNavigation: false,

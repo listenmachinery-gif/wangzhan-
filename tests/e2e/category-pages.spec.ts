@@ -133,7 +133,7 @@ test("shearing navigation, comparison and selection links work", async ({ page }
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/products/series/shearing-machines", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("navigation", { name: "Category sections" }).getByRole("link"))
-    .toHaveText(["Hero", "Overview", "Product Range", "Machine Comparison", "Machine Selector", "Industry Applications"]);
+    .toHaveText(["Hero", "Overview", "Product Range", "Machine Comparison", "Machine Selector", "FAQ", "Industry Applications"]);
   await expect(page.getByRole("table")).toBeVisible();
   await expect(page.locator("#product-range [data-category-machine-model]")).toHaveText(["QC11K", "QC12Y", "Q11G", "Q11G", "Q11"]);
   await expect(page.getByRole("link", { name: "TALK TO AN ENGINEER" })).toHaveAttribute("href", "/contact?category=shearing-machines");
@@ -164,6 +164,45 @@ test("shearing selector follows comparison and returns the supplied-data match",
   await expect(dialog).toBeHidden();
 });
 
+test("shearing FAQ follows the selector and supports search, accordion and CTA links", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.context().addCookies([{ name: "zyron_analytics_consent", value: "rejected", domain: "127.0.0.1", path: "/" }]);
+  await page.goto("/products/series/shearing-machines", { waitUntil: "domcontentloaded" });
+  const serverHtml = await (await page.request.get("/products/series/shearing-machines")).text();
+  expect(serverHtml).toContain("What information is required to get a shearing machine quotation?");
+  expect(serverHtml).toContain("provide the material grade, maximum cutting thickness, maximum cutting length");
+  expect(serverHtml).not.toContain("authoritative model record");
+
+  const order = await page.locator("#machine-selector, #faq, #industry-applications").evaluateAll((elements) => elements.map((element) => element.id));
+  expect(order).toEqual(["machine-selector", "faq", "industry-applications"]);
+  const faq = page.locator("#faq");
+  await expect(faq.getByRole("heading", { level: 3, name: /Machine Fundamentals/ })).toBeVisible();
+  await expect(faq.getByRole("heading", { level: 4 })).toHaveCount(5);
+  await expect(faq.locator("[data-faq-answer]")).toHaveCount(30);
+  await expect(faq).not.toContainText("authoritative model record");
+  await faq.getByRole("button", { name: /Machine Selection/ }).click();
+  await expect(faq.getByRole("heading", { level: 3, name: /Machine Selection/ })).toBeVisible();
+  await expect(faq.getByRole("heading", { level: 4 })).toHaveCount(5);
+  await faq.getByRole("button", { name: /Machine Fundamentals/ }).click();
+  await page.evaluate(() => window.scrollTo(0, Math.max(0, (document.getElementById("faq")?.offsetTop ?? 0) - 72)));
+  await page.screenshot({ path: ".playwright/screenshots/category-pages/shearing-faq-desktop.png" });
+  await faq.getByPlaceholder("Search technical questions...").fill("QC11K-6×3200");
+  await expect(faq.getByText("1 question")).toBeVisible();
+  await expect(faq.getByRole("button", { name: "How thick can a 6 mm hydraulic shearing machine cut?" })).toBeVisible();
+  await faq.getByRole("button", { name: "How thick can a 6 mm hydraulic shearing machine cut?" }).click();
+  await expect(faq.getByText(/6 mm mild steel at 450 MPa/)).toBeVisible();
+  await expect(faq.getByRole("link", { name: /Talk to an Engineer/ })).toHaveAttribute("href", "/contact?category=shearing-machines");
+  await expect(faq.getByRole("link", { name: /Find Your Machine/ })).toHaveAttribute("href", "#machine-selector");
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  const mobileFaq = page.locator("#faq");
+  await expect(mobileFaq).toBeVisible();
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+  await page.evaluate(() => window.scrollTo(0, Math.max(0, (document.getElementById("faq")?.offsetTop ?? 0) - 72)));
+  await page.screenshot({ path: ".playwright/screenshots/category-pages/shearing-faq-mobile.png" });
+});
+
 test("category builder saves a private duplicated module, publishes it, and restores history", async ({ page }) => {
   await page.goto("/admin/login");
   await page.getByLabel("管理员邮箱").fill(adminEmail);
@@ -177,7 +216,7 @@ test("category builder saves a private duplicated module, publishes it, and rest
   await page.getByRole("button", { name: "选择 设备概览" }).click();
   await page.getByLabel("模块标题").first().fill("E2E Draft Category Overview");
   await page.getByRole("button", { name: "复制当前组件" }).click();
-  await expect(page.getByTestId("page-layer")).toHaveCount(8);
+  await expect(page.getByTestId("page-layer")).toHaveCount(9);
   await page.getByRole("button", { name: "下移 设备概览" }).last().click();
   await page.getByRole("button", { name: "保存草稿" }).click();
   await expect(page.getByText(/草稿已保存|已自动保存/)).toBeVisible();

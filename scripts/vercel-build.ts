@@ -7,6 +7,7 @@ import { shouldRunReelShearRemoval } from "@/lib/deployment/reel-shear-removal-g
 import { shouldRunShearingSelectorPublication } from "@/lib/deployment/shearing-selector-publication-gate";
 import { shouldRunShearingRangeModelsPublication } from "@/lib/deployment/shearing-range-models-publication-gate";
 import { shouldRunShearingStreamlinePublication } from "@/lib/deployment/shearing-streamline-publication-gate";
+import { shouldRunShearingFaqPublication } from "@/lib/deployment/shearing-faq-publication-gate";
 
 function run(command: string, args: string[]) {
   const result = spawnSync(command, args, { stdio: "inherit", env: process.env });
@@ -52,5 +53,10 @@ if (shouldRunShearingRangeModelsPublication(process.env)) {
 if (shouldRunShearingStreamlinePublication(process.env)) {
   console.log("Approved one-time Shearing streamline publication gate is active.");
   run("npm", ["run", "shearing-streamline:publish", "--", "--apply"]);
+}
+
+if (shouldRunShearingFaqPublication(process.env)) {
+  console.log("Approved one-time Shearing FAQ publication gate is active.");
+  run("npm", ["run", "shearing-faq:publish", "--", "--apply"]);
 }
 

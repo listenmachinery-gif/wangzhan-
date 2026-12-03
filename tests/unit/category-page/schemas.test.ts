@@ -47,14 +47,14 @@ describe("category page contracts", () => {
     expect(() => pageDocumentSchema.parse(document)).not.toThrow();
     expect(() => parsePageDocument(document)).not.toThrow();
     expect(document.renderMode).toBe("REPLACE_LEGACY");
-    expect(document.nodes).toHaveLength(7);
-    expect(new Set(document.nodes.map((node) => node.id)).size).toBe(7);
+    expect(document.nodes).toHaveLength(8);
+    expect(new Set(document.nodes.map((node) => node.id)).size).toBe(8);
 
     const anchors = document.nodes.map((node) => {
       const content = node.content as { anchorId: string };
       return content.anchorId;
     });
-    expect(new Set(anchors).size).toBe(7);
+    expect(new Set(anchors).size).toBe(8);
     expect(anchors).toEqual([
       "hero",
       "section-navigation",
@@ -62,6 +62,7 @@ describe("category page contracts", () => {
       "product-range",
       "machine-comparison",
       "machine-selector",
+      "faq",
       "industry-applications",
     ]);
   });

@@ -26,6 +26,7 @@
     "shearing-selector:publish": "node --conditions=react-server --import tsx scripts/publish-shearing-selector.ts",
     "shearing-range-models:publish": "node --conditions=react-server --import tsx scripts/publish-shearing-range-models.ts",
     "shearing-streamline:publish": "node --conditions=react-server --import tsx scripts/publish-shearing-streamline.ts",
+    "shearing-faq:publish": "node --conditions=react-server --import tsx scripts/publish-shearing-faq.ts",
     "import:catalogue": "tsx scripts/import-legacy-catalogue.ts",
     "verify:catalogue": "tsx scripts/verify-catalogue-migration.ts",
     "verify:nc-press-brake": "node scripts/verify-nc-hydraulic-press-brake-page.mjs",

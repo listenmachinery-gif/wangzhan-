@@ -285,15 +285,47 @@ export const categoryGlobalStoriesContentSchema = moduleBase.extend({
   pageSize: z.number().int().min(1).max(24),
 }).strict();
 
-const faqSchema = z.object({ id: requiredShortText, question: requiredShortText, answer: text.min(1), visible: z.boolean() }).strict();
+const faqItemSchema = z.object({
+  id: requiredShortText,
+  order: z.number().int().min(1).max(999),
+  question: requiredShortText,
+  answer: text.min(1),
+  keywords: z.array(shortText).max(30).default([]),
+  enabled: z.boolean().default(true),
+  internalNote: text.default(""),
+  relatedLabel: shortText.default(""),
+  relatedHref: safeUrl.default(""),
+}).strict();
+
+const faqCategorySchema = z.object({
+  id: requiredShortText,
+  order: z.number().int().min(1).max(999),
+  title: requiredShortText,
+  enabled: z.boolean().default(true),
+  items: z.array(faqItemSchema).max(40),
+}).strict();
+
+const faqCtaSchema = z.object({
+  heading: requiredShortText,
+  description: text,
+  primaryLabel: requiredShortText,
+  primaryHref: safeUrl,
+  secondaryLabel: requiredShortText,
+  secondaryHref: safeUrl,
+}).strict();
 
 export const categoryFaqContentSchema = moduleBase.extend({
   ...sectionHeading,
-  items: z.array(faqSchema).max(40),
+  subtitle: shortText,
+  searchPlaceholder: requiredShortText,
+  defaultOpenItem: shortText,
   expandLabel: requiredShortText,
   collapseLabel: requiredShortText,
-  askLabel: requiredShortText,
-  askHref: safeUrl,
+  noResultsLabel: requiredShortText,
+  resultSingularLabel: requiredShortText,
+  resultPluralLabel: requiredShortText,
+  categories: z.array(faqCategorySchema).max(20),
+  cta: faqCtaSchema,
 }).strict();
 
 const resourceSchema = z.object({
