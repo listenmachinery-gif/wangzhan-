@@ -1,0 +1,117 @@
+.hero {
+  display: grid;
+  isolation: isolate;
+  background: #0b0d10;
+  color: #fff;
+  text-align: center;
+}
+
+.media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.image {
+  object-fit: contain;
+  object-position: center;
+}
+
+.copy,
+.action {
+  position: relative;
+  z-index: 1;
+  padding-inline: clamp(1.25rem, 5vw, 5rem);
+  overflow-wrap: anywhere;
+}
+
+.copy {
+  padding-block: 2.5rem 1.5rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #80c900;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.title {
+  max-width: 22ch;
+  margin: 0.75rem auto 0;
+  font-size: clamp(2.25rem, 4.6vw, 5.5rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.description {
+  max-width: 62ch;
+  margin: 1rem auto 0;
+  color: #e5e7eb;
+  font-size: clamp(0.9375rem, 1.2vw, 1.125rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.action {
+  padding-block: 1.25rem 2.5rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  max-width: 100%;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.125rem;
+  background: #80c900;
+  color: #11160c;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: #92dc14;
+}
+
+.button:focus-visible {
+  outline: 2px solid #80c900;
+  outline-offset: 4px;
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    grid-template: "banner" auto / minmax(0, 1fr);
+  }
+
+  .media,
+  .copy,
+  .action {
+    grid-area: banner;
+  }
+
+  .media::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+    background: linear-gradient(180deg, rgb(11 13 16 / 78%), transparent 34%, transparent 74%, rgb(11 13 16 / 68%));
+  }
+
+  .copy {
+    align-self: start;
+    padding-block: clamp(2.5rem, 5vw, 6rem) 0;
+  }
+
+  .action {
+    align-self: end;
+    padding-block: 0 clamp(2.25rem, 5vw, 6rem);
+  }
+}
