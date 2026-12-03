@@ -34,15 +34,16 @@ describe("shearing series page document", () => {
       "CATEGORY_PRODUCT_SERIES",
       "CATEGORY_COMPARISON",
       "CATEGORY_SHEARING_SELECTOR",
+      "CATEGORY_CORE_COMPONENT_SHOWCASE",
       "CATEGORY_FAQ",
       "CATEGORY_APPLICATIONS",
     ]);
-    expect(parsed.nodes.filter((node) => node.type !== "CATEGORY_STICKY_NAV").map((node) => (node.content as Record<string, unknown>).navigationLabel)).toEqual([
-      "Hero",
+    expect(parsed.nodes.filter((node) => node.type !== "CATEGORY_STICKY_NAV" && (node.content as Record<string, unknown>).showInNavigation === true).map((node) => (node.content as Record<string, unknown>).navigationLabel)).toEqual([
       "Overview",
       "Product Range",
       "Machine Comparison",
-      "Machine Selector",
+      "Smart Machine Selector",
+      "Core Components",
       "FAQ",
       "Industry Applications",
     ]);

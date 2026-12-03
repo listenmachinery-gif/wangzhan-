@@ -31,7 +31,7 @@ const products = [
 
 describe("category page contracts", () => {
   it("registers and validates all category module types", () => {
-    expect(CATEGORY_PAGE_COMPONENT_TYPES).toHaveLength(14);
+    expect(CATEGORY_PAGE_COMPONENT_TYPES).toHaveLength(15);
 
     for (const type of CATEGORY_PAGE_COMPONENT_TYPES) {
       expect(categoryPageContentSchemas[type]).toBeDefined();
@@ -47,14 +47,14 @@ describe("category page contracts", () => {
     expect(() => pageDocumentSchema.parse(document)).not.toThrow();
     expect(() => parsePageDocument(document)).not.toThrow();
     expect(document.renderMode).toBe("REPLACE_LEGACY");
-    expect(document.nodes).toHaveLength(8);
-    expect(new Set(document.nodes.map((node) => node.id)).size).toBe(8);
+    expect(document.nodes).toHaveLength(9);
+    expect(new Set(document.nodes.map((node) => node.id)).size).toBe(9);
 
     const anchors = document.nodes.map((node) => {
       const content = node.content as { anchorId: string };
       return content.anchorId;
     });
-    expect(new Set(anchors).size).toBe(8);
+    expect(new Set(anchors).size).toBe(9);
     expect(anchors).toEqual([
       "hero",
       "section-navigation",
@@ -62,6 +62,7 @@ describe("category page contracts", () => {
       "product-range",
       "machine-comparison",
       "machine-selector",
+      "core-components",
       "faq",
       "industry-applications",
     ]);

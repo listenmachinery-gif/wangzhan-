@@ -7,6 +7,7 @@ export const CATEGORY_PAGE_COMPONENT_TYPES = [
   "CATEGORY_PRODUCT_SERIES",
   "CATEGORY_COMPARISON",
   "CATEGORY_SHEARING_SELECTOR",
+  "CATEGORY_CORE_COMPONENT_SHOWCASE",
   "CATEGORY_ADVANTAGES",
   "CATEGORY_APPLICATIONS",
   "CATEGORY_SELECTION_GUIDE",
@@ -23,6 +24,7 @@ const text = z.string().max(5_000).refine((value) => !/<\/?script\b/i.test(value
 const shortText = z.string().max(240).refine((value) => !/<\/?script\b/i.test(value), "Script markup is not allowed.");
 const requiredShortText = shortText.trim().min(1);
 const anchor = z.string().trim().min(1).max(80).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const color = z.string().regex(/^#[0-9a-fA-F]{6}$/, "Use a six-digit hex color.");
 const mediaPath = z.string().max(2_048).refine((value) => value === "" || (value.startsWith("/") && !value.startsWith("//")), "Use a site-relative media path.");
 const safeUrl = z.string().max(2_048).refine((value) => value === "" || value.startsWith("#") || (value.startsWith("/") && !value.startsWith("//")) || value.startsWith("https://"), "Use an anchor, site-relative path, or HTTPS URL.");
 
@@ -185,6 +187,27 @@ export const categoryShearingSelectorContentSchema = moduleBase.extend({
   noMatchDescription: text,
   noMatchCtaLabel: requiredShortText,
   noMatchCtaHref: safeUrl,
+}).strict();
+
+const coreComponentPointSchema = z.object({
+  id: requiredShortText,
+  title: requiredShortText,
+  description: requiredShortText,
+}).strict();
+
+export const categoryCoreComponentShowcaseContentSchema = moduleBase.extend({
+  moduleNumber: requiredShortText,
+  eyebrow: requiredShortText,
+  titleLineOne: requiredShortText,
+  titleLineTwo: requiredShortText,
+  subtitle: requiredShortText,
+  description: text.min(1),
+  image: mediaPath,
+  imageAlt: requiredShortText,
+  points: z.array(coreComponentPointSchema).min(1).max(8),
+  backgroundColor: color,
+  titleColor: color,
+  accentColor: color,
 }).strict();
 
 const advantageSchema = textItemSchema.extend({
@@ -359,6 +382,7 @@ export const categoryPageContentSchemas = {
   CATEGORY_PRODUCT_SERIES: categoryProductSeriesContentSchema,
   CATEGORY_COMPARISON: categoryComparisonContentSchema,
   CATEGORY_SHEARING_SELECTOR: categoryShearingSelectorContentSchema,
+  CATEGORY_CORE_COMPONENT_SHOWCASE: categoryCoreComponentShowcaseContentSchema,
   CATEGORY_ADVANTAGES: categoryAdvantagesContentSchema,
   CATEGORY_APPLICATIONS: categoryApplicationsContentSchema,
   CATEGORY_SELECTION_GUIDE: categorySelectionGuideContentSchema,
@@ -376,6 +400,7 @@ export const CATEGORY_PAGE_MODULE_LABELS: Record<CategoryPageComponentType, { la
   CATEGORY_PRODUCT_SERIES: { label: "产品系列", description: "自动读取或手动选择当前类目产品" },
   CATEGORY_COMPARISON: { label: "机器对比", description: "产品定位、驱动方式与适用生产条件对比" },
   CATEGORY_SHEARING_SELECTOR: { label: "智能剪板机选型", description: "根据材料、厚度和切割长度推荐真实剪板机型号" },
+  CATEGORY_CORE_COMPONENT_SHOWCASE: { label: "核心部件展示", description: "可复用于产品系列页的核心部件、图片与技术卖点展示" },
   CATEGORY_ADVANTAGES: { label: "ZYRON 优势", description: "可切换的制造、工程、配置与支持优势" },
   CATEGORY_APPLICATIONS: { label: "行业应用", description: "当前设备的工业应用场景与解决方案链接" },
   CATEGORY_SELECTION_GUIDE: { label: "选型指南", description: "选型因素、技术提示、对比表和文档" },

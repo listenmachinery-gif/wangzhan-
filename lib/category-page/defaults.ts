@@ -4,6 +4,7 @@ import { SHEARING_OVERVIEW_DESIGN_CONTENT } from "@/lib/category-page/shearing-o
 import { SHEARING_COMPARISON_DESIGN_CONTENT } from "@/lib/category-page/shearing-comparison";
 import { DEFAULT_SHEARING_SELECTOR_CONTENT } from "@/lib/category-page/shearing-selector";
 import { createShearingFaqNode } from "@/lib/category-page/shearing-faq-document";
+import { createShearingCoreComponentsNode } from "@/lib/category-page/shearing-core-components-document";
 
 type Profile = {
   overviewTitle: string;
@@ -350,7 +351,7 @@ function createShearingCategoryPageDocument(category: CategoryPageCategory, prod
 
   const nodes: PageNode[] = [
     node("CATEGORY_HERO", "category-hero", {
-      enabled: true, anchorId: "hero", navigationLabel: "Hero", showInNavigation: true,
+      enabled: true, anchorId: "hero", navigationLabel: "Hero", showInNavigation: false,
       categoryLabel: "SHEET METAL CUTTING SOLUTIONS",
       title: "Industrial Shearing Machines",
       highlight: "for Accurate Sheet Metal Cutting",
@@ -367,7 +368,7 @@ function createShearingCategoryPageDocument(category: CategoryPageCategory, prod
     }, { backgroundColor: "#20252B", textColor: "#FFFFFF", minHeight: 720, paddingY: 76 }),
     node("CATEGORY_STICKY_NAV", "category-sticky-navigation", {
       enabled: true, anchorId: "section-navigation", navigationLabel: "Navigation", showInNavigation: false,
-      stickyOffset: 64, quoteLabel: "",
+      stickyOffset: 72, quoteLabel: "",
     }, { backgroundColor: "#FFFFFF" }),
     node("CATEGORY_OVERVIEW", "category-overview", {
       enabled: true, anchorId: "overview", navigationLabel: "Overview", showInNavigation: true,
@@ -391,7 +392,9 @@ function createShearingCategoryPageDocument(category: CategoryPageCategory, prod
     }, { backgroundColor: "#FFFFFF", paddingY: 104 }),
     node("CATEGORY_SHEARING_SELECTOR", "category-shearing-selector", {
       ...DEFAULT_SHEARING_SELECTOR_CONTENT,
+      navigationLabel: "Smart Machine Selector",
     }, { backgroundColor: "#EEF1F3", paddingY: 0 }),
+    createShearingCoreComponentsNode(),
     createShearingFaqNode(),
     node("CATEGORY_ADVANTAGES", "category-advantages", {
       enabled: true, anchorId: "engineering", navigationLabel: "Engineering & Core Technical Advantages", showInNavigation: true,
