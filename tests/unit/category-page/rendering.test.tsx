@@ -57,9 +57,23 @@ describe("category page rendering", () => {
     expect(screen.getByRole("heading", { level: 2, name: "Five Machine Types. One Complete Shearing Range." })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Find the Right Shearing Technology for Your Production." })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Find the Right Shearing Machine for Your Production" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Precision Shearing Blades" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Precision Cutting Across Multiple Industries." })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { level: 2, name: "Engineered for Consistent Cutting Performance." })).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { level: 2, name: "How to Choose the Right Shearing Machine." })).not.toBeInTheDocument();
+  });
+
+  it("renders the reference-style core components showcase as semantic editable content", () => {
+    const { container } = renderCategory();
+    const showcase = container.querySelector('[data-page-node="category-core-components"]');
+
+    expect(showcase).toBeInTheDocument();
+    expect(within(showcase as HTMLElement).getByText("CORE COMPONENTS / 01")).toBeInTheDocument();
+    expect(within(showcase as HTMLElement).getByRole("heading", { level: 2, name: "Precision Shearing Blades" })).toBeInTheDocument();
+    expect(within(showcase as HTMLElement).getByText("Engineered for Precision. Built to Last.")).toBeInTheDocument();
+    expect(within(showcase as HTMLElement).getByRole("img", { name: "ZYRON precision shearing machine blades made from high-alloy tool steel with four cutting edges." })).toHaveAttribute("src", expect.stringContaining("precision-shearing-blades"));
+    expect(showcase?.querySelectorAll("[data-core-component-point]")).toHaveLength(4);
+    expect(showcase?.querySelector("a, button")).not.toBeInTheDocument();
   });
 
   it("renders the selector with the requested cutting-length label", () => {
@@ -147,8 +161,12 @@ describe("category page rendering", () => {
     const navigation = screen.getByRole("navigation", { name: "Category sections" });
     const labels = within(navigation).getAllByRole("link").map((link) => link.textContent);
 
-    expect(labels).toEqual(["Hero", "Overview", "Product Range", "Machine Comparison", "Machine Selector", "FAQ"]);
+    expect(labels).toEqual(["Overview", "Product Range", "Machine Comparison", "Smart Machine Selector", "Core Components", "FAQ"]);
     expect(within(navigation).queryByRole("link", { name: "Industry Applications" })).not.toBeInTheDocument();
+
+    const sticky = navigation.closest("[data-category-sticky-navigation]");
+    expect(sticky).toHaveClass("sticky");
+    expect(sticky).toHaveStyle({ top: "72px" });
   });
 
   it("renders the comparison table and keeps engineering contact available", () => {

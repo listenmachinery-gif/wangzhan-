@@ -96,6 +96,7 @@ test("all eight category routes use the shared category template", async ({ page
 
 const viewports = [
   ["desktop-1920", 1920, 1080],
+  ["desktop-1752", 1752, 897],
   ["desktop-1440", 1440, 900],
   ["desktop-1280", 1280, 800],
   ["tablet-768", 768, 1024],
@@ -133,7 +134,7 @@ test("shearing navigation, comparison and selection links work", async ({ page }
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/products/series/shearing-machines", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("navigation", { name: "Category sections" }).getByRole("link"))
-    .toHaveText(["Hero", "Overview", "Product Range", "Machine Comparison", "Machine Selector", "FAQ", "Industry Applications"]);
+    .toHaveText(["Overview", "Product Range", "Machine Comparison", "Smart Machine Selector", "Core Components", "FAQ", "Industry Applications"]);
   await expect(page.getByRole("table")).toBeVisible();
   await expect(page.locator("#product-range [data-category-machine-model]")).toHaveText(["QC11K", "QC12Y", "Q11G", "Q11G", "Q11"]);
   await expect(page.getByRole("link", { name: "TALK TO AN ENGINEER" })).toHaveAttribute("href", "/contact?category=shearing-machines");
@@ -141,6 +142,10 @@ test("shearing navigation, comparison and selection links work", async ({ page }
   await page.getByRole("link", { name: "GET MACHINE RECOMMENDATION" }).click();
   await expect(page.locator("#machine-selector")).toBeInViewport();
   await expect(page.locator("#engineering, #selection-guide")).toHaveCount(0);
+
+  const stickyNavigation = page.locator("[data-category-sticky-navigation]");
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight * 0.65));
+  await expect.poll(async () => Math.round((await stickyNavigation.boundingBox())?.y ?? -1)).toBe(72);
 });
 
 test("shearing selector follows comparison and returns the supplied-data match", async ({ page }) => {
@@ -173,8 +178,8 @@ test("shearing FAQ follows the selector and supports search, accordion and CTA l
   expect(serverHtml).toContain("provide the material grade, maximum cutting thickness, maximum cutting length");
   expect(serverHtml).not.toContain("authoritative model record");
 
-  const order = await page.locator("#machine-selector, #faq, #industry-applications").evaluateAll((elements) => elements.map((element) => element.id));
-  expect(order).toEqual(["machine-selector", "faq", "industry-applications"]);
+  const order = await page.locator("#machine-selector, #core-components, #faq, #industry-applications").evaluateAll((elements) => elements.map((element) => element.id));
+  expect(order).toEqual(["machine-selector", "core-components", "faq", "industry-applications"]);
   const faq = page.locator("#faq");
   await expect(faq.getByRole("heading", { level: 3, name: /Machine Fundamentals/ })).toBeVisible();
   await expect(faq.getByRole("heading", { level: 4 })).toHaveCount(5);
