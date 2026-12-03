@@ -361,7 +361,7 @@ function createShearingCategoryPageDocument(category: CategoryPageCategory, prod
       imageAlt: "ZYRON hydraulic guillotine shearing machine for accurate sheet metal cutting",
       backgroundImage: "", videoUrl: "",
       primaryLabel: "EXPLORE OUR MACHINES", primaryHref: "#product-range",
-      secondaryLabel: "TALK TO AN ENGINEER", secondaryHref: "#selection-guide",
+      secondaryLabel: "TALK TO AN ENGINEER", secondaryHref: "/contact?category=shearing-machines",
       stats: [],
     }, { backgroundColor: "#20252B", textColor: "#FFFFFF", minHeight: 720, paddingY: 76 }),
     node("CATEGORY_STICKY_NAV", "category-sticky-navigation", {
@@ -442,7 +442,14 @@ function createShearingCategoryPageDocument(category: CategoryPageCategory, prod
     }, { backgroundColor: "#F3F5F6", paddingY: 104 }),
   ];
 
-  return { schemaVersion: 1, renderMode: "REPLACE_LEGACY", nodes };
+  return {
+    schemaVersion: 1,
+    renderMode: "REPLACE_LEGACY",
+    nodes: nodes.filter((item) => ![
+      "CATEGORY_ADVANTAGES",
+      "CATEGORY_SELECTION_GUIDE",
+    ].includes(item.type)),
+  };
 }
 
 export function createDefaultCategoryPageDocument(

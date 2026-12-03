@@ -57,9 +57,9 @@ describe("category page rendering", () => {
     expect(screen.getByRole("heading", { level: 2, name: "Five Machine Types. One Complete Shearing Range." })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Find the Right Shearing Technology for Your Production." })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Find the Right Shearing Machine for Your Production" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: "Engineered for Consistent Cutting Performance." })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Precision Cutting Across Multiple Industries." })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: "How to Choose the Right Shearing Machine." })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { level: 2, name: "Engineered for Consistent Cutting Performance." })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { level: 2, name: "How to Choose the Right Shearing Machine." })).not.toBeInTheDocument();
   });
 
   it("renders the selector with the requested cutting-length label", () => {
@@ -147,11 +147,11 @@ describe("category page rendering", () => {
     const navigation = screen.getByRole("navigation", { name: "Category sections" });
     const labels = within(navigation).getAllByRole("link").map((link) => link.textContent);
 
-    expect(labels).toEqual(["Hero", "Overview", "Product Range", "Machine Comparison", "Machine Selector", "Engineering & Core Technical Advantages", "Selection Guide"]);
+    expect(labels).toEqual(["Hero", "Overview", "Product Range", "Machine Comparison", "Machine Selector"]);
     expect(within(navigation).queryByRole("link", { name: "Industry Applications" })).not.toBeInTheDocument();
   });
 
-  it("renders the comparison table and selection consultation CTA", () => {
+  it("renders the comparison table and keeps engineering contact available", () => {
     const document = createDefaultCategoryPageDocument(category, products);
     const { container } = renderCategory(document);
 
@@ -163,6 +163,6 @@ describe("category page rendering", () => {
     expect(screen.getByRole("columnheader", { name: "Foot Shearing Machine" })).toBeInTheDocument();
     expect(screen.getByRole("cell", { name: "Compact & Economical" })).toBeInTheDocument();
     expect(within(comparison as HTMLElement).getByText("Selection depends on material thickness, cutting length, accuracy and production demand.")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "CONSULT OUR ENGINEERS" })).toHaveAttribute("href", "/contact?category=shearing-machines");
+    expect(screen.getByRole("link", { name: "TALK TO AN ENGINEER" })).toHaveAttribute("href", "/contact?category=shearing-machines");
   });
 });

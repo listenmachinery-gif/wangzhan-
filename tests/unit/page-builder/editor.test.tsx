@@ -51,7 +51,7 @@ describe("PageBuilder", () => {
     },
   };
 
-  it("keeps the Products editor focused on the modules rendered by the public page", () => {
+  it("keeps the Products editor focused while allowing every live module to be deleted", async () => {
     const productsPage = {
       ...page,
       id: "products-page",
@@ -68,16 +68,22 @@ describe("PageBuilder", () => {
       },
     };
 
+    const user = userEvent.setup();
+    vi.spyOn(window, "confirm").mockReturnValue(true);
     render(<PageBuilder page={productsPage} canPublish onPersist={vi.fn()} />);
 
     expect(screen.getByText("产品总页模块已与前台同步，请直接从页面结构选择模块进行编辑。")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "添加 标题" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "复制当前组件" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "删除当前组件" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "删除当前组件" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "删除当前组件" }));
+    expect(screen.queryAllByTestId("page-layer")).toHaveLength(0);
+    vi.restoreAllMocks();
   });
 
   it("adds, selects, duplicates, and deletes real registered components", async () => {
     const user = userEvent.setup();
+    vi.spyOn(window, "confirm").mockReturnValue(true);
     render(<PageBuilder page={page} canPublish onPersist={vi.fn()} />);
 
     expect(
@@ -100,6 +106,18 @@ describe("PageBuilder", () => {
     expect(screen.getAllByTestId("page-layer")).toHaveLength(4);
     await user.click(screen.getByRole("button", { name: "删除当前组件" }));
     expect(screen.getAllByTestId("page-layer")).toHaveLength(3);
+    vi.restoreAllMocks();
+  });
+
+  it("deletes any module directly from the page structure", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(window, "confirm").mockReturnValue(true);
+    render(<PageBuilder page={page} canPublish onPersist={vi.fn()} />);
+
+    await user.click(screen.getByRole("button", { name: "删除 工厂介绍" }));
+    expect(screen.getAllByTestId("page-layer")).toHaveLength(1);
+    expect(window.confirm).toHaveBeenCalledWith(expect.stringContaining("工厂介绍"));
+    vi.restoreAllMocks();
   });
 
   it("reorders layers with keyboard controls", async () => {

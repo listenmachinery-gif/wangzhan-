@@ -967,18 +967,6 @@
   color: #fff;
 }
 
-.categoryShearingSelectorHeader::after {
-  position: absolute;
-  top: -120px;
-  right: 8%;
-  width: 86px;
-  height: 460px;
-  content: "";
-  background: rgba(128, 201, 0, .62);
-  box-shadow: 50px 0 0 rgba(128, 201, 0, .13);
-  transform: rotate(42deg);
-}
-
 .categoryShearingSelectorEyebrow {
   position: relative;
   z-index: 1;

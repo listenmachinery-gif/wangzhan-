@@ -133,15 +133,14 @@ test("shearing navigation, comparison and selection links work", async ({ page }
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/products/series/shearing-machines", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("navigation", { name: "Category sections" }).getByRole("link"))
-    .toHaveText(["Hero", "Overview", "Product Range", "Machine Comparison", "Machine Selector", "Engineering & Core Technical Advantages", "Industry Applications", "Selection Guide"]);
+    .toHaveText(["Hero", "Overview", "Product Range", "Machine Comparison", "Machine Selector", "Industry Applications"]);
   await expect(page.getByRole("table")).toBeVisible();
   await expect(page.locator("#product-range [data-category-machine-model]")).toHaveText(["QC11K", "QC12Y", "Q11G", "Q11G", "Q11"]);
-  await expect(page.getByRole("link", { name: "CONSULT OUR ENGINEERS" })).toHaveAttribute("href", "/contact?category=shearing-machines");
+  await expect(page.getByRole("link", { name: "TALK TO AN ENGINEER" })).toHaveAttribute("href", "/contact?category=shearing-machines");
   await expect(page.getByRole("link", { name: "GET MACHINE RECOMMENDATION" })).toHaveAttribute("href", "#machine-selector");
   await page.getByRole("link", { name: "GET MACHINE RECOMMENDATION" }).click();
   await expect(page.locator("#machine-selector")).toBeInViewport();
-  await page.getByRole("link", { name: "Selection Guide" }).click();
-  await expect(page.locator("#selection-guide")).toBeInViewport();
+  await expect(page.locator("#engineering, #selection-guide")).toHaveCount(0);
 });
 
 test("shearing selector follows comparison and returns the supplied-data match", async ({ page }) => {
@@ -178,7 +177,7 @@ test("category builder saves a private duplicated module, publishes it, and rest
   await page.getByRole("button", { name: "选择 设备概览" }).click();
   await page.getByLabel("模块标题").first().fill("E2E Draft Category Overview");
   await page.getByRole("button", { name: "复制当前组件" }).click();
-  await expect(page.getByTestId("page-layer")).toHaveCount(10);
+  await expect(page.getByTestId("page-layer")).toHaveCount(8);
   await page.getByRole("button", { name: "下移 设备概览" }).last().click();
   await page.getByRole("button", { name: "保存草稿" }).click();
   await expect(page.getByText(/草稿已保存|已自动保存/)).toBeVisible();

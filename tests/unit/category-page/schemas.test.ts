@@ -47,14 +47,14 @@ describe("category page contracts", () => {
     expect(() => pageDocumentSchema.parse(document)).not.toThrow();
     expect(() => parsePageDocument(document)).not.toThrow();
     expect(document.renderMode).toBe("REPLACE_LEGACY");
-    expect(document.nodes).toHaveLength(9);
-    expect(new Set(document.nodes.map((node) => node.id)).size).toBe(9);
+    expect(document.nodes).toHaveLength(7);
+    expect(new Set(document.nodes.map((node) => node.id)).size).toBe(7);
 
     const anchors = document.nodes.map((node) => {
       const content = node.content as { anchorId: string };
       return content.anchorId;
     });
-    expect(new Set(anchors).size).toBe(9);
+    expect(new Set(anchors).size).toBe(7);
     expect(anchors).toEqual([
       "hero",
       "section-navigation",
@@ -62,9 +62,7 @@ describe("category page contracts", () => {
       "product-range",
       "machine-comparison",
       "machine-selector",
-      "engineering",
       "industry-applications",
-      "selection-guide",
     ]);
   });
 
@@ -83,20 +81,15 @@ describe("category page contracts", () => {
       [],
     );
 
-    const shearingSelection = shearing.nodes.find(
-      (node) => node.type === "CATEGORY_SELECTION_GUIDE",
-    )?.content as { factors: Array<{ title: string }> };
     const bendingSelection = bending.nodes.find(
       (node) => node.type === "CATEGORY_SELECTION_GUIDE",
     )?.content as { factors: Array<{ title: string }> };
 
-    expect(shearingSelection.factors.map((factor) => factor.title)).toContain(
-      "Cutting Length",
-    );
+    expect(shearing.nodes.some((node) => node.type === "CATEGORY_SELECTION_GUIDE")).toBe(false);
+    expect(shearing.nodes.some((node) => node.type === "CATEGORY_SHEARING_SELECTOR")).toBe(true);
     expect(bendingSelection.factors.map((factor) => factor.title)).toContain(
       "Bending tonnage",
     );
-    expect(bendingSelection.factors).not.toEqual(shearingSelection.factors);
   });
 
   it("rejects executable markup, unsafe links and duplicate node IDs", () => {
