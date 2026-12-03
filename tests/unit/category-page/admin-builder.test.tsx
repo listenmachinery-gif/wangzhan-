@@ -128,6 +128,18 @@ describe("category page administration", () => {
     expect(editor.getByRole("button", { name: "从媒体库选择图片" })).toBeInTheDocument();
   });
 
+  it("edits the shearing inquiry copy, services and submission labels in the existing page editor", () => {
+    const document = createDefaultCategoryPageDocument(category, []);
+    const node = document.nodes.find((item) => item.type === "CATEGORY_INQUIRY")!;
+    const { container } = render(<CategoryModuleEditor node={node} onChange={vi.fn()} />);
+    const editor = within(container);
+
+    expect(editor.getAllByLabelText("模块标题")[0]).toHaveValue("Tell Us About Your Shearing Requirements.");
+    expect(editor.getByLabelText("提交按钮文字")).toHaveValue("Request a Quote");
+    expect(editor.getByText("服务项目")).toBeInTheDocument();
+    expect(editor.getAllByLabelText("模块标题")).toHaveLength(5);
+  });
+
   it("edits, adds and keeps administrator-only FAQ fields in the existing page editor", async () => {
     const user = userEvent.setup();
     const document = createDefaultCategoryPageDocument(category, []);

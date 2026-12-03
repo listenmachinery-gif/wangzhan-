@@ -37,6 +37,7 @@ describe("shearing series page document", () => {
       "CATEGORY_CORE_COMPONENT_SHOWCASE",
       "CATEGORY_FAQ",
       "CATEGORY_APPLICATIONS",
+      "CATEGORY_INQUIRY",
     ]);
     expect(parsed.nodes.filter((node) => node.type !== "CATEGORY_STICKY_NAV" && (node.content as Record<string, unknown>).showInNavigation === true).map((node) => (node.content as Record<string, unknown>).navigationLabel)).toEqual([
       "Overview",
@@ -46,7 +47,25 @@ describe("shearing series page document", () => {
       "Core Components",
       "FAQ",
       "Industry Applications",
+      "Request a Quote",
     ]);
+  });
+
+  it("uses an editable shearing inquiry immediately after Industry Applications", () => {
+    const document = createDefaultCategoryPageDocument(category, products);
+    const applicationsIndex = document.nodes.findIndex((node) => node.type === "CATEGORY_APPLICATIONS");
+    const inquiryIndex = document.nodes.findIndex((node) => node.type === "CATEGORY_INQUIRY");
+    const inquiry = document.nodes[inquiryIndex];
+
+    expect(inquiryIndex).toBe(applicationsIndex + 1);
+    expect(inquiry?.content).toMatchObject({
+      anchorId: "get-a-quote",
+      navigationLabel: "Request a Quote",
+      eyebrow: "REQUEST A QUOTE",
+      title: "Tell Us About Your Shearing Requirements.",
+      submitLabel: "Request a Quote",
+    });
+    expect((inquiry?.content as { services: unknown[] }).services).toHaveLength(4);
   });
 
   it("uses the requested selector copy and cutting-length field label", () => {

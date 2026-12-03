@@ -47,14 +47,14 @@ describe("category page contracts", () => {
     expect(() => pageDocumentSchema.parse(document)).not.toThrow();
     expect(() => parsePageDocument(document)).not.toThrow();
     expect(document.renderMode).toBe("REPLACE_LEGACY");
-    expect(document.nodes).toHaveLength(9);
-    expect(new Set(document.nodes.map((node) => node.id)).size).toBe(9);
+    expect(document.nodes).toHaveLength(10);
+    expect(new Set(document.nodes.map((node) => node.id)).size).toBe(10);
 
     const anchors = document.nodes.map((node) => {
       const content = node.content as { anchorId: string };
       return content.anchorId;
     });
-    expect(new Set(anchors).size).toBe(9);
+    expect(new Set(anchors).size).toBe(10);
     expect(anchors).toEqual([
       "hero",
       "section-navigation",
@@ -65,6 +65,7 @@ describe("category page contracts", () => {
       "core-components",
       "faq",
       "industry-applications",
+      "get-a-quote",
     ]);
   });
 

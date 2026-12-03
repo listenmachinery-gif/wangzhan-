@@ -3,6 +3,7 @@ import { pathToFileURL } from "node:url";
 import { Prisma, type PrismaClient } from "@prisma/client";
 
 import { ensureShearingCoreComponentsModule } from "@/lib/category-page/shearing-core-components-document";
+import { ensureShearingInquiryModule } from "@/lib/category-page/shearing-inquiry-document";
 import { db } from "@/lib/db/client";
 import { shouldRunShearingCoreComponentsPublication } from "@/lib/deployment/shearing-core-components-publication-gate";
 import { parsePageDocument } from "@/lib/services/page-service";
@@ -53,8 +54,8 @@ export async function publishShearingCoreComponents({
 
     const currentDraft = parsePageDocument(page.draftContent);
     const currentPublished = parsePageDocument(page.publishedContent);
-    const nextDraft = ensureShearingCoreComponentsModule(currentDraft);
-    const nextPublished = ensureShearingCoreComponentsModule(currentPublished);
+    const nextDraft = ensureShearingInquiryModule(ensureShearingCoreComponentsModule(currentDraft));
+    const nextPublished = ensureShearingInquiryModule(ensureShearingCoreComponentsModule(currentPublished));
     const changed = !sameValue(currentDraft, nextDraft) || !sameValue(currentPublished, nextPublished);
     if (!changed) return { changed: false, pageId: page.id, pageVersion: page.version };
 
@@ -86,7 +87,7 @@ export async function publishShearingCoreComponents({
       entityType: "SitePage",
       entityId: page.id,
       before: asJson({ version: page.version, publishedVersion: page.publishedVersion }),
-      after: asJson({ version: nextVersion, publishedVersion: nextVersion, addedModule: "CATEGORY_CORE_COMPONENT_SHOWCASE", anchorId: "core-components" }),
+      after: asJson({ version: nextVersion, publishedVersion: nextVersion, ensuredModules: ["CATEGORY_CORE_COMPONENT_SHOWCASE", "CATEGORY_INQUIRY"] }),
     } });
 
     return { changed: true, pageId: page.id, pageVersion: nextVersion };

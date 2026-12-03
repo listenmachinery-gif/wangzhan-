@@ -59,6 +59,7 @@ describe("category page rendering", () => {
     expect(screen.getByRole("heading", { level: 2, name: "Find the Right Shearing Machine for Your Production" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Precision Shearing Blades" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Precision Cutting Across Multiple Industries." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Tell Us About Your Shearing Requirements." })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { level: 2, name: "Engineered for Consistent Cutting Performance." })).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { level: 2, name: "How to Choose the Right Shearing Machine." })).not.toBeInTheDocument();
   });
@@ -75,6 +76,22 @@ describe("category page rendering", () => {
     expect(within(showcase as HTMLElement).getByRole("img", { name: "ZYRON precision shearing machine blades made from high-alloy tool steel with four cutting edges." })).toHaveAttribute("src", expect.stringContaining("precision-shearing-blades"));
     expect(showcase?.querySelectorAll("[data-core-component-point]")).toHaveLength(4);
     expect(showcase?.querySelector("a, button")).not.toBeInTheDocument();
+    expect(showcase?.querySelector(".categoryCoreComponentsEyebrow")).toHaveClass("categoryPageEyebrow");
+    expect(showcase?.querySelector(".categoryCoreComponentsTitle")).toHaveClass("categoryPageHeading");
+    expect(showcase?.querySelector(".categoryCoreComponentsDescription")).toHaveClass("categoryPageDescription");
+  });
+
+  it("places the CRM-backed inquiry form directly after Industry Applications", () => {
+    const { container } = renderCategory();
+    const orderedIds = [...container.querySelectorAll("#industry-applications, #get-a-quote")].map((element) => element.id);
+    const inquiry = container.querySelector('[data-page-node="category-inquiry"]');
+
+    expect(orderedIds).toEqual(["industry-applications", "get-a-quote"]);
+    expect(inquiry).toBeInTheDocument();
+    expect(within(inquiry as HTMLElement).getByLabelText("Name")).toBeRequired();
+    expect(within(inquiry as HTMLElement).getByLabelText("Email")).toBeRequired();
+    expect(within(inquiry as HTMLElement).getByRole("button", { name: "Request a Quote" })).toBeInTheDocument();
+    expect(inquiry?.querySelector('input[name="categorySlug"]')).toHaveValue("shearing-machines");
   });
 
   it("renders the selector with the requested cutting-length label", () => {
@@ -162,7 +179,7 @@ describe("category page rendering", () => {
     const navigation = screen.getByRole("navigation", { name: "Category sections" });
     const labels = within(navigation).getAllByRole("link").map((link) => link.textContent);
 
-    expect(labels).toEqual(["Overview", "Product Range", "Machine Comparison", "Smart Machine Selector", "Core Components", "FAQ"]);
+    expect(labels).toEqual(["Overview", "Product Range", "Machine Comparison", "Smart Machine Selector", "Core Components", "FAQ", "Request a Quote"]);
     expect(within(navigation).queryByRole("link", { name: "Industry Applications" })).not.toBeInTheDocument();
 
     const sticky = navigation.closest("[data-category-sticky-navigation]");

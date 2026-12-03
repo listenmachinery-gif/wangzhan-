@@ -5,6 +5,7 @@ import { SHEARING_COMPARISON_DESIGN_CONTENT } from "@/lib/category-page/shearing
 import { DEFAULT_SHEARING_SELECTOR_CONTENT } from "@/lib/category-page/shearing-selector";
 import { createShearingFaqNode } from "@/lib/category-page/shearing-faq-document";
 import { createShearingCoreComponentsNode } from "@/lib/category-page/shearing-core-components-document";
+import { createShearingInquiryNode } from "@/lib/category-page/shearing-inquiry-document";
 
 type Profile = {
   overviewTitle: string;
@@ -423,6 +424,7 @@ function createShearingCategoryPageDocument(category: CategoryPageCategory, prod
         { id: "machinery-manufacturing", title: "Machinery Manufacturing", description: "Preparing sheet metal covers, guards and structural components.", image: "/products/shearing/small-electric/industries/industrial-equipment-repair-and-retrofitting.webp", imageAlt: "Sheet metal machine housings guards and structural components for machinery manufacturing", icon: "", href: "" },
       ],
     }, { backgroundColor: "#F3F5F6", paddingY: 104 }),
+    createShearingInquiryNode(),
     node("CATEGORY_SELECTION_GUIDE", "category-selection-guide", {
       enabled: true, anchorId: "selection-guide", navigationLabel: "Selection Guide", showInNavigation: true,
       eyebrow: "SELECTION GUIDE", title: "How to Choose the Right Shearing Machine.", description: "",

@@ -35,10 +35,10 @@ export function CoreComponentShowcase({
       <div className="categoryCoreComponentsInner">
         <div className="categoryCoreComponentsBody">
           <div className="categoryCoreComponentsCopy">
-            <p className="categoryCoreComponentsEyebrow">{content.eyebrow}</p>
+            <p className="categoryPageEyebrow categoryCoreComponentsEyebrow">{content.eyebrow}</p>
             <h2
               id={`${node.id}-title`}
-              className="categoryCoreComponentsTitle"
+              className="categoryPageHeading categoryCoreComponentsTitle"
               aria-label={`${content.titleLineOne} ${content.titleLineTwo}`}
             >
               <span>{content.titleLineOne}</span>
@@ -46,7 +46,7 @@ export function CoreComponentShowcase({
             </h2>
             <p className="categoryCoreComponentsSubtitle">{content.subtitle}</p>
             <div className="categoryCoreComponentsDivider" aria-hidden="true" />
-            <p className="categoryCoreComponentsDescription">{content.description}</p>
+            <p className="categoryPageDescription categoryCoreComponentsDescription">{content.description}</p>
           </div>
 
           <div className="categoryCoreComponentsVisual">
