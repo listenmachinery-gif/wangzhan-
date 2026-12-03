@@ -57,6 +57,9 @@ describe("HomeHeroSection", () => {
     ).searchParams.get("url");
     expect(renderedSource()).toBe("/images/home/zyron-cnc-press-brake-robotic-bending-system.webp");
 
+    rerender(<HomeHeroSection content={{ ...content, image: "/api/media/cmx7ca0bi000008jtp644v4mn" }} />);
+    expect(renderedSource()).toBe("/images/home/zyron-cnc-press-brake-robotic-bending-system.webp");
+
     rerender(<HomeHeroSection content={{ ...content, image: "/api/media/custom-homepage-image" }} />);
     expect(renderedSource()).toBe("/api/media/custom-homepage-image");
   });

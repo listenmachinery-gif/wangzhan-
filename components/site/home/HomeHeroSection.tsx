@@ -11,11 +11,14 @@ export type HomeHeroContent = {
   alt: string;
 };
 
-const previousDefaultHeroImage = "/images/products/press-brake.webp";
 const roboticBendingHeroImage = "/images/home/zyron-cnc-press-brake-robotic-bending-system.webp";
+const previousDefaultHeroImages = new Set([
+  "/images/products/press-brake.webp",
+  "/api/media/cmx7ca0bi000008jtp644v4mn",
+]);
 
 export function HomeHeroSection({ content }: { content: HomeHeroContent }) {
-  const image = content.image === previousDefaultHeroImage ? roboticBendingHeroImage : content.image;
+  const image = previousDefaultHeroImages.has(content.image) ? roboticBendingHeroImage : content.image;
 
   return (
     <section className="relative isolate overflow-hidden bg-[#050607] text-white">
