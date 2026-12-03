@@ -70,6 +70,18 @@ describe("category page administration", () => {
     expect(screen.queryByLabelText(/JSON/i)).not.toBeInTheDocument();
   });
 
+  it("edits the unified machine-showcase hero and its right-side image", () => {
+    const document = createDefaultCategoryPageDocument({ ...category, slug: "bending-machines" }, []);
+    const node = document.nodes.find((item) => item.type === "CATEGORY_HERO")!;
+    const { container } = render(<CategoryModuleEditor node={node} onChange={vi.fn()} />);
+    const editor = within(container);
+
+    expect(editor.getByLabelText("展示布局")).toHaveValue("MACHINE_SHOWCASE");
+    expect(editor.getByLabelText("模块标题")).toHaveValue("Shearing Machines");
+    expect(editor.getByLabelText("图片")).toHaveValue("/products/product-center-hero.png");
+    expect(editor.getByRole("button", { name: "从媒体库选择图片" })).toBeInTheDocument();
+  });
+
   it("provides a valid editable default for the machine comparison module", () => {
     const genericDocument = createDefaultCategoryPageDocument({ ...category, slug: "bending-machines" }, []);
     const definition = getCategoryModuleDefinitions(genericDocument).find((item) => item.type === "CATEGORY_COMPARISON")!;
@@ -77,7 +89,7 @@ describe("category page administration", () => {
 
     expect(definition.contentSchema.safeParse(node.content).success).toBe(true);
     const { container } = render(<CategoryModuleEditor node={node} onChange={vi.fn()} />);
-    expect(within(container).getByLabelText("模块标题")).toHaveValue("Compare Machine Types");
+    expect(within(container).getByLabelText("模块标题")).toHaveValue("Find the Right Machine Category for Your Production.");
     expect(within(container).getByText("对比产品")).toBeInTheDocument();
   });
 

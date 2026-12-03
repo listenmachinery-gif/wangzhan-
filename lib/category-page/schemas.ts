@@ -55,6 +55,7 @@ const diagramAnnotationSchema = z.object({
 }).strict();
 
 export const categoryHeroContentSchema = moduleBase.extend({
+  layout: z.enum(["DEFAULT", "MACHINE_SHOWCASE"]).default("DEFAULT"),
   categoryLabel: requiredShortText,
   title: requiredShortText,
   highlight: shortText,

@@ -9,9 +9,10 @@ import type { PageNode } from "@/lib/page-builder/schema";
 import type { CategoryHeroContent, CategoryOverviewContent, CategoryProductSeriesContent } from "@/lib/category-page/types";
 
 export function CategoryHeroSection({ node, content }: { node: PageNode; content: CategoryHeroContent }) {
-  const isShearingShowcase = content.categoryLabel === "SHEET METAL CUTTING SOLUTIONS"
-    && content.title === "Industrial Shearing Machines"
-    && Boolean(content.secondaryDescription && content.tags.length && content.emphasis);
+  const isShearingShowcase = content.layout === "MACHINE_SHOWCASE"
+    || (content.categoryLabel === "SHEET METAL CUTTING SOLUTIONS"
+      && content.title === "Industrial Shearing Machines"
+      && Boolean(content.secondaryDescription && content.tags.length && content.emphasis));
   const heroImage = content.image || content.backgroundImage;
   const shearingHeroImage = content.image === "/products/shearing/hydraulic-guillotine-shearing-machine-transparent.png"
     ? "/products/shearing/hydraulic-guillotine-shearing-machine-hero.png"

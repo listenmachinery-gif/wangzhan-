@@ -353,6 +353,7 @@ function createShearingCategoryPageDocument(category: CategoryPageCategory, prod
   const nodes: PageNode[] = [
     node("CATEGORY_HERO", "category-hero", {
       enabled: true, anchorId: "hero", navigationLabel: "Hero", showInNavigation: false,
+      layout: "MACHINE_SHOWCASE",
       categoryLabel: "SHEET METAL CUTTING SOLUTIONS",
       title: "Industrial Shearing Machines",
       highlight: "for Accurate Sheet Metal Cutting",
@@ -469,6 +470,7 @@ export function createDefaultCategoryPageDocument(
   const manualItems = products.map((product) => ({
     id: product.id,
     productId: product.id,
+    model: "",
     label: category.capability,
     name: product.name,
     subtitle: category.name,
@@ -478,75 +480,101 @@ export function createDefaultCategoryPageDocument(
     videoUrl: "",
     highlights: [],
     href: `/products/${product.slug}`,
+    detailsLabel: `View ${product.name}`,
   }));
-  const advantages = [
-    ["manufacturing-quality", "quality", "Manufacturing Quality", "Production-focused build", "Machine structure and component configuration are reviewed against the intended working conditions."],
-    ["global-market", "global", "Global Market Experience", "Export project coordination", "Documentation, electrical requirements and shipment planning can be coordinated for the destination market."],
-    ["professional-engineering", "engineering", "Professional Engineering", "Application-based review", "The team evaluates material, workpiece, process and production objectives before configuration."],
-    ["customized-solutions", "custom", "Customized Solutions", "Configuration flexibility", "Compatible controls, tooling and auxiliary systems can be reviewed around the real production process."],
-    ["reliable-delivery", "delivery", "Reliable Delivery", "Coordinated production and shipment", "Order documentation, production status and shipment preparation follow the confirmed project scope."],
-    ["technical-support", "support", "Technical & After-Sales Support", "Practical operating support", "Machine documentation, commissioning guidance and parts support are aligned with the supplied configuration."],
-  ].map(([id, icon, title, subtitle, body]) => ({
-    id, icon, title, subtitle, description: body, image: "", imageAlt: "", points: [],
+  const comparisonItems = products.slice(0, 7);
+  const comparisonColumns = comparisonItems.length
+    ? comparisonItems
+    : [{ id: `${category.slug}-placeholder`, slug: "", name: category.name, summary: description, image: category.heroImage }];
+  const comparisonProducts = comparisonColumns.map((product) => ({
+    id: `compare-${product.id}`,
+    name: product.name,
+    image: product.image,
+    imageAlt: `${product.name} by ZYRON`,
+    href: product.slug ? `/products/${product.slug}` : "#get-a-quote",
   }));
+  const comparisonHeaders = ["COMPARISON ITEM", ...comparisonColumns.map((product) => product.name)];
+  const comparisonValue = (value: string) => value.length > 237 ? `${value.slice(0, 237)}...` : value;
+  const comparisonRows = [
+    ["Product Positioning", ...comparisonColumns.map(() => category.capability)],
+    ["Typical Application", ...comparisonColumns.map((product) => comparisonValue(product.summary || description))],
+    ["Selection Basis", ...comparisonColumns.map(() => "Material, dimensions, process and production target")],
+    ["Configuration", ...comparisonColumns.map(() => "Configured to the confirmed application")],
+    ["Engineering Support", ...comparisonColumns.map(() => "Available from ZYRON")],
+  ];
+  const firstAccessory = profile.accessories[0] ?? genericProfile.accessories[0];
 
   const nodes: PageNode[] = [
     node("CATEGORY_HERO", "category-hero", {
-      enabled: true, anchorId: "top", navigationLabel: "Top", showInNavigation: false,
-      categoryLabel: `ZYRON ${category.capability}`, title: category.name, highlight: "", description,
+      enabled: true, anchorId: "hero", navigationLabel: "Hero", showInNavigation: false,
+      layout: "MACHINE_SHOWCASE",
+      categoryLabel: `${category.capability} SOLUTIONS`.toUpperCase(),
+      title: category.name,
+      highlight: `for ${category.capability}`,
+      description,
+      secondaryDescription: profile.definition,
+      tags: ["Industrial", "Configurable", "Production Ready"],
+      emphasis: `Complete ${category.name} Range.`,
       image: category.heroImage, imageAlt: `${category.name} by ZYRON`, backgroundImage: "", videoUrl: "",
-      primaryLabel: "Request a Quote", primaryHref: "#get-a-quote", secondaryLabel: "Watch It Run", secondaryHref: "",
+      primaryLabel: "EXPLORE OUR MACHINES", primaryHref: "#product-range",
+      secondaryLabel: "TALK TO AN ENGINEER", secondaryHref: `/contact?category=${category.slug}`,
       stats: [],
-    }, { backgroundColor: "#202328", textColor: "#FFFFFF", minHeight: 680, paddingY: 88 }),
+    }, { backgroundColor: "#20252B", textColor: "#FFFFFF", minHeight: 720, paddingY: 76 }),
     node("CATEGORY_STICKY_NAV", "category-sticky-navigation", {
       enabled: true, anchorId: "section-navigation", navigationLabel: "Navigation", showInNavigation: false,
-      stickyOffset: 64, quoteLabel: "Get a Quote",
+      stickyOffset: 72, quoteLabel: "",
     }, { backgroundColor: "#FFFFFF" }),
     node("CATEGORY_OVERVIEW", "category-overview", {
       enabled: true, anchorId: "overview", navigationLabel: "Overview", showInNavigation: true,
-      eyebrow: "Machine Overview", title: profile.overviewTitle, description,
+      eyebrow: `${category.name} OVERVIEW`.toUpperCase(), title: profile.overviewTitle, description,
       definition: profile.definition, workingPrinciple: profile.principle,
       advantages: [], applications: profile.applications.map((item) => item.title), facts: [],
       image: category.heroImage, imageAlt: `${category.name} overview`, imageCaption: "",
-    }, { backgroundColor: "#FFFFFF", paddingY: 96 }),
+      paragraphs: [profile.definition, profile.principle],
+      applicationCards: [], principleImage: "", principleImageAlt: "",
+      layout: "SHEARING_DIAGRAM", diagramAnnotations: [],
+    }, { backgroundColor: "#F3F5F6", paddingY: 104 }),
     node("CATEGORY_PRODUCT_SERIES", "category-product-series", {
-      enabled: true, anchorId: "models", navigationLabel: "Models", showInNavigation: true,
-      eyebrow: "Our Product Range", title: `${category.name} Solutions`, description: "Explore published ZYRON machines in this category and open the corresponding product page for verified details.",
-      sourceMode: "AUTO", manualItems, quoteLabel: "Request a Quote", detailsLabel: "View Details",
-    }, { backgroundColor: "#F5F6F7", paddingY: 96 }),
-    node("CATEGORY_ADVANTAGES", "category-advantages", {
-      enabled: true, anchorId: "why-zyron", navigationLabel: "Why ZYRON", showInNavigation: true,
-      eyebrow: "Core Strengths", title: "Why Choose ZYRON", description: "Engineering and project support organized around real production requirements.", items: advantages,
-    }, { backgroundColor: "#202328", textColor: "#FFFFFF", paddingY: 96 }),
-    node("CATEGORY_APPLICATIONS", "category-applications", {
-      enabled: true, anchorId: "industries", navigationLabel: "Industries", showInNavigation: true,
-      eyebrow: "Industrial Solutions", title: "Industry Applications", description: "Explore production environments where this equipment category can support the required process.",
-      items: profile.applications.map((item, index) => ({ id: `application-${index + 1}`, ...item, image: category.heroImage, imageAlt: `${item.title} application`, icon: "factory", href: "/contact" })),
-      exploreLabel: "Explore Solution",
-    }, { backgroundColor: "#FFFFFF", paddingY: 96 }),
-    node("CATEGORY_SELECTION_GUIDE", "category-selection-guide", {
-      enabled: true, anchorId: "selection-guide", navigationLabel: "Selection Guide", showInNavigation: true,
-      eyebrow: "Selection Guide", title: `How to Choose ${category.name}`, description: "Use confirmed production information as the basis for technical selection.",
-      namingTitle: "Model and configuration guidance", namingDescription: "Model naming and verified specifications can be added after the relevant ZYRON data has been confirmed.",
-      factors: profile.factors.map((factor, index) => ({ id: `factor-${index + 1}`, ...factor, value: "" })),
-      tips: ["Share drawings and material information for engineering review.", "Do not select a machine from one headline specification alone."],
-      comparison: { headers: ["Selection factor", "Requirement"], rows: profile.factors.map((factor) => [factor.title, factor.description]) },
-      documentLinks: [],
-    }, { backgroundColor: "#F5F6F7", paddingY: 96 }),
-    node("CATEGORY_ACCESSORIES", "category-accessories", {
-      enabled: true, anchorId: "tooling-accessories", navigationLabel: "Tooling & Accessories", showInNavigation: false,
-      eyebrow: "Machine Essentials", title: "Tooling & Accessories", description: "Confirm compatible tooling and auxiliary equipment with the selected machine configuration.",
-      items: profile.accessories.map((item, index) => ({ id: `accessory-${index + 1}`, ...item, image: category.heroImage, imageAlt: `${item.title} for ${category.name}`, videoUrl: "", highlights: [], href: "#get-a-quote" })),
-      quoteLabel: "Ask About Accessories",
-    }, { backgroundColor: "#FFFFFF", paddingY: 96 }),
-    node("CATEGORY_GLOBAL_STORIES", "category-global-stories", {
-      enabled: true, anchorId: "customers", navigationLabel: "Customers", showInNavigation: true,
-      eyebrow: "Global Delivery", title: "Global Success Stories", description: "Published ZYRON delivery records associated with this machine category appear here.",
-      sourceMode: "AUTO", manualItems: [], stats: [], tabs: ["SHIPMENTS", "STORIES", "REVIEWS"], showFilters: true, pageSize: 6,
-    }, { backgroundColor: "#F5F6F7", paddingY: 96 }),
+      enabled: true, anchorId: "product-range", navigationLabel: "Product Range", showInNavigation: true,
+      eyebrow: "PRODUCT RANGE", title: `${products.length || "Complete"} Machine Types.`, highlight: `One Complete ${category.name} Range.`,
+      description: `Explore ZYRON ${category.name.toLowerCase()} for different production requirements.`,
+      sourceMode: "MANUAL", manualItems, quoteLabel: "Request a Quote", detailsLabel: "View Machine", layout: "STACKED_GLASS",
+    }, { backgroundColor: "#20252B", textColor: "#FFFFFF", paddingY: 104 }),
+    node("CATEGORY_COMPARISON", "category-comparison", {
+      enabled: true, anchorId: "machine-comparison", navigationLabel: "Machine Comparison", showInNavigation: true,
+      eyebrow: "MACHINE COMPARISON", title: `Find the Right ${category.name} for Your Production.`,
+      description: `Compare the available ${category.name.toLowerCase()} and identify the most suitable equipment for your production requirements.`,
+      layout: "SHEARING_MATRIX", products: comparisonProducts,
+      comparison: { headers: comparisonHeaders, rows: comparisonRows },
+      disclaimer: "Selection depends on material, processing dimensions, accuracy and production demand.", secondaryDisclaimer: "",
+      ctaTitle: "Not sure which machine fits your application?",
+      ctaDescription: "Share your material, dimensions and production requirements with our engineering team.",
+      ctaLabel: "GET MACHINE RECOMMENDATION", ctaHref: "#machine-selector",
+    }, { backgroundColor: "#FFFFFF", paddingY: 104 }),
+    node("CATEGORY_SHEARING_SELECTOR", "category-shearing-selector", {
+      ...DEFAULT_SHEARING_SELECTOR_CONTENT,
+      navigationLabel: "Smart Machine Selector",
+      title: `Find the Right ${category.name} for Your Production`,
+      description: `Match your production requirements with a suitable ${category.name.toLowerCase()} configuration.`,
+      quoteHref: `/contact?category=${category.slug}`,
+      noMatchCtaHref: `/contact?category=${category.slug}`,
+    }, { backgroundColor: "#EEF1F3", paddingY: 0 }),
+    node("CATEGORY_CORE_COMPONENT_SHOWCASE", "category-core-components", {
+      enabled: true, anchorId: "core-components", navigationLabel: "Core Components", showInNavigation: true,
+      moduleNumber: "01", eyebrow: "CORE COMPONENTS", titleLineOne: "Engineered", titleLineTwo: firstAccessory.title,
+      subtitle: "Designed for Reliable Industrial Production.", description: firstAccessory.description,
+      image: category.heroImage, imageAlt: `${firstAccessory.title} for ${category.name}`,
+      points: [
+        { id: "engineering", title: "Engineered", description: "Application Focused" },
+        { id: "precision", title: "Precision", description: "Controlled Process" },
+        { id: "reliability", title: "Reliable", description: "Production Ready" },
+        { id: "support", title: "Supported", description: "ZYRON Engineering" },
+      ],
+      backgroundColor: "#F2F3F5", titleColor: "#22262B", accentColor: "#80C900",
+    }, { backgroundColor: "#F2F3F5", paddingY: 0 }),
     node("CATEGORY_FAQ", "category-faq", {
       enabled: true, anchorId: "faq", navigationLabel: "FAQ", showInNavigation: true,
-      eyebrow: "Technical FAQ", title: "Frequently Asked Questions", subtitle: "Engineering Knowledge. Informed Decisions.",
+      eyebrow: "KNOWLEDGE CENTER / FAQ", title: `${category.name} FAQs`, subtitle: "Engineering Knowledge. Informed Decisions.",
       description: `Common questions about selecting and applying ${category.name.toLowerCase()}.`,
       searchPlaceholder: "Search technical questions...", defaultOpenItem: "faq-1",
       expandLabel: "Expand All", collapseLabel: "Collapse All", noResultsLabel: "No matching questions found.",
@@ -564,29 +592,29 @@ export function createDefaultCategoryPageDocument(
         primaryLabel: "Ask Our Engineers", primaryHref: "#get-a-quote",
         secondaryLabel: "Explore Products", secondaryHref: "#product-range",
       },
-    }, { backgroundColor: "#FFFFFF", paddingY: 96 }),
-    node("CATEGORY_RESOURCES", "category-resources", {
-      enabled: true, anchorId: "knowledge-center", navigationLabel: "Knowledge Center", showInNavigation: false,
-      eyebrow: "Knowledge Center", title: "Technical Resources", description: "Review ZYRON product knowledge and contact the engineering team for category-specific documents.",
-      sourceMode: "MANUAL",
-      items: [
-        { id: "resource-selection", type: "GUIDE", title: "Machine Selection Guidance", description: "Prepare the production information needed for an engineering review.", image: category.heroImage, imageAlt: `${category.name} selection guidance`, href: "/news" },
-        { id: "resource-operation", type: "ARTICLE", title: "Production Planning Insights", description: "Explore practical articles for planning sheet-metal and industrial production.", image: category.heroImage, imageAlt: `${category.name} production planning`, href: "/news" },
-        { id: "resource-documents", type: "MANUAL", title: "Request Technical Documents", description: "Ask for the manuals and technical documents available for a confirmed machine configuration.", image: category.heroImage, imageAlt: `${category.name} technical documents`, href: "/contact" },
-      ],
-    }, { backgroundColor: "#F5F6F7", paddingY: 96 }),
+    }, { backgroundColor: "#F5F6F7", paddingY: 104 }),
+    node("CATEGORY_APPLICATIONS", "category-applications", {
+      enabled: true, anchorId: "industry-applications", navigationLabel: "Industry Applications", showInNavigation: true,
+      eyebrow: "INDUSTRY APPLICATIONS", title: "Production Solutions Across Multiple Industries.",
+      description: `Explore production environments where ZYRON ${category.name.toLowerCase()} support industrial manufacturing.`,
+      layout: "PHOTO_GRID", exploreLabel: "View Application",
+      items: profile.applications.map((item, index) => ({
+        id: `application-${index + 1}`, ...item, image: category.heroImage,
+        imageAlt: `${item.title} application for ${category.name}`, icon: "", href: "",
+      })),
+    }, { backgroundColor: "#F3F5F6", paddingY: 104 }),
     node("CATEGORY_INQUIRY", "category-inquiry", {
-      enabled: true, anchorId: "get-a-quote", navigationLabel: "Get a Quote", showInNavigation: true,
-      eyebrow: "Request a Quote", title: "Let's Find the Right Machine for Your Production.",
-      description: "Share your material specifications, processing requirements, and production goals with our team. We will help you identify the right machine configuration for your application.",
+      enabled: true, anchorId: "get-a-quote", navigationLabel: "Request a Quote", showInNavigation: true,
+      eyebrow: "REQUEST A QUOTE", title: `Tell Us About Your ${category.name} Requirements.`,
+      description: "Share your material specifications, processing requirements and production goals. Our engineering team will review the application and recommend a suitable machine configuration.",
       services: [
         { id: "service-selection", title: "Machine Selection", description: "Application-based equipment guidance." },
         { id: "service-consultation", title: "Technical Consultation", description: "Review of materials, dimensions and process." },
         { id: "service-configuration", title: "Customized Configuration", description: "Compatible options evaluated around the application." },
         { id: "service-quotation", title: "Detailed Quotation", description: "A clear scope after technical confirmation." },
       ],
-      submitLabel: "Request a Quote", successMessage: "Thank you. Our team will review your requirements and reply soon.", fallbackHref: "/contact",
-    }, { backgroundColor: "#202328", textColor: "#FFFFFF", paddingY: 96 }),
+      submitLabel: "Request a Quote", successMessage: "Thank you. Our team will review your requirements and reply soon.", fallbackHref: `/contact?category=${category.slug}`,
+    }, { backgroundColor: "#202328", textColor: "#FFFFFF", paddingY: 104 }),
   ];
 
   return { schemaVersion: 1, renderMode: "REPLACE_LEGACY", nodes };

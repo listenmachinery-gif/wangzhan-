@@ -94,6 +94,39 @@ test("all eight category routes use the shared category template", async ({ page
   }
 });
 
+test("the seven upgraded categories share the Shearing module order, sticky navigation and responsive containment", async ({ page }) => {
+  const upgradedSlugs = categorySlugs.filter((slug) => slug !== "shearing-machines");
+  const expectedOrder = [
+    "hero",
+    "overview",
+    "product-range",
+    "machine-comparison",
+    "machine-selector",
+    "core-components",
+    "faq",
+    "industry-applications",
+    "get-a-quote",
+  ];
+
+  for (const slug of upgradedSlugs) {
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+      await page.goto(`/products/series/${slug}`, { waitUntil: "domcontentloaded" });
+      const order = await page.locator(expectedOrder.map((id) => `#${id}`).join(", ")).evaluateAll((elements) =>
+        elements.map((element) => element.id),
+      );
+      expect(order, `${slug} at ${width}px`).toEqual(expectedOrder);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `${slug} at ${width}px`).toBe(true);
+    }
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`/products/series/${slug}`, { waitUntil: "domcontentloaded" });
+    const stickyNavigation = page.locator("[data-category-sticky-navigation]");
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight * 0.65));
+    await expect.poll(async () => Math.round((await stickyNavigation.boundingBox())?.y ?? -1)).toBe(72);
+  }
+});
+
 const viewports = [
   ["desktop-1920", 1920, 1080],
   ["desktop-1752", 1752, 897],
@@ -145,7 +178,7 @@ test("shearing navigation, comparison and selection links work", async ({ page }
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/products/series/shearing-machines", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("navigation", { name: "Category sections" }).getByRole("link"))
-    .toHaveText(["Overview", "Product Range", "Machine Comparison", "Smart Machine Selector", "Core Components", "FAQ", "Industry Applications"]);
+    .toHaveText(["Overview", "Product Range", "Machine Comparison", "Smart Machine Selector", "Core Components", "FAQ", "Industry Applications", "Request a Quote"]);
   await expect(page.getByRole("table")).toBeVisible();
   await expect(page.locator("#product-range [data-category-machine-model]")).toHaveText(["QC11K", "QC12Y", "Q11G", "Q11G", "Q11"]);
   await expect(page.getByRole("link", { name: "TALK TO AN ENGINEER", exact: true })).toHaveAttribute("href", "/contact?category=shearing-machines");

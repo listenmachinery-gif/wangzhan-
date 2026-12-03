@@ -84,15 +84,16 @@ describe("category page contracts", () => {
       [],
     );
 
-    const bendingSelection = bending.nodes.find(
-      (node) => node.type === "CATEGORY_SELECTION_GUIDE",
-    )?.content as { factors: Array<{ title: string }> };
+    const bendingOverview = bending.nodes.find(
+      (node) => node.type === "CATEGORY_OVERVIEW",
+    )?.content as { title: string; paragraphs: string[] };
 
     expect(shearing.nodes.some((node) => node.type === "CATEGORY_SELECTION_GUIDE")).toBe(false);
     expect(shearing.nodes.some((node) => node.type === "CATEGORY_SHEARING_SELECTOR")).toBe(true);
-    expect(bendingSelection.factors.map((factor) => factor.title)).toContain(
-      "Bending tonnage",
-    );
+    expect(bending.nodes.some((node) => node.type === "CATEGORY_SELECTION_GUIDE")).toBe(false);
+    expect(bending.nodes.some((node) => node.type === "CATEGORY_SHEARING_SELECTOR")).toBe(true);
+    expect(bendingOverview.title).toBe("What Is a Bending Machine?");
+    expect(bendingOverview.paragraphs.join(" ")).toContain("press-brake production");
   });
 
   it("rejects executable markup, unsafe links and duplicate node IDs", () => {

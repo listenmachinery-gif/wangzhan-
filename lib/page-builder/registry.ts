@@ -838,6 +838,38 @@ const genericCategoryComparisonDefault = {
   ctaHref: "/contact",
 };
 
+const genericCategoryFallbacks: Partial<Record<(typeof CATEGORY_PAGE_COMPONENT_TYPES)[number], Record<string, unknown>>> = {
+  CATEGORY_ADVANTAGES: {
+    enabled: true, anchorId: "core-strengths", navigationLabel: "Core Strengths", showInNavigation: true,
+    eyebrow: "CORE STRENGTHS", title: "Why Choose ZYRON", description: "Engineering support for industrial production.",
+    items: [{
+      id: "engineering-quality", icon: "quality", title: "Engineering Quality", subtitle: "Production focused",
+      description: "Machine configuration is reviewed against the intended production requirements.", image: "", imageAlt: "", points: [],
+    }],
+  },
+  CATEGORY_SELECTION_GUIDE: {
+    enabled: true, anchorId: "selection-guide", navigationLabel: "Selection Guide", showInNavigation: true,
+    eyebrow: "SELECTION GUIDE", title: "How to Choose the Right Machine", description: "Use confirmed production information for technical selection.",
+    namingTitle: "Configuration guidance", namingDescription: "Share the application requirements for engineering review.",
+    factors: [], tips: [], comparison: { headers: ["Selection factor"], rows: [] }, documentLinks: [],
+  },
+  CATEGORY_ACCESSORIES: {
+    enabled: true, anchorId: "tooling-accessories", navigationLabel: "Tooling & Accessories", showInNavigation: true,
+    eyebrow: "MACHINE ESSENTIALS", title: "Tooling & Accessories", description: "Confirm compatible equipment with the selected machine configuration.",
+    items: [], quoteLabel: "Ask About Accessories",
+  },
+  CATEGORY_GLOBAL_STORIES: {
+    enabled: true, anchorId: "global-stories", navigationLabel: "Global Stories", showInNavigation: true,
+    eyebrow: "GLOBAL DELIVERY", title: "Global Success Stories", description: "Published delivery records appear here.",
+    sourceMode: "AUTO", manualItems: [], stats: [], tabs: ["SHIPMENTS"], showFilters: true, pageSize: 6,
+  },
+  CATEGORY_RESOURCES: {
+    enabled: true, anchorId: "knowledge-center", navigationLabel: "Knowledge Center", showInNavigation: true,
+    eyebrow: "KNOWLEDGE CENTER", title: "Technical Resources", description: "Review product knowledge and technical guidance.",
+    sourceMode: "MANUAL", items: [],
+  },
+};
+
 componentRegistry.push(...CATEGORY_PAGE_COMPONENT_TYPES.map((type) => {
   const metadata = CATEGORY_PAGE_MODULE_LABELS[type];
   const defaultNode = genericCategoryDefaults.nodes.find((node) => node.type === type);
@@ -847,6 +879,7 @@ componentRegistry.push(...CATEGORY_PAGE_COMPONENT_TYPES.map((type) => {
     group: "外贸业务",
     description: metadata.description,
     defaultContent: (defaultNode?.content
+      ?? genericCategoryFallbacks[type]
       ?? (type === "CATEGORY_COMPARISON"
         ? genericCategoryComparisonDefault
         : type === "CATEGORY_SHEARING_SELECTOR"
