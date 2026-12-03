@@ -46,4 +46,18 @@ describe("HomeHeroSection", () => {
     expect(container.querySelector("[data-home-hero-overlay]")).not.toBeInTheDocument();
     expect(container.querySelector("[class*='linear-gradient']")).not.toBeInTheDocument();
   });
+
+  it("migrates the previously published default hero image without overriding later CMS choices", () => {
+    const { rerender } = render(
+      <HomeHeroSection content={{ ...content, image: "/images/products/press-brake.webp" }} />,
+    );
+    const renderedSource = () => new URL(
+      screen.getByAltText(content.alt).getAttribute("src") ?? "",
+      "http://localhost",
+    ).searchParams.get("url");
+    expect(renderedSource()).toBe("/images/home/zyron-cnc-press-brake-robotic-bending-system.webp");
+
+    rerender(<HomeHeroSection content={{ ...content, image: "/api/media/custom-homepage-image" }} />);
+    expect(renderedSource()).toBe("/api/media/custom-homepage-image");
+  });
 });

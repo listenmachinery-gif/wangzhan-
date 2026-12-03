@@ -11,7 +11,12 @@ export type HomeHeroContent = {
   alt: string;
 };
 
+const previousDefaultHeroImage = "/images/products/press-brake.webp";
+const roboticBendingHeroImage = "/images/home/zyron-cnc-press-brake-robotic-bending-system.webp";
+
 export function HomeHeroSection({ content }: { content: HomeHeroContent }) {
+  const image = content.image === previousDefaultHeroImage ? roboticBendingHeroImage : content.image;
+
   return (
     <section className="relative isolate overflow-hidden bg-[#050607] text-white">
       <div
@@ -35,7 +40,7 @@ export function HomeHeroSection({ content }: { content: HomeHeroContent }) {
 
         <div data-home-hero-media-zone className="absolute inset-0">
           <Image
-            src={content.image}
+            src={image}
             alt={content.alt}
             fill
             priority
