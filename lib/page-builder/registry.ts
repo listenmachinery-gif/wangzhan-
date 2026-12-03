@@ -37,6 +37,7 @@ import {
 } from "@/lib/product-inquiry/config";
 import { createDefaultCategoryPageDocument } from "@/lib/category-page/defaults";
 import { DEFAULT_SHEARING_SELECTOR_CONTENT } from "@/lib/category-page/shearing-selector";
+import { createShearingCoreComponentsContent } from "@/lib/category-page/shearing-core-components-document";
 import {
   CATEGORY_PAGE_COMPONENT_TYPES,
   CATEGORY_PAGE_MODULE_LABELS,
@@ -850,6 +851,8 @@ componentRegistry.push(...CATEGORY_PAGE_COMPONENT_TYPES.map((type) => {
         ? genericCategoryComparisonDefault
         : type === "CATEGORY_SHEARING_SELECTOR"
           ? DEFAULT_SHEARING_SELECTOR_CONTENT
+          : type === "CATEGORY_CORE_COMPONENT_SHOWCASE"
+            ? createShearingCoreComponentsContent()
           : {})) as Record<string, unknown>,
     contentSchema: categoryPageContentSchemas[type],
     editorFields: [

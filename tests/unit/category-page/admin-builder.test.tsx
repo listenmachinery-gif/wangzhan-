@@ -105,6 +105,29 @@ describe("category page administration", () => {
     expect(editor.getByLabelText("结果弹窗标题")).toHaveValue("YOUR MACHINE MATCHES");
   });
 
+  it("offers a valid reusable Core Components module and its complete visual controls", () => {
+    const genericDocument = createDefaultCategoryPageDocument({ ...category, slug: "bending-machines" }, []);
+    const definition = getCategoryModuleDefinitions(genericDocument).find((item) => item.type === "CATEGORY_CORE_COMPONENT_SHOWCASE")!;
+    const genericNode = createCategoryBuilderNode(definition, genericDocument);
+
+    expect(definition).toBeDefined();
+    expect(definition.contentSchema.safeParse(genericNode.content).success).toBe(true);
+
+    const shearingDocument = createDefaultCategoryPageDocument(category, []);
+    const node = shearingDocument.nodes.find((item) => item.type === "CATEGORY_CORE_COMPONENT_SHOWCASE")!;
+    const { container } = render(<CategoryModuleEditor node={node} onChange={vi.fn()} />);
+    const editor = within(container);
+
+    expect(editor.getByLabelText("模块编号")).toHaveValue("01");
+    expect(editor.getByLabelText("标题第一行")).toHaveValue("Precision");
+    expect(editor.getByLabelText("标题第二行")).toHaveValue("Shearing Blades");
+    expect(editor.getByLabelText("背景颜色")).toHaveValue("#F2F3F5");
+    expect(editor.getByLabelText("标题颜色")).toHaveValue("#595E66");
+    expect(editor.getByLabelText("强调颜色")).toHaveValue("#80C900");
+    expect(editor.getByText("核心特性")).toBeInTheDocument();
+    expect(editor.getByRole("button", { name: "从媒体库选择图片" })).toBeInTheDocument();
+  });
+
   it("edits, adds and keeps administrator-only FAQ fields in the existing page editor", async () => {
     const user = userEvent.setup();
     const document = createDefaultCategoryPageDocument(category, []);

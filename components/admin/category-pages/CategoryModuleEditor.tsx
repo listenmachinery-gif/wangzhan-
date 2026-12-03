@@ -33,6 +33,8 @@ const labels: Record<string, string> = {
   resultSingularLabel: "单数结果名称", resultPluralLabel: "复数结果名称", categories: "FAQ 分类", order: "排序",
   keywords: "搜索关键词（每行一个）", internalNote: "后台备注（仅管理员可见）", relatedLabel: "相关链接文字", relatedHref: "相关链接地址",
   cta: "底部询盘区", heading: "询盘区标题",
+  moduleNumber: "模块编号", titleLineOne: "标题第一行", titleLineTwo: "标题第二行",
+  backgroundColor: "背景颜色", titleColor: "标题颜色", accentColor: "强调颜色",
   submitLabel: "提交按钮文字", successMessage: "成功提示", fallbackHref: "备用链接", stickyOffset: "吸顶距离",
   id: "内部标识", name: "名称", model: "型号", label: "标签", subtitle: "副标题", href: "链接", productId: "关联产品 ID", highlights: "亮点",
   icon: "图标", points: "要点", value: "数值", headers: "表头", rows: "表格行", question: "问题", answer: "回答", visible: "显示",
@@ -42,6 +44,7 @@ const labels: Record<string, string> = {
 const mediaKeys = new Set(["image", "backgroundImage", "principleImage"]);
 
 function itemTemplate(path: string): unknown {
+  if (path === "CATEGORY_CORE_COMPONENT_SHOWCASE.points") return { id: `point-${Date.now()}`, title: "New point", description: "" };
   if (path === "CATEGORY_FAQ.categories") return { id: `category-${Date.now()}`, order: 1, title: "New FAQ Category", enabled: true, items: [] };
   if (path.startsWith("CATEGORY_FAQ.categories.") && path.endsWith(".items")) return { id: `faq-${Date.now()}`, order: 1, question: "New question", answer: "Add the complete answer.", keywords: [], enabled: true, internalNote: "", relatedLabel: "", relatedHref: "" };
   if (path.includes("CATEGORY_GLOBAL_STORIES") && path.endsWith("manualItems")) return { id: `story-${Date.now()}`, title: "New story", description: "", country: "", equipment: "", date: "", image: "", imageAlt: "New story", videoUrl: "", quote: "", href: "" };
@@ -62,7 +65,11 @@ function normalizeArrayOrder(value: unknown[]): unknown[] {
 }
 
 function Field({ fieldKey, value, path, onChange }: { fieldKey: string; value: unknown; path: string; onChange(value: unknown): void }) {
-  const label = path.startsWith("CATEGORY_FAQ") && fieldKey === "items" ? "FAQ 问题" : labels[fieldKey] ?? fieldKey;
+  const label = path === "CATEGORY_CORE_COMPONENT_SHOWCASE.points"
+    ? "核心特性"
+    : path.startsWith("CATEGORY_FAQ") && fieldKey === "items"
+      ? "FAQ 问题"
+      : labels[fieldKey] ?? fieldKey;
   if (typeof value === "boolean") return <label className="flex items-center gap-2 text-xs font-semibold"><input type="checkbox" aria-label={label} checked={value} onChange={(event) => onChange(event.target.checked)} />{label}</label>;
   if (typeof value === "number") return <label className="block text-xs font-semibold">{label}<input type="number" aria-label={label} value={value} onChange={(event) => onChange(event.target.valueAsNumber)} className="mt-1 h-9 w-full rounded border px-2 font-normal" /></label>;
   if (typeof value === "string") {
@@ -80,7 +87,7 @@ function Field({ fieldKey, value, path, onChange }: { fieldKey: string; value: u
   }
   if (Array.isArray(value)) {
     if (value.every((entry) => typeof entry === "string")) return <label className="block text-xs font-semibold">{label}<textarea aria-label={label} value={value.join("\n")} rows={Math.max(3, value.length)} onChange={(event) => onChange(event.target.value.split("\n").filter(Boolean))} className="mt-1 w-full rounded border px-2 py-1.5 font-normal" /></label>;
-    return <fieldset className="space-y-3 rounded-lg border border-neutral-200 p-3"><legend className="px-1 text-xs font-semibold">{label}</legend>{value.map((item, index) => <div key={index} className="rounded border bg-neutral-50 p-3"><div className="mb-3 flex items-center justify-between"><strong className="text-xs">第 {index + 1} 项</strong><div className="flex gap-1"><button type="button" aria-label={`上移第 ${index + 1} 项`} disabled={index === 0} onClick={() => { const next = [...value]; [next[index - 1], next[index]] = [next[index], next[index - 1]]; onChange(normalizeArrayOrder(next)); }} className="rounded border bg-white p-1 disabled:opacity-30"><ArrowUp size={13} /></button><button type="button" aria-label={`下移第 ${index + 1} 项`} disabled={index === value.length - 1} onClick={() => { const next = [...value]; [next[index + 1], next[index]] = [next[index], next[index + 1]]; onChange(normalizeArrayOrder(next)); }} className="rounded border bg-white p-1 disabled:opacity-30"><ArrowDown size={13} /></button><button type="button" aria-label={`删除第 ${index + 1} 项`} onClick={() => onChange(normalizeArrayOrder(value.filter((_, itemIndex) => itemIndex !== index)))} className="rounded border border-red-200 bg-white p-1 text-red-700"><Trash2 size={13} /></button></div></div><Field fieldKey={String(index + 1)} value={item} path={`${path}.${index}`} onChange={(nextItem) => onChange(value.map((entry, itemIndex) => itemIndex === index ? nextItem : entry))} /></div>)}<button type="button" onClick={() => onChange(normalizeArrayOrder([...value, structuredClone(path.startsWith("CATEGORY_FAQ") ? itemTemplate(path) : value.at(-1) ?? itemTemplate(path))]))} className="inline-flex w-full items-center justify-center gap-2 rounded border border-dashed px-3 py-2 text-xs font-semibold"><Plus size={14} />添加{label}</button></fieldset>;
+    return <fieldset className="space-y-3 rounded-lg border border-neutral-200 p-3"><legend className="px-1 text-xs font-semibold">{label}</legend>{value.map((item, index) => <div key={index} className="rounded border bg-neutral-50 p-3"><div className="mb-3 flex items-center justify-between"><strong className="text-xs">第 {index + 1} 项</strong><div className="flex gap-1"><button type="button" aria-label={`上移第 ${index + 1} 项`} disabled={index === 0} onClick={() => { const next = [...value]; [next[index - 1], next[index]] = [next[index], next[index - 1]]; onChange(normalizeArrayOrder(next)); }} className="rounded border bg-white p-1 disabled:opacity-30"><ArrowUp size={13} /></button><button type="button" aria-label={`下移第 ${index + 1} 项`} disabled={index === value.length - 1} onClick={() => { const next = [...value]; [next[index + 1], next[index]] = [next[index], next[index + 1]]; onChange(normalizeArrayOrder(next)); }} className="rounded border bg-white p-1 disabled:opacity-30"><ArrowDown size={13} /></button><button type="button" aria-label={`删除第 ${index + 1} 项`} onClick={() => onChange(normalizeArrayOrder(value.filter((_, itemIndex) => itemIndex !== index)))} className="rounded border border-red-200 bg-white p-1 text-red-700"><Trash2 size={13} /></button></div></div><Field fieldKey={String(index + 1)} value={item} path={`${path}.${index}`} onChange={(nextItem) => onChange(value.map((entry, itemIndex) => itemIndex === index ? nextItem : entry))} /></div>)}<button type="button" onClick={() => onChange(normalizeArrayOrder([...value, structuredClone(path.startsWith("CATEGORY_FAQ") || path === "CATEGORY_CORE_COMPONENT_SHOWCASE.points" ? itemTemplate(path) : value.at(-1) ?? itemTemplate(path))]))} className="inline-flex w-full items-center justify-center gap-2 rounded border border-dashed px-3 py-2 text-xs font-semibold"><Plus size={14} />添加{label}</button></fieldset>;
   }
   if (value && typeof value === "object") return <fieldset className="space-y-3 rounded-lg border border-neutral-200 p-3"><legend className="px-1 text-xs font-semibold">{label}</legend>{Object.entries(value as Record<string, unknown>).map(([key, child]) => <Field key={key} fieldKey={key} value={child} path={`${path}.${key}`} onChange={(nextChild) => onChange({ ...(value as Record<string, unknown>), [key]: nextChild })} />)}</fieldset>;
   return null;

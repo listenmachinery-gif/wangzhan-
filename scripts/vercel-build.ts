@@ -8,6 +8,7 @@ import { shouldRunShearingSelectorPublication } from "@/lib/deployment/shearing-
 import { shouldRunShearingRangeModelsPublication } from "@/lib/deployment/shearing-range-models-publication-gate";
 import { shouldRunShearingStreamlinePublication } from "@/lib/deployment/shearing-streamline-publication-gate";
 import { shouldRunShearingFaqPublication } from "@/lib/deployment/shearing-faq-publication-gate";
+import { shouldRunShearingCoreComponentsPublication } from "@/lib/deployment/shearing-core-components-publication-gate";
 
 function run(command: string, args: string[]) {
   const result = spawnSync(command, args, { stdio: "inherit", env: process.env });
@@ -58,5 +59,10 @@ if (shouldRunShearingStreamlinePublication(process.env)) {
 if (shouldRunShearingFaqPublication(process.env)) {
   console.log("Approved one-time Shearing FAQ publication gate is active.");
   run("npm", ["run", "shearing-faq:publish", "--", "--apply"]);
+}
+
+if (shouldRunShearingCoreComponentsPublication(process.env)) {
+  console.log("Approved one-time Shearing Core Components publication gate is active.");
+  run("npm", ["run", "shearing-core-components:publish", "--", "--apply"]);
 }
 
