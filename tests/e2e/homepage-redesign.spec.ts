@@ -175,7 +175,7 @@ test("homepage manager supports media selection, draft publication and rollback"
   await page.getByRole("dialog", { name: "选择媒体库图片" }).getByRole("button", { name: new RegExp(mediaName) }).click();
   await expect(page.getByRole("textbox", { name: "设备图片（媒体库可替换）" })).toHaveValue(/\/api\/media\//);
   await page.getByRole("button", { name: "撤销" }).click();
-  await expect(page.getByRole("textbox", { name: "设备图片（媒体库可替换）" })).toHaveValue("/images/products/press-brake.webp");
+  await expect(page.getByRole("textbox", { name: "设备图片（媒体库可替换）" })).toHaveValue("/images/home/zyron-cnc-press-brake-robotic-bending-system.webp");
 
   await page.getByRole("textbox", { name: "主标题", exact: true }).fill("E2E Published Homepage Title");
   await page.getByRole("button", { name: "发布", exact: true }).click();
