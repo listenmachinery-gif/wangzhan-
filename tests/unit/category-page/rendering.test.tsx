@@ -68,7 +68,8 @@ describe("category page rendering", () => {
     const showcase = container.querySelector('[data-page-node="category-core-components"]');
 
     expect(showcase).toBeInTheDocument();
-    expect(within(showcase as HTMLElement).getByText("CORE COMPONENTS / 01")).toBeInTheDocument();
+    expect(within(showcase as HTMLElement).getByText("CORE COMPONENTS", { exact: true })).toBeInTheDocument();
+    expect(showcase).not.toHaveTextContent("/ 01");
     expect(within(showcase as HTMLElement).getByRole("heading", { level: 2, name: "Precision Shearing Blades" })).toBeInTheDocument();
     expect(within(showcase as HTMLElement).getByText("Engineered for Precision. Built to Last.")).toBeInTheDocument();
     expect(within(showcase as HTMLElement).getByRole("img", { name: "ZYRON precision shearing machine blades made from high-alloy tool steel with four cutting edges." })).toHaveAttribute("src", expect.stringContaining("precision-shearing-blades"));

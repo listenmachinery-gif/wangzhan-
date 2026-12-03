@@ -35,9 +35,7 @@ export function CoreComponentShowcase({
       <div className="categoryCoreComponentsInner">
         <div className="categoryCoreComponentsBody">
           <div className="categoryCoreComponentsCopy">
-            <p className="categoryCoreComponentsEyebrow">
-              {content.eyebrow} / {content.moduleNumber}
-            </p>
+            <p className="categoryCoreComponentsEyebrow">{content.eyebrow}</p>
             <h2
               id={`${node.id}-title`}
               className="categoryCoreComponentsTitle"
