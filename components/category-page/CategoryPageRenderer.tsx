@@ -100,7 +100,7 @@ function CategoryStickyNavigation({ node, nodes }: { node: PageNode; nodes: Page
     const meta = parseNavigationMeta(candidate);
     return meta && meta.enabled && meta.showInNavigation && candidate.style?.visible !== false ? [meta] : [];
   });
-  return <div data-page-node={node.id}><CategoryStickyNav links={links.map((link) => ({ anchorId: link.anchorId, label: link.navigationLabel }))} quoteLabel={parsed.data.quoteLabel} stickyOffset={parsed.data.stickyOffset} /></div>;
+  return <div data-page-node={node.id} data-category-sticky-navigation className="categoryPageSection sticky z-40 border-b border-neutral-200 bg-white/95 backdrop-blur" style={{ top: parsed.data.stickyOffset }}><CategoryStickyNav links={links.map((link) => ({ anchorId: link.anchorId, label: link.navigationLabel }))} quoteLabel={parsed.data.quoteLabel} stickyOffset={parsed.data.stickyOffset} /></div>;
 }
 
 export function CategoryPageRenderer({ document, context }: { document: PageDocument; context: CategoryPageRenderContext }) {

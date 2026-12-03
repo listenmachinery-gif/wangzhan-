@@ -35,7 +35,7 @@ export function createShearingCoreComponentsContent(): CategoryCoreComponentShow
       { id: "four-edges", title: "4 Edges", description: "Extended Blade Life" },
     ],
     backgroundColor: "#F2F3F5",
-    titleColor: "#595E66",
+    titleColor: "#22262B",
     accentColor: "#80C900",
   });
 }

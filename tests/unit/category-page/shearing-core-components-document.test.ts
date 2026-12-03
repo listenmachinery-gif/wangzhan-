@@ -22,7 +22,7 @@ describe("shearing core components document", () => {
       image: "/products/shearing/core-components/precision-shearing-blades.png",
       imageAlt: "ZYRON precision shearing machine blades made from high-alloy tool steel with four cutting edges.",
       backgroundColor: "#F2F3F5",
-      titleColor: "#595E66",
+      titleColor: "#22262B",
       accentColor: "#80C900",
     });
     expect(content.description).toBe("Crafted from premium high-alloy tool steel, ZYRON shearing blades undergo precision machining and fine grinding to achieve exceptional edge accuracy, superior wear resistance and extended service life. The four-edge design maximizes blade utilization while ensuring clean, consistent cutting performance.");

@@ -175,8 +175,16 @@
 }
 
 .categoryCoreComponentsImage {
+  filter: drop-shadow(0 24px 18px rgba(54, 60, 66, .2)) drop-shadow(0 7px 6px rgba(30, 34, 38, .14));
   object-fit: contain;
   object-position: center right;
+}
+
+@media (min-width: 1024px) {
+  .categoryCoreComponentsImage {
+    transform: translateY(-52px) scale(1.025);
+    transform-origin: center right;
+  }
 }
 
 .categoryCoreComponentsImagePlaceholder {
@@ -263,6 +271,10 @@
     min-height: 0;
     margin-top: 38px;
     aspect-ratio: 1774 / 887;
+  }
+
+  .categoryCoreComponentsImage {
+    filter: drop-shadow(0 16px 13px rgba(54, 60, 66, .2)) drop-shadow(0 5px 5px rgba(30, 34, 38, .12));
   }
 
   .categoryCoreComponentsPoints {

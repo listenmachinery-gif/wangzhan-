@@ -110,9 +110,20 @@ for (const [name, width, height] of viewports) {
     await page.goto("/products/series/shearing-machines", { waitUntil: "domcontentloaded" });
     await expect(page.getByRole("heading", { level: 1, name: /Industrial Shearing Machines/ })).toBeVisible();
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
-    for (const section of await page.locator("main section").all()) await section.scrollIntoViewIfNeeded();
+    await page.evaluate(async () => {
+      const step = Math.max(window.innerHeight, 600);
+      for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
+        window.scrollTo(0, y);
+        await new Promise((resolve) => window.setTimeout(resolve, 30));
+      }
+    });
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: `.playwright/screenshots/category-pages/${name}.png`, fullPage: true });
+    const coreComponents = page.locator("#core-components");
+    await expect(coreComponents).toBeVisible();
+    await coreComponents.scrollIntoViewIfNeeded();
+    await expect.poll(() => coreComponents.locator("img").evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+    await coreComponents.screenshot({ path: `.playwright/screenshots/category-pages/${name}-core-components.png` });
   });
 }
 
@@ -137,7 +148,7 @@ test("shearing navigation, comparison and selection links work", async ({ page }
     .toHaveText(["Overview", "Product Range", "Machine Comparison", "Smart Machine Selector", "Core Components", "FAQ", "Industry Applications"]);
   await expect(page.getByRole("table")).toBeVisible();
   await expect(page.locator("#product-range [data-category-machine-model]")).toHaveText(["QC11K", "QC12Y", "Q11G", "Q11G", "Q11"]);
-  await expect(page.getByRole("link", { name: "TALK TO AN ENGINEER" })).toHaveAttribute("href", "/contact?category=shearing-machines");
+  await expect(page.getByRole("link", { name: "TALK TO AN ENGINEER", exact: true })).toHaveAttribute("href", "/contact?category=shearing-machines");
   await expect(page.getByRole("link", { name: "GET MACHINE RECOMMENDATION" })).toHaveAttribute("href", "#machine-selector");
   await page.getByRole("link", { name: "GET MACHINE RECOMMENDATION" }).click();
   await expect(page.locator("#machine-selector")).toBeInViewport();
@@ -218,10 +229,11 @@ test("category builder saves a private duplicated module, publishes it, and rest
   await expect(page.getByRole("heading", { name: /Shearing Machine Series Category Page/ })).toBeVisible();
   await page.getByRole("button", { name: "手机预览" }).click();
   await expect(page.getByTestId("page-canvas")).toHaveAttribute("data-device", "mobile");
+  const initialLayerCount = await page.getByTestId("page-layer").count();
   await page.getByRole("button", { name: "选择 设备概览" }).click();
   await page.getByLabel("模块标题").first().fill("E2E Draft Category Overview");
   await page.getByRole("button", { name: "复制当前组件" }).click();
-  await expect(page.getByTestId("page-layer")).toHaveCount(9);
+  await expect(page.getByTestId("page-layer")).toHaveCount(initialLayerCount + 1);
   await page.getByRole("button", { name: "下移 设备概览" }).last().click();
   await page.getByRole("button", { name: "保存草稿" }).click();
   await expect(page.getByText(/草稿已保存|已自动保存/)).toBeVisible();

@@ -122,7 +122,7 @@ describe("category page administration", () => {
     expect(editor.getByLabelText("标题第一行")).toHaveValue("Precision");
     expect(editor.getByLabelText("标题第二行")).toHaveValue("Shearing Blades");
     expect(editor.getByLabelText("背景颜色")).toHaveValue("#F2F3F5");
-    expect(editor.getByLabelText("标题颜色")).toHaveValue("#595E66");
+    expect(editor.getByLabelText("标题颜色")).toHaveValue("#22262B");
     expect(editor.getByLabelText("强调颜色")).toHaveValue("#80C900");
     expect(editor.getByText("核心特性")).toBeInTheDocument();
     expect(editor.getByRole("button", { name: "从媒体库选择图片" })).toBeInTheDocument();
