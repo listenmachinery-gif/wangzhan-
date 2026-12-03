@@ -258,6 +258,7 @@ function node(type: PageNode["type"], id: string, content: Record<string, unknow
 const shearingProductDefinitions = [
   {
     slug: "hydraulic-guillotine-shear",
+    model: "QC11K",
     name: "Hydraulic Guillotine Shearing Machine",
     positioning: "Heavy-Duty Plate Cutting",
     description: "Developed for demanding sheet and plate processing, the hydraulic guillotine shearing machine combines a rigid machine frame with guided blade movement and hydraulic cutting force. It provides a dependable solution for industrial manufacturers requiring stable and consistent plate cutting.",
@@ -270,6 +271,7 @@ const shearingProductDefinitions = [
   },
   {
     slug: "hydraulic-swing-beam-shear",
+    model: "QC12Y",
     name: "Hydraulic Swing Beam Shearing Machine",
     positioning: "Reliable Hydraulic Cutting",
     description: "The hydraulic swing beam shearing machine provides reliable straight-line cutting for general sheet metal fabrication. Its arc-motion cutting beam, hydraulic drive and adjustable blade clearance support stable production across compatible material thicknesses.",
@@ -281,6 +283,7 @@ const shearingProductDefinitions = [
   },
   {
     slug: "energy-saving-electric-shearing-machine",
+    model: "Q11G",
     name: "Energy-Saving Electric Shearing Machine",
     positioning: "Energy-Efficient Electric Cutting",
     description: "Engineered for regular sheet metal production, the energy-saving electric shearing machine combines a mechanical electric drive with practical operating efficiency. Its drive system avoids unnecessary power consumption when the machine is not performing a cutting cycle.",
@@ -292,6 +295,7 @@ const shearingProductDefinitions = [
   },
   {
     slug: "compact-electric-shearing-machine",
+    model: "Q11G",
     name: "Small Electric Shearing Machine",
     positioning: "Compact Powered Cutting",
     description: "Compact and efficient, the small electric shearing machine is designed for workshops requiring convenient powered cutting of thin metal sheets. Its compact structure makes it suitable for small factories, repair facilities and light sheet metal production.",
@@ -303,6 +307,7 @@ const shearingProductDefinitions = [
   },
   {
     slug: "foot-shear",
+    model: "Q11",
     name: "Foot Shearing Machine",
     positioning: "Manual Sheet Metal Cutting",
     description: "Designed for light-gauge sheet metal cutting, the foot-operated shearing machine provides a simple and practical solution for workshops requiring manual operation without electrical power.",
@@ -321,6 +326,7 @@ function createShearingCategoryPageDocument(category: CategoryPageCategory, prod
     return {
       id: product?.id ?? `shearing-${definition.slug}`,
       productId: product?.id ?? "",
+      model: definition.model,
       label: definition.positioning,
       name: definition.name,
       subtitle: definition.positioning,
@@ -380,7 +386,7 @@ function createShearingCategoryPageDocument(category: CategoryPageCategory, prod
       ...SHEARING_COMPARISON_DESIGN_CONTENT,
       ctaTitle: "Not sure which machine fits your application?",
       ctaDescription: "Compare your material, required cutting thickness, working width and production volume with our engineering team.",
-      ctaLabel: "GET MACHINE RECOMMENDATION", ctaHref: "#selection-guide",
+      ctaLabel: "GET MACHINE RECOMMENDATION", ctaHref: "#machine-selector",
     }, { backgroundColor: "#FFFFFF", paddingY: 104 }),
     node("CATEGORY_SHEARING_SELECTOR", "category-shearing-selector", {
       ...DEFAULT_SHEARING_SELECTOR_CONTENT,

@@ -51,10 +51,12 @@ describe("shearing product range content", () => {
     expect(upgraded.manualItems[0]).toMatchObject({
       image: "/products/shearing/hydraulic-guillotine-shearing-machine-hero.png",
       detailsLabel: "View Guillotine Shear",
+      model: "QC11K",
     });
     expect(upgraded.manualItems[4]).toMatchObject({
       image: "/products/shearing/product-range/foot-operated-sheet-metal-shear.png",
       detailsLabel: "View Foot Shear",
+      model: "Q11",
     });
   });
 

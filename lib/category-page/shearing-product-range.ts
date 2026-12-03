@@ -4,26 +4,31 @@ const LEGACY_DESCRIPTION = "Explore ZYRON's complete range of sheet metal sheari
 const MACHINE_MEDIA = [
   {
     name: "Hydraulic Guillotine Shearing Machine",
+    model: "QC11K",
     image: "/products/shearing/hydraulic-guillotine-shearing-machine-hero.png",
     detailsLabel: "View Guillotine Shear",
   },
   {
     name: "Hydraulic Swing Beam Shearing Machine",
+    model: "QC12Y",
     image: "/products/shearing/product-range/hydraulic-swing-beam-shearing-machine.png",
     detailsLabel: "View Swing Beam Shear",
   },
   {
     name: "Energy-Saving Electric Shearing Machine",
+    model: "Q11G",
     image: "/products/shearing/product-range/energy-saving-electric-shearing-machine.png",
     detailsLabel: "View Energy-Saving Shear",
   },
   {
     name: "Small Electric Shearing Machine",
+    model: "Q11G",
     image: "/products/shearing/product-range/small-electric-sheet-metal-shearing-machine.png",
     detailsLabel: "View Small Electric Shear",
   },
   {
     name: "Foot Shearing Machine",
+    model: "Q11",
     image: "/products/shearing/product-range/foot-operated-sheet-metal-shear.png",
     detailsLabel: "View Foot Shear",
   },
@@ -54,6 +59,7 @@ function isExactLegacyShearingRange(content: Record<string, unknown>) {
 function withMachineMedia(items: unknown[]) {
   return items.map((item, index) => ({
     ...(item as Record<string, unknown>),
+    model: MACHINE_MEDIA[index].model,
     image: MACHINE_MEDIA[index].image,
     detailsLabel: MACHINE_MEDIA[index].detailsLabel,
   }));

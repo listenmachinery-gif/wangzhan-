@@ -5,6 +5,7 @@ import { shouldRunProductionPasswordReset } from "@/lib/deployment/production-pa
 import { shouldRunProductionProductsPublication } from "@/lib/deployment/production-products-publication-gate";
 import { shouldRunReelShearRemoval } from "@/lib/deployment/reel-shear-removal-gate";
 import { shouldRunShearingSelectorPublication } from "@/lib/deployment/shearing-selector-publication-gate";
+import { shouldRunShearingRangeModelsPublication } from "@/lib/deployment/shearing-range-models-publication-gate";
 
 function run(command: string, args: string[]) {
   const result = spawnSync(command, args, { stdio: "inherit", env: process.env });
@@ -40,5 +41,10 @@ if (shouldRunProductionProductsPublication(process.env)) {
 if (shouldRunShearingSelectorPublication(process.env)) {
   console.log("Approved one-time Shearing selector publication gate is active.");
   run("npm", ["run", "shearing-selector:publish", "--", "--apply"]);
+}
+
+if (shouldRunShearingRangeModelsPublication(process.env)) {
+  console.log("Approved one-time Shearing range-model publication gate is active.");
+  run("npm", ["run", "shearing-range-models:publish", "--", "--apply"]);
 }
 

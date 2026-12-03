@@ -97,6 +97,7 @@ export const categoryOverviewContentSchema = moduleBase.extend({
 export const categoryProductCardSchema = z.object({
   id: requiredShortText,
   productId: shortText,
+  model: shortText.default(""),
   label: shortText,
   name: requiredShortText,
   subtitle: shortText,

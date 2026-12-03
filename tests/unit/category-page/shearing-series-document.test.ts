@@ -84,15 +84,16 @@ describe("shearing series page document", () => {
       description: "Explore manual, electric and hydraulic sheet metal shearing solutions for different production requirements.",
       layout: "STACKED_GLASS",
     });
-    expect((productRange?.content as { manualItems: Array<{ image: string; detailsLabel: string }> }).manualItems.map((item) => ({
+    expect((productRange?.content as { manualItems: Array<{ image: string; detailsLabel: string; model: string }> }).manualItems.map((item) => ({
       image: item.image,
       detailsLabel: item.detailsLabel,
+      model: item.model,
     }))).toEqual([
-      { image: "/products/shearing/hydraulic-guillotine-shearing-machine-hero.png", detailsLabel: "View Guillotine Shear" },
-      { image: "/products/shearing/product-range/hydraulic-swing-beam-shearing-machine.png", detailsLabel: "View Swing Beam Shear" },
-      { image: "/products/shearing/product-range/energy-saving-electric-shearing-machine.png", detailsLabel: "View Energy-Saving Shear" },
-      { image: "/products/shearing/product-range/small-electric-sheet-metal-shearing-machine.png", detailsLabel: "View Small Electric Shear" },
-      { image: "/products/shearing/product-range/foot-operated-sheet-metal-shear.png", detailsLabel: "View Foot Shear" },
+      { image: "/products/shearing/hydraulic-guillotine-shearing-machine-hero.png", detailsLabel: "View Guillotine Shear", model: "QC11K" },
+      { image: "/products/shearing/product-range/hydraulic-swing-beam-shearing-machine.png", detailsLabel: "View Swing Beam Shear", model: "QC12Y" },
+      { image: "/products/shearing/product-range/energy-saving-electric-shearing-machine.png", detailsLabel: "View Energy-Saving Shear", model: "Q11G" },
+      { image: "/products/shearing/product-range/small-electric-sheet-metal-shearing-machine.png", detailsLabel: "View Small Electric Shear", model: "Q11G" },
+      { image: "/products/shearing/product-range/foot-operated-sheet-metal-shear.png", detailsLabel: "View Foot Shear", model: "Q11" },
     ]);
   });
 
@@ -107,6 +108,7 @@ describe("shearing series page document", () => {
       layout: "SHEARING_MATRIX",
       disclaimer: "Selection depends on material thickness, cutting length, accuracy and production demand.",
       secondaryDisclaimer: "",
+      ctaHref: "#machine-selector",
     });
     expect((comparison?.content as { comparison: { headers: string[]; rows: string[][] } }).comparison).toEqual({
       headers: ["COMPARISON ITEM", "Foot Shearing Machine", "Small Electric Shearing Machine", "Energy-Saving Electric Shearing Machine", "Hydraulic Swing Beam Shearing Machine", "Hydraulic Guillotine Shearing Machine"],

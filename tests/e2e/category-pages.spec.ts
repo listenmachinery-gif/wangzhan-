@@ -135,7 +135,11 @@ test("shearing navigation, comparison and selection links work", async ({ page }
   await expect(page.getByRole("navigation", { name: "Category sections" }).getByRole("link"))
     .toHaveText(["Hero", "Overview", "Product Range", "Machine Comparison", "Machine Selector", "Engineering & Core Technical Advantages", "Industry Applications", "Selection Guide"]);
   await expect(page.getByRole("table")).toBeVisible();
+  await expect(page.locator("#product-range [data-category-machine-model]")).toHaveText(["QC11K", "QC12Y", "Q11G", "Q11G", "Q11"]);
   await expect(page.getByRole("link", { name: "CONSULT OUR ENGINEERS" })).toHaveAttribute("href", "/contact?category=shearing-machines");
+  await expect(page.getByRole("link", { name: "GET MACHINE RECOMMENDATION" })).toHaveAttribute("href", "#machine-selector");
+  await page.getByRole("link", { name: "GET MACHINE RECOMMENDATION" }).click();
+  await expect(page.locator("#machine-selector")).toBeInViewport();
   await page.getByRole("link", { name: "Selection Guide" }).click();
   await expect(page.locator("#selection-guide")).toBeInViewport();
 });

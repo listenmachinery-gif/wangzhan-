@@ -98,6 +98,7 @@ export function CategoryOverviewSection({ node, content }: { node: PageNode; con
 export function CategoryProductSeriesSection({ node, content, context }: { node: PageNode; content: CategoryProductSeriesContent; context: CategoryPageRenderContext }) {
   const items = content.sourceMode === "AUTO" ? context.products.map((product) => ({
     id: product.id, productId: product.id, productSlug: product.slug, name: product.name,
+    model: "",
     subtitle: context.category.name, description: product.summary, image: product.image,
     imageAlt: `${product.name} by ZYRON`, href: `/products/${product.slug}`,
     label: context.category.capability, highlights: [] as string[], videoUrl: "",
@@ -121,6 +122,7 @@ export function CategoryProductSeriesSection({ node, content, context }: { node:
             {items.map((item, index) => {
               const machineAnchor = `${content.anchorId}-machine-${index + 1}`;
               return <article id={machineAnchor} key={item.id} data-category-product-card className="categoryProductRangeGlassCard group">
+                {item.model ? <span data-category-machine-model className="categoryProductRangeGlassModel">{item.model}</span> : null}
                 <div className={`categoryProductRangeGlassMedia ${emptyMediaClass(item.image)}`}>
                   <span data-category-machine-glow className="categoryProductRangeGlassGlow" aria-hidden="true" />
                   {item.image ? <Image src={item.image} alt={item.imageAlt} fill sizes="(min-width: 1024px) 46vw, 100vw" className="categoryProductRangeGlassMachine" /> : null}

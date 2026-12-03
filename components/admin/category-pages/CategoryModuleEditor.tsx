@@ -29,7 +29,7 @@ const labels: Record<string, string> = {
   comparison: "对比表", documentLinks: "文档链接", stats: "数据指标", tabs: "内容标签", showFilters: "显示筛选", pageSize: "每页数量",
   expandLabel: "全部展开文字", collapseLabel: "全部收起文字", askLabel: "咨询按钮文字", askHref: "咨询按钮链接", services: "服务项目",
   submitLabel: "提交按钮文字", successMessage: "成功提示", fallbackHref: "备用链接", stickyOffset: "吸顶距离",
-  id: "内部标识", name: "名称", label: "标签", subtitle: "副标题", href: "链接", productId: "关联产品 ID", highlights: "亮点",
+  id: "内部标识", name: "名称", model: "型号", label: "标签", subtitle: "副标题", href: "链接", productId: "关联产品 ID", highlights: "亮点",
   icon: "图标", points: "要点", value: "数值", headers: "表头", rows: "表格行", question: "问题", answer: "回答", visible: "显示",
   type: "资源类型", country: "国家", equipment: "设备", date: "日期", quote: "客户评价",
 };
@@ -38,7 +38,7 @@ const mediaKeys = new Set(["image", "backgroundImage", "principleImage"]);
 
 function itemTemplate(path: string): unknown {
   if (path.includes("CATEGORY_GLOBAL_STORIES") && path.endsWith("manualItems")) return { id: `story-${Date.now()}`, title: "New story", description: "", country: "", equipment: "", date: "", image: "", imageAlt: "New story", videoUrl: "", quote: "", href: "" };
-  if (path.endsWith("manualItems")) return { id: `item-${Date.now()}`, productId: "", label: "", name: "New item", subtitle: "", description: "", image: "", imageAlt: "New item", videoUrl: "", highlights: [], href: "", detailsLabel: "View Machine" };
+  if (path.endsWith("manualItems")) return { id: `item-${Date.now()}`, productId: "", model: "", label: "", name: "New item", subtitle: "", description: "", image: "", imageAlt: "New item", videoUrl: "", highlights: [], href: "", detailsLabel: "View Machine" };
   if (path.endsWith("items")) return { id: `item-${Date.now()}`, title: "New item", description: "" };
   if (path.endsWith("stats")) return { id: `stat-${Date.now()}`, value: "", label: "" };
   if (path.endsWith("facts")) return { id: `fact-${Date.now()}`, label: "", value: "" };
