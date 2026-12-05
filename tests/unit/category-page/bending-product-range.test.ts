@@ -31,7 +31,7 @@ describe("bending product range", () => {
     const items = (productRange?.content as { manualItems: Array<Record<string, unknown>> }).manualItems;
 
     expect(items).toHaveLength(7);
-    expect(items.map((item) => item.model)).toEqual(["WE67K", "WC67K", "WC67Y", "HWS", "QWS", "WS", ""]);
+    expect(items.map((item) => item.model)).toEqual(["WE67K", "WC67K", "WC67Y", "HWS", "DWS", "QWS", "WS"]);
     expect(items.map((item) => item.image)).toEqual(products.map((product) => product.image));
     expect(items.map((item) => item.href)).toEqual(products.map((product) => `/products/${product.slug}`));
     expect(items[0]).toMatchObject({

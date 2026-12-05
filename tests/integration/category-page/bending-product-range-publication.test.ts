@@ -79,7 +79,7 @@ describe("bending product range publication", () => {
       manualItems: Array<{ model: string; subtitle: string; image: string }>;
     };
     expect(range.title).toBe("Keep this range title");
-    expect(range.manualItems.map((item) => item.model)).toEqual(["WE67K", "WC67K", "WC67Y", "HWS", "QWS", "WS", ""]);
+    expect(range.manualItems.map((item) => item.model)).toEqual(["WE67K", "WC67K", "WC67Y", "HWS", "DWS", "QWS", "WS"]);
     expect(range.manualItems.map((item) => item.image)).toEqual(products.map((product) => product.image));
     expect(await db.pageVersion.count()).toBe(1);
     expect(await db.auditLog.count({ where: { action: "page.publish-bending-product-range" } })).toBe(1);

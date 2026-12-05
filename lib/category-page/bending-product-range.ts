@@ -50,7 +50,7 @@ export const BENDING_PRODUCT_RANGE_ITEMS = [
     detailsLabel: "View Hydraulic Folding Machine",
   },
   {
-    model: "QWS",
+    model: "DWS",
     name: "Electric Sheet Metal Folding Machine",
     subtitle: "Motorized Folding for Batch Production",
     description: "This electric folding machine uses motors to clamp the sheet and turn the folding beam, reducing the effort of making the same edge fold across a batch of trays, covers or panels.",
@@ -62,7 +62,7 @@ export const BENDING_PRODUCT_RANGE_ITEMS = [
     detailsLabel: "View Electric Folding Machine",
   },
   {
-    model: "WS",
+    model: "QWS",
     name: "Pneumatic Sheet Metal Folding Machine",
     subtitle: "Foot-Pedal Control for Light-Gauge Sheet",
     description: "This pneumatic folding machine uses a foot pedal to control clamping, folding and release, leaving the operator’s hands available to position thin panels between cycles.",
@@ -74,7 +74,7 @@ export const BENDING_PRODUCT_RANGE_ITEMS = [
     detailsLabel: "View Pneumatic Folding Machine",
   },
   {
-    model: "",
+    model: "WS",
     name: "Manual Sheet Metal Folding Machine",
     subtitle: "Hand Folding for One-Off Parts and Short Runs",
     description: "This manual folding machine gives the operator direct control of each fold, making it a practical choice for forming a replacement cover, a custom trim piece or a short run of thin-sheet parts.",

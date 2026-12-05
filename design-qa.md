@@ -10,7 +10,7 @@ Date: 2026-12-05
 ## Visual checks
 
 - The seven cards belong only to the Bending Machines PRODUCT RANGE; the Shearing Machines page remains unchanged and serves only as the layout reference.
-- The first six model badges are `WE67K`, `WC67K`, `WC67Y`, `HWS`, `QWS` and `WS` in card order. The seventh manual folding card remains without an invented model because none was supplied.
+- The seven model badges are `WE67K`, `WC67K`, `WC67Y`, `HWS`, `DWS`, `QWS` and `WS` in card order.
 - Each card uses the matching title, positioning statement, full description, three feature points and details label from `Electro.docx`.
 - Existing product images, product links and quote actions are preserved, while all updated fields remain editable in the category-page manager.
 - Desktop and mobile both render seven cards and seven complete machine images. Browser checks reported no console errors and zero horizontal overflow.
