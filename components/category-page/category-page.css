@@ -762,6 +762,12 @@
   letter-spacing: -.025em;
 }
 
+.categoryOverviewDiagramAnnotationCaption[data-size="COMPACT"] {
+  font-size: clamp(8px, 1.1vw, 21px);
+  letter-spacing: -.015em;
+  white-space: nowrap;
+}
+
 .categoryOverviewDiagramAnnotationCaption[data-align="CENTER"] {
   transform: translate(-50%, -50%);
 }

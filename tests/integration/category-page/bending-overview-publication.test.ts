@@ -68,7 +68,7 @@ describe("bending overview publication", () => {
     expect(published.nodes.find((node) => node.type === "CATEGORY_OVERVIEW")?.content).toMatchObject({
       title: "Keep this overview copy",
       paragraphs: ["Keep this paragraph"],
-      image: "/products/bending/overview/press-brake-folding-principles.png",
+      image: "/products/bending/overview/press-brake-vs-sheet-metal-folding-machine.png",
       diagramPosition: "CENTER",
     });
     expect(await db.pageVersion.count()).toBe(1);

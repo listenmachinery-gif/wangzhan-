@@ -52,6 +52,7 @@ const diagramAnnotationSchema = z.object({
   yPercent: z.number().min(0).max(100),
   kind: z.enum(["CALLOUT", "CAPTION"]),
   align: z.enum(["LEFT", "CENTER", "RIGHT"]),
+  size: z.enum(["DEFAULT", "COMPACT"]).default("DEFAULT"),
 }).strict();
 
 export const categoryHeroContentSchema = moduleBase.extend({

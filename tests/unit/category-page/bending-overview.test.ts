@@ -25,7 +25,7 @@ describe("bending overview diagram", () => {
     const overview = document.nodes.find((node) => node.type === "CATEGORY_OVERVIEW")!;
     const content = categoryOverviewContentSchema.parse(overview.content);
 
-    expect(content.image).toBe("/products/bending/overview/press-brake-folding-principles.png");
+    expect(content.image).toBe("/products/bending/overview/press-brake-vs-sheet-metal-folding-machine.png");
     expect(content.imageAlt).toBe("Press brake bending and sheet metal folding principles");
     expect(content.diagramPosition).toBe("CENTER");
     expect(content.diagramAnnotations).toHaveLength(9);
@@ -33,13 +33,18 @@ describe("bending overview diagram", () => {
       "Punch",
       "Plate",
       "V-Die",
-      "Press Brake Bending",
+      "Press Brake",
       "Upper Tool",
       "Plate",
       "Folding\nDirection",
       "Folding Beam",
-      "Folding",
+      "Sheet Metal Folding Machine",
     ]);
+    expect(content.diagramAnnotations.filter(({ kind }) => kind === "CAPTION"))
+      .toEqual(expect.arrayContaining([
+        expect.objectContaining({ text: "Press Brake", size: "COMPACT" }),
+        expect.objectContaining({ text: "Sheet Metal Folding Machine", size: "COMPACT" }),
+      ]));
     expect(content.diagramAnnotations).toEqual(BENDING_OVERVIEW_DIAGRAM_CONTENT.diagramAnnotations);
   });
 

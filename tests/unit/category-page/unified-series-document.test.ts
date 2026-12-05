@@ -81,7 +81,7 @@ describe("unified product category page documents", () => {
     expect(byType.get("CATEGORY_OVERVIEW")).toMatchObject({
       layout: "SHEARING_DIAGRAM",
       image: slug === "bending-machines"
-        ? "/products/bending/overview/press-brake-folding-principles.png"
+        ? "/products/bending/overview/press-brake-vs-sheet-metal-folding-machine.png"
         : category.heroImage,
     });
     expect(byType.get("CATEGORY_PRODUCT_SERIES")).toMatchObject({ layout: "STACKED_GLASS", sourceMode: "MANUAL" });

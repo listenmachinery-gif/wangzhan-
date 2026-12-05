@@ -83,6 +83,7 @@ export function CategoryOverviewSection({ node, content }: { node: PageNode; con
               key={annotation.id}
               className={`categoryOverviewDiagramAnnotation categoryOverviewDiagramAnnotation${annotation.kind === "CAPTION" ? "Caption" : "Callout"}`}
               data-align={annotation.align}
+              data-size={annotation.size}
               style={{ left: `${annotation.xPercent}%`, top: `${annotation.yPercent}%` }}
             >{annotation.text}</span>)}
           </figure>

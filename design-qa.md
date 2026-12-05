@@ -2,15 +2,16 @@
 
 Date: 2026-12-05
 
-- Supplied clean diagram: `/Users/zhangmingwei/Desktop/d281bba0-289a-44cb-b149-9f9ca5fe09b7.png`
+- Supplied clean diagram: `/Users/zhangmingwei/Downloads/press-brake-vs-sheet-metal-folding-machine.png`
 - Annotation-position reference: `/Users/zhangmingwei/Desktop/外贸独立站图片素材/下载 (1).png`
-- Desktop evidence: `.playwright/screenshots/bending-overview/desktop-clean.png`
-- Mobile evidence: `.playwright/screenshots/bending-overview/mobile-clean.png`
+- Desktop evidence: `.playwright/screenshots/bending-overview/desktop-v2.png`
+- Mobile evidence: `.playwright/screenshots/bending-overview/mobile-v2.png`
 
 ## Visual checks
 
 - The supplied 1774 × 887 diagram is used without cropping or distortion.
 - Nine editable HTML labels reproduce the reference wording and reference-image percentage positions, including the two-line “Folding Direction” callout.
+- The footer captions are “Press Brake” and “Sheet Metal Folding Machine”; both use the dedicated compact size and stay on one line inside the dark footer bands at desktop and mobile widths.
 - The right diagram uses the centered presentation setting and remains horizontally and vertically centered in its Overview column.
 - Desktop and mobile measurements reported no horizontal overflow; every annotation remained inside the diagram stage.
 - The existing Overview heading and paragraphs are preserved by the publication transform.
