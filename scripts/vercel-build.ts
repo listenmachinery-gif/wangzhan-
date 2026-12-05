@@ -11,6 +11,7 @@ import { shouldRunShearingFaqPublication } from "@/lib/deployment/shearing-faq-p
 import { shouldRunShearingCoreComponentsPublication } from "@/lib/deployment/shearing-core-components-publication-gate";
 import { shouldRunUnifiedCategoryPagesPublication } from "@/lib/deployment/unified-category-pages-publication-gate";
 import { shouldRunBendingOverviewPublication } from "@/lib/deployment/bending-overview-publication-gate";
+import { shouldRunBendingProductRangePublication } from "@/lib/deployment/bending-product-range-publication-gate";
 
 function run(command: string, args: string[]) {
   const result = spawnSync(command, args, { stdio: "inherit", env: process.env });
@@ -76,5 +77,10 @@ if (shouldRunUnifiedCategoryPagesPublication(process.env)) {
 if (shouldRunBendingOverviewPublication(process.env)) {
   console.log("Approved one-time Bending overview publication gate is active.");
   run("npm", ["run", "bending-overview:publish", "--", "--apply"]);
+}
+
+if (shouldRunBendingProductRangePublication(process.env)) {
+  console.log("Approved one-time Bending product range publication gate is active.");
+  run("npm", ["run", "bending-product-range:publish", "--", "--apply"]);
 }
 
