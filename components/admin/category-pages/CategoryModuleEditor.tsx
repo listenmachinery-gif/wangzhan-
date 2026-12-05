@@ -39,6 +39,14 @@ const labels: Record<string, string> = {
   id: "内部标识", name: "名称", model: "型号", label: "标签", subtitle: "副标题", href: "链接", productId: "关联产品 ID", highlights: "亮点",
   icon: "图标", points: "要点", value: "数值", headers: "表头", rows: "表格行", question: "问题", answer: "回答", visible: "显示",
   type: "资源类型", country: "国家", equipment: "设备", date: "日期", quote: "客户评价",
+  calculator: "折弯力计算器配置", inputTitle: "输入面板标题", inputDescription: "输入面板说明", resultsTitle: "结果面板标题", liveLabel: "实时标签",
+  tensileStrengthLabel: "抗拉强度字段名称", dieModeLabel: "模具开口模式名称", dieOpeningLabel: "V 模开口字段名称", bendingMethodLabel: "折弯方式字段名称",
+  unitSystemLabel: "单位制字段名称", safetyMarginLabel: "安全余量字段名称", requiredForceLabel: "所需折弯力名称", forcePerLengthLabel: "单位长度折弯力名称",
+  dieRatioLabel: "V 模厚度比名称", radiusLabel: "内半径估算名称", flangeLabel: "最小折边估算名称", capacityLabel: "建议最小吨位名称",
+  calculateLabel: "计算按钮文字", copyResultsLabel: "复制结果按钮文字", copyLinkLabel: "复制链接按钮文字", printLabel: "打印按钮文字", copiedLabel: "复制成功文字",
+  materialSourceNote: "材料强度来源说明", methodDisclaimer: "折弯方式说明", selectionDisclaimer: "选型免责声明", recommendationTitle: "推荐区标题",
+  recommendationDescription: "推荐区说明", recommendationButtonLabel: "推荐按钮文字", recommendationHref: "推荐按钮链接",
+  safetyMarginDefault: "默认安全余量（%）", safetyMarginMin: "最小安全余量（%）", safetyMarginMax: "最大安全余量（%）", sections: "说明内容模块", faqs: "计算器常见问题",
 };
 
 const mediaKeys = new Set(["image", "backgroundImage", "principleImage"]);
@@ -79,7 +87,8 @@ function Field({ fieldKey, value, path, onChange }: { fieldKey: string; value: u
       const hero = path === "CATEGORY_HERO.layout";
       const productRange = path === "CATEGORY_PRODUCT_SERIES.layout";
       const comparison = path === "CATEGORY_COMPARISON.layout";
-      return <label className="block text-xs font-semibold">{label}<select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border bg-white px-2 font-normal">{hero ? <><option value="DEFAULT">标准首屏</option><option value="MACHINE_SHOWCASE">设备展示首屏</option></> : productRange ? <><option value="GRID">网格卡片</option><option value="SHOWCASE">横向展示</option><option value="STACKED_GLASS">透明玻璃纵向展示</option></> : comparison ? <><option value="DEFAULT">标准对比表</option><option value="SHEARING_MATRIX">剪板机系列矩阵</option></> : <><option value="DEFAULT">标准概览</option><option value="SHEARING_DIAGRAM">剪切原理图</option></>}</select></label>;
+      const selector = path === "CATEGORY_SHEARING_SELECTOR.layout";
+      return <label className="block text-xs font-semibold">{label}<select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border bg-white px-2 font-normal">{hero ? <><option value="DEFAULT">标准首屏</option><option value="MACHINE_SHOWCASE">设备展示首屏</option></> : productRange ? <><option value="GRID">网格卡片</option><option value="SHOWCASE">横向展示</option><option value="STACKED_GLASS">透明玻璃纵向展示</option></> : comparison ? <><option value="DEFAULT">标准对比表</option><option value="SHEARING_MATRIX">剪板机系列矩阵</option></> : selector ? <><option value="MACHINE_SELECTOR">智能选型器</option><option value="PRESS_BRAKE_TONNAGE_CALCULATOR">折弯力计算器</option></> : <><option value="DEFAULT">标准概览</option><option value="SHEARING_DIAGRAM">剪切原理图</option></>}</select></label>;
     }
     if (fieldKey === "kind") return <label className="block text-xs font-semibold">{label}<select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border bg-white px-2 font-normal"><option value="CALLOUT">部件标注</option><option value="CAPTION">底部名称</option></select></label>;
     if (fieldKey === "diagramPosition") return <label className="block text-xs font-semibold">{label}<select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border bg-white px-2 font-normal"><option value="TOP">顶部对齐</option><option value="CENTER">垂直居中</option></select></label>;

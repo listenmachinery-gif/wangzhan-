@@ -169,8 +169,61 @@ const selectorStepSchema = z.object({
   description: text,
 }).strict();
 
+const calculatorSectionSchema = z.object({
+  id: requiredShortText,
+  title: requiredShortText,
+  description: text,
+}).strict();
+
+const calculatorFaqSchema = z.object({
+  id: requiredShortText,
+  question: requiredShortText,
+  answer: text.min(1),
+}).strict();
+
+const pressBrakeCalculatorContentSchema = z.object({
+  inputTitle: requiredShortText,
+  inputDescription: text,
+  resultsTitle: requiredShortText,
+  liveLabel: requiredShortText,
+  tensileStrengthLabel: requiredShortText,
+  dieModeLabel: requiredShortText,
+  dieOpeningLabel: requiredShortText,
+  bendingMethodLabel: requiredShortText,
+  unitSystemLabel: requiredShortText,
+  safetyMarginLabel: requiredShortText,
+  requiredForceLabel: requiredShortText,
+  forcePerLengthLabel: requiredShortText,
+  dieRatioLabel: requiredShortText,
+  radiusLabel: requiredShortText,
+  flangeLabel: requiredShortText,
+  capacityLabel: requiredShortText,
+  calculateLabel: requiredShortText,
+  copyResultsLabel: requiredShortText,
+  copyLinkLabel: requiredShortText,
+  printLabel: requiredShortText,
+  copiedLabel: requiredShortText,
+  materialSourceNote: text,
+  methodDisclaimer: text,
+  selectionDisclaimer: text,
+  recommendationTitle: requiredShortText,
+  recommendationDescription: text,
+  recommendationButtonLabel: requiredShortText,
+  recommendationHref: safeUrl,
+  safetyMarginDefault: z.number().min(0).max(30),
+  safetyMarginMin: z.number().min(0).max(30),
+  safetyMarginMax: z.number().min(0).max(30),
+  sections: z.array(calculatorSectionSchema).min(1).max(8),
+  faqs: z.array(calculatorFaqSchema).min(1).max(12),
+}).strict().superRefine((content, context) => {
+  if (content.safetyMarginMin > content.safetyMarginDefault || content.safetyMarginDefault > content.safetyMarginMax) {
+    context.addIssue({ code: "custom", path: ["safetyMarginDefault"], message: "Default margin must remain within the configured range." });
+  }
+});
+
 export const categoryShearingSelectorContentSchema = moduleBase.extend({
   ...sectionHeading,
+  layout: z.enum(["MACHINE_SELECTOR", "PRESS_BRAKE_TONNAGE_CALCULATOR"]).default("MACHINE_SELECTOR"),
   formTitle: requiredShortText,
   formDescription: text,
   materialLabel: requiredShortText,
@@ -197,6 +250,7 @@ export const categoryShearingSelectorContentSchema = moduleBase.extend({
   noMatchDescription: text,
   noMatchCtaLabel: requiredShortText,
   noMatchCtaHref: safeUrl,
+  calculator: pressBrakeCalculatorContentSchema.optional(),
 }).strict();
 
 const coreComponentPointSchema = z.object({

@@ -4,6 +4,7 @@ import { SHEARING_OVERVIEW_DESIGN_CONTENT } from "@/lib/category-page/shearing-o
 import { BENDING_OVERVIEW_DIAGRAM_CONTENT } from "@/lib/category-page/bending-overview";
 import { SHEARING_COMPARISON_DESIGN_CONTENT } from "@/lib/category-page/shearing-comparison";
 import { DEFAULT_SHEARING_SELECTOR_CONTENT } from "@/lib/category-page/shearing-selector";
+import { BENDING_TONNAGE_CALCULATOR_CONTENT } from "@/lib/category-page/bending-tonnage-calculator";
 import { createShearingFaqNode } from "@/lib/category-page/shearing-faq-document";
 import { createShearingCoreComponentsNode } from "@/lib/category-page/shearing-core-components-document";
 import { createShearingInquiryNode } from "@/lib/category-page/shearing-inquiry-document";
@@ -554,10 +555,12 @@ export function createDefaultCategoryPageDocument(
       ctaLabel: "GET MACHINE RECOMMENDATION", ctaHref: "#machine-selector",
     }, { backgroundColor: "#FFFFFF", paddingY: 104 }),
     node("CATEGORY_SHEARING_SELECTOR", "category-shearing-selector", {
-      ...DEFAULT_SHEARING_SELECTOR_CONTENT,
+      ...(category.slug === "bending-machines" ? BENDING_TONNAGE_CALCULATOR_CONTENT : DEFAULT_SHEARING_SELECTOR_CONTENT),
       navigationLabel: "Smart Machine Selector",
-      title: `Find the Right ${category.name} for Your Production`,
-      description: `Match your production requirements with a suitable ${category.name.toLowerCase()} configuration.`,
+      ...(category.slug === "bending-machines" ? {} : {
+        title: `Find the Right ${category.name} for Your Production`,
+        description: `Match your production requirements with a suitable ${category.name.toLowerCase()} configuration.`,
+      }),
       quoteHref: `/contact?category=${category.slug}`,
       noMatchCtaHref: `/contact?category=${category.slug}`,
     }, { backgroundColor: "#EEF1F3", paddingY: 0 }),

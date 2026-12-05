@@ -117,6 +117,22 @@ describe("category page administration", () => {
     expect(editor.getByLabelText("结果弹窗标题")).toHaveValue("YOUR MACHINE MATCHES");
   });
 
+  it("edits the Bending tonnage calculator copy and configuration in the existing category-page editor", () => {
+    const document = createDefaultCategoryPageDocument({ ...category, id: "category-bending", slug: "bending-machines", name: "Bending Machines" }, []);
+    const node = document.nodes.find((item) => item.type === "CATEGORY_SHEARING_SELECTOR")!;
+
+    const { container } = render(<CategoryModuleEditor node={node} onChange={vi.fn()} />);
+    const editor = within(container);
+
+    expect(editor.getByLabelText("展示布局")).toHaveValue("PRESS_BRAKE_TONNAGE_CALCULATOR");
+    expect(editor.getAllByLabelText("模块标题")[0]).toHaveValue("Press Brake Tonnage Calculator");
+    expect(editor.getByLabelText("结果面板标题")).toHaveValue("Calculation Results");
+    expect(editor.getByLabelText("默认安全余量（%）")).toHaveValue(25);
+    expect(editor.getByLabelText("推荐按钮链接")).toHaveValue("#get-a-quote");
+    expect(editor.getByText("说明内容模块")).toBeInTheDocument();
+    expect(editor.getByText("计算器常见问题")).toBeInTheDocument();
+  });
+
   it("offers a valid reusable Core Components module and its complete visual controls", () => {
     const genericDocument = createDefaultCategoryPageDocument({ ...category, slug: "bending-machines" }, []);
     const definition = getCategoryModuleDefinitions(genericDocument).find((item) => item.type === "CATEGORY_CORE_COMPONENT_SHOWCASE")!;
