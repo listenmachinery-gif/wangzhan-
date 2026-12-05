@@ -71,6 +71,7 @@ export type ShearingSelectorValidationErrors = Partial<Record<
 export const SHEARING_SELECTOR_DATA = selectorData as ShearingSelectorDataset;
 
 export const DEFAULT_SHEARING_SELECTOR_CONTENT: CategoryShearingSelectorContent = {
+  layout: "MACHINE_SELECTOR",
   enabled: true,
   anchorId: "machine-selector",
   navigationLabel: "Machine Selector",

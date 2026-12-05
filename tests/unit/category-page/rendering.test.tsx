@@ -103,6 +103,32 @@ describe("category page rendering", () => {
     expect(within(selector as HTMLElement).queryByLabelText("Required Cutting Width")).not.toBeInTheDocument();
   });
 
+  it("renders the tonnage calculator only on the Bending category page while preserving one H1", () => {
+    const bendingCategory: CategoryPageCategory = {
+      ...category,
+      id: "category-bending",
+      slug: "bending-machines",
+      name: "Bending Machines",
+      summary: "Press brakes and sheet metal folding machines.",
+      description: "Press brakes and sheet metal folding machines.",
+      capability: "Sheet Metal Bending",
+    };
+    const document = createDefaultCategoryPageDocument(bendingCategory, []);
+    const { container } = render(
+      <CategoryPageTemplate
+        document={document}
+        context={{ category: bendingCategory, products: [], productCategories, shippingHighlights: [] }}
+      />,
+    );
+    const selector = container.querySelector('[data-page-node="category-shearing-selector"]');
+
+    expect(container.querySelectorAll("h1")).toHaveLength(1);
+    expect(within(selector as HTMLElement).getByRole("heading", { level: 2, name: "Press Brake Tonnage Calculator" })).toBeInTheDocument();
+    expect(within(selector as HTMLElement).getByLabelText("Tensile Strength (UTS)")).toBeInTheDocument();
+    expect(within(selector as HTMLElement).queryByRole("button", { name: "FIND MY MACHINE" })).not.toBeInTheDocument();
+    expect(within(selector as HTMLElement).getByRole("link", { name: "Request a Recommendation" })).toHaveAttribute("href", "#get-a-quote");
+  });
+
   it("renders the shearing hero as the reference-style split showcase", () => {
     const { container } = renderCategory();
 

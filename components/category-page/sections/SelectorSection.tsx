@@ -1,4 +1,5 @@
 import { ShearingMachineSelector } from "@/components/category-page/ShearingMachineSelector";
+import { PressBrakeTonnageCalculator } from "@/components/category-page/PressBrakeTonnageCalculator";
 import { CategorySection } from "@/components/category-page/SectionPrimitives";
 import type { CategoryShearingSelectorContent } from "@/lib/category-page/types";
 import type { PageNode } from "@/lib/page-builder/schema";
@@ -21,7 +22,9 @@ export function CategoryShearingSelectorSection({
       </div>
       <div className="categoryShearingSelectorBody">
         <div className="categoryShearingSelectorShell">
-          <ShearingMachineSelector content={content} />
+          {content.layout === "PRESS_BRAKE_TONNAGE_CALCULATOR" && content.calculator
+            ? <PressBrakeTonnageCalculator content={content} />
+            : <ShearingMachineSelector content={content} />}
         </div>
       </div>
     </CategorySection>

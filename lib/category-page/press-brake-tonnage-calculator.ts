@@ -101,11 +101,12 @@ export function validatePressBrakeCalculatorInput(state: PressBrakeCalculatorSta
   const errors: PressBrakeCalculatorErrors = {};
   if (!PRESS_BRAKE_MATERIALS.some((material) => material.id === state.materialId)) errors.materialId = "Select a valid material.";
   if (!isPositiveFinite(state.tensileStrengthMpa) || state.tensileStrengthMpa > 5_000) errors.tensileStrengthMpa = "Enter a tensile strength greater than 0 and no more than 5,000 MPa.";
-  if (!isPositiveFinite(state.thicknessMm) || state.thicknessMm > 60) errors.thicknessMm = "Enter a sheet thickness greater than 0 and no more than 60 mm.";
+  const thicknessIsValid = isPositiveFinite(state.thicknessMm) && state.thicknessMm <= 60;
+  if (!thicknessIsValid) errors.thicknessMm = "Enter a sheet thickness greater than 0 and no more than 60 mm.";
   if (!isPositiveFinite(state.bendLengthMm) || state.bendLengthMm > 20_000) errors.bendLengthMm = "Enter a bend length greater than 0 and no more than 20,000 mm.";
   const dieOpeningMm = resolveDieOpeningMm(state);
-  if (dieOpeningMm === null) errors.dieOpeningMm = "The die chart covers 0.5–25 mm sheet. Select Custom and enter the actual die opening.";
-  else if (!isPositiveFinite(dieOpeningMm) || dieOpeningMm > 2_000) errors.dieOpeningMm = "Enter a die opening greater than 0 and no more than 2,000 mm.";
+  if (thicknessIsValid && dieOpeningMm === null) errors.dieOpeningMm = "The die chart covers 0.5–25 mm sheet. Select Custom and enter the actual die opening.";
+  else if (dieOpeningMm !== null && (!isPositiveFinite(dieOpeningMm) || dieOpeningMm > 2_000)) errors.dieOpeningMm = "Enter a die opening greater than 0 and no more than 2,000 mm.";
   if (!PRESS_BRAKE_BENDING_METHODS.some((method) => method.id === state.bendingMethod)) errors.bendingMethod = "Select a valid bending method.";
   if (!Number.isFinite(state.safetyMarginPercent) || state.safetyMarginPercent < 0 || state.safetyMarginPercent > 30) errors.safetyMarginPercent = "Safety margin must be between 0% and 30%.";
   return errors;
