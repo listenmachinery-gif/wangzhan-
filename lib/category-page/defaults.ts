@@ -1,6 +1,7 @@
 import type { PageDocument, PageNode } from "@/lib/page-builder/schema";
 import type { CategoryPageCategory, CategoryPageProduct } from "@/lib/category-page/types";
 import { SHEARING_OVERVIEW_DESIGN_CONTENT } from "@/lib/category-page/shearing-overview";
+import { BENDING_OVERVIEW_DIAGRAM_CONTENT } from "@/lib/category-page/bending-overview";
 import { SHEARING_COMPARISON_DESIGN_CONTENT } from "@/lib/category-page/shearing-comparison";
 import { DEFAULT_SHEARING_SELECTOR_CONTENT } from "@/lib/category-page/shearing-selector";
 import { createShearingFaqNode } from "@/lib/category-page/shearing-faq-document";
@@ -532,7 +533,8 @@ export function createDefaultCategoryPageDocument(
       image: category.heroImage, imageAlt: `${category.name} overview`, imageCaption: "",
       paragraphs: [profile.definition, profile.principle],
       applicationCards: [], principleImage: "", principleImageAlt: "",
-      layout: "SHEARING_DIAGRAM", diagramAnnotations: [],
+      layout: "SHEARING_DIAGRAM", diagramPosition: "TOP", diagramAnnotations: [],
+      ...(category.slug === "bending-machines" ? BENDING_OVERVIEW_DIAGRAM_CONTENT : {}),
     }, { backgroundColor: "#F3F5F6", paddingY: 104 }),
     node("CATEGORY_PRODUCT_SERIES", "category-product-series", {
       enabled: true, anchorId: "product-range", navigationLabel: "Product Range", showInNavigation: true,

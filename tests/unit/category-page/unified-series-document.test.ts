@@ -78,7 +78,12 @@ describe("unified product category page documents", () => {
     const byType = new Map(document.nodes.map((node) => [node.type, node.content as Record<string, unknown>]));
 
     expect(byType.get("CATEGORY_HERO")).toMatchObject({ layout: "MACHINE_SHOWCASE", image: category.heroImage });
-    expect(byType.get("CATEGORY_OVERVIEW")).toMatchObject({ layout: "SHEARING_DIAGRAM", image: category.heroImage });
+    expect(byType.get("CATEGORY_OVERVIEW")).toMatchObject({
+      layout: "SHEARING_DIAGRAM",
+      image: slug === "bending-machines"
+        ? "/products/bending/overview/press-brake-folding-principles.png"
+        : category.heroImage,
+    });
     expect(byType.get("CATEGORY_PRODUCT_SERIES")).toMatchObject({ layout: "STACKED_GLASS", sourceMode: "MANUAL" });
     expect((byType.get("CATEGORY_PRODUCT_SERIES")?.manualItems as unknown[]).length).toBe(products.length);
     expect(byType.get("CATEGORY_COMPARISON")).toMatchObject({ layout: "SHEARING_MATRIX", ctaHref: "#machine-selector" });

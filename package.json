@@ -29,6 +29,7 @@
     "shearing-faq:publish": "node --conditions=react-server --import tsx scripts/publish-shearing-faq.ts",
     "shearing-core-components:publish": "node --conditions=react-server --import tsx scripts/publish-shearing-core-components.ts",
     "category-pages:publish-unified": "node --conditions=react-server --import tsx scripts/publish-unified-category-pages.ts",
+    "bending-overview:publish": "node --conditions=react-server --import tsx scripts/publish-bending-overview.ts",
     "import:catalogue": "tsx scripts/import-legacy-catalogue.ts",
     "verify:catalogue": "tsx scripts/verify-catalogue-migration.ts",
     "verify:nc-press-brake": "node scripts/verify-nc-hydraulic-press-brake-page.mjs",
