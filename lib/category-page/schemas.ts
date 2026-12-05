@@ -142,11 +142,18 @@ const comparisonTableSchema = z.object({
   });
 });
 
+const titledComparisonTableSchema = z.object({
+  id: requiredShortText,
+  title: requiredShortText,
+  comparison: comparisonTableSchema,
+}).strict();
+
 export const categoryComparisonContentSchema = moduleBase.extend({
   ...sectionHeading,
   layout: z.enum(["DEFAULT", "SHEARING_MATRIX"]).default("DEFAULT"),
   products: z.array(comparisonProductSchema).min(1).max(8),
   comparison: comparisonTableSchema,
+  comparisonTables: z.array(titledComparisonTableSchema).max(4).default([]),
   disclaimer: text,
   secondaryDisclaimer: text.default(""),
   ctaTitle: shortText,

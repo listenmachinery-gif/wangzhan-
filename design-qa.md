@@ -1,3 +1,24 @@
+# Bending Machines comparison — two-table QA
+
+Date: 2026-12-05
+
+- Table content source: `/Users/zhangmingwei/Downloads/Hydraulic Press Brakes.docx`
+- Desktop evidence: `.playwright/screenshots/bending-comparison/desktop-final.png`
+- Mobile evidence: `.playwright/screenshots/bending-comparison/mobile-final.png`
+
+## Visual checks
+
+- The MACHINE COMPARISON module contains two independent tables; the hydraulic press-brake table and sheet-metal folding-machine table are not merged.
+- Both supplied table titles, all headers, all six data rows per table and every supplied cell value are preserved.
+- Both tables reuse the established comparison styling: graphite corner header, ZYRON green product headers, gray row labels, alternating gray-white data rows, fine borders and restrained shadows.
+- At 1440 px both complete tables fit the available desktop width without horizontal scrolling.
+- At 390 px each table has its own horizontal scroller, while the page itself reports zero horizontal overflow.
+- Both table structures and every cell remain editable in the category-page manager.
+
+Final result: passed
+
+---
+
 # Bending Machines product range — content and layout QA
 
 Date: 2026-12-05

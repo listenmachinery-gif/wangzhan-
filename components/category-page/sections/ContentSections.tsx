@@ -29,6 +29,18 @@ function ComparisonCta({ content }: { content: CategoryComparisonContent }) {
   return <div className="mt-10 flex flex-col gap-6 bg-[#20252B] p-6 text-white sm:p-8 lg:flex-row lg:items-center lg:justify-between"><div><h3 className="text-2xl font-semibold">{content.ctaTitle}</h3><p className="mt-3 max-w-3xl text-sm leading-7 text-white/65">{content.ctaDescription}</p></div>{content.ctaLabel && content.ctaHref ? <Link href={content.ctaHref} className="inline-flex min-h-12 shrink-0 items-center justify-center gap-3 bg-[#80C900] px-6 text-sm font-semibold text-[#15191d]">{content.ctaLabel}<ArrowRight size={16} /></Link> : null}</div>;
 }
 
+function ComparisonMatrixTable({ title, comparison }: { title?: string; comparison: CategoryComparisonContent["comparison"] }) {
+  return <section className="categoryComparisonMatrixTableGroup">
+    {title ? <h3 className="categoryComparisonMatrixTableTitle">{title}</h3> : null}
+    <div className="categoryComparisonMatrixScroller" tabIndex={0} aria-label={title || "Machine comparison table"}>
+      <table className="categoryComparisonMatrixTable">
+        <thead><tr>{comparison.headers.map((header, index) => <th key={header} scope="col" className={index === 0 ? "categoryComparisonMatrixCorner" : undefined}>{header}</th>)}</tr></thead>
+        <tbody>{comparison.rows.map((row, rowIndex) => <tr key={rowIndex}>{row.map((cell, cellIndex) => cellIndex === 0 ? <th key={cellIndex} scope="row">{cell}</th> : <td key={cellIndex}>{cell}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  </section>;
+}
+
 export function CategoryComparisonSection({ node, content }: { node: PageNode; content: CategoryComparisonContent }) {
   if (content.layout === "SHEARING_MATRIX") {
     return <CategorySection node={node} anchorId={content.anchorId} comparisonLayout="shearing-matrix" className="categoryComparisonMatrix">
@@ -38,11 +50,10 @@ export function CategoryComparisonSection({ node, content }: { node: PageNode; c
           <h2 data-page-text="title" className="categoryComparisonMatrixTitle">{content.title}</h2>
           {content.description ? <p data-page-text="description" className="categoryComparisonMatrixDescription">{content.description}</p> : null}
         </header>
-        <div className="categoryComparisonMatrixScroller" tabIndex={0} aria-label="Shearing machine comparison table">
-          <table className="categoryComparisonMatrixTable">
-            <thead><tr>{content.comparison.headers.map((header, index) => <th key={header} scope="col" className={index === 0 ? "categoryComparisonMatrixCorner" : undefined}>{header}</th>)}</tr></thead>
-            <tbody>{content.comparison.rows.map((row, rowIndex) => <tr key={rowIndex}>{row.map((cell, cellIndex) => cellIndex === 0 ? <th key={cellIndex} scope="row">{cell}</th> : <td key={cellIndex}>{cell}</td>)}</tr>)}</tbody>
-          </table>
+        <div className={content.comparisonTables.length ? "categoryComparisonMatrixTables" : undefined}>
+          {content.comparisonTables.length
+            ? content.comparisonTables.map((item) => <ComparisonMatrixTable key={item.id} title={item.title} comparison={item.comparison} />)
+            : <ComparisonMatrixTable comparison={content.comparison} />}
         </div>
         {content.disclaimer ? <p className="categoryComparisonMatrixNote"><span aria-hidden="true" />{content.disclaimer}<span aria-hidden="true" /></p> : null}
         <ComparisonCta content={content} />

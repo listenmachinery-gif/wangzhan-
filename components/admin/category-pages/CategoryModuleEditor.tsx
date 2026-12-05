@@ -27,7 +27,7 @@ const labels: Record<string, string> = {
   modalTitle: "结果弹窗标题", bestMatchLabel: "最佳匹配标签", alternativeLabel: "备选方案标签", modelLabel: "型号标签",
   maxThicknessLabel: "最大厚度标签", maxWidthLabel: "最大宽度标签", sameCapacityLabel: "相同能力标签",
   viewMachineLabel: "查看机器按钮文字", noMatchTitle: "无匹配标题", noMatchDescription: "无匹配说明", noMatchCtaLabel: "无匹配按钮文字", noMatchCtaHref: "无匹配按钮链接", quoteHref: "询盘链接",
-  comparison: "对比表", documentLinks: "文档链接", stats: "数据指标", tabs: "内容标签", showFilters: "显示筛选", pageSize: "每页数量",
+  comparison: "对比表", comparisonTables: "独立对比表", documentLinks: "文档链接", stats: "数据指标", tabs: "内容标签", showFilters: "显示筛选", pageSize: "每页数量",
   expandLabel: "全部展开文字", collapseLabel: "全部收起文字", askLabel: "咨询按钮文字", askHref: "咨询按钮链接", services: "服务项目",
   searchPlaceholder: "搜索框占位文字", defaultOpenItem: "默认展开问题 ID", noResultsLabel: "无搜索结果文字",
   resultSingularLabel: "单数结果名称", resultPluralLabel: "复数结果名称", categories: "FAQ 分类", order: "排序",

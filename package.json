@@ -31,6 +31,7 @@
     "category-pages:publish-unified": "node --conditions=react-server --import tsx scripts/publish-unified-category-pages.ts",
     "bending-overview:publish": "node --conditions=react-server --import tsx scripts/publish-bending-overview.ts",
     "bending-product-range:publish": "node --conditions=react-server --import tsx scripts/publish-bending-product-range.ts",
+    "bending-comparison:publish": "node --conditions=react-server --import tsx scripts/publish-bending-comparison.ts",
     "import:catalogue": "tsx scripts/import-legacy-catalogue.ts",
     "verify:catalogue": "tsx scripts/verify-catalogue-migration.ts",
     "verify:nc-press-brake": "node scripts/verify-nc-hydraulic-press-brake-page.mjs",
