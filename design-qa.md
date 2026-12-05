@@ -1,3 +1,24 @@
+# Bending Machines product range — content and layout QA
+
+Date: 2026-12-05
+
+- Card-copy source: `/Users/zhangmingwei/Desktop/Electro.docx`
+- Layout reference: `https://www.zyroncnc.com/products/series/shearing-machines#product-range`
+- Desktop evidence: `.playwright/screenshots/bending-product-range/desktop-final.png`
+- Mobile evidence: `.playwright/screenshots/bending-product-range/mobile-final.png`
+
+## Visual checks
+
+- The seven cards belong only to the Bending Machines PRODUCT RANGE; the Shearing Machines page remains unchanged and serves only as the layout reference.
+- The first six model badges are `WE67K`, `WC67K`, `WC67Y`, `HWS`, `QWS` and `WS` in card order. The seventh manual folding card remains without an invented model because none was supplied.
+- Each card uses the matching title, positioning statement, full description, three feature points and details label from `Electro.docx`.
+- Existing product images, product links and quote actions are preserved, while all updated fields remain editable in the category-page manager.
+- Desktop and mobile both render seven cards and seven complete machine images. Browser checks reported no console errors and zero horizontal overflow.
+
+Final result: passed
+
+---
+
 # Bending Machines overview — reference-image QA
 
 Date: 2026-12-05
