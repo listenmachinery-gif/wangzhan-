@@ -87,7 +87,9 @@ describe("unified product category page documents", () => {
     expect(byType.get("CATEGORY_PRODUCT_SERIES")).toMatchObject({ layout: "STACKED_GLASS", sourceMode: "MANUAL" });
     expect((byType.get("CATEGORY_PRODUCT_SERIES")?.manualItems as unknown[]).length).toBe(products.length);
     expect(byType.get("CATEGORY_COMPARISON")).toMatchObject({ layout: "SHEARING_MATRIX", ctaHref: "#machine-selector" });
-    expect(byType.get("CATEGORY_SHEARING_SELECTOR")?.navigationLabel).toBe("Smart Machine Selector");
+    expect(byType.get("CATEGORY_SHEARING_SELECTOR")?.navigationLabel).toBe(
+      slug === "bending-machines" ? "Bending Force Calculator" : "Smart Machine Selector",
+    );
     expect(byType.get("CATEGORY_CORE_COMPONENT_SHOWCASE")?.image).toBe(category.heroImage);
     expect(byType.get("CATEGORY_APPLICATIONS")).toMatchObject({ layout: "PHOTO_GRID" });
     expect(byType.get("CATEGORY_INQUIRY")?.fallbackHref).toBe(`/contact?category=${slug}`);

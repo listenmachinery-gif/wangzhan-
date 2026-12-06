@@ -67,10 +67,49 @@ describe("bending tonnage calculator publication", () => {
     expect(published.nodes.find((node) => node.type === "CATEGORY_HERO")?.content).toMatchObject({ title: "Keep this hero" });
     expect(published.nodes.find((node) => node.type === "CATEGORY_SHEARING_SELECTOR")?.content).toMatchObject({
       layout: "PRESS_BRAKE_TONNAGE_CALCULATOR",
-      title: "Press Brake Tonnage Calculator",
+      title: "Press Brake Bending Force Calculator",
       anchorId: "machine-selector",
     });
     expect(await db.pageVersion.count()).toBe(1);
     expect(await db.auditLog.count({ where: { action: "page.publish-bending-tonnage-calculator" } })).toBe(1);
+  });
+
+  it("preserves unrelated unpublished edits and keeps the page in draft status", async () => {
+    const page = await db.sitePage.findUniqueOrThrow({ where: { slug: "series-bending-machines" } });
+    const draft = parsePageDocument(page.draftContent);
+    const published = parsePageDocument(page.publishedContent);
+    const withHeroTitle = (document: typeof draft, title: string) => ({
+      ...document,
+      nodes: document.nodes.map((node) => node.type === "CATEGORY_HERO"
+        ? { ...node, content: { ...(node.content as Record<string, unknown>), title } }
+        : node),
+    });
+    await db.sitePage.update({
+      where: { id: page.id },
+      data: {
+        status: "DRAFT",
+        draftContent: withHeroTitle(draft, "Unpublished hero edit"),
+        publishedContent: withHeroTitle(published, "Published hero"),
+      },
+    });
+
+    await publishBendingTonnageCalculator({
+      database: db,
+      env: {
+        ...process.env,
+        DATABASE_URL: process.env.DATABASE_URL,
+        VERCEL_ENV: "production",
+        ZYRON_PRODUCTION_CHANGE_AUTHORIZED: "true",
+        ZYRON_BENDING_TONNAGE_CALCULATOR_RELEASE: BENDING_TONNAGE_CALCULATOR_RELEASE_APPROVAL,
+      },
+      apply: true,
+    });
+
+    const updated = await db.sitePage.findUniqueOrThrow({ where: { id: page.id } });
+    expect(updated.status).toBe("DRAFT");
+    expect(parsePageDocument(updated.draftContent).nodes.find((node) => node.type === "CATEGORY_HERO")?.content)
+      .toMatchObject({ title: "Unpublished hero edit" });
+    expect(parsePageDocument(updated.publishedContent).nodes.find((node) => node.type === "CATEGORY_HERO")?.content)
+      .toMatchObject({ title: "Published hero" });
   });
 });

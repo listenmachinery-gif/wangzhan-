@@ -15,6 +15,7 @@ import { shouldRunBendingOverviewPublication } from "@/lib/deployment/bending-ov
 import { shouldRunBendingProductRangePublication } from "@/lib/deployment/bending-product-range-publication-gate";
 import { shouldRunBendingComparisonPublication } from "@/lib/deployment/bending-comparison-publication-gate";
 import { shouldRunBendingTonnageCalculatorPublication } from "@/lib/deployment/bending-tonnage-calculator-publication-gate";
+import { shouldRunBendingFaqPublication } from "@/lib/deployment/bending-faq-publication-gate";
 
 function run(command: string, args: string[]) {
   const result = spawnSync(command, args, { stdio: "inherit", env: process.env });
@@ -100,5 +101,10 @@ if (shouldRunBendingComparisonPublication(process.env)) {
 if (shouldRunBendingTonnageCalculatorPublication(process.env)) {
   console.log("Approved one-time Bending tonnage calculator publication gate is active.");
   run("npm", ["run", "bending-tonnage-calculator:publish", "--", "--apply"]);
+}
+
+if (shouldRunBendingFaqPublication(process.env)) {
+  console.log("Approved one-time Bending FAQ publication gate is active.");
+  run("npm", ["run", "bending-faq:publish", "--", "--apply"]);
 }
 

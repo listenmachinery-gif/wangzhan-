@@ -123,10 +123,11 @@ describe("category page rendering", () => {
     const selector = container.querySelector('[data-page-node="category-shearing-selector"]');
 
     expect(container.querySelectorAll("h1")).toHaveLength(1);
-    expect(within(selector as HTMLElement).getByRole("heading", { level: 2, name: "Press Brake Tonnage Calculator" })).toBeInTheDocument();
-    expect(within(selector as HTMLElement).getByLabelText("Tensile Strength (UTS)")).toBeInTheDocument();
+    expect(within(selector as HTMLElement).getByRole("heading", { level: 2, name: "Press Brake Bending Force Calculator" })).toBeInTheDocument();
+    expect(within(selector as HTMLElement).getByLabelText("Tensile Strength (MPa)")).toBeInTheDocument();
     expect(within(selector as HTMLElement).queryByRole("button", { name: "FIND MY MACHINE" })).not.toBeInTheDocument();
-    expect(within(selector as HTMLElement).getByRole("link", { name: "Request a Recommendation" })).toHaveAttribute("href", "#get-a-quote");
+    expect(within(selector as HTMLElement).getByRole("button", { name: "Calculate Bending Force" })).toBeInTheDocument();
+    expect(selector).not.toHaveTextContent(/Bottoming|Coining|Copy Results|Print Results/);
   });
 
   it("renders the shearing hero as the reference-style split showcase", () => {

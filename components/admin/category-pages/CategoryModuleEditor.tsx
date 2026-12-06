@@ -43,18 +43,16 @@ const labels: Record<string, string> = {
   tensileStrengthLabel: "抗拉强度字段名称", dieModeLabel: "模具开口模式名称", dieOpeningLabel: "V 模开口字段名称", bendingMethodLabel: "折弯方式字段名称",
   unitSystemLabel: "单位制字段名称", safetyMarginLabel: "安全余量字段名称", requiredForceLabel: "所需折弯力名称", forcePerLengthLabel: "单位长度折弯力名称",
   dieRatioLabel: "V 模厚度比名称", radiusLabel: "内半径估算名称", flangeLabel: "最小折边估算名称", capacityLabel: "建议最小吨位名称",
-  calculateLabel: "计算按钮文字", copyResultsLabel: "复制结果按钮文字", copyLinkLabel: "复制链接按钮文字", printLabel: "打印按钮文字", copiedLabel: "复制成功文字",
+  calculateLabel: "计算按钮文字", staleResultLabel: "输入修改后的提示文字", resultDisclaimer: "计算结果免责声明",
+  copyResultsLabel: "复制结果按钮文字", copyLinkLabel: "复制链接按钮文字", printLabel: "打印按钮文字", copiedLabel: "复制成功文字",
   materialSourceNote: "材料强度来源说明", methodDisclaimer: "折弯方式说明", selectionDisclaimer: "选型免责声明", recommendationTitle: "推荐区标题",
   recommendationDescription: "推荐区说明", recommendationButtonLabel: "推荐按钮文字", recommendationHref: "推荐按钮链接",
-  safetyMarginDefault: "默认安全余量（%）", safetyMarginMin: "最小安全余量（%）", safetyMarginMax: "最大安全余量（%）", sections: "说明内容模块", faqs: "计算器常见问题",
+  safetyMarginDefault: "默认安全余量（%）", safetyMarginMin: "最小安全余量（%）", safetyMarginMax: "最大安全余量（%）",
 };
 
 const mediaKeys = new Set(["image", "backgroundImage", "principleImage"]);
 
 function itemTemplate(path: string): unknown {
-  const uniqueId = (prefix: string) => `${prefix}-${Date.now()}-${globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2)}`;
-  if (path === "CATEGORY_SHEARING_SELECTOR.calculator.sections") return { id: uniqueId("calculator-section"), title: "New guidance section", description: "" };
-  if (path === "CATEGORY_SHEARING_SELECTOR.calculator.faqs") return { id: uniqueId("calculator-faq"), question: "New question", answer: "Add the complete answer." };
   if (path === "CATEGORY_CORE_COMPONENT_SHOWCASE.points") return { id: `point-${Date.now()}`, title: "New point", description: "" };
   if (path === "CATEGORY_FAQ.categories") return { id: `category-${Date.now()}`, order: 1, title: "New FAQ Category", enabled: true, items: [] };
   if (path.startsWith("CATEGORY_FAQ.categories.") && path.endsWith(".items")) return { id: `faq-${Date.now()}`, order: 1, question: "New question", answer: "Add the complete answer.", keywords: [], enabled: true, internalNote: "", relatedLabel: "", relatedHref: "" };
@@ -107,7 +105,20 @@ function Field({ fieldKey, value, path, onChange }: { fieldKey: string; value: u
       || path.startsWith("CATEGORY_SHEARING_SELECTOR.calculator.");
     return <fieldset className="space-y-3 rounded-lg border border-neutral-200 p-3"><legend className="px-1 text-xs font-semibold">{label}</legend>{value.map((item, index) => <div key={index} className="rounded border bg-neutral-50 p-3"><div className="mb-3 flex items-center justify-between"><strong className="text-xs">第 {index + 1} 项</strong><div className="flex gap-1"><button type="button" aria-label={`上移第 ${index + 1} 项`} disabled={index === 0} onClick={() => { const next = [...value]; [next[index - 1], next[index]] = [next[index], next[index - 1]]; onChange(normalizeArrayOrder(next)); }} className="rounded border bg-white p-1 disabled:opacity-30"><ArrowUp size={13} /></button><button type="button" aria-label={`下移第 ${index + 1} 项`} disabled={index === value.length - 1} onClick={() => { const next = [...value]; [next[index + 1], next[index]] = [next[index], next[index + 1]]; onChange(normalizeArrayOrder(next)); }} className="rounded border bg-white p-1 disabled:opacity-30"><ArrowDown size={13} /></button><button type="button" aria-label={`删除第 ${index + 1} 项`} onClick={() => onChange(normalizeArrayOrder(value.filter((_, itemIndex) => itemIndex !== index)))} className="rounded border border-red-200 bg-white p-1 text-red-700"><Trash2 size={13} /></button></div></div><Field fieldKey={String(index + 1)} value={item} path={`${path}.${index}`} onChange={(nextItem) => onChange(value.map((entry, itemIndex) => itemIndex === index ? nextItem : entry))} /></div>)}<button type="button" onClick={() => onChange(normalizeArrayOrder([...value, structuredClone(usesDedicatedTemplate ? itemTemplate(path) : value.at(-1) ?? itemTemplate(path))]))} className="inline-flex w-full items-center justify-center gap-2 rounded border border-dashed px-3 py-2 text-xs font-semibold"><Plus size={14} />添加{label}</button></fieldset>;
   }
-  if (value && typeof value === "object") return <fieldset className="space-y-3 rounded-lg border border-neutral-200 p-3"><legend className="px-1 text-xs font-semibold">{label}</legend>{Object.entries(value as Record<string, unknown>).map(([key, child]) => <Field key={key} fieldKey={key} value={child} path={`${path}.${key}`} onChange={(nextChild) => onChange({ ...(value as Record<string, unknown>), [key]: nextChild })} />)}</fieldset>;
+  if (value && typeof value === "object") {
+    const entries = Object.entries(value as Record<string, unknown>);
+    const visibleEntries = path === "CATEGORY_SHEARING_SELECTOR.calculator"
+      ? entries.filter(([key]) => [
+          "tensileStrengthLabel",
+          "dieOpeningLabel",
+          "requiredForceLabel",
+          "calculateLabel",
+          "staleResultLabel",
+          "resultDisclaimer",
+        ].includes(key))
+      : entries;
+    return <fieldset className="space-y-3 rounded-lg border border-neutral-200 p-3"><legend className="px-1 text-xs font-semibold">{label}</legend>{visibleEntries.map(([key, child]) => <Field key={key} fieldKey={key} value={child} path={`${path}.${key}`} onChange={(nextChild) => onChange({ ...(value as Record<string, unknown>), [key]: nextChild })} />)}</fieldset>;
+  }
   return null;
 }
 

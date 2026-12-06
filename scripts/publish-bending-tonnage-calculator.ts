@@ -56,6 +56,7 @@ export async function publishBendingTonnageCalculator({
     const nextPublished = applyBendingTonnageCalculatorToDocument(currentPublished);
     const changed = !sameValue(currentDraft, nextDraft) || !sameValue(currentPublished, nextPublished);
     if (!changed) return { changed: false, pageId: page.id, pageVersion: page.version };
+    const hasUnpublishedDraftChanges = !sameValue(nextDraft, nextPublished);
 
     const nextVersion = page.version + 1;
     const publishedAt = new Date();
@@ -64,7 +65,7 @@ export async function publishBendingTonnageCalculator({
       data: {
         draftContent: asJson(nextDraft),
         publishedContent: asJson(nextPublished),
-        status: "PUBLISHED",
+        status: hasUnpublishedDraftChanges ? "DRAFT" : "PUBLISHED",
         version: nextVersion,
         publishedVersion: nextVersion,
         publishedAt,
