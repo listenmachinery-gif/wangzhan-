@@ -138,6 +138,20 @@ enum MachineFinderRecordStatus {
   DISABLED
 }
 
+enum ApplicationReviewStatus {
+  DRAFT
+  REVIEW_REQUIRED
+  VERIFIED
+  ARCHIVED
+}
+
+enum ApplicationImportStatus {
+  PLANNED
+  APPLIED
+  ROLLED_BACK
+  FAILED
+}
+
 enum ChatConversationStatus {
   OPEN
   PENDING
@@ -303,30 +317,31 @@ model ProductCategory {
 }
 
 model Product {
-  id                  String                      @id @default(cuid())
-  categoryId          String
-  name                String
-  slug                String                      @unique
-  summary             String
-  description         String?
-  status              PublicationStatus           @default(DRAFT)
-  position            Int                         @default(0)
-  version             Int                         @default(1)
-  slugLocked          Boolean                     @default(true)
-  registeredWidget    String?
-  publishedAt         DateTime?
-  archivedAt          DateTime?
-  createdAt           DateTime                    @default(now())
-  updatedAt           DateTime                    @updatedAt
-  category            ProductCategory             @relation(fields: [categoryId], references: [id], onDelete: Restrict)
-  sections            ProductSection[]
-  models              ProductModel[]
-  leads               Lead[]
-  seoRecords          SeoRecord[]
-  analyticsPageViews  AnalyticsPageView[]
-  analyticsEvents     AnalyticsEvent[]
-  shippingHighlights  ShippingHighlight[]         @relation("ShippingHighlightProduct")
-  machineFinderConfig MachineFinderProductConfig?
+  id                    String                          @id @default(cuid())
+  categoryId            String
+  name                  String
+  slug                  String                          @unique
+  summary               String
+  description           String?
+  status                PublicationStatus               @default(DRAFT)
+  position              Int                             @default(0)
+  version               Int                             @default(1)
+  slugLocked            Boolean                         @default(true)
+  registeredWidget      String?
+  publishedAt           DateTime?
+  archivedAt            DateTime?
+  createdAt             DateTime                        @default(now())
+  updatedAt             DateTime                        @updatedAt
+  category              ProductCategory                 @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  sections              ProductSection[]
+  models                ProductModel[]
+  leads                 Lead[]
+  seoRecords            SeoRecord[]
+  analyticsPageViews    AnalyticsPageView[]
+  analyticsEvents       AnalyticsEvent[]
+  shippingHighlights    ShippingHighlight[]             @relation("ShippingHighlightProduct")
+  machineFinderConfig   MachineFinderProductConfig?
+  applicationCandidates ApplicationEquipmentCandidate[] @relation("ApplicationCandidateProduct")
 
   @@index([categoryId, status, position])
   @@index([status, publishedAt])
@@ -349,20 +364,323 @@ model ProductSection {
 }
 
 model ProductModel {
-  id                  String                      @id @default(cuid())
-  productId           String
-  name                String
-  sku                 String?
-  position            Int                         @default(0)
-  active              Boolean                     @default(true)
-  createdAt           DateTime                    @default(now())
-  updatedAt           DateTime                    @updatedAt
-  product             Product                     @relation(fields: [productId], references: [id], onDelete: Cascade)
-  values              SpecificationValue[]
-  capabilityEnvelopes MachineCapabilityEnvelope[]
+  id                    String                          @id @default(cuid())
+  productId             String
+  name                  String
+  sku                   String?
+  position              Int                             @default(0)
+  active                Boolean                         @default(true)
+  createdAt             DateTime                        @default(now())
+  updatedAt             DateTime                        @updatedAt
+  product               Product                         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  values                SpecificationValue[]
+  capabilityEnvelopes   MachineCapabilityEnvelope[]
+  applicationCandidates ApplicationEquipmentCandidate[] @relation("ApplicationCandidateModel")
 
   @@unique([productId, name])
   @@unique([productId, position])
+}
+
+model ApplicationIndustry {
+  id              String                        @id
+  order           Int
+  nameEn          String
+  nameZh          String
+  slug            String                        @unique
+  url             String
+  summary         String?
+  overview        String?
+  seoTitle        String?
+  metaDescription String?
+  heroMediaId     String?
+  displayOrder    Int
+  status          PublicationStatus             @default(DRAFT)
+  reviewStatus    ApplicationReviewStatus       @default(REVIEW_REQUIRED)
+  sourceData      Json
+  sourceHash      String
+  sourceVersion   String
+  importedAt      DateTime                      @default(now())
+  archivedAt      DateTime?
+  createdAt       DateTime                      @default(now())
+  updatedAt       DateTime                      @updatedAt
+  products        ApplicationIndustryProduct[]
+  solutionLinks   ApplicationSolutionIndustry[]
+
+  @@index([status, displayOrder])
+  @@index([reviewStatus, updatedAt])
+}
+
+model ApplicationProduct {
+  id                  String                       @id
+  nameEn              String
+  nameZh              String
+  slug                String                       @unique
+  summary             String?
+  overview            String?
+  components          Json?
+  materials           Json?
+  technicalChallenges Json?
+  seoTitle            String?
+  metaDescription     String?
+  heroMediaId         String?
+  status              PublicationStatus            @default(DRAFT)
+  reviewStatus        ApplicationReviewStatus      @default(REVIEW_REQUIRED)
+  sourceData          Json
+  sourceHash          String
+  sourceVersion       String
+  importedAt          DateTime                     @default(now())
+  archivedAt          DateTime?
+  createdAt           DateTime                     @default(now())
+  updatedAt           DateTime                     @updatedAt
+  memberships         ApplicationIndustryProduct[]
+  solutionLinks       ApplicationSolutionProduct[]
+
+  @@index([status, updatedAt])
+  @@index([reviewStatus, updatedAt])
+}
+
+model ApplicationIndustryProduct {
+  id                   String                          @id
+  sourceProductId      String                          @unique
+  industryId           String
+  productId            String
+  sourceNameEn         String
+  sourceNameZh         String
+  sourceSlug           String
+  sourceUrl            String
+  processRouteOriginal String
+  material             String?
+  typicalThicknessMm   String?
+  typicalDimensionsMm  String?
+  precisionRequirement String?
+  primarySeoKeyword    String?
+  seoTitle             String?
+  metaDescription      String?
+  imageUrl             String?
+  imageAlt             String?
+  summary              String?
+  overview             String?
+  components           Json?
+  technicalChallenges  Json?
+  sourceNote           String?
+  engineeringNote      String?
+  status               PublicationStatus               @default(DRAFT)
+  reviewStatus         ApplicationReviewStatus         @default(REVIEW_REQUIRED)
+  sourceData           Json
+  sourceHash           String
+  sourceVersion        String
+  importedAt           DateTime                        @default(now())
+  archivedAt           DateTime?
+  createdAt            DateTime                        @default(now())
+  updatedAt            DateTime                        @updatedAt
+  industry             ApplicationIndustry             @relation(fields: [industryId], references: [id], onDelete: Restrict)
+  product              ApplicationProduct              @relation(fields: [productId], references: [id], onDelete: Restrict)
+  steps                ApplicationProcessStep[]
+  equipmentCandidates  ApplicationEquipmentCandidate[]
+
+  @@unique([industryId, sourceSlug])
+  @@index([industryId, status, updatedAt])
+  @@index([productId, status, updatedAt])
+  @@index([reviewStatus, updatedAt])
+}
+
+model ApplicationProcess {
+  code               String                       @id
+  nameEn             String
+  nameZh             String
+  slug               String                       @unique
+  description        String?
+  equipmentZh        String?
+  equipmentEnOptions Json
+  notes              String?
+  displayOrder       Int
+  status             PublicationStatus            @default(DRAFT)
+  reviewStatus       ApplicationReviewStatus      @default(REVIEW_REQUIRED)
+  sourceData         Json
+  sourceHash         String
+  sourceVersion      String
+  importedAt         DateTime                     @default(now())
+  archivedAt         DateTime?
+  createdAt          DateTime                     @default(now())
+  updatedAt          DateTime                     @updatedAt
+  steps              ApplicationProcessStep[]
+  solutionStations   ApplicationSolutionStation[]
+
+  @@index([status, displayOrder])
+  @@index([reviewStatus, updatedAt])
+}
+
+model ApplicationProcessStep {
+  id                           String                          @id
+  membershipId                 String
+  processCode                  String
+  stageOrder                   Int
+  alternativeGroup             String
+  alternativeOption            Int
+  choiceType                   String
+  sourceProcessNameEn          String
+  sourceProcessNameZh          String
+  stageDescription             String?
+  inputGeometry                String?
+  outputGeometry               String?
+  recommendedEquipmentCategory String?
+  notes                        String?
+  engineeringReviewRequired    Boolean                         @default(true)
+  reviewStatus                 ApplicationReviewStatus         @default(REVIEW_REQUIRED)
+  sourceData                   Json
+  sourceHash                   String
+  sourceVersion                String
+  importedAt                   DateTime                        @default(now())
+  archivedAt                   DateTime?
+  createdAt                    DateTime                        @default(now())
+  updatedAt                    DateTime                        @updatedAt
+  membership                   ApplicationIndustryProduct      @relation(fields: [membershipId], references: [id], onDelete: Restrict)
+  process                      ApplicationProcess              @relation(fields: [processCode], references: [code], onDelete: Restrict)
+  equipmentCandidates          ApplicationEquipmentCandidate[]
+
+  @@unique([membershipId, stageOrder, alternativeOption])
+  @@index([membershipId, stageOrder])
+  @@index([processCode, reviewStatus])
+}
+
+model ApplicationEquipmentCandidate {
+  id                   String                       @id
+  stepId               String
+  membershipId         String
+  processCode          String
+  equipmentNameEn      String
+  relationship         String
+  catalogProductId     String?
+  catalogModelId       String?
+  verificationStatus   MachineFinderRecordStatus    @default(DRAFT)
+  selectionConditions  String?
+  notes                String?
+  sourceIsZyronProduct String?
+  sourceData           Json
+  sourceHash           String
+  sourceVersion        String
+  importedAt           DateTime                     @default(now())
+  archivedAt           DateTime?
+  createdAt            DateTime                     @default(now())
+  updatedAt            DateTime                     @updatedAt
+  step                 ApplicationProcessStep       @relation(fields: [stepId], references: [id], onDelete: Restrict)
+  membership           ApplicationIndustryProduct   @relation(fields: [membershipId], references: [id], onDelete: Restrict)
+  catalogProduct       Product?                     @relation("ApplicationCandidateProduct", fields: [catalogProductId], references: [id], onDelete: SetNull)
+  catalogModel         ProductModel?                @relation("ApplicationCandidateModel", fields: [catalogModelId], references: [id], onDelete: SetNull)
+  solutionStations     ApplicationSolutionStation[]
+
+  @@index([stepId, verificationStatus])
+  @@index([membershipId, processCode])
+  @@index([catalogProductId])
+  @@index([catalogModelId])
+}
+
+model ApplicationSolution {
+  id                String                        @id
+  name              String
+  slug              String                        @unique
+  title             String
+  summary           String?
+  description       String?
+  inputMaterial     Json?
+  finishedPart      Json?
+  optionalEquipment Json?
+  qualityRisks      Json?
+  proposalConfig    Json?
+  status            PublicationStatus             @default(DRAFT)
+  reviewStatus      ApplicationReviewStatus       @default(REVIEW_REQUIRED)
+  sourceData        Json
+  sourceHash        String
+  sourceVersion     String
+  importedAt        DateTime                      @default(now())
+  archivedAt        DateTime?
+  createdAt         DateTime                      @default(now())
+  updatedAt         DateTime                      @updatedAt
+  industryLinks     ApplicationSolutionIndustry[]
+  productLinks      ApplicationSolutionProduct[]
+  stations          ApplicationSolutionStation[]
+
+  @@index([status, updatedAt])
+  @@index([reviewStatus, updatedAt])
+}
+
+model ApplicationSolutionIndustry {
+  solutionId String
+  industryId String
+  position   Int                 @default(0)
+  solution   ApplicationSolution @relation(fields: [solutionId], references: [id], onDelete: Restrict)
+  industry   ApplicationIndustry @relation(fields: [industryId], references: [id], onDelete: Restrict)
+
+  @@id([solutionId, industryId])
+  @@index([industryId, position])
+}
+
+model ApplicationSolutionProduct {
+  solutionId String
+  productId  String
+  position   Int                 @default(0)
+  solution   ApplicationSolution @relation(fields: [solutionId], references: [id], onDelete: Restrict)
+  product    ApplicationProduct  @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@id([solutionId, productId])
+  @@index([productId, position])
+}
+
+model ApplicationSolutionStation {
+  id                   String                         @id @default(cuid())
+  solutionId           String
+  processCode          String
+  equipmentCandidateId String?
+  position             Int
+  name                 String
+  inputDescription     String?
+  operationDescription String?
+  outputDescription    String?
+  required             Boolean                        @default(true)
+  sourceData           Json
+  sourceHash           String
+  archivedAt           DateTime?
+  createdAt            DateTime                       @default(now())
+  updatedAt            DateTime                       @updatedAt
+  solution             ApplicationSolution            @relation(fields: [solutionId], references: [id], onDelete: Restrict)
+  process              ApplicationProcess             @relation(fields: [processCode], references: [code], onDelete: Restrict)
+  equipmentCandidate   ApplicationEquipmentCandidate? @relation(fields: [equipmentCandidateId], references: [id], onDelete: SetNull)
+
+  @@unique([solutionId, position])
+  @@index([processCode])
+  @@index([equipmentCandidateId])
+}
+
+model ApplicationImportBatch {
+  id             String                    @id @default(cuid())
+  dataset        String
+  sourceVersion  String
+  sourceChecksum String
+  status         ApplicationImportStatus   @default(PLANNED)
+  writeMode      Boolean                   @default(false)
+  report         Json
+  appliedAt      DateTime?
+  rolledBackAt   DateTime?
+  createdAt      DateTime                  @default(now())
+  changes        ApplicationImportChange[]
+
+  @@index([sourceChecksum, createdAt])
+  @@index([status, createdAt])
+}
+
+model ApplicationImportChange {
+  id           String                 @id @default(cuid())
+  batchId      String
+  entityType   String
+  entityId     String
+  action       String
+  beforeSource Json?
+  afterSource  Json?
+  createdAt    DateTime               @default(now())
+  batch        ApplicationImportBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+
+  @@index([batchId, entityType])
+  @@index([entityType, entityId, createdAt])
 }
 
 model MachineFinderSettings {
