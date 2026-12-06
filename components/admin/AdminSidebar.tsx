@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ComponentType } from "react";
 import {
-  Building2, ChartNoAxesCombined, FileImage, FilePenLine, Gauge, Grid2X2, House, Images, KeyRound,
+  Blocks, Building2, ChartNoAxesCombined, FileImage, FilePenLine, Gauge, Grid2X2, House, Images, KeyRound,
   MessageSquareText, PackageSearch, PanelTop, SearchCheck, Settings, Ship, SlidersHorizontal, Tags, Users,
 } from "lucide-react";
 
@@ -45,7 +45,8 @@ const navigationGroups: NavigationGroup[] = [
     items: [
       { href: "/admin/homepage", label: "首页管理", icon: House, permission: "page.read" },
       { href: "/admin/about", label: "关于 ZYRON", icon: Building2, permission: "page.read" },
-      { href: "/admin/products-page", aliases: ["/admin/applications", "/admin/production-solutions"], label: "产品总页", icon: FilePenLine, permission: "page.read" },
+      { href: "/admin/products-page", aliases: ["/admin/production-solutions"], label: "产品总页", icon: FilePenLine, permission: "page.read" },
+      { href: "/admin/applications", label: "应用与解决方案", icon: Blocks, permission: "page.read" },
       { href: "/admin/category-pages", label: "产品类目页面", icon: Grid2X2, permission: "page.read" },
       { href: "/admin/pages", label: "页面设计", icon: FilePenLine, permission: "page.read" },
       { href: "/admin/navigation", label: "导航管理", icon: PanelTop, permission: "navigation.read" },
