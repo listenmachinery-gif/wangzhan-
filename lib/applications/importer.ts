@@ -187,6 +187,10 @@ function summarize(changes: Record<ApplicationsEntityType, SourceRecordChangePla
   ) as ApplicationsImportResult["changes"];
 }
 
+function hasSourceChanges(changes: Record<ApplicationsEntityType, SourceRecordChangePlan>): boolean {
+  return Object.values(changes).some((plan) => plan.changes.length > 0);
+}
+
 export async function importApplicationsDataset(input: {
   database?: ApplicationsImportDatabase;
   dataset: ApplicationsDataset;
@@ -214,6 +218,14 @@ export async function importApplicationsDataset(input: {
   }
 
   if (!input.database) throw new Error("A database adapter is required when write mode is enabled");
+  if (!hasSourceChanges(changes)) {
+    return {
+      write: true,
+      batchId: null,
+      report: plan.report,
+      changes: summarize(changes),
+    };
+  }
   const applied = await input.database.applyImport({
     datasetName: input.dataset.metadata.dataset,
     plan,

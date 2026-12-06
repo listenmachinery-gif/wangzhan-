@@ -95,7 +95,7 @@ class PrismaApplicationsImportDatabase implements ApplicationsImportDatabase {
         data: { status: "APPLIED", appliedAt: importedAt },
       });
       return { batchId: batch.id };
-    });
+    }, { maxWait: 30_000, timeout: 900_000 });
   }
 
   private async applyIndustries(

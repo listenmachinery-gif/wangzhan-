@@ -16,11 +16,43 @@ import { shouldRunBendingProductRangePublication } from "@/lib/deployment/bendin
 import { shouldRunBendingComparisonPublication } from "@/lib/deployment/bending-comparison-publication-gate";
 import { shouldRunBendingTonnageCalculatorPublication } from "@/lib/deployment/bending-tonnage-calculator-publication-gate";
 import { shouldRunBendingFaqPublication } from "@/lib/deployment/bending-faq-publication-gate";
+import { shouldRunApplicationsStage3Release } from "@/lib/deployment/applications-stage3-release-gate";
 
-function run(command: string, args: string[]) {
-  const result = spawnSync(command, args, { stdio: "inherit", env: process.env });
+function run(command: string, args: string[], environment: Record<string, string> = {}) {
+  const result = spawnSync(command, args, {
+    stdio: "inherit",
+    env: { ...process.env, ...environment },
+  });
   if (result.error) throw result.error;
   if (result.status !== 0) process.exit(result.status ?? 1);
+}
+
+if (shouldRunApplicationsStage3Release(process.env)) {
+  console.log("Applications Stage 3 production release is active.");
+  const releaseEnvironment = {
+    APPLICATIONS_IMPORT_ALLOW_WRITE: "true",
+    APPLICATIONS_CONTENT_ALLOW_WRITE: "true",
+    APPLICATIONS_CONTENT_ALLOW_PUBLISH: "true",
+    ZYRON_PRODUCTION_CHANGE_AUTHORIZED: "true",
+    ZYRON_APPLICATIONS_NAVIGATION_RELEASE: "APPROVED_2026_12_07",
+  };
+  run("npx", ["prisma", "migrate", "deploy"], releaseEnvironment);
+  run("npx", [
+    "tsx",
+    "scripts/import-applications-database.ts",
+    "--write",
+    "--confirm-write=IMPORT_APPLICATIONS",
+    "--authorize-production",
+  ], releaseEnvironment);
+  run("npx", [
+    "tsx",
+    "scripts/seed-applications-content.ts",
+    "--write",
+    "--publish",
+    "--confirm-write=SEED_APPLICATIONS_CONTENT",
+    "--authorize-production",
+  ], releaseEnvironment);
+  run("npx", ["tsx", "scripts/migrate-applications-navigation.ts"], releaseEnvironment);
 }
 
 if (shouldRunProductionMigrations(process.env)) {

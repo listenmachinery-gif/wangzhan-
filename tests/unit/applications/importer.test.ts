@@ -1,11 +1,18 @@
-import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
+import { describe, expect, it, vi } from "vitest";
 
 import {
   candidateIsPubliclyEligible,
+  importApplicationsDataset,
   planSourceRecordChanges,
+  type ApplicationsEntityType,
   type ExistingSourceRecord,
   type IncomingSourceRecord,
 } from "@/lib/applications/importer";
+import { parseApplicationsDataset } from "@/lib/applications/dataset-schema";
+import { buildApplicationsImportPlan } from "@/lib/applications/import-plan";
 
 const existingRecord = (overrides: Partial<ExistingSourceRecord> = {}): ExistingSourceRecord => ({
   id: "IND-01",
@@ -63,6 +70,32 @@ describe("Applications source import safety", () => {
     expect(plan.updates).toEqual([]);
     expect(plan.unchanged).toEqual(["IND-01"]);
     expect(plan.archives).toEqual([]);
+  });
+
+  it("does not create an empty audit batch when a write import has no source changes", async () => {
+    const dataset = parseApplicationsDataset(JSON.parse(readFileSync(resolve(process.cwd(), "prisma/data/applications/zyron-applications-v1.json"), "utf8")));
+    const plan = buildApplicationsImportPlan(dataset);
+    const records: Record<ApplicationsEntityType, ExistingSourceRecord[]> = {
+      industry: plan.industries.map((row) => ({ id: row.id, sourceData: row.sourceData, sourceHash: row.sourceHash, sourceVersion: plan.sourceVersion })),
+      product: plan.canonicalProducts.map((row) => ({ id: row.id, sourceData: row.sourceData, sourceHash: row.sourceHash, sourceVersion: plan.sourceVersion })),
+      membership: plan.memberships.map((row) => ({ id: row.id, sourceData: row.sourceData, sourceHash: row.sourceHash, sourceVersion: plan.sourceVersion })),
+      process: plan.processes.map((row) => ({ id: row.id, sourceData: row.sourceData, sourceHash: row.sourceHash, sourceVersion: plan.sourceVersion })),
+      step: plan.processSteps.map((row) => ({ id: row.id, sourceData: row.sourceData, sourceHash: row.sourceHash, sourceVersion: plan.sourceVersion })),
+      candidate: plan.equipmentCandidates.map((row) => ({ id: row.id, sourceData: row.sourceData, sourceHash: row.sourceHash, sourceVersion: plan.sourceVersion })),
+    };
+    const applyImport = vi.fn();
+    const result = await importApplicationsDataset({
+      dataset,
+      write: true,
+      database: {
+        readSourceRecords: async (entityType) => records[entityType],
+        applyImport,
+      },
+    });
+
+    expect(result.batchId).toBeNull();
+    expect(applyImport).not.toHaveBeenCalled();
+    expect(Object.values(result.changes).every((change) => change.create === 0 && change.update === 0 && change.archive === 0)).toBe(true);
   });
 
   it("records source-only before and after snapshots for rollback", () => {
