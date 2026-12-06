@@ -46,7 +46,7 @@ describe("managed navigation schema", () => {
       "ABOUT ZYRON",
       "PRODUCTS",
       "SUPPORT",
-      "SHOWCASE",
+      "APPLICATIONS",
       "CONTACT",
     ]);
     const support = DEFAULT_NAVIGATION.primary.find((item) => item.label === "SUPPORT");

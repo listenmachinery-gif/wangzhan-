@@ -3,6 +3,7 @@ import { getCategoryHref } from "@/data/products";
 import { listPublishedCategories } from "@/lib/repositories/category-repository";
 import { listNoindexSeoPaths } from "@/lib/repositories/seo-repository";
 import { listPublishedShippingHighlights } from "@/lib/repositories/shipping-highlight-repository";
+import { listApplicationSitemapRecords } from "@/lib/applications/public-repository";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const categories = await listPublishedCategories();
   const noindex = await listNoindexSeoPaths();
+  const applications = await listApplicationSitemapRecords();
   const shippingHighlights = [];
   let shippingCursor: string | undefined;
   do {
@@ -54,6 +56,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: highlight.updatedAt,
       changeFrequency: "monthly" as const,
       priority: 0.7,
+    })),
+    ...applications.map((application) => ({
+      url: `${siteUrl}${application.pathname}`,
+      lastModified: application.updatedAt,
+      changeFrequency: "monthly" as const,
+      priority: application.pathname === "/applications" ? 0.85 : 0.7,
     })),
   ].filter((entry) => !noindex.has(new URL(entry.url).pathname));
 }

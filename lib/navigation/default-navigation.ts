@@ -26,11 +26,7 @@ export const DEFAULT_NAVIGATION = deepFreeze<NavigationSnapshot>({
         { id: "shipping-highlights", kind: "LINK", label: "Shipping Highlights", href: "/shipping-highlights", visible: true },
       ],
     },
-    { id: "showcase", kind: "GROUP", label: "SHOWCASE", href: "/showcase", visible: true, children: [
-      { id: "showcase-overview", kind: "LINK", label: "Overview", href: "/showcase", visible: true },
-      { id: "showcase-shipping", kind: "LINK", label: "Shipping Highlights", href: "/shipping-highlights", visible: true },
-      { id: "showcase-cases", kind: "LINK", label: "Customer Cases", href: "/cases", visible: true },
-    ] },
+    { id: "applications", kind: "LINK", label: "APPLICATIONS", href: "/applications", visible: true },
     { id: "contact", kind: "LINK", label: "CONTACT", href: "/contact", visible: true },
   ],
   machines: {

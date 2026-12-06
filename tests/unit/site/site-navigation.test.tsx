@@ -43,11 +43,13 @@ describe("public managed site navigation", () => {
       </>,
     );
 
-    expect(screen.getAllByText("Shipping Highlights").length).toBeGreaterThanOrEqual(3);
+    expect(screen.getAllByText("Shipping Highlights").length).toBeGreaterThanOrEqual(2);
     expect(screen.getAllByText("Shearing Machines").length).toBeGreaterThan(0);
     expect(screen.getAllByRole("link", { name: "Quote Now" }).length).toBeGreaterThanOrEqual(1);
     expect(container.textContent).not.toMatch(/Buying Guides/i);
-    expect(container.textContent).toMatch(/Customer Cases|SHOWCASE/i);
+    expect(container.textContent).toMatch(/APPLICATIONS/i);
+    expect(screen.getAllByRole("link", { name: "APPLICATIONS" })[0]).toHaveAttribute("href", "/applications");
+    expect(container.textContent).not.toMatch(/SHOWCASE/i);
   });
 
   it("renders all optional footer sections from the published snapshot without a fake subscription form", () => {

@@ -55,7 +55,7 @@ describe("NavigationService", () => {
     const published = await service.publish(editor, { version: created.version });
     expect(published).toMatchObject({ status: "PUBLISHED", version: 2, publishedVersion: 2 });
     await expect(getPublishedNavigation(db)).resolves.toEqual(firstDraft);
-    expect(revalidated).toEqual(["/", "/products", "/factory", "/news", "/shipping-highlights", "/contact"]);
+    expect(revalidated).toEqual(["/", "/applications", "/products", "/factory", "/news", "/shipping-highlights", "/contact"]);
 
     const secondDraft = structuredClone(firstDraft);
     secondDraft.primary[0].label = "DRAFT ONLY";

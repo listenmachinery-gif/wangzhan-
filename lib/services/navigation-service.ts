@@ -29,7 +29,7 @@ const saveSchema = z.object({
 const versionSchema = z.object({ version: z.number().int().positive() }).strict();
 const rollbackSchema = versionSchema.extend({ targetVersion: z.number().int().positive() }).strict();
 
-const navigationPaths = ["/", "/products", "/factory", "/news", "/shipping-highlights", "/contact"] as const;
+const navigationPaths = ["/", "/applications", "/products", "/factory", "/news", "/shipping-highlights", "/contact"] as const;
 
 function assertPermission(principal: Principal, permission: Permission) {
   if (!can(principal, permission)) throw new NavigationPermissionError(permission);
