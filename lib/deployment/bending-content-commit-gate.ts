@@ -4,5 +4,5 @@ export const BENDING_CONTENT_PUBLICATION_COMMIT = "chore: publish bending page c
 
 export function shouldRunOneTimeBendingContentPublication(environment: DeploymentEnvironment) {
   return environment.VERCEL_ENV === "production"
-    && environment.VERCEL_GIT_COMMIT_MESSAGE === BENDING_CONTENT_PUBLICATION_COMMIT;
+    && environment.VERCEL_GIT_COMMIT_MESSAGE?.startsWith(BENDING_CONTENT_PUBLICATION_COMMIT) === true;
 }
