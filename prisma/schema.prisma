@@ -152,6 +152,16 @@ enum ApplicationImportStatus {
   FAILED
 }
 
+enum ApplicationEntityType {
+  HUB
+  INDUSTRY_DIRECTORY
+  INDUSTRY
+  PRODUCT
+  PROCESS_DIRECTORY
+  PROCESS
+  SOLUTION
+}
+
 enum ChatConversationStatus {
   OPEN
   PENDING
@@ -171,42 +181,43 @@ enum ChatMessageType {
 }
 
 model User {
-  id                         String                     @id @default(cuid())
-  email                      String                     @unique
-  name                       String
-  passwordHash               String
-  isActive                   Boolean                    @default(true)
-  twoFactorEnabled           Boolean                    @default(false)
-  createdAt                  DateTime                   @default(now())
-  updatedAt                  DateTime                   @updatedAt
-  roles                      UserRole[]
-  sessions                   Session[]
-  loginAttempts              LoginAttempt[]
-  auditLogs                  AuditLog[]                 @relation("AuditActor")
-  uploadedMedia              MediaAsset[]               @relation("MediaUploader")
-  leadActivities             LeadActivity[]             @relation("LeadActivityActor")
-  assignedLeads              LeadAssignment[]           @relation("LeadAssignee")
-  leadAssignmentsMade        LeadAssignment[]           @relation("LeadAssignedBy")
-  authoredPageVersions       PageVersion[]              @relation("PageVersionAuthor")
-  authoredNavigationVersions NavigationVersion[]        @relation("NavigationVersionAuthor")
-  authoredShippingVersions   ShippingHighlightVersion[] @relation("ShippingHighlightVersionAuthor")
-  sentChatMessages           ChatMessage[]              @relation("ChatMessageSender")
-  chatAssignments            ChatAssignment[]           @relation("ChatAssignee")
-  chatAssignmentsMade        ChatAssignment[]           @relation("ChatAssignedBy")
-  ownedCompanies             Company[]                  @relation("CompanyOwner")
-  createdCompanies           Company[]                  @relation("CompanyCreator")
-  updatedCompanies           Company[]                  @relation("CompanyUpdater")
-  ownedContacts              Contact[]                  @relation("ContactOwner")
-  createdContacts            Contact[]                  @relation("ContactCreator")
-  updatedContacts            Contact[]                  @relation("ContactUpdater")
-  createdLeads               Lead[]                     @relation("LeadCreator")
-  updatedLeads               Lead[]                     @relation("LeadUpdater")
-  leadStageChanges           LeadStageHistory[]         @relation("LeadStageHistoryActor")
-  createdCrmTeams            CrmTeam[]                  @relation("CrmTeamCreator")
-  updatedCrmTeams            CrmTeam[]                  @relation("CrmTeamUpdater")
-  crmMemberships             CrmTeamMembership[]        @relation("CrmTeamMember")
-  createdMemberships         CrmTeamMembership[]        @relation("CrmTeamMembershipCreator")
-  updatedMemberships         CrmTeamMembership[]        @relation("CrmTeamMembershipUpdater")
+  id                                 String                      @id @default(cuid())
+  email                              String                      @unique
+  name                               String
+  passwordHash                       String
+  isActive                           Boolean                     @default(true)
+  twoFactorEnabled                   Boolean                     @default(false)
+  createdAt                          DateTime                    @default(now())
+  updatedAt                          DateTime                    @updatedAt
+  roles                              UserRole[]
+  sessions                           Session[]
+  loginAttempts                      LoginAttempt[]
+  auditLogs                          AuditLog[]                  @relation("AuditActor")
+  uploadedMedia                      MediaAsset[]                @relation("MediaUploader")
+  leadActivities                     LeadActivity[]              @relation("LeadActivityActor")
+  assignedLeads                      LeadAssignment[]            @relation("LeadAssignee")
+  leadAssignmentsMade                LeadAssignment[]            @relation("LeadAssignedBy")
+  authoredPageVersions               PageVersion[]               @relation("PageVersionAuthor")
+  authoredNavigationVersions         NavigationVersion[]         @relation("NavigationVersionAuthor")
+  authoredShippingVersions           ShippingHighlightVersion[]  @relation("ShippingHighlightVersionAuthor")
+  authoredApplicationContentVersions ApplicationContentVersion[] @relation("ApplicationContentVersionAuthor")
+  sentChatMessages                   ChatMessage[]               @relation("ChatMessageSender")
+  chatAssignments                    ChatAssignment[]            @relation("ChatAssignee")
+  chatAssignmentsMade                ChatAssignment[]            @relation("ChatAssignedBy")
+  ownedCompanies                     Company[]                   @relation("CompanyOwner")
+  createdCompanies                   Company[]                   @relation("CompanyCreator")
+  updatedCompanies                   Company[]                   @relation("CompanyUpdater")
+  ownedContacts                      Contact[]                   @relation("ContactOwner")
+  createdContacts                    Contact[]                   @relation("ContactCreator")
+  updatedContacts                    Contact[]                   @relation("ContactUpdater")
+  createdLeads                       Lead[]                      @relation("LeadCreator")
+  updatedLeads                       Lead[]                      @relation("LeadUpdater")
+  leadStageChanges                   LeadStageHistory[]          @relation("LeadStageHistoryActor")
+  createdCrmTeams                    CrmTeam[]                   @relation("CrmTeamCreator")
+  updatedCrmTeams                    CrmTeam[]                   @relation("CrmTeamUpdater")
+  crmMemberships                     CrmTeamMembership[]         @relation("CrmTeamMember")
+  createdMemberships                 CrmTeamMembership[]         @relation("CrmTeamMembershipCreator")
+  updatedMemberships                 CrmTeamMembership[]         @relation("CrmTeamMembershipUpdater")
 }
 
 model Role {
@@ -683,6 +694,49 @@ model ApplicationImportChange {
   @@index([entityType, entityId, createdAt])
 }
 
+model ApplicationContentDocument {
+  id               String                      @id @default(cuid())
+  key              String                      @unique
+  entityType       ApplicationEntityType
+  entityId         String
+  locale           String                      @default("en")
+  pathname         String                      @unique
+  draftContent     Json
+  publishedContent Json?
+  status           PublicationStatus           @default(DRAFT)
+  version          Int                         @default(1)
+  publishedVersion Int?
+  publishedAt      DateTime?
+  scheduledAt      DateTime?
+  coverMediaId     String?
+  archivedAt       DateTime?
+  createdAt        DateTime                    @default(now())
+  updatedAt        DateTime                    @updatedAt
+  coverMedia       MediaAsset?                 @relation("ApplicationContentCover", fields: [coverMediaId], references: [id], onDelete: SetNull)
+  versions         ApplicationContentVersion[]
+
+  @@unique([entityType, entityId, locale])
+  @@index([status, entityType, locale, updatedAt])
+  @@index([coverMediaId])
+}
+
+model ApplicationContentVersion {
+  id          String                     @id @default(cuid())
+  documentId  String
+  version     Int
+  snapshot    Json
+  action      String
+  createdById String
+  createdAt   DateTime                   @default(now())
+  publishedAt DateTime?
+  document    ApplicationContentDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  author      User                       @relation("ApplicationContentVersionAuthor", fields: [createdById], references: [id], onDelete: Restrict)
+
+  @@unique([documentId, version])
+  @@index([documentId, createdAt])
+  @@index([createdById, createdAt])
+}
+
 model MachineFinderSettings {
   id               String            @id @default(cuid())
   key              String            @unique @default("products")
@@ -835,33 +889,34 @@ model SpecificationValue {
 }
 
 model MediaAsset {
-  id              String               @id @default(cuid())
-  objectKey       String               @unique
-  originalName    String
-  mimeType        String
-  byteSize        Int
-  checksum        String               @unique
-  usage           String
-  altText         String?
-  category        String?
-  width           Int?
-  height          Int?
-  lifecycleStatus MediaLifecycleStatus @default(ACTIVE)
-  uploadedById    String
-  replacedById    String?              @unique
-  createdAt       DateTime             @default(now())
-  updatedAt       DateTime             @updatedAt
-  deletedAt       DateTime?
-  uploadedBy      User                 @relation("MediaUploader", fields: [uploadedById], references: [id], onDelete: Restrict)
-  replacedBy      MediaAsset?          @relation("MediaReplacement", fields: [replacedById], references: [id], onDelete: SetNull)
-  replaces        MediaAsset?          @relation("MediaReplacement")
-  references      MediaReference[]
-  desktopBanners  Banner[]             @relation("BannerDesktopMedia")
-  tabletBanners   Banner[]             @relation("BannerTabletMedia")
-  mobileBanners   Banner[]             @relation("BannerMobileMedia")
-  ogSeoRecords    SeoRecord[]          @relation("SeoOgMedia")
-  shippingCovers  ShippingHighlight[]  @relation("ShippingHighlightCover")
-  shippingMedia   ShippingMedia[]
+  id                       String                       @id @default(cuid())
+  objectKey                String                       @unique
+  originalName             String
+  mimeType                 String
+  byteSize                 Int
+  checksum                 String                       @unique
+  usage                    String
+  altText                  String?
+  category                 String?
+  width                    Int?
+  height                   Int?
+  lifecycleStatus          MediaLifecycleStatus         @default(ACTIVE)
+  uploadedById             String
+  replacedById             String?                      @unique
+  createdAt                DateTime                     @default(now())
+  updatedAt                DateTime                     @updatedAt
+  deletedAt                DateTime?
+  uploadedBy               User                         @relation("MediaUploader", fields: [uploadedById], references: [id], onDelete: Restrict)
+  replacedBy               MediaAsset?                  @relation("MediaReplacement", fields: [replacedById], references: [id], onDelete: SetNull)
+  replaces                 MediaAsset?                  @relation("MediaReplacement")
+  references               MediaReference[]
+  desktopBanners           Banner[]                     @relation("BannerDesktopMedia")
+  tabletBanners            Banner[]                     @relation("BannerTabletMedia")
+  mobileBanners            Banner[]                     @relation("BannerMobileMedia")
+  ogSeoRecords             SeoRecord[]                  @relation("SeoOgMedia")
+  shippingCovers           ShippingHighlight[]          @relation("ShippingHighlightCover")
+  shippingMedia            ShippingMedia[]
+  applicationContentCovers ApplicationContentDocument[] @relation("ApplicationContentCover")
 
   @@index([lifecycleStatus, createdAt])
 }
