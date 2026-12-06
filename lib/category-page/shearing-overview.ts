@@ -3,12 +3,14 @@ import type { PageDocument } from "@/lib/page-builder/schema";
 const LEGACY_TITLE = "A Complete Range of Sheet Metal Cutting Solutions";
 const LEGACY_IMAGE = "/products/shearing/small-electric/showcase/front-left.webp";
 const LEGACY_FIRST_PARAGRAPH = "A shearing machine is an essential piece of equipment in modern sheet metal fabrication. As a sheet metal cutting machine, it uses opposing cutting blades to separate metal sheets and plates along a straight line, preparing accurate blanks for subsequent manufacturing processes.";
+const PRIMARY_OVERVIEW_NODE_ID = "category-overview";
 
 export const SHEARING_OVERVIEW_DIAGRAM_CONTENT = {
   image: "/products/shearing/overview/guillotine-vs-swing-beam-shear-cutting-mechanism.png",
   imageAlt: "Comparison of guillotine and swing beam shear cutting principles",
   layout: "SHEARING_DIAGRAM" as const,
   diagramPosition: "CENTER" as const,
+  diagramAspectRatio: "1672 / 941",
   diagramAnnotations: [
     { id: "guillotine-top-blade", text: "Top Blade", xPercent: 24.2, yPercent: 31.6, kind: "CALLOUT" as const, align: "LEFT" as const, size: "DEFAULT" as const },
     { id: "guillotine-plate", text: "Plate", xPercent: 41.3, yPercent: 42.7, kind: "CALLOUT" as const, align: "LEFT" as const, size: "DEFAULT" as const },
@@ -68,9 +70,15 @@ export function applyShearingOverviewDiagram(raw: unknown): unknown {
 }
 
 export function applyShearingOverviewDiagramToDocument(document: PageDocument): PageDocument {
+  const primaryOverviewNodes = document.nodes.filter((node) => (
+    node.id === PRIMARY_OVERVIEW_NODE_ID && node.type === "CATEGORY_OVERVIEW"
+  ));
+  if (primaryOverviewNodes.length !== 1) {
+    throw new Error(`Primary Shearing overview module not found: ${PRIMARY_OVERVIEW_NODE_ID}`);
+  }
   return {
     ...document,
-    nodes: document.nodes.map((node) => node.type === "CATEGORY_OVERVIEW"
+    nodes: document.nodes.map((node) => node.id === PRIMARY_OVERVIEW_NODE_ID && node.type === "CATEGORY_OVERVIEW"
       ? { ...node, content: applyShearingOverviewDiagram(node.content) as typeof node.content }
       : node),
   };

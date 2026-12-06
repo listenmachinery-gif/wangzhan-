@@ -25,7 +25,16 @@ describe("shearing overview publication", () => {
         ? { ...node, content: { ...(node.content as Record<string, unknown>), title: "Keep this hero" } }
         : node.type === "CATEGORY_OVERVIEW"
           ? { ...node, content: { ...(node.content as Record<string, unknown>), title: "Keep this overview title", image: "/old.png" } }
-          : node),
+          : node).concat({
+            ...document.nodes.find((node) => node.id === "category-overview")!,
+            id: "secondary-overview",
+            content: {
+              ...(document.nodes.find((node) => node.id === "category-overview")!.content as Record<string, unknown>),
+              anchorId: "secondary-overview",
+              title: "Keep secondary overview",
+              image: "/secondary.png",
+            },
+          }),
     };
     await db.sitePage.create({
       data: {
@@ -56,6 +65,10 @@ describe("shearing overview publication", () => {
     expect(published.nodes.find((node) => node.type === "CATEGORY_OVERVIEW")?.content).toMatchObject({
       title: "Keep this overview title",
       ...SHEARING_OVERVIEW_DIAGRAM_CONTENT,
+    });
+    expect(published.nodes.find((node) => node.id === "secondary-overview")?.content).toMatchObject({
+      title: "Keep secondary overview",
+      image: "/secondary.png",
     });
     expect(await db.pageVersion.count()).toBe(1);
     expect(await db.auditLog.count({ where: { action: "page.publish-shearing-overview" } })).toBe(1);

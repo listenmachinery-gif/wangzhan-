@@ -16,7 +16,7 @@ const labels: Record<string, string> = {
   backgroundImage: "背景图片", videoUrl: "视频链接", primaryLabel: "主按钮文字", primaryHref: "主按钮链接", secondaryLabel: "次按钮文字", secondaryHref: "次按钮链接",
   eyebrow: "顶部小标题", definition: "设备定义", workingPrinciple: "工作原理", advantages: "优势", applications: "应用", facts: "技术数据",
   paragraphs: "正文段落", applicationCards: "应用卡片", principleImage: "工作原理图片", principleImageAlt: "工作原理图片替代文字",
-  diagramPosition: "图示位置", diagramAnnotations: "图示文字标注", text: "标注文字",
+  diagramPosition: "图示位置", diagramAspectRatio: "图示宽高比", diagramAnnotations: "图示文字标注", text: "标注文字",
   xPercent: "横向位置（%）", yPercent: "纵向位置（%）", kind: "标注类型", align: "文字对齐", size: "标注字号",
   imageCaption: "图片说明", sourceMode: "数据来源", manualItems: "手动项目", quoteLabel: "询盘按钮文字", detailsLabel: "详情按钮文字",
   items: "内容项目", exploreLabel: "查看按钮文字", namingTitle: "型号说明标题", namingDescription: "型号说明", factors: "选型因素", tips: "技术提示",

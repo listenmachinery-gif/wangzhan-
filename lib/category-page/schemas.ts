@@ -96,6 +96,7 @@ export const categoryOverviewContentSchema = moduleBase.extend({
   principleImageAlt: shortText.default(""),
   layout: z.enum(["DEFAULT", "SHEARING_DIAGRAM"]).default("DEFAULT"),
   diagramPosition: z.enum(["TOP", "CENTER"]).default("TOP"),
+  diagramAspectRatio: z.string().regex(/^\d+(?:\.\d+)?\s*\/\s*[1-9]\d*(?:\.\d+)?$/).default("1774 / 887"),
   diagramAnnotations: z.array(diagramAnnotationSchema).max(20).default([]),
 }).strict();
 

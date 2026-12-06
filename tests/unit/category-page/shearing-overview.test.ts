@@ -43,6 +43,7 @@ describe("shearing overview content", () => {
     expect(upgraded.title).toBe("What Is a Shearing Machine?");
     expect(upgraded.image).toBe("/products/shearing/overview/guillotine-vs-swing-beam-shear-cutting-mechanism.png");
     expect(upgraded.diagramPosition).toBe("CENTER");
+    expect(upgraded.diagramAspectRatio).toBe("1672 / 941");
     expect(upgraded.paragraphs).toHaveLength(2);
     expect(upgraded.diagramAnnotations).toHaveLength(10);
     expect(upgraded.diagramAnnotations).toEqual(expect.arrayContaining([
@@ -89,6 +90,21 @@ describe("shearing overview content", () => {
     }).success).toBe(false);
   });
 
+  it("accepts an editable diagram aspect ratio and rejects an invalid ratio", () => {
+    const upgraded = categoryOverviewContentSchema.parse(
+      upgradeShearingOverviewContent(legacyShearingOverview),
+    );
+
+    expect(categoryOverviewContentSchema.safeParse({
+      ...upgraded,
+      diagramAspectRatio: "1920 / 1080",
+    }).success).toBe(true);
+    expect(categoryOverviewContentSchema.safeParse({
+      ...upgraded,
+      diagramAspectRatio: "auto",
+    }).success).toBe(false);
+  });
+
   it("updates only the overview presentation in an existing Shearing page", () => {
     const document = createDefaultCategoryPageDocument({
       id: "category-shearing",
@@ -117,5 +133,55 @@ describe("shearing overview content", () => {
       diagramAnnotations: SHEARING_OVERVIEW_DESIGN_CONTENT.diagramAnnotations,
     });
     expect(applyShearingOverviewDiagramToDocument(next)).toEqual(next);
+  });
+
+  it("updates only the stable primary overview and preserves another overview module", () => {
+    const document = createDefaultCategoryPageDocument({
+      id: "category-shearing",
+      slug: "shearing-machines",
+      name: "Shearing Machines",
+      summary: "Cutting machines",
+      description: "Cutting machines",
+      heroImage: "/hero.png",
+      capability: "Sheet Metal Cutting",
+    }, []);
+    const primary = document.nodes.find((node) => node.id === "category-overview")!;
+    const secondary = {
+      ...primary,
+      id: "secondary-overview",
+      content: {
+        ...(primary.content as Record<string, unknown>),
+        anchorId: "secondary-overview",
+        title: "Keep secondary overview",
+        image: "/secondary.png",
+      },
+    };
+    const current = { ...document, nodes: [...document.nodes, secondary] };
+
+    const next = applyShearingOverviewDiagramToDocument(current);
+
+    expect(next.nodes.find((node) => node.id === "category-overview")?.content).toMatchObject({
+      image: SHEARING_OVERVIEW_DESIGN_CONTENT.image,
+    });
+    expect(next.nodes.find((node) => node.id === "secondary-overview")).toEqual(secondary);
+  });
+
+  it("rejects a document without the stable primary overview", () => {
+    const document = createDefaultCategoryPageDocument({
+      id: "category-shearing",
+      slug: "shearing-machines",
+      name: "Shearing Machines",
+      summary: "Cutting machines",
+      description: "Cutting machines",
+      heroImage: "/hero.png",
+      capability: "Sheet Metal Cutting",
+    }, []);
+    const withoutPrimary = {
+      ...document,
+      nodes: document.nodes.filter((node) => node.id !== "category-overview"),
+    };
+
+    expect(() => applyShearingOverviewDiagramToDocument(withoutPrimary))
+      .toThrow("Primary Shearing overview module not found");
   });
 });

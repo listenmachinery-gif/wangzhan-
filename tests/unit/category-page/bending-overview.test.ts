@@ -28,6 +28,7 @@ describe("bending overview diagram", () => {
     expect(content.image).toBe("/products/bending/overview/press-brake-vs-sheet-metal-folding-machine.png");
     expect(content.imageAlt).toBe("Press brake bending and sheet metal folding principles");
     expect(content.diagramPosition).toBe("CENTER");
+    expect(content.diagramAspectRatio).toBe("1774 / 887");
     expect(content.diagramAnnotations).toHaveLength(9);
     expect(content.diagramAnnotations.map(({ text }) => text)).toEqual([
       "Punch",

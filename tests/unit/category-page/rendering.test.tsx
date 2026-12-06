@@ -168,6 +168,7 @@ describe("category page rendering", () => {
     expect(within(overview as HTMLElement).getAllByText("Top Blade")).toHaveLength(2);
     expect(within(overview as HTMLElement).getByText("Guillotine")).toBeInTheDocument();
     expect(within(overview as HTMLElement).getByText("Swing beam shear")).toBeInTheDocument();
+    expect(overview?.querySelector(".categoryOverviewShowcaseDiagram")).toHaveStyle({ aspectRatio: "1672 / 941" });
     expect(within(overview as HTMLElement).queryByText("Straight Sheet Metal Cutting")).not.toBeInTheDocument();
     expect(overview?.querySelector(".categoryOverviewShowcaseBody strong")).not.toBeInTheDocument();
   });

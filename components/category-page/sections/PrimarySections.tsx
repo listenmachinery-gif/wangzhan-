@@ -77,7 +77,11 @@ export function CategoryOverviewSection({ node, content }: { node: PageNode; con
               {content.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
             </div>
           </div>
-          <figure data-position={content.diagramPosition} className={`categoryOverviewShowcaseDiagram ${emptyMediaClass(content.image)}`}>
+          <figure
+            data-position={content.diagramPosition}
+            className={`categoryOverviewShowcaseDiagram ${emptyMediaClass(content.image)}`}
+            style={{ aspectRatio: content.diagramAspectRatio }}
+          >
             {content.image ? <Image src={content.image} alt={content.imageAlt} fill sizes="(min-width: 1024px) 60vw, 100vw" className="categoryOverviewShowcaseDiagramImage" /> : null}
             {content.diagramAnnotations.map((annotation) => <span
               key={annotation.id}
