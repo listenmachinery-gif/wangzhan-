@@ -1,9 +1,13 @@
 import "server-only";
 
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
 import { Prisma, type ApplicationEntityType } from "@prisma/client";
 import { z } from "zod";
 
+import { buildApplicationsContentDrafts } from "@/lib/applications/content-defaults";
 import { parseApplicationContentDocument, type ApplicationContentDocument } from "@/lib/applications/content-schema";
+import { parseApplicationsDataset } from "@/lib/applications/dataset-schema";
 import type {
   ApplicationPublicContext,
   ApplicationPublicEquipment,
@@ -56,6 +60,18 @@ const publicSelect = {
   publishedContent: true,
 } as const;
 
+function localPreviewEnabled() {
+  return process.env.NODE_ENV !== "production" && process.env.APPLICATIONS_LOCAL_PREVIEW === "1";
+}
+
+let localPreviewDocuments: Promise<Map<string, ApplicationContentDocument>> | null = null;
+async function getLocalPreviewDocuments() {
+  localPreviewDocuments ??= readFile(resolve(process.cwd(), "prisma/data/applications/zyron-applications-v1.json"), "utf8")
+    .then((source) => buildApplicationsContentDrafts(parseApplicationsDataset(JSON.parse(source))))
+    .then((drafts) => new Map(drafts.map((draft) => [draft.pathname, draft.content])));
+  return localPreviewDocuments;
+}
+
 export function parsePublishedApplicationPage(row: PublicRow): PublishedApplicationPage | null {
   if (row.status !== "PUBLISHED" || !row.publishedAt || !row.publishedContent) return null;
   try {
@@ -88,7 +104,7 @@ export async function getPublishedApplicationPageByPath(pathname: string, locale
       publishedContent: { not: Prisma.DbNull },
     },
     select: publicSelect,
-  });
+  }).catch((error) => { if (localPreviewEnabled()) return null; throw error; });
   return row ? parsePublishedApplicationPage(row) : null;
 }
 
@@ -135,7 +151,7 @@ export async function listPublishedApplicationPages(rawOptions: {
 }
 
 export async function getPreviewApplicationPageByPath(pathname: string, locale = "en") {
-  if (process.env.NODE_ENV === "production" || process.env.APPLICATIONS_LOCAL_PREVIEW !== "1") return null;
+  if (!localPreviewEnabled()) return null;
   const row = await db.applicationContentDocument.findFirst({
     where: { pathname, locale },
     select: {
@@ -148,8 +164,13 @@ export async function getPreviewApplicationPageByPath(pathname: string, locale =
       updatedAt: true,
       draftContent: true,
     },
-  });
-  if (!row) return null;
+  }).catch(() => null);
+  if (!row) {
+    const document = (await getLocalPreviewDocuments()).get(pathname);
+    if (!document) return null;
+    const now = new Date(0);
+    return { id: `local-preview:${pathname}`, key: `local-preview:${pathname}`, entityType: ({ APPLICATIONS_HUB: "HUB", INDUSTRY_DIRECTORY: "INDUSTRY_DIRECTORY", INDUSTRY_DETAIL: "INDUSTRY", PRODUCT_APPLICATION: "PRODUCT", PROCESS_DIRECTORY: "PROCESS_DIRECTORY", PROCESS_DETAIL: "PROCESS", SOLUTION_DETAIL: "SOLUTION" } as const)[document.template], entityId: pathname, locale, pathname, publishedAt: now, updatedAt: now, document } satisfies PublishedApplicationPage;
+  }
   try {
     return {
       id: row.id,
@@ -215,7 +236,7 @@ export async function getApplicationPublicContext(page: PublishedApplicationPage
         orderBy: [{ stageOrder: "asc" }, { alternativeOption: "asc" }, { id: "asc" }],
       },
     },
-  });
+  }).catch((error) => { if (localPreviewEnabled()) return []; throw error; });
   const membershipOrder = new Map(membershipIds.map((id, index) => [id, index]));
   const publicMemberships: ApplicationPublicMembership[] = memberships
     .map((membership) => ({
@@ -252,7 +273,7 @@ export async function getApplicationPublicContext(page: PublishedApplicationPage
       catalogModel: { select: { name: true, product: { select: { name: true, slug: true } } } },
     },
     orderBy: [{ processCode: "asc" }, { equipmentNameEn: "asc" }, { id: "asc" }],
-  });
+  }).catch((error) => { if (localPreviewEnabled()) return []; throw error; });
   const verifiedEquipment = candidates.map(toEquipment).filter((candidate): candidate is ApplicationPublicEquipment => candidate !== null);
   return { memberships: publicMemberships, verifiedEquipment };
 }

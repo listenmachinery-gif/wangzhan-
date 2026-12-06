@@ -60,7 +60,9 @@
     "category-pages:seed": "dotenv run -f .env.local -- node --conditions=react-server --import tsx scripts/seed-category-page-drafts.ts",
     "machine-finder:excel:preflight": "tsx scripts/preflight-machine-finder-excel.ts",
     "applications:import": "tsx scripts/import-applications-database.ts",
-    "applications:verify": "tsx scripts/verify-applications-dataset.ts"
+    "applications:verify": "tsx scripts/verify-applications-dataset.ts",
+    "applications:content:seed": "tsx scripts/seed-applications-content.ts",
+    "applications:stage3:verify": "tsx scripts/verify-applications-stage3.ts"
   },
   "dependencies": {
     "@atlaskit/pragmatic-drag-and-drop": "^4.0.0",

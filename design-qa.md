@@ -335,7 +335,6 @@ Result: PASS
 - Deployment-size audit: passed; no exact duplicate public assets found.
 
 Final result: PASS
-
 ---
 
 # Products Final Modules — Design QA
@@ -370,5 +369,39 @@ Final result: PASS
 - PASS — all module copy, service rows, field labels/options, colors, sizing, visibility, and ordering are editable inside the unified Products page editor.
 - PASS — legacy standalone Applications and Production Solutions admin routes redirect to the unified Products page editor.
 - PASS — no remaining P0, P1, or P2 visual issues were found.
+
+Final result: PASS
+
+---
+
+# Applications Stage 3 Design QA
+
+Date: 2026-12-07
+
+## Reference targets
+
+Six approved Stage 1 mockups were used only as visual references. They remain in the private review workspace and were not copied into the website public assets.
+
+## Verification matrix
+
+| Template | Desktop | Mobile | Status |
+| --- | --- | --- | --- |
+| Applications hub | 1440px captured | 390px captured | Passed |
+| Industry directory | 1440px captured | 390px captured | Passed |
+| Industry detail | 1440px captured | 390px captured | Passed |
+| Product application | 1440px captured | 390px captured | Passed |
+| Process detail | 1440px captured | 390px captured | Passed |
+| Solution detail | 1440px captured | 390px captured | Passed |
+
+## Review criteria
+
+- Brand green #80C900 and brand gray #595E66
+- Swiss-industrial hierarchy, generous spacing, precise rules and restrained shadows
+- No review raster embedded in the live site
+- No horizontal overflow at mobile widths
+- Server-rendered titles, descriptions, process content and FAQ text
+- Verified/candidate equipment distinction remains explicit
+
+All six templates returned HTTP 200 with exactly one H1 at 390px, 768px and 1440px. Automated layout measurements reported zero horizontal overflow at all three widths. Desktop and mobile full-page captures were inspected against the approved hierarchy, spacing, industrial palette and content-density targets. The temporary QA captures were kept outside /public and are not part of the deployment.
 
 Final result: PASS
