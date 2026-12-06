@@ -41,17 +41,17 @@
 - Produces: Prisma models for industries, canonical products, source memberships, processes, steps, equipment candidates, solutions, import batches, and import changes.
 - Consumes: existing `Product`, `ProductModel`, `MediaAsset`, `SitePage`, and `PublicationStatus` models.
 
-- [ ] **Step 1: Write the failing schema contract test**
+- [x] **Step 1: Write the failing schema contract test**
   Assert that the generated Prisma schema exposes the Applications model and relation names required by Tasks 2–4 and that equipment verification links are nullable.
-- [ ] **Step 2: Run the test and verify it fails because the models do not exist**
+- [x] **Step 2: Run the test and verify it fails because the models do not exist**
   Run: `npx vitest run tests/unit/applications/schema-contract.test.ts`
   Expected: FAIL with missing Applications models.
-- [ ] **Step 3: Add the minimal Prisma schema and matching SQL migration**
+- [x] **Step 3: Add the minimal Prisma schema and matching SQL migration**
   Keep stable source IDs, unique slugs/codes, source JSON/hash/version fields, editable draft fields, review status, archive timestamps, and indexed foreign keys. Use restrictive deletes for taxonomy and cascade only for import audit children.
-- [ ] **Step 4: Generate Prisma Client and run the schema contract test**
+- [x] **Step 4: Generate Prisma Client and run the schema contract test**
   Run: `npx prisma generate && npx vitest run tests/unit/applications/schema-contract.test.ts`
   Expected: PASS.
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
   Commit message: `feat: add applications data foundation schema`
 
 ### Task 2: Dataset validation and deterministic import plan
@@ -66,17 +66,17 @@
 - Consumes: the server-only JSON dataset and Task 1 stable model keys.
 - Produces: `parseApplicationsDataset(raw)`, `buildApplicationsImportPlan(dataset)`, `ApplicationsIntegrityReport`, and deterministic canonical-product/membership mappings.
 
-- [ ] **Step 1: Write failing tests for exact counts, IDs, canonicalization, and malformed references**
+- [x] **Step 1: Write failing tests for exact counts, IDs, canonicalization, and malformed references**
   Hand-check expected counts: 22 industries, 392 source memberships, 389 canonical products, 14 processes, 1,493 steps, 5,231 candidate links; verify duplicate names retain six source memberships across three canonical names.
-- [ ] **Step 2: Run the tests and verify they fail because the parser and planner do not exist**
+- [x] **Step 2: Run the tests and verify they fail because the parser and planner do not exist**
   Run: `npx vitest run tests/unit/applications/import-plan.test.ts`
   Expected: FAIL with missing modules.
-- [ ] **Step 3: Add the server-only source file, strict Zod parser, cross-reference validation, and deterministic planner**
+- [x] **Step 3: Add the server-only source file, strict Zod parser, cross-reference validation, and deterministic planner**
   Normalize canonical product names without deleting source labels; keep original IDs and provenance. Reject unknown references and duplicate IDs before returning a plan.
-- [ ] **Step 4: Run the focused tests**
+- [x] **Step 4: Run the focused tests**
   Run: `npx vitest run tests/unit/applications/import-plan.test.ts`
   Expected: PASS.
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
   Commit message: `feat: validate complete applications dataset`
 
 ### Task 3: Safe importer, dry run, apply, and rollback plan
@@ -91,17 +91,17 @@
 - Consumes: `buildApplicationsImportPlan(dataset)` from Task 2 and Prisma models from Task 1.
 - Produces: `planApplicationsImport(existing, incoming)`, `importApplicationsDataset({ database, dataset, write })`, dry-run JSON reports, guarded production writes, and source-only rollback metadata.
 
-- [ ] **Step 1: Write failing tests for manual-edit preservation, idempotency, candidate visibility, and rollback snapshots**
+- [x] **Step 1: Write failing tests for manual-edit preservation, idempotency, candidate visibility, and rollback snapshots**
   Assert that changed source data never replaces editorial text, verified catalog links, or review decisions; public eligibility requires `VERIFIED` plus a canonical catalog relation.
-- [ ] **Step 2: Run the tests and verify they fail because importer behavior does not exist**
+- [x] **Step 2: Run the tests and verify they fail because importer behavior does not exist**
   Run: `npx vitest run tests/unit/applications/importer.test.ts`
   Expected: FAIL with missing importer.
-- [ ] **Step 3: Implement pure merge/visibility rules and transactional importer**
+- [x] **Step 3: Implement pure merge/visibility rules and transactional importer**
   Default CLI mode is dry-run. `--write` requires explicit authorization for production-like databases. Persist import batch reports and before/after source snapshots; never mutate editorial columns on updates.
-- [ ] **Step 4: Run focused tests and a local dry run without database writes**
+- [x] **Step 4: Run focused tests and a local dry run without database writes**
   Run: `npx vitest run tests/unit/applications/importer.test.ts && npm run applications:import -- --dry-run --file=prisma/data/applications/zyron-applications-v1.json`
   Expected: PASS and a report with the exact source counts and `write: false`.
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
   Commit message: `feat: add safe applications import pipeline`
 
 ### Task 4: Integrity report and CMS architecture contract
@@ -116,16 +116,15 @@
 - Consumes: Task 2 integrity report and Task 3 visibility/merge rules.
 - Produces: `npm run applications:verify`, a machine-readable reconciliation report, and the Stage 3 CMS/API/page-query contract.
 
-- [ ] **Step 1: Write a failing test for per-industry reconciliation and all 14 process codes**
+- [x] **Step 1: Write a failing test for per-industry reconciliation and all 14 process codes**
   Assert exact industry row totals, source membership equality, orphan count zero, and process code order `S/L/P/B/F/R/H/D/C/W/X/RF/ST/VG`.
-- [ ] **Step 2: Run the test and verify it fails because the report formatter does not exist**
+- [x] **Step 2: Run the test and verify it fails because the report formatter does not exist**
   Run: `npx vitest run tests/unit/applications/integrity-report.test.ts`
   Expected: FAIL with missing report module.
-- [ ] **Step 3: Implement verification script and document the CMS design**
+- [x] **Step 3: Implement verification script and document the CMS design**
   Define admin routes, roles, archive/restore, draft/publish/version behavior, media and SEO editability, paginated server queries, import dry-run/conflict/rollback screens, and the rule that imports never overwrite human edits.
-- [ ] **Step 4: Run verification, typecheck, lint for changed files, and the full unit suite**
+- [x] **Step 4: Run verification, typecheck, lint for changed files, and the full unit suite**
   Run: `npm run applications:verify && npm run typecheck && npm test`
   Expected: exact counts, zero orphans, and all tests pass.
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
   Commit message: `docs: define applications cms data contract`
-
