@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
+import { randomUUID } from "node:crypto";
 import { config } from "dotenv";
 import { Prisma, PrismaClient, type PublicationStatus } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
@@ -22,6 +23,7 @@ function hasFlag(name: string) { return process.argv.includes(name); }
 function productionLike(url: string) { return /neon\.tech|supabase\.co|amazonaws\.com|render\.com|railway\.app/i.test(url) || process.env.VERCEL_ENV === "production"; }
 function publishable(document: ApplicationContentDocument): ApplicationContentDocument { return { ...document, seo: { ...document.seo, robotsIndex: true } }; }
 function json(value: unknown) { return value as Prisma.InputJsonValue; }
+function chunks<T>(items: T[], size = 100) { const result: T[][] = []; for (let index = 0; index < items.length; index += size) result.push(items.slice(index, index + size)); return result; }
 
 async function seed(database: PrismaClient, drafts: ApplicationContentDraft[], publish: boolean) {
   const existing = await database.applicationContentDocument.findMany({ select: { key: true, pathname: true, draftContent: true } });
@@ -32,17 +34,34 @@ async function seed(database: PrismaClient, drafts: ApplicationContentDraft[], p
   if (!actor) throw new Error(`Applications content seed actor not found: ${actorEmail}`);
   const now = new Date();
   await database.$transaction(async (tx) => {
-    for (const draft of plan.create) {
+    const documents = plan.create.map((draft) => {
       const content = publish ? publishable(draft.content) : draft.content;
-      const created = await tx.applicationContentDocument.create({ data: {
+      return {
+        id: randomUUID(),
         key: draft.key, entityType: draft.entityType, entityId: draft.entityId, locale: draft.locale, pathname: draft.pathname,
         draftContent: json(content), publishedContent: publish ? json(content) : Prisma.DbNull,
         status: (publish ? "PUBLISHED" : "DRAFT") as PublicationStatus,
         version: 1, publishedVersion: publish ? 1 : null, publishedAt: publish ? now : null,
-      } });
-      await tx.applicationContentVersion.create({ data: { documentId: created.id, version: 1, snapshot: json(content), action: publish ? "PUBLISH" : "CREATE", createdById: actor.id, publishedAt: publish ? now : null } });
-      await tx.auditLog.create({ data: { actorId: actor.id, action: publish ? "applications.seed.publish" : "applications.seed.create", entityType: "ApplicationContentDocument", entityId: created.id, after: { key: draft.key, pathname: draft.pathname, version: 1 } } });
+        createdAt: now, updatedAt: now,
+        content,
+      };
+    });
+    for (const rows of chunks(documents)) {
+      await tx.applicationContentDocument.createMany({ data: rows.map(({ content: _content, ...document }) => document) });
     }
+    const versions = documents.map((document) => ({
+      id: randomUUID(), documentId: document.id, version: 1, snapshot: json(document.content),
+      action: publish ? "PUBLISH" : "CREATE", createdById: actor.id, createdAt: now,
+      publishedAt: publish ? now : null,
+    }));
+    for (const rows of chunks(versions)) await tx.applicationContentVersion.createMany({ data: rows });
+    const audits = documents.map((document) => ({
+      id: randomUUID(), actorId: actor.id,
+      action: publish ? "applications.seed.publish" : "applications.seed.create",
+      entityType: "ApplicationContentDocument", entityId: document.id,
+      after: json({ key: document.key, pathname: document.pathname, version: 1 }), createdAt: now,
+    }));
+    for (const rows of chunks(audits)) await tx.auditLog.createMany({ data: rows });
     if (publish) {
       await Promise.all([
         tx.applicationIndustry.updateMany({ where: { archivedAt: null }, data: { status: "PUBLISHED" } }),
@@ -51,7 +70,7 @@ async function seed(database: PrismaClient, drafts: ApplicationContentDraft[], p
         tx.applicationProcess.updateMany({ where: { archivedAt: null }, data: { status: "PUBLISHED" } }),
       ]);
     }
-  }, { maxWait: 30_000, timeout: 180_000, isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
+  }, { maxWait: 30_000, timeout: 900_000, isolationLevel: Prisma.TransactionIsolationLevel.Serializable });
   return { created: plan.create.length, preserved: plan.preserve.length, published: publish ? plan.create.length : 0 };
 }
 
