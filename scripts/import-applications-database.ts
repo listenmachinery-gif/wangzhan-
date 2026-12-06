@@ -34,6 +34,12 @@ function json(value: unknown): Prisma.InputJsonValue {
   return value as Prisma.InputJsonValue;
 }
 
+function chunks<T>(items: T[], size = 250): T[][] {
+  const result: T[][] = [];
+  for (let index = 0; index < items.length; index += size) result.push(items.slice(index, index + size));
+  return result;
+}
+
 class PrismaApplicationsImportDatabase implements ApplicationsImportDatabase {
   constructor(private readonly database: PrismaClient) {}
 
@@ -89,7 +95,7 @@ class PrismaApplicationsImportDatabase implements ApplicationsImportDatabase {
           afterSource: change.afterSource === null ? Prisma.DbNull : json(change.afterSource),
         })),
       );
-      if (auditRows.length > 0) await tx.applicationImportChange.createMany({ data: auditRows });
+      for (const rows of chunks(auditRows)) await tx.applicationImportChange.createMany({ data: rows });
       await tx.applicationImportBatch.update({
         where: { id: batch.id },
         data: { status: "APPLIED", appliedAt: importedAt },
@@ -105,15 +111,16 @@ class PrismaApplicationsImportDatabase implements ApplicationsImportDatabase {
     importedAt: Date,
   ): Promise<void> {
     const byId = new Map(plan.industries.map((row) => [row.id, row]));
-    for (const change of changes.creates) {
+    const creates = changes.creates.map((change) => {
       const row = byId.get(change.id)!;
-      await tx.applicationIndustry.create({ data: {
+      return {
         id: row.id, order: row.order, displayOrder: row.order,
         nameEn: row.nameEn, nameZh: row.nameZh, slug: row.slug, url: row.sourceData.url,
         sourceData: json(row.sourceData), sourceHash: row.sourceHash,
         sourceVersion: plan.sourceVersion, importedAt,
-      } });
-    }
+      };
+    });
+    for (const rows of chunks(creates)) await tx.applicationIndustry.createMany({ data: rows });
     await this.updateCommon(tx, "industry", changes, importedAt);
   }
 
@@ -124,14 +131,15 @@ class PrismaApplicationsImportDatabase implements ApplicationsImportDatabase {
     importedAt: Date,
   ): Promise<void> {
     const byId = new Map(plan.canonicalProducts.map((row) => [row.id, row]));
-    for (const change of changes.creates) {
+    const creates = changes.creates.map((change) => {
       const row = byId.get(change.id)!;
-      await tx.applicationProduct.create({ data: {
+      return {
         id: row.id, nameEn: row.nameEn, nameZh: row.nameZh, slug: row.slug,
         sourceData: json(row.sourceData), sourceHash: row.sourceHash,
         sourceVersion: plan.sourceVersion, importedAt,
-      } });
-    }
+      };
+    });
+    for (const rows of chunks(creates)) await tx.applicationProduct.createMany({ data: rows });
     await this.updateCommon(tx, "product", changes, importedAt);
   }
 
@@ -142,10 +150,10 @@ class PrismaApplicationsImportDatabase implements ApplicationsImportDatabase {
     importedAt: Date,
   ): Promise<void> {
     const byId = new Map(plan.memberships.map((row) => [row.id, row]));
-    for (const change of changes.creates) {
+    const creates = changes.creates.map((change) => {
       const row = byId.get(change.id)!;
       const source = row.sourceData;
-      await tx.applicationIndustryProduct.create({ data: {
+      return {
         id: row.id, sourceProductId: row.sourceProductId, industryId: row.industryId, productId: row.productId,
         sourceNameEn: source.name_en, sourceNameZh: source.name_zh,
         sourceSlug: source.slug, sourceUrl: source.url, processRouteOriginal: source.process_route_original,
@@ -158,8 +166,9 @@ class PrismaApplicationsImportDatabase implements ApplicationsImportDatabase {
         sourceNote: source.source_note || null, engineeringNote: source.engineering_note || null,
         sourceData: json(source), sourceHash: row.sourceHash,
         sourceVersion: plan.sourceVersion, importedAt,
-      } });
-    }
+      };
+    });
+    for (const rows of chunks(creates)) await tx.applicationIndustryProduct.createMany({ data: rows });
     await this.updateCommon(tx, "membership", changes, importedAt);
   }
 
@@ -170,18 +179,19 @@ class PrismaApplicationsImportDatabase implements ApplicationsImportDatabase {
     importedAt: Date,
   ): Promise<void> {
     const byId = new Map(plan.processes.map((row) => [row.id, row]));
-    for (const change of changes.creates) {
+    const creates = changes.creates.map((change) => {
       const row = byId.get(change.id)!;
       const source = row.sourceData;
-      await tx.applicationProcess.create({ data: {
+      return {
         code: row.code, nameEn: row.nameEn, nameZh: row.nameZh,
         slug: row.nameEn.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
         equipmentZh: source.equipment_zh || null, equipmentEnOptions: json(source.equipment_en_options),
         notes: source.notes || null, displayOrder: row.order,
         sourceData: json(source), sourceHash: row.sourceHash,
         sourceVersion: plan.sourceVersion, importedAt,
-      } });
-    }
+      };
+    });
+    for (const rows of chunks(creates)) await tx.applicationProcess.createMany({ data: rows });
     await this.updateCommon(tx, "process", changes, importedAt);
   }
 
@@ -192,10 +202,10 @@ class PrismaApplicationsImportDatabase implements ApplicationsImportDatabase {
     importedAt: Date,
   ): Promise<void> {
     const byId = new Map(plan.processSteps.map((row) => [row.id, row]));
-    for (const change of changes.creates) {
+    const creates = changes.creates.map((change) => {
       const row = byId.get(change.id)!;
       const source = row.sourceData;
-      await tx.applicationProcessStep.create({ data: {
+      return {
         id: row.id, membershipId: row.membershipId, processCode: row.processId,
         stageOrder: source.stage_order, alternativeGroup: source.alternative_group,
         alternativeOption: source.alternative_option, choiceType: source.choice_type,
@@ -204,8 +214,9 @@ class PrismaApplicationsImportDatabase implements ApplicationsImportDatabase {
         engineeringReviewRequired: source.engineering_review_required,
         sourceData: json(source), sourceHash: row.sourceHash,
         sourceVersion: plan.sourceVersion, importedAt,
-      } });
-    }
+      };
+    });
+    for (const rows of chunks(creates)) await tx.applicationProcessStep.createMany({ data: rows });
     await this.updateCommon(tx, "step", changes, importedAt);
   }
 
@@ -216,19 +227,20 @@ class PrismaApplicationsImportDatabase implements ApplicationsImportDatabase {
     importedAt: Date,
   ): Promise<void> {
     const byId = new Map(plan.equipmentCandidates.map((row) => [row.id, row]));
-    for (const change of changes.creates) {
+    const creates = changes.creates.map((change) => {
       const row = byId.get(change.id)!;
       const source = row.sourceData;
-      await tx.applicationEquipmentCandidate.create({ data: {
+      return {
         id: row.id, stepId: row.stepId, membershipId: row.membershipId, processCode: source.process_code,
         equipmentNameEn: source.equipment_name_en, relationship: source.relationship,
         selectionConditions: source.selection_conditions || null,
         sourceIsZyronProduct: source.is_zyron_product || null,
-        verificationStatus: "DRAFT", catalogProductId: null, catalogModelId: null,
+        verificationStatus: "DRAFT" as const, catalogProductId: null, catalogModelId: null,
         sourceData: json(source), sourceHash: row.sourceHash,
         sourceVersion: plan.sourceVersion, importedAt,
-      } });
-    }
+      };
+    });
+    for (const rows of chunks(creates)) await tx.applicationEquipmentCandidate.createMany({ data: rows });
     await this.updateCommon(tx, "candidate", changes, importedAt);
   }
 
