@@ -161,7 +161,7 @@ describe("category page rendering", () => {
     const overview = container.querySelector('[data-page-node="category-overview"]');
     expect(overview).toHaveAttribute("data-category-overview-layout", "shearing-diagram");
     expect(within(overview as HTMLElement).getByRole("heading", { level: 2, name: "What Is a Shearing Machine?" })).toBeInTheDocument();
-    expect(overview?.querySelector('img[src*="shearing-principle-diagram"]')).toHaveAttribute(
+    expect(overview?.querySelector('img[src*="guillotine-vs-swing-beam-shear-cutting-mechanism"]')).toHaveAttribute(
       "alt",
       "Comparison of guillotine and swing beam shear cutting principles",
     );

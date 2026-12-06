@@ -1,6 +1,27 @@
+import type { PageDocument } from "@/lib/page-builder/schema";
+
 const LEGACY_TITLE = "A Complete Range of Sheet Metal Cutting Solutions";
 const LEGACY_IMAGE = "/products/shearing/small-electric/showcase/front-left.webp";
 const LEGACY_FIRST_PARAGRAPH = "A shearing machine is an essential piece of equipment in modern sheet metal fabrication. As a sheet metal cutting machine, it uses opposing cutting blades to separate metal sheets and plates along a straight line, preparing accurate blanks for subsequent manufacturing processes.";
+
+export const SHEARING_OVERVIEW_DIAGRAM_CONTENT = {
+  image: "/products/shearing/overview/guillotine-vs-swing-beam-shear-cutting-mechanism.png",
+  imageAlt: "Comparison of guillotine and swing beam shear cutting principles",
+  layout: "SHEARING_DIAGRAM" as const,
+  diagramPosition: "CENTER" as const,
+  diagramAnnotations: [
+    { id: "guillotine-top-blade", text: "Top Blade", xPercent: 24.2, yPercent: 31.6, kind: "CALLOUT" as const, align: "LEFT" as const, size: "DEFAULT" as const },
+    { id: "guillotine-plate", text: "Plate", xPercent: 41.3, yPercent: 42.7, kind: "CALLOUT" as const, align: "LEFT" as const, size: "DEFAULT" as const },
+    { id: "guillotine-bottom-blade", text: "Bottom Blade", xPercent: 28.1, yPercent: 56.2, kind: "CALLOUT" as const, align: "LEFT" as const, size: "DEFAULT" as const },
+    { id: "guillotine-blade-gap", text: "Blade Gap", xPercent: 31.4, yPercent: 65.8, kind: "CALLOUT" as const, align: "LEFT" as const, size: "DEFAULT" as const },
+    { id: "guillotine-caption", text: "Guillotine", xPercent: 25.4, yPercent: 86.1, kind: "CAPTION" as const, align: "CENTER" as const, size: "COMPACT" as const },
+    { id: "swing-beam-top-blade", text: "Top Blade", xPercent: 71.8, yPercent: 34.2, kind: "CALLOUT" as const, align: "LEFT" as const, size: "DEFAULT" as const },
+    { id: "swing-beam-plate", text: "Plate", xPercent: 89.3, yPercent: 42.9, kind: "CALLOUT" as const, align: "LEFT" as const, size: "DEFAULT" as const },
+    { id: "swing-beam-bottom-blade", text: "Bottom Blade", xPercent: 76.2, yPercent: 56.2, kind: "CALLOUT" as const, align: "LEFT" as const, size: "DEFAULT" as const },
+    { id: "swing-beam-blade-gap", text: "Blade Gap", xPercent: 79.7, yPercent: 65.8, kind: "CALLOUT" as const, align: "LEFT" as const, size: "DEFAULT" as const },
+    { id: "swing-beam-caption", text: "Swing beam shear", xPercent: 75.1, yPercent: 86.1, kind: "CAPTION" as const, align: "CENTER" as const, size: "COMPACT" as const },
+  ],
+};
 
 export const SHEARING_OVERVIEW_DESIGN_CONTENT = {
   eyebrow: "SHEARING MACHINE OVERVIEW",
@@ -16,24 +37,10 @@ export const SHEARING_OVERVIEW_DESIGN_CONTENT = {
     "ZYRON develops a comprehensive range of metal shearing machines featuring robust structures, reliable cutting performance and flexible configurations. From small workshops to demanding industrial production, our machines meet different requirements for material thickness, cutting length, accuracy and production efficiency, providing dependable sheet metal cutting solutions.",
   ],
   applicationCards: [],
-  image: "/products/shearing/overview/shearing-principle-diagram.png",
-  imageAlt: "Comparison of guillotine and swing beam shear cutting principles",
   imageCaption: "",
   principleImage: "",
   principleImageAlt: "",
-  layout: "SHEARING_DIAGRAM" as const,
-  diagramAnnotations: [
-    { id: "guillotine-top-blade", text: "Top Blade", xPercent: 24.2, yPercent: 31.6, kind: "CALLOUT" as const, align: "LEFT" as const },
-    { id: "guillotine-plate", text: "Plate", xPercent: 41.3, yPercent: 42.7, kind: "CALLOUT" as const, align: "LEFT" as const },
-    { id: "guillotine-bottom-blade", text: "Bottom Blade", xPercent: 28.1, yPercent: 56.2, kind: "CALLOUT" as const, align: "LEFT" as const },
-    { id: "guillotine-blade-gap", text: "Blade Gap", xPercent: 31.4, yPercent: 65.8, kind: "CALLOUT" as const, align: "LEFT" as const },
-    { id: "guillotine-caption", text: "Guillotine", xPercent: 25.4, yPercent: 86.1, kind: "CAPTION" as const, align: "CENTER" as const },
-    { id: "swing-beam-top-blade", text: "Top Blade", xPercent: 71.8, yPercent: 34.2, kind: "CALLOUT" as const, align: "LEFT" as const },
-    { id: "swing-beam-plate", text: "Plate", xPercent: 89.3, yPercent: 42.9, kind: "CALLOUT" as const, align: "LEFT" as const },
-    { id: "swing-beam-bottom-blade", text: "Bottom Blade", xPercent: 76.2, yPercent: 56.2, kind: "CALLOUT" as const, align: "LEFT" as const },
-    { id: "swing-beam-blade-gap", text: "Blade Gap", xPercent: 79.7, yPercent: 65.8, kind: "CALLOUT" as const, align: "LEFT" as const },
-    { id: "swing-beam-caption", text: "Swing beam shear", xPercent: 75.1, yPercent: 86.1, kind: "CAPTION" as const, align: "CENTER" as const },
-  ],
+  ...SHEARING_OVERVIEW_DIAGRAM_CONTENT,
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -53,4 +60,18 @@ function isExactLegacyShearingOverview(content: Record<string, unknown>) {
 export function upgradeShearingOverviewContent(raw: unknown): unknown {
   if (!isRecord(raw) || !isExactLegacyShearingOverview(raw)) return raw;
   return { ...raw, ...SHEARING_OVERVIEW_DESIGN_CONTENT };
+}
+
+export function applyShearingOverviewDiagram(raw: unknown): unknown {
+  if (!isRecord(raw)) return raw;
+  return { ...raw, ...SHEARING_OVERVIEW_DIAGRAM_CONTENT };
+}
+
+export function applyShearingOverviewDiagramToDocument(document: PageDocument): PageDocument {
+  return {
+    ...document,
+    nodes: document.nodes.map((node) => node.type === "CATEGORY_OVERVIEW"
+      ? { ...node, content: applyShearingOverviewDiagram(node.content) as typeof node.content }
+      : node),
+  };
 }

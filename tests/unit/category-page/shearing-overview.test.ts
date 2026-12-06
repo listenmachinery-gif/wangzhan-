@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 
 import { categoryOverviewContentSchema } from "@/lib/category-page/schemas";
-import { upgradeShearingOverviewContent } from "@/lib/category-page/shearing-overview";
+import { createDefaultCategoryPageDocument } from "@/lib/category-page/defaults";
+import {
+  SHEARING_OVERVIEW_DESIGN_CONTENT,
+  applyShearingOverviewDiagramToDocument,
+  upgradeShearingOverviewContent,
+} from "@/lib/category-page/shearing-overview";
 
 const legacyShearingOverview = {
   enabled: true,
@@ -36,7 +41,8 @@ describe("shearing overview content", () => {
     expect(upgraded.layout).toBe("SHEARING_DIAGRAM");
     expect(upgraded.eyebrow).toBe("SHEARING MACHINE OVERVIEW");
     expect(upgraded.title).toBe("What Is a Shearing Machine?");
-    expect(upgraded.image).toBe("/products/shearing/overview/shearing-principle-diagram.png");
+    expect(upgraded.image).toBe("/products/shearing/overview/guillotine-vs-swing-beam-shear-cutting-mechanism.png");
+    expect(upgraded.diagramPosition).toBe("CENTER");
     expect(upgraded.paragraphs).toHaveLength(2);
     expect(upgraded.diagramAnnotations).toHaveLength(10);
     expect(upgraded.diagramAnnotations).toEqual(expect.arrayContaining([
@@ -44,6 +50,11 @@ describe("shearing overview content", () => {
       expect.objectContaining({ id: "swing-beam-caption", text: "Swing beam shear", kind: "CAPTION" }),
       expect.objectContaining({ id: "swing-beam-blade-gap", text: "Blade Gap", xPercent: 79.7, yPercent: 65.8 }),
     ]));
+    expect(upgraded.diagramAnnotations.filter(({ kind }) => kind === "CAPTION"))
+      .toEqual(expect.arrayContaining([
+        expect.objectContaining({ text: "Guillotine", size: "COMPACT" }),
+        expect.objectContaining({ text: "Swing beam shear", size: "COMPACT" }),
+      ]));
   });
 
   it("does not replace intentional overview content or another category overview", () => {
@@ -76,5 +87,35 @@ describe("shearing overview content", () => {
         { ...annotation, xPercent: 100.1 },
       ],
     }).success).toBe(false);
+  });
+
+  it("updates only the overview presentation in an existing Shearing page", () => {
+    const document = createDefaultCategoryPageDocument({
+      id: "category-shearing",
+      slug: "shearing-machines",
+      name: "Shearing Machines",
+      summary: "Cutting machines",
+      description: "Cutting machines",
+      heroImage: "/hero.png",
+      capability: "Sheet Metal Cutting",
+    }, []);
+    const current = {
+      ...document,
+      nodes: document.nodes.map((node) => node.type === "CATEGORY_HERO"
+        ? { ...node, content: { ...(node.content as Record<string, unknown>), title: "Keep this hero" } }
+        : node.type === "CATEGORY_OVERVIEW"
+          ? { ...node, content: { ...(node.content as Record<string, unknown>), title: "Keep this overview title", image: "/old.png" } }
+          : node),
+    };
+    const next = applyShearingOverviewDiagramToDocument(current);
+
+    expect(next.nodes.find((node) => node.type === "CATEGORY_HERO")?.content).toMatchObject({ title: "Keep this hero" });
+    expect(next.nodes.find((node) => node.type === "CATEGORY_OVERVIEW")?.content).toMatchObject({
+      title: "Keep this overview title",
+      image: SHEARING_OVERVIEW_DESIGN_CONTENT.image,
+      diagramPosition: "CENTER",
+      diagramAnnotations: SHEARING_OVERVIEW_DESIGN_CONTENT.diagramAnnotations,
+    });
+    expect(applyShearingOverviewDiagramToDocument(next)).toEqual(next);
   });
 });

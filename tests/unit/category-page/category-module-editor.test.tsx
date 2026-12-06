@@ -37,8 +37,8 @@ describe("category overview module editor", () => {
     render(<CategoryModuleEditor node={{ ...node, content: legacyContent as typeof node.content }} onChange={onChange} />);
 
     expect(screen.getByLabelText("展示布局")).toHaveValue("SHEARING_DIAGRAM");
-    expect(screen.getByLabelText("图示位置")).toHaveValue("TOP");
-    expect(screen.getByLabelText("图片")).toHaveValue("/products/shearing/overview/shearing-principle-diagram.png");
+    expect(screen.getByLabelText("图示位置")).toHaveValue("CENTER");
+    expect(screen.getByLabelText("图片")).toHaveValue("/products/shearing/overview/guillotine-vs-swing-beam-shear-cutting-mechanism.png");
     expect(screen.getAllByLabelText("标注文字")).toHaveLength(10);
     expect(screen.queryByLabelText("加粗关键词")).not.toBeInTheDocument();
     expect(screen.getAllByLabelText("横向位置（%）")[0]).toHaveValue(24.2);

@@ -28,6 +28,7 @@
     "shearing-streamline:publish": "node --conditions=react-server --import tsx scripts/publish-shearing-streamline.ts",
     "shearing-faq:publish": "node --conditions=react-server --import tsx scripts/publish-shearing-faq.ts",
     "shearing-core-components:publish": "node --conditions=react-server --import tsx scripts/publish-shearing-core-components.ts",
+    "shearing-overview:publish": "node --conditions=react-server --import tsx scripts/publish-shearing-overview.ts",
     "category-pages:publish-unified": "node --conditions=react-server --import tsx scripts/publish-unified-category-pages.ts",
     "bending-overview:publish": "node --conditions=react-server --import tsx scripts/publish-bending-overview.ts",
     "bending-product-range:publish": "node --conditions=react-server --import tsx scripts/publish-bending-product-range.ts",
