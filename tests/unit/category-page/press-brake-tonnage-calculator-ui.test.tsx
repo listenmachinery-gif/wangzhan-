@@ -13,7 +13,8 @@ describe("PressBrakeBendingForceCalculator", () => {
   it("renders the requested air-bending inputs, engineering diagram and exact default result", () => {
     const { container } = render(<PressBrakeBendingForceCalculator content={BENDING_TONNAGE_CALCULATOR_CONTENT} />);
 
-    expect(screen.getByRole("img", { name: "Air bending force diagram" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Air bending force diagram" }).getAttribute("src"))
+      .toContain("press-brake-bending-force-diagram.webp");
     expect(screen.getByLabelText("Material")).toHaveValue("mild-steel");
     expect(screen.getByLabelText("Tensile Strength (MPa)")).toHaveValue(400);
     expect(screen.getByLabelText("Sheet Thickness S (mm)")).toHaveValue(2);
@@ -53,7 +54,7 @@ describe("PressBrakeBendingForceCalculator", () => {
     expect(die).toHaveValue(30);
   });
 
-  it("marks an old result stale until Calculate is pressed", async () => {
+  it("recalculates the bending force immediately when an input changes", async () => {
     const user = userEvent.setup();
     render(<PressBrakeBendingForceCalculator content={BENDING_TONNAGE_CALCULATOR_CONTENT} />);
 
@@ -61,9 +62,6 @@ describe("PressBrakeBendingForceCalculator", () => {
     await user.clear(length);
     await user.type(length, "2000");
     expect(screen.queryByText("14.48 t")).not.toBeInTheDocument();
-    expect(screen.getByText("Inputs changed. Calculate again to refresh the result.")).toBeInTheDocument();
-
-    await user.click(screen.getByRole("button", { name: "Calculate Bending Force" }));
     expect(screen.getByText("28.96 t")).toBeInTheDocument();
     expect(screen.getByText("284.00 kN")).toBeInTheDocument();
   });
@@ -93,9 +91,13 @@ describe("PressBrakeBendingForceCalculator", () => {
     expect(screen.getByText("28.96 t")).toBeInTheDocument();
 
     await user.selectOptions(screen.getByLabelText("Material"), "aluminum");
+    await user.clear(screen.getByLabelText("Bend Length L (mm)"));
+    await user.type(screen.getByLabelText("Bend Length L (mm)"), "1600");
     await user.click(screen.getByRole("button", { name: "Reset" }));
     expect(screen.getByLabelText("Material")).toHaveValue("mild-steel");
     expect(screen.getByLabelText("Tensile Strength (MPa)")).toHaveValue(400);
+    expect(screen.getByLabelText("Sheet Thickness S (mm)")).toHaveValue(2);
+    expect(screen.getByLabelText("Bend Length L (mm)")).toHaveValue(1000);
     expect(screen.getByLabelText("V-Die Opening V (mm)")).toHaveValue(16);
     expect(screen.getByText("14.48 t")).toBeInTheDocument();
   });
