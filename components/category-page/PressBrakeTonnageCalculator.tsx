@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Copy, Link2, Printer, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -19,7 +19,6 @@ import {
   mpaToKsi,
   parseCalculatorState,
   resolveDieOpeningMm,
-  serializeCalculatorState,
   validatePressBrakeCalculatorInput,
   type PressBrakeCalculatorState,
   type UnitSystem,
@@ -116,20 +115,6 @@ function NumericField({
   );
 }
 
-function resultText(state: PressBrakeCalculatorState, result: NonNullable<ReturnType<typeof calculatePressBrakeTonnage>>) {
-  return [
-    "ZYRON Press Brake Tonnage Calculator",
-    `Material: ${PRESS_BRAKE_MATERIALS.find((material) => material.id === state.materialId)?.name ?? state.materialId}`,
-    `UTS: ${format(state.tensileStrengthMpa)} MPa`,
-    `Sheet Thickness: ${format(state.thicknessMm)} mm`,
-    `Bend Length: ${format(state.bendLengthMm)} mm`,
-    `V-Die Opening: ${format(result.dieOpeningMm)} mm`,
-    `Bending Method: ${PRESS_BRAKE_BENDING_METHODS.find((method) => method.id === state.bendingMethod)?.name ?? state.bendingMethod}`,
-    `Required Bending Force: ${format(result.metricTons)} Metric Tons / ${format(result.requiredForceKn)} kN / ${format(result.usTons)} US Tons`,
-    `Recommended Minimum Capacity (${format(state.safetyMarginPercent, 0)}% margin): ${format(result.recommendedCapacityMetricTons)} Metric Tons`,
-  ].join("\n");
-}
-
 function safeJsonForHtml(value: unknown) {
   return JSON.stringify(value).replace(/</g, "\\u003c");
 }
@@ -141,7 +126,6 @@ export function PressBrakeTonnageCalculator({ content }: { content: CategoryShea
     safetyMarginPercent: calculator.safetyMarginDefault,
   }), [calculator.safetyMarginDefault]);
   const [state, setState] = useState<PressBrakeCalculatorState>(defaultState);
-  const [copied, setCopied] = useState<"results" | "link" | "error" | null>(null);
   const resultsRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -161,7 +145,6 @@ export function PressBrakeTonnageCalculator({ content }: { content: CategoryShea
 
   function update(patch: Partial<PressBrakeCalculatorState>) {
     setState((current) => ({ ...current, ...patch }));
-    setCopied(null);
   }
 
   function setUnitSystem(unitSystem: UnitSystem) {
@@ -170,41 +153,10 @@ export function PressBrakeTonnageCalculator({ content }: { content: CategoryShea
 
   function reset() {
     setState(defaultState);
-    setCopied(null);
     const url = new URL(window.location.href);
     url.search = "";
     url.hash = "machine-selector";
     window.history.replaceState({}, "", url);
-  }
-
-  async function copyResults() {
-    if (!result || !navigator.clipboard) {
-      setCopied("error");
-      return;
-    }
-    try {
-      await navigator.clipboard.writeText(resultText(state, result));
-      setCopied("results");
-    } catch {
-      setCopied("error");
-    }
-  }
-
-  async function copyLink() {
-    if (!result || !navigator.clipboard) {
-      setCopied("error");
-      return;
-    }
-    const url = new URL(window.location.href);
-    url.search = serializeCalculatorState(state).toString();
-    url.hash = "machine-selector";
-    window.history.replaceState({}, "", url);
-    try {
-      await navigator.clipboard.writeText(url.toString());
-      setCopied("link");
-    } catch {
-      setCopied("error");
-    }
   }
 
   const webApplicationJsonLd = {
@@ -360,12 +312,6 @@ export function PressBrakeTonnageCalculator({ content }: { content: CategoryShea
                 <div><dt>{calculator.flangeLabel}</dt><dd>{state.unitSystem === "metric" ? `${format(result.minimumFlangeMm)} mm` : `${format(mmToInches(result.minimumFlangeMm), 4)} in`}<small>90° simplified estimate.</small></dd></div>
                 <div className="pressBrakeCalculatorCapacity"><dt>{calculator.capacityLabel}</dt><dd>{state.unitSystem === "metric" ? `${format(result.recommendedCapacityMetricTons)} Metric Tons` : `${format(result.recommendedCapacityUsTons)} US Tons`}<small>Includes {format(state.safetyMarginPercent, 0)}% safety margin.</small></dd></div>
               </dl>
-              <p className="pressBrakeCalculatorMethodNote">{calculator.methodDisclaimer}</p>
-              <div className="pressBrakeCalculatorResultActions">
-                <button type="button" onClick={copyResults}>{copied === "results" ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}{copied === "results" ? calculator.copiedLabel : copied === "error" ? "Copy failed" : calculator.copyResultsLabel}</button>
-                <button type="button" onClick={copyLink}>{copied === "link" ? <Check size={16} aria-hidden="true" /> : <Link2 size={16} aria-hidden="true" />}{copied === "link" ? calculator.copiedLabel : copied === "error" ? "Copy failed" : calculator.copyLinkLabel}</button>
-                <button type="button" onClick={() => window.print()}><Printer size={16} aria-hidden="true" />{calculator.printLabel}</button>
-              </div>
             </>
           ) : <p className="pressBrakeCalculatorEmpty">Enter valid values to calculate bending force.</p>}
         </section>
@@ -378,17 +324,6 @@ export function PressBrakeTonnageCalculator({ content }: { content: CategoryShea
         <Link href={calculator.recommendationHref}>{calculator.recommendationButtonLabel}</Link>
       </aside>
 
-      <div className="pressBrakeCalculatorEducation">
-        {calculator.sections.map((section, index) => (
-          <article key={section.id}><span>{String(index + 1).padStart(2, "0")}</span><h3>{section.title}</h3><p>{section.description}</p></article>
-        ))}
-      </div>
-
-      <section className="pressBrakeCalculatorFaq" aria-labelledby="press-brake-calculator-faq-title">
-        <p>ENGINEERING FAQ</p>
-        <h3 id="press-brake-calculator-faq-title">Frequently Asked Questions</h3>
-        <div>{calculator.faqs.map((faq, index) => <details key={faq.id} open={index === 0}><summary><h4>{faq.question}</h4><span aria-hidden="true">+</span></summary><p>{faq.answer}</p></details>)}</div>
-      </section>
     </div>
   );
 }

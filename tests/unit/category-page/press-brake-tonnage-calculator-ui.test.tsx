@@ -19,7 +19,7 @@ afterEach(() => {
 });
 
 describe("PressBrakeTonnageCalculator", () => {
-  it("renders the exact default calculation and engineering notes", () => {
+  it("renders the exact default calculation without secondary guidance or export controls", () => {
     render(<PressBrakeTonnageCalculator content={BENDING_TONNAGE_CALCULATOR_CONTENT} />);
 
     expect(screen.getByLabelText("Material")).toHaveValue("mild-steel");
@@ -32,8 +32,12 @@ describe("PressBrakeTonnageCalculator", () => {
     expect(screen.getByText("3.84 mm")).toBeInTheDocument();
     expect(screen.getByText("18.72 mm")).toBeInTheDocument();
     expect(screen.getByText("30.54 Metric Tons")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "How to Calculate Press Brake Tonnage" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Frequently Asked Questions" })).toBeInTheDocument();
+    expect(screen.queryByText(/Bottoming and coining use simplified force factors/)).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Copy Results" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Copy Link" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Print Results" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "How to Calculate Press Brake Tonnage" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Frequently Asked Questions" })).not.toBeInTheDocument();
     expect(screen.getByText(content.selectionDisclaimer)).toBeInTheDocument();
   });
 
@@ -99,21 +103,12 @@ describe("PressBrakeTonnageCalculator", () => {
     expect(screen.getByRole("button", { name: "Metric" })).toHaveAttribute("aria-pressed", "true");
   });
 
-  it("copies results and a restorable URL and supports printing", async () => {
-    const user = userEvent.setup();
-    const writeText = vi.fn().mockResolvedValue(undefined);
-    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
-    const print = vi.spyOn(window, "print").mockImplementation(() => undefined);
+  it("does not render result export actions", () => {
     render(<PressBrakeTonnageCalculator content={BENDING_TONNAGE_CALCULATOR_CONTENT} />);
 
-    await user.click(screen.getByRole("button", { name: "Copy Results" }));
-    expect(writeText).toHaveBeenCalledWith(expect.stringContaining("Required Bending Force: 24.43 Metric Tons"));
-
-    await user.click(screen.getByRole("button", { name: "Copy Link" }));
-    expect(writeText).toHaveBeenLastCalledWith(expect.stringMatching(/pb_material=mild-steel.*pb_t=3/));
-
-    await user.click(screen.getByRole("button", { name: "Print Results" }));
-    expect(print).toHaveBeenCalledOnce();
+    expect(screen.queryByRole("button", { name: /copy results/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /copy link/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /print results/i })).not.toBeInTheDocument();
   });
 
   it("escapes editable text in JSON-LD and includes calculation inputs in the print summary", () => {

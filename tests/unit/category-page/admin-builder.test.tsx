@@ -129,25 +129,22 @@ describe("category page administration", () => {
     expect(editor.getByLabelText("结果面板标题")).toHaveValue("Calculation Results");
     expect(editor.getByLabelText("默认安全余量（%）")).toHaveValue(25);
     expect(editor.getByLabelText("推荐按钮链接")).toHaveValue("#get-a-quote");
-    expect(editor.getByText("说明内容模块")).toBeInTheDocument();
-    expect(editor.getByText("计算器常见问题")).toBeInTheDocument();
+    expect(editor.queryByText("说明内容模块")).not.toBeInTheDocument();
+    expect(editor.queryByText("计算器常见问题")).not.toBeInTheDocument();
+    expect(editor.queryByLabelText("折弯方式说明")).not.toBeInTheDocument();
+    expect(editor.queryByLabelText("复制结果按钮文字")).not.toBeInTheDocument();
+    expect(editor.queryByLabelText("复制链接按钮文字")).not.toBeInTheDocument();
+    expect(editor.queryByLabelText("打印按钮文字")).not.toBeInTheDocument();
   });
 
-  it("creates unique ids when calculator guidance and FAQ entries are added", async () => {
-    const user = userEvent.setup();
+  it("does not offer removed calculator guidance or FAQ controls", () => {
     const document = createDefaultCategoryPageDocument({ ...category, id: "category-bending", slug: "bending-machines", name: "Bending Machines" }, []);
     const node = document.nodes.find((item) => item.type === "CATEGORY_SHEARING_SELECTOR")!;
-    const onChange = vi.fn();
-    const { container } = render(<CategoryModuleEditor node={node} onChange={onChange} />);
+    const { container } = render(<CategoryModuleEditor node={node} onChange={vi.fn()} />);
     const editor = within(container);
 
-    await user.click(editor.getByRole("button", { name: "添加说明内容模块" }));
-    const sectionContent = onChange.mock.calls.at(-1)?.[0] as { calculator: { sections: Array<{ id: string }> } };
-    expect(new Set(sectionContent.calculator.sections.map((item) => item.id)).size).toBe(sectionContent.calculator.sections.length);
-
-    await user.click(editor.getByRole("button", { name: "添加计算器常见问题" }));
-    const faqContent = onChange.mock.calls.at(-1)?.[0] as { calculator: { faqs: Array<{ id: string }> } };
-    expect(new Set(faqContent.calculator.faqs.map((item) => item.id)).size).toBe(faqContent.calculator.faqs.length);
+    expect(editor.queryByRole("button", { name: "添加说明内容模块" })).not.toBeInTheDocument();
+    expect(editor.queryByRole("button", { name: "添加计算器常见问题" })).not.toBeInTheDocument();
   });
 
   it("offers a valid reusable Core Components module and its complete visual controls", () => {
