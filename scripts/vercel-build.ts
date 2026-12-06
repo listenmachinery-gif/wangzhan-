@@ -44,6 +44,14 @@ if (shouldRunApplicationsStage3Release(process.env)) {
     "--confirm-write=IMPORT_APPLICATIONS",
     "--authorize-production",
   ], releaseEnvironment);
+  run("npx", [
+    "tsx",
+    "scripts/seed-applications-content.ts",
+    "--write",
+    "--publish",
+    "--confirm-write=SEED_APPLICATIONS_CONTENT",
+    "--authorize-production",
+  ], releaseEnvironment);
 }
 
 if (shouldRunProductionMigrations(process.env)) {
