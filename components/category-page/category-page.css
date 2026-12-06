@@ -1773,8 +1773,7 @@
 
 .pressBrakeCalculatorInputs > header p,
 .pressBrakeCalculatorResults > header p,
-.pressBrakeCalculatorRecommendation p,
-.pressBrakeCalculatorFaq > p {
+.pressBrakeCalculatorRecommendation p {
   margin: 0 0 8px;
   color: #659f00;
   font-size: 11px;
@@ -1785,8 +1784,7 @@
 
 .pressBrakeCalculatorInputs > header h3,
 .pressBrakeCalculatorResults > header h3,
-.pressBrakeCalculatorRecommendation h3,
-.pressBrakeCalculatorFaq > h3 {
+.pressBrakeCalculatorRecommendation h3 {
   margin: 0;
   color: #262c32;
   font-size: clamp(25px, 2vw, 32px);
@@ -1848,7 +1846,6 @@
 
 .pressBrakeCalculatorSegmented button:focus-visible,
 .pressBrakeCalculatorFormActions button:focus-visible,
-.pressBrakeCalculatorResultActions button:focus-visible,
 .pressBrakeCalculatorRecommendation a:focus-visible {
   position: relative;
   z-index: 1;
@@ -1967,7 +1964,6 @@
 }
 
 .pressBrakeCalculatorSource,
-.pressBrakeCalculatorMethodNote,
 .pressBrakeCalculatorSelectionNote {
   margin: 20px 0 0;
   color: #747d85;
@@ -1975,16 +1971,14 @@
   line-height: 1.65;
 }
 
-.pressBrakeCalculatorFormActions,
-.pressBrakeCalculatorResultActions {
+.pressBrakeCalculatorFormActions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 24px;
 }
 
-.pressBrakeCalculatorFormActions button,
-.pressBrakeCalculatorResultActions button {
+.pressBrakeCalculatorFormActions button {
   display: inline-flex;
   min-height: 46px;
   align-items: center;
@@ -2167,95 +2161,6 @@
   font-size: 13px;
   font-weight: 780;
   text-decoration: none;
-}
-
-.pressBrakeCalculatorEducation {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  margin-top: 50px;
-  background: #d8dce0;
-}
-
-.pressBrakeCalculatorEducation article {
-  position: relative;
-  min-height: 220px;
-  padding: 32px;
-  background: #fff;
-}
-
-.pressBrakeCalculatorEducation article > span {
-  color: var(--category-green);
-  font-size: 13px;
-  font-weight: 800;
-}
-
-.pressBrakeCalculatorEducation h3 {
-  margin: 14px 0 0;
-  color: #293037;
-  font-size: 21px;
-  font-weight: 760;
-  letter-spacing: -.015em;
-}
-
-.pressBrakeCalculatorEducation p {
-  margin: 13px 0 0;
-  color: #68717a;
-  font-size: 14px;
-  line-height: 1.75;
-}
-
-.pressBrakeCalculatorFaq {
-  margin-top: 50px;
-}
-
-.pressBrakeCalculatorFaq > div {
-  margin-top: 26px;
-  border-top: 1px solid #d6dadd;
-}
-
-.pressBrakeCalculatorFaq details {
-  border-bottom: 1px solid #d6dadd;
-}
-
-.pressBrakeCalculatorFaq summary {
-  display: flex;
-  min-height: 62px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 12px 0;
-  cursor: pointer;
-  list-style: none;
-}
-
-.pressBrakeCalculatorFaq summary::-webkit-details-marker {
-  display: none;
-}
-
-.pressBrakeCalculatorFaq h4 {
-  margin: 0;
-  color: #30363c;
-  font-size: 15px;
-  font-weight: 740;
-}
-
-.pressBrakeCalculatorFaq summary span {
-  color: #659f00;
-  font-size: 24px;
-  line-height: 1;
-}
-
-.pressBrakeCalculatorFaq details[open] summary span {
-  transform: rotate(45deg);
-}
-
-.pressBrakeCalculatorFaq details > p {
-  max-width: 1040px;
-  margin: -3px 0 20px;
-  color: #6a737c;
-  font-size: 14px;
-  line-height: 1.75;
 }
 
 @media (max-width: 1279px) {
@@ -2625,8 +2530,7 @@
   }
 
   .pressBrakeCalculatorFields,
-  .pressBrakeCalculatorMetrics,
-  .pressBrakeCalculatorEducation {
+  .pressBrakeCalculatorMetrics {
     grid-template-columns: 1fr;
   }
 
@@ -2644,14 +2548,8 @@
   }
 
   .pressBrakeCalculatorRecommendation a,
-  .pressBrakeCalculatorFormActions button,
-  .pressBrakeCalculatorResultActions button {
+  .pressBrakeCalculatorFormActions button {
     width: 100%;
-  }
-
-  .pressBrakeCalculatorEducation article {
-    min-height: 0;
-    padding: 26px 22px;
   }
 
 }
@@ -2676,10 +2574,7 @@
   .categoryShearingSelectorHeader,
   .pressBrakeCalculatorInputs,
   .pressBrakeCalculatorRecommendation,
-  .pressBrakeCalculatorEducation,
-  .pressBrakeCalculatorFaq,
-  .pressBrakeCalculatorSelectionNote,
-  .pressBrakeCalculatorResultActions {
+  .pressBrakeCalculatorSelectionNote {
     display: none !important;
   }
 

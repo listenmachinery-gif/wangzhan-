@@ -36,13 +36,13 @@ describe("bending tonnage calculator document", () => {
       safetyMarginMin: 0,
       safetyMarginMax: 30,
     });
-    expect(content.calculator?.sections.map((section) => section.title)).toEqual([
-      "How to Calculate Press Brake Tonnage",
-      "How to Use the Calculator",
-      "Understanding V-Die Opening",
-      "Bending Force for Different Materials",
-    ]);
-    expect(content.calculator?.faqs.length).toBeGreaterThanOrEqual(5);
+    expect(content.calculator).not.toHaveProperty("methodDisclaimer");
+    expect(content.calculator).not.toHaveProperty("copyResultsLabel");
+    expect(content.calculator).not.toHaveProperty("copyLinkLabel");
+    expect(content.calculator).not.toHaveProperty("printLabel");
+    expect(content.calculator).not.toHaveProperty("copiedLabel");
+    expect(content.calculator).not.toHaveProperty("sections");
+    expect(content.calculator).not.toHaveProperty("faqs");
     expect(categoryShearingSelectorContentSchema.parse(BENDING_TONNAGE_CALCULATOR_CONTENT).layout).toBe("PRESS_BRAKE_TONNAGE_CALCULATOR");
   });
 
@@ -73,9 +73,15 @@ describe("bending tonnage calculator document", () => {
 
   it("rejects duplicate calculator section and FAQ ids", () => {
     const duplicateSections = structuredClone(BENDING_TONNAGE_CALCULATOR_CONTENT);
-    duplicateSections.calculator!.sections[1].id = duplicateSections.calculator!.sections[0].id;
+    duplicateSections.calculator!.sections = [
+      { id: "duplicate", title: "First", description: "First section" },
+      { id: "duplicate", title: "Second", description: "Second section" },
+    ];
     const duplicateFaqs = structuredClone(BENDING_TONNAGE_CALCULATOR_CONTENT);
-    duplicateFaqs.calculator!.faqs[1].id = duplicateFaqs.calculator!.faqs[0].id;
+    duplicateFaqs.calculator!.faqs = [
+      { id: "duplicate", question: "First question?", answer: "First answer" },
+      { id: "duplicate", question: "Second question?", answer: "Second answer" },
+    ];
 
     expect(categoryShearingSelectorContentSchema.safeParse(duplicateSections).success).toBe(false);
     expect(categoryShearingSelectorContentSchema.safeParse(duplicateFaqs).success).toBe(false);

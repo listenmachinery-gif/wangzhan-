@@ -200,12 +200,12 @@ const pressBrakeCalculatorContentSchema = z.object({
   flangeLabel: requiredShortText,
   capacityLabel: requiredShortText,
   calculateLabel: requiredShortText,
-  copyResultsLabel: requiredShortText,
-  copyLinkLabel: requiredShortText,
-  printLabel: requiredShortText,
-  copiedLabel: requiredShortText,
+  copyResultsLabel: requiredShortText.optional(),
+  copyLinkLabel: requiredShortText.optional(),
+  printLabel: requiredShortText.optional(),
+  copiedLabel: requiredShortText.optional(),
   materialSourceNote: text,
-  methodDisclaimer: text,
+  methodDisclaimer: text.optional(),
   selectionDisclaimer: text,
   recommendationTitle: requiredShortText,
   recommendationDescription: text,
@@ -214,16 +214,16 @@ const pressBrakeCalculatorContentSchema = z.object({
   safetyMarginDefault: z.number().min(0).max(30),
   safetyMarginMin: z.number().min(0).max(30),
   safetyMarginMax: z.number().min(0).max(30),
-  sections: z.array(calculatorSectionSchema).min(1).max(8),
-  faqs: z.array(calculatorFaqSchema).min(1).max(12),
+  sections: z.array(calculatorSectionSchema).min(1).max(8).optional(),
+  faqs: z.array(calculatorFaqSchema).min(1).max(12).optional(),
 }).strict().superRefine((content, context) => {
   if (content.safetyMarginMin > content.safetyMarginDefault || content.safetyMarginDefault > content.safetyMarginMax) {
     context.addIssue({ code: "custom", path: ["safetyMarginDefault"], message: "Default margin must remain within the configured range." });
   }
-  if (new Set(content.sections.map((section) => section.id)).size !== content.sections.length) {
+  if (content.sections && new Set(content.sections.map((section) => section.id)).size !== content.sections.length) {
     context.addIssue({ code: "custom", path: ["sections"], message: "Calculator section IDs must be unique." });
   }
-  if (new Set(content.faqs.map((faq) => faq.id)).size !== content.faqs.length) {
+  if (content.faqs && new Set(content.faqs.map((faq) => faq.id)).size !== content.faqs.length) {
     context.addIssue({ code: "custom", path: ["faqs"], message: "Calculator FAQ IDs must be unique." });
   }
 });
