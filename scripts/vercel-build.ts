@@ -52,7 +52,7 @@ if (shouldRunApplicationsStage3Release(process.env)) {
     "--confirm-write=SEED_APPLICATIONS_CONTENT",
     "--authorize-production",
   ], releaseEnvironment);
-  run("npx", ["tsx", "scripts/migrate-applications-navigation.ts"], releaseEnvironment);
+  run("node", ["--conditions=react-server", "--import", "tsx", "scripts/migrate-applications-navigation.ts"], releaseEnvironment);
 }
 
 if (shouldRunProductionMigrations(process.env)) {
