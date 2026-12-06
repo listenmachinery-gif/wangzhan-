@@ -6,6 +6,7 @@ import { SHEARING_COMPARISON_DESIGN_CONTENT } from "@/lib/category-page/shearing
 import { DEFAULT_SHEARING_SELECTOR_CONTENT } from "@/lib/category-page/shearing-selector";
 import { BENDING_TONNAGE_CALCULATOR_CONTENT } from "@/lib/category-page/bending-tonnage-calculator";
 import { createShearingFaqNode } from "@/lib/category-page/shearing-faq-document";
+import { createBendingFaqContent } from "@/lib/category-page/bending-faq-document";
 import { createShearingCoreComponentsNode } from "@/lib/category-page/shearing-core-components-document";
 import { createShearingInquiryNode } from "@/lib/category-page/shearing-inquiry-document";
 
@@ -556,7 +557,9 @@ export function createDefaultCategoryPageDocument(
     }, { backgroundColor: "#FFFFFF", paddingY: 104 }),
     node("CATEGORY_SHEARING_SELECTOR", "category-shearing-selector", {
       ...(category.slug === "bending-machines" ? BENDING_TONNAGE_CALCULATOR_CONTENT : DEFAULT_SHEARING_SELECTOR_CONTENT),
-      navigationLabel: "Smart Machine Selector",
+      navigationLabel: category.slug === "bending-machines"
+        ? BENDING_TONNAGE_CALCULATOR_CONTENT.navigationLabel
+        : "Smart Machine Selector",
       ...(category.slug === "bending-machines" ? {} : {
         title: `Find the Right ${category.name} for Your Production`,
         description: `Match your production requirements with a suitable ${category.name.toLowerCase()} configuration.`,
@@ -578,25 +581,27 @@ export function createDefaultCategoryPageDocument(
       backgroundColor: "#F2F3F5", titleColor: "#22262B", accentColor: "#80C900",
     }, { backgroundColor: "#F2F3F5", paddingY: 0 }),
     node("CATEGORY_FAQ", "category-faq", {
-      enabled: true, anchorId: "faq", navigationLabel: "FAQ", showInNavigation: true,
-      eyebrow: "KNOWLEDGE CENTER / FAQ", title: `${category.name} FAQs`, subtitle: "Engineering Knowledge. Informed Decisions.",
-      description: `Common questions about selecting and applying ${category.name.toLowerCase()}.`,
-      searchPlaceholder: "Search technical questions...", defaultOpenItem: "faq-1",
-      expandLabel: "Expand All", collapseLabel: "Collapse All", noResultsLabel: "No matching questions found.",
-      resultSingularLabel: "question", resultPluralLabel: "questions",
-      categories: [{
-        id: "general", order: 1, title: "General Questions", enabled: true,
-        items: profile.faqs.map((item, index) => ({
-          id: `faq-${index + 1}`, order: index + 1, ...item, keywords: [], enabled: true,
-          internalNote: "", relatedLabel: "", relatedHref: "",
-        })),
-      }],
-      cta: {
-        heading: "Need a more specific answer?",
-        description: "Discuss your production requirements with our engineering team.",
-        primaryLabel: "Ask Our Engineers", primaryHref: "#get-a-quote",
-        secondaryLabel: "Explore Products", secondaryHref: "#product-range",
-      },
+      ...(category.slug === "bending-machines" ? createBendingFaqContent() : {
+        enabled: true, anchorId: "faq", navigationLabel: "FAQ", showInNavigation: true,
+        eyebrow: "KNOWLEDGE CENTER / FAQ", title: `${category.name} FAQs`, subtitle: "Engineering Knowledge. Informed Decisions.",
+        description: `Common questions about selecting and applying ${category.name.toLowerCase()}.`,
+        searchPlaceholder: "Search technical questions...", defaultOpenItem: "faq-1",
+        expandLabel: "Expand All", collapseLabel: "Collapse All", noResultsLabel: "No matching questions found.",
+        resultSingularLabel: "question", resultPluralLabel: "questions",
+        categories: [{
+          id: "general", order: 1, title: "General Questions", enabled: true,
+          items: profile.faqs.map((item, index) => ({
+            id: `faq-${index + 1}`, order: index + 1, ...item, keywords: [], enabled: true,
+            internalNote: "", relatedLabel: "", relatedHref: "",
+          })),
+        }],
+        cta: {
+          heading: "Need a more specific answer?",
+          description: "Discuss your production requirements with our engineering team.",
+          primaryLabel: "Ask Our Engineers", primaryHref: "#get-a-quote",
+          secondaryLabel: "Explore Products", secondaryHref: "#product-range",
+        },
+      }),
     }, { backgroundColor: "#F5F6F7", paddingY: 104 }),
     node("CATEGORY_APPLICATIONS", "category-applications", {
       enabled: true, anchorId: "industry-applications", navigationLabel: "Industry Applications", showInNavigation: true,

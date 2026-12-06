@@ -19,30 +19,25 @@ const bendingCategory: CategoryPageCategory = {
 };
 
 describe("bending tonnage calculator document", () => {
-  it("uses the calculator layout and complete editable English content on the Bending page", () => {
+  it("uses the single-mode air-bending calculator on the Bending page", () => {
     const document = createDefaultCategoryPageDocument(bendingCategory, []);
     const selector = document.nodes.find((node) => node.type === "CATEGORY_SHEARING_SELECTOR");
     const content = categoryShearingSelectorContentSchema.parse(selector?.content);
 
     expect(content.layout).toBe("PRESS_BRAKE_TONNAGE_CALCULATOR");
-    expect(content.title).toBe("Press Brake Tonnage Calculator");
-    expect(content.description).toBe("Calculate the required bending force based on material strength, sheet thickness, bend length, and V-die opening.");
+    expect(content.navigationLabel).toBe("Bending Force Calculator");
+    expect(content.title).toBe("Press Brake Bending Force Calculator");
+    expect(content.description).toBe("Estimate the required tonnage for precision air bending based on material strength, sheet thickness, bend length, and V-die opening.");
     expect(content.calculator).toMatchObject({
-      inputTitle: "Bending Parameters",
-      resultsTitle: "Calculation Results",
-      recommendationTitle: "Find Your Recommended Press Brake",
-      recommendationHref: "#get-a-quote",
-      safetyMarginDefault: 25,
-      safetyMarginMin: 0,
-      safetyMarginMax: 30,
+      tensileStrengthLabel: "Tensile Strength (MPa)",
+      dieOpeningLabel: "V-Die Opening V (mm)",
+      requiredForceLabel: "Required Bending Force",
+      calculateLabel: "Calculate Bending Force",
     });
-    expect(content.calculator?.sections.map((section) => section.title)).toEqual([
-      "How to Calculate Press Brake Tonnage",
-      "How to Use the Calculator",
-      "Understanding V-Die Opening",
-      "Bending Force for Different Materials",
-    ]);
-    expect(content.calculator?.faqs.length).toBeGreaterThanOrEqual(5);
+    expect(content.calculator?.sections).toBeUndefined();
+    expect(content.calculator?.faqs).toBeUndefined();
+    expect(content.calculator?.bendingMethodLabel).toBeUndefined();
+    expect(content.calculator?.safetyMarginDefault).toBeUndefined();
     expect(categoryShearingSelectorContentSchema.parse(BENDING_TONNAGE_CALCULATOR_CONTENT).layout).toBe("PRESS_BRAKE_TONNAGE_CALCULATOR");
   });
 
@@ -56,6 +51,20 @@ describe("bending tonnage calculator document", () => {
     expect(content.calculator).toBeUndefined();
   });
 
+  it("preserves the established sticky-navigation label for other generic category pages", () => {
+    const document = createDefaultCategoryPageDocument({
+      ...bendingCategory,
+      id: "category-laser",
+      slug: "laser-cutting-machines",
+      name: "Laser Cutting Machines",
+    }, []);
+    const selector = document.nodes.find((node) => node.type === "CATEGORY_SHEARING_SELECTOR");
+    const content = categoryShearingSelectorContentSchema.parse(selector?.content);
+
+    expect(content.layout).toBe("MACHINE_SELECTOR");
+    expect(content.navigationLabel).toBe("Smart Machine Selector");
+  });
+
   it("updates only the selector node and is idempotent", () => {
     const document = createDefaultCategoryPageDocument(bendingCategory, []);
     const customHero = { ...document.nodes[0], content: { ...(document.nodes[0].content as Record<string, unknown>), title: "Keep this hero" } };
@@ -66,18 +75,18 @@ describe("bending tonnage calculator document", () => {
     expect(first.nodes[0]).toEqual(customHero);
     expect(first.nodes.find((node) => node.type === "CATEGORY_SHEARING_SELECTOR")?.content).toMatchObject({
       layout: "PRESS_BRAKE_TONNAGE_CALCULATOR",
-      title: "Press Brake Tonnage Calculator",
+      title: "Press Brake Bending Force Calculator",
     });
     expect(second).toEqual(first);
   });
 
-  it("rejects duplicate calculator section and FAQ ids", () => {
-    const duplicateSections = structuredClone(BENDING_TONNAGE_CALCULATOR_CONTENT);
-    duplicateSections.calculator!.sections[1].id = duplicateSections.calculator!.sections[0].id;
-    const duplicateFaqs = structuredClone(BENDING_TONNAGE_CALCULATOR_CONTENT);
-    duplicateFaqs.calculator!.faqs[1].id = duplicateFaqs.calculator!.faqs[0].id;
+  it("does not persist legacy multi-mode calculator fields", () => {
+    const calculator = BENDING_TONNAGE_CALCULATOR_CONTENT.calculator as Record<string, unknown>;
 
-    expect(categoryShearingSelectorContentSchema.safeParse(duplicateSections).success).toBe(false);
-    expect(categoryShearingSelectorContentSchema.safeParse(duplicateFaqs).success).toBe(false);
+    expect(calculator).not.toHaveProperty("bendingMethodLabel");
+    expect(calculator).not.toHaveProperty("safetyMarginLabel");
+    expect(calculator).not.toHaveProperty("copyResultsLabel");
+    expect(calculator).not.toHaveProperty("sections");
+    expect(calculator).not.toHaveProperty("faqs");
   });
 });

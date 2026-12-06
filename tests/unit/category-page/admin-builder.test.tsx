@@ -117,7 +117,7 @@ describe("category page administration", () => {
     expect(editor.getByLabelText("结果弹窗标题")).toHaveValue("YOUR MACHINE MATCHES");
   });
 
-  it("edits the Bending tonnage calculator copy and configuration in the existing category-page editor", () => {
+  it("edits only the Air Bending calculator copy in the existing category-page editor", () => {
     const document = createDefaultCategoryPageDocument({ ...category, id: "category-bending", slug: "bending-machines", name: "Bending Machines" }, []);
     const node = document.nodes.find((item) => item.type === "CATEGORY_SHEARING_SELECTOR")!;
 
@@ -125,29 +125,16 @@ describe("category page administration", () => {
     const editor = within(container);
 
     expect(editor.getByLabelText("展示布局")).toHaveValue("PRESS_BRAKE_TONNAGE_CALCULATOR");
-    expect(editor.getAllByLabelText("模块标题")[0]).toHaveValue("Press Brake Tonnage Calculator");
-    expect(editor.getByLabelText("结果面板标题")).toHaveValue("Calculation Results");
-    expect(editor.getByLabelText("默认安全余量（%）")).toHaveValue(25);
-    expect(editor.getByLabelText("推荐按钮链接")).toHaveValue("#get-a-quote");
-    expect(editor.getByText("说明内容模块")).toBeInTheDocument();
-    expect(editor.getByText("计算器常见问题")).toBeInTheDocument();
-  });
-
-  it("creates unique ids when calculator guidance and FAQ entries are added", async () => {
-    const user = userEvent.setup();
-    const document = createDefaultCategoryPageDocument({ ...category, id: "category-bending", slug: "bending-machines", name: "Bending Machines" }, []);
-    const node = document.nodes.find((item) => item.type === "CATEGORY_SHEARING_SELECTOR")!;
-    const onChange = vi.fn();
-    const { container } = render(<CategoryModuleEditor node={node} onChange={onChange} />);
-    const editor = within(container);
-
-    await user.click(editor.getByRole("button", { name: "添加说明内容模块" }));
-    const sectionContent = onChange.mock.calls.at(-1)?.[0] as { calculator: { sections: Array<{ id: string }> } };
-    expect(new Set(sectionContent.calculator.sections.map((item) => item.id)).size).toBe(sectionContent.calculator.sections.length);
-
-    await user.click(editor.getByRole("button", { name: "添加计算器常见问题" }));
-    const faqContent = onChange.mock.calls.at(-1)?.[0] as { calculator: { faqs: Array<{ id: string }> } };
-    expect(new Set(faqContent.calculator.faqs.map((item) => item.id)).size).toBe(faqContent.calculator.faqs.length);
+    expect(editor.getAllByLabelText("模块标题")[0]).toHaveValue("Press Brake Bending Force Calculator");
+    expect(editor.getByLabelText("抗拉强度字段名称")).toHaveValue("Tensile Strength (MPa)");
+    expect(editor.getByLabelText("V 模开口字段名称")).toHaveValue("V-Die Opening V (mm)");
+    expect(editor.getByLabelText("所需折弯力名称")).toHaveValue("Required Bending Force");
+    expect(editor.getByLabelText("计算按钮文字")).toHaveValue("Calculate Bending Force");
+    expect(editor.getByLabelText("输入修改后的提示文字")).toHaveValue("Inputs changed. Calculate again to refresh the result.");
+    expect(editor.getByLabelText("计算结果免责声明")).toHaveValue("Air bending estimate only. Actual requirements depend on material properties, tooling geometry, and machine conditions. Verify press brake and tooling capacity before production.");
+    expect(editor.queryByLabelText("默认安全余量（%）")).not.toBeInTheDocument();
+    expect(editor.queryByText("说明内容模块")).not.toBeInTheDocument();
+    expect(editor.queryByText("计算器常见问题")).not.toBeInTheDocument();
   });
 
   it("offers a valid reusable Core Components module and its complete visual controls", () => {

@@ -2258,6 +2258,239 @@
   line-height: 1.75;
 }
 
+.categoryPressBrakeForceSection {
+  background: #fff;
+}
+
+.categoryPressBrakeForceSection .categoryShearingSelectorHeader {
+  padding: 96px 0 90px;
+  background: #fff;
+  color: #22262b;
+  text-align: center;
+}
+
+.categoryPressBrakeForceSection .categoryShearingSelectorEyebrow {
+  justify-content: center;
+  color: #595e66;
+}
+
+.categoryPressBrakeForceSection .categoryShearingSelectorEyebrow::before {
+  background: #80c900;
+}
+
+.categoryPressBrakeForceSection .categoryShearingSelectorTitle,
+.categoryPressBrakeForceSection .categoryShearingSelectorDescription {
+  margin-inline: auto;
+}
+
+.categoryPressBrakeForceSection .categoryShearingSelectorDescription {
+  max-width: 980px;
+  color: #595e66;
+}
+
+.categoryPressBrakeForceSection .categoryShearingSelectorBody {
+  padding-bottom: 112px;
+  background: #fff;
+}
+
+.pressBrakeForceCalculator {
+  position: relative;
+  z-index: 2;
+  margin-top: -46px;
+}
+
+.pressBrakeForceGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 18px 46px rgba(34, 38, 43, .08);
+}
+
+.pressBrakeForceDiagram {
+  display: grid;
+  min-width: 0;
+  min-height: 620px;
+  place-items: center;
+  padding: clamp(32px, 4vw, 58px);
+  background: #f7f8fa;
+}
+
+.pressBrakeForceDiagram svg {
+  display: block;
+  width: min(100%, 590px);
+  height: auto;
+}
+
+.pressBrakeForceForm {
+  display: grid;
+  min-width: 0;
+  align-content: center;
+  gap: 18px;
+  padding: clamp(36px, 4vw, 64px);
+}
+
+.pressBrakeForceField {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(190px, 42%) minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+}
+
+.pressBrakeForceField label {
+  color: #2d3238;
+  font-size: 15px;
+  font-weight: 720;
+  line-height: 1.35;
+}
+
+.pressBrakeForceField select,
+.pressBrakeForceField input {
+  width: 100%;
+  min-width: 0;
+  height: 52px;
+  border: 1px solid #cfd4d9;
+  border-radius: 6px;
+  padding: 0 15px;
+  background: #fff;
+  color: #22262b;
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.pressBrakeForceField select:focus,
+.pressBrakeForceField input:focus,
+.pressBrakeForceCalculate:focus-visible,
+.pressBrakeForceReset:focus-visible {
+  border-color: #80c900;
+  box-shadow: 0 0 0 3px rgba(128, 201, 0, .18);
+}
+
+.pressBrakeForceField input[aria-invalid="true"] {
+  border-color: #b73c3c;
+  background: #fffafa;
+}
+
+.pressBrakeForceField p {
+  grid-column: 2;
+  margin: -10px 0 0;
+  color: #a72f2f;
+  font-size: 12px;
+  font-weight: 620;
+  line-height: 1.45;
+}
+
+.pressBrakeForceCalculate {
+  width: 100%;
+  min-height: 58px;
+  margin-top: 10px;
+  border: 1px solid #80c900;
+  border-radius: 7px;
+  background: #80c900;
+  color: #172008;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.pressBrakeForceCalculate:hover {
+  border-color: #70b100;
+  background: #70b100;
+}
+
+.pressBrakeForceCalculate:active {
+  transform: translateY(1px);
+}
+
+.pressBrakeForceResult {
+  display: grid;
+  min-height: 138px;
+  grid-template-columns: minmax(190px, 1fr) minmax(180px, .9fr);
+  align-items: center;
+  gap: 24px;
+  margin-top: 8px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 24px 28px;
+  background: #f7f8fa;
+}
+
+.pressBrakeForceResult h3 {
+  margin: 0;
+  color: #30363c;
+  font-size: clamp(20px, 1.6vw, 26px);
+  font-weight: 760;
+  line-height: 1.2;
+}
+
+.pressBrakeForceResult > div {
+  display: grid;
+  min-width: 0;
+  justify-items: center;
+  border-left: 1px solid #d4d8dc;
+  padding-left: 24px;
+}
+
+.pressBrakeForceResult strong {
+  color: #70b100;
+  font-size: clamp(38px, 4vw, 58px);
+  font-weight: 820;
+  letter-spacing: -.045em;
+  line-height: 1;
+}
+
+.pressBrakeForceResult span {
+  margin-top: 8px;
+  color: #595e66;
+  font-size: 19px;
+  font-weight: 720;
+}
+
+.pressBrakeForceResult > p {
+  grid-column: 2;
+  margin: 0;
+  color: #66707a;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.pressBrakeForceWarning,
+.pressBrakeForceDisclaimer {
+  margin: 0;
+  color: #656d76;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.pressBrakeForceWarning {
+  border-left: 3px solid #80c900;
+  padding: 8px 0 8px 13px;
+  background: rgba(128, 201, 0, .06);
+  color: #4c5f30;
+}
+
+.pressBrakeForceReset {
+  justify-self: end;
+  min-height: 44px;
+  border: 0;
+  padding: 0 4px;
+  background: transparent;
+  color: #595e66;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 720;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
 @media (max-width: 1279px) {
   .categoryOverviewShowcaseInner {
     width: min(100% - 48px, 1180px);
@@ -2359,6 +2592,25 @@
 
   .pressBrakeCalculatorGrid {
     grid-template-columns: 1fr;
+  }
+
+  .pressBrakeForceGrid {
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  }
+
+  .pressBrakeForceDiagram {
+    min-height: 560px;
+    padding: 30px;
+  }
+
+  .pressBrakeForceField {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .pressBrakeForceField p {
+    grid-column: 1;
+    margin-top: -2px;
   }
 
   .pressBrakeCalculatorRecommendation {
@@ -2652,6 +2904,62 @@
   .pressBrakeCalculatorEducation article {
     min-height: 0;
     padding: 26px 22px;
+  }
+
+  .categoryPressBrakeForceSection .categoryShearingSelectorHeader {
+    padding: 72px 0 74px;
+  }
+
+  .categoryPressBrakeForceSection .categoryShearingSelectorBody {
+    padding-bottom: 76px;
+  }
+
+  .pressBrakeForceCalculator {
+    margin-top: -34px;
+  }
+
+  .pressBrakeForceGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .pressBrakeForceDiagram {
+    min-height: 0;
+    padding: 28px 22px;
+  }
+
+  .pressBrakeForceDiagram svg {
+    width: min(100%, 520px);
+  }
+
+  .pressBrakeForceForm {
+    gap: 16px;
+    padding: 30px 20px 26px;
+  }
+
+  .pressBrakeForceField select,
+  .pressBrakeForceField input {
+    min-height: 50px;
+  }
+
+  .pressBrakeForceResult {
+    min-height: 0;
+    grid-template-columns: 1fr;
+    justify-items: start;
+    gap: 18px;
+    padding: 22px;
+  }
+
+  .pressBrakeForceResult > div {
+    width: 100%;
+    justify-items: start;
+    border-top: 1px solid #d4d8dc;
+    border-left: 0;
+    padding-top: 18px;
+    padding-left: 0;
+  }
+
+  .pressBrakeForceResult > p {
+    grid-column: 1;
   }
 
 }

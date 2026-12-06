@@ -1,5 +1,5 @@
 import { ShearingMachineSelector } from "@/components/category-page/ShearingMachineSelector";
-import { PressBrakeTonnageCalculator } from "@/components/category-page/PressBrakeTonnageCalculator";
+import { PressBrakeBendingForceCalculator } from "@/components/category-page/PressBrakeBendingForceCalculator";
 import { CategorySection } from "@/components/category-page/SectionPrimitives";
 import type { CategoryShearingSelectorContent } from "@/lib/category-page/types";
 import type { PageNode } from "@/lib/page-builder/schema";
@@ -12,7 +12,11 @@ export function CategoryShearingSelectorSection({
   content: CategoryShearingSelectorContent;
 }) {
   return (
-    <CategorySection node={node} anchorId={content.anchorId} className="categoryShearingSelector">
+    <CategorySection
+      node={node}
+      anchorId={content.anchorId}
+      className={`categoryShearingSelector${content.layout === "PRESS_BRAKE_TONNAGE_CALCULATOR" ? " categoryPressBrakeForceSection" : ""}`}
+    >
       <div className="categoryShearingSelectorHeader">
         <div className="categoryShearingSelectorShell">
           <p data-page-text="eyebrow" className="categoryShearingSelectorEyebrow">{content.eyebrow}</p>
@@ -23,7 +27,7 @@ export function CategoryShearingSelectorSection({
       <div className="categoryShearingSelectorBody">
         <div className="categoryShearingSelectorShell">
           {content.layout === "PRESS_BRAKE_TONNAGE_CALCULATOR" && content.calculator
-            ? <PressBrakeTonnageCalculator content={content} />
+            ? <PressBrakeBendingForceCalculator content={content} />
             : <ShearingMachineSelector content={content} />}
         </div>
       </div>

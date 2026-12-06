@@ -183,47 +183,54 @@ const calculatorFaqSchema = z.object({
 }).strict();
 
 const pressBrakeCalculatorContentSchema = z.object({
-  inputTitle: requiredShortText,
-  inputDescription: text,
-  resultsTitle: requiredShortText,
-  liveLabel: requiredShortText,
   tensileStrengthLabel: requiredShortText,
-  dieModeLabel: requiredShortText,
   dieOpeningLabel: requiredShortText,
-  bendingMethodLabel: requiredShortText,
-  unitSystemLabel: requiredShortText,
-  safetyMarginLabel: requiredShortText,
   requiredForceLabel: requiredShortText,
-  forcePerLengthLabel: requiredShortText,
-  dieRatioLabel: requiredShortText,
-  radiusLabel: requiredShortText,
-  flangeLabel: requiredShortText,
-  capacityLabel: requiredShortText,
   calculateLabel: requiredShortText,
-  copyResultsLabel: requiredShortText,
-  copyLinkLabel: requiredShortText,
-  printLabel: requiredShortText,
-  copiedLabel: requiredShortText,
-  materialSourceNote: text,
-  methodDisclaimer: text,
-  selectionDisclaimer: text,
-  recommendationTitle: requiredShortText,
-  recommendationDescription: text,
-  recommendationButtonLabel: requiredShortText,
-  recommendationHref: safeUrl,
-  safetyMarginDefault: z.number().min(0).max(30),
-  safetyMarginMin: z.number().min(0).max(30),
-  safetyMarginMax: z.number().min(0).max(30),
-  sections: z.array(calculatorSectionSchema).min(1).max(8),
-  faqs: z.array(calculatorFaqSchema).min(1).max(12),
+  staleResultLabel: requiredShortText.default("Inputs changed. Calculate again to refresh the result."),
+  resultDisclaimer: text.default("Air bending estimate only. Actual requirements depend on material properties, tooling geometry, and machine conditions. Verify press brake and tooling capacity before production."),
+  inputTitle: shortText.optional(),
+  inputDescription: text.optional(),
+  resultsTitle: shortText.optional(),
+  liveLabel: shortText.optional(),
+  dieModeLabel: shortText.optional(),
+  bendingMethodLabel: shortText.optional(),
+  unitSystemLabel: shortText.optional(),
+  safetyMarginLabel: shortText.optional(),
+  forcePerLengthLabel: shortText.optional(),
+  dieRatioLabel: shortText.optional(),
+  radiusLabel: shortText.optional(),
+  flangeLabel: shortText.optional(),
+  capacityLabel: shortText.optional(),
+  copyResultsLabel: shortText.optional(),
+  copyLinkLabel: shortText.optional(),
+  printLabel: shortText.optional(),
+  copiedLabel: shortText.optional(),
+  materialSourceNote: text.optional(),
+  methodDisclaimer: text.optional(),
+  selectionDisclaimer: text.optional(),
+  recommendationTitle: shortText.optional(),
+  recommendationDescription: text.optional(),
+  recommendationButtonLabel: shortText.optional(),
+  recommendationHref: safeUrl.optional(),
+  safetyMarginDefault: z.number().min(0).max(30).optional(),
+  safetyMarginMin: z.number().min(0).max(30).optional(),
+  safetyMarginMax: z.number().min(0).max(30).optional(),
+  sections: z.array(calculatorSectionSchema).max(8).optional(),
+  faqs: z.array(calculatorFaqSchema).max(12).optional(),
 }).strict().superRefine((content, context) => {
-  if (content.safetyMarginMin > content.safetyMarginDefault || content.safetyMarginDefault > content.safetyMarginMax) {
+  if (content.safetyMarginMin !== undefined
+    && content.safetyMarginDefault !== undefined
+    && content.safetyMarginMax !== undefined
+    && (content.safetyMarginMin > content.safetyMarginDefault || content.safetyMarginDefault > content.safetyMarginMax)) {
     context.addIssue({ code: "custom", path: ["safetyMarginDefault"], message: "Default margin must remain within the configured range." });
   }
-  if (new Set(content.sections.map((section) => section.id)).size !== content.sections.length) {
+  const sections = content.sections ?? [];
+  const faqs = content.faqs ?? [];
+  if (new Set(sections.map((section) => section.id)).size !== sections.length) {
     context.addIssue({ code: "custom", path: ["sections"], message: "Calculator section IDs must be unique." });
   }
-  if (new Set(content.faqs.map((faq) => faq.id)).size !== content.faqs.length) {
+  if (new Set(faqs.map((faq) => faq.id)).size !== faqs.length) {
     context.addIssue({ code: "custom", path: ["faqs"], message: "Calculator FAQ IDs must be unique." });
   }
 });
@@ -420,7 +427,17 @@ export const categoryFaqContentSchema = moduleBase.extend({
   resultPluralLabel: requiredShortText,
   categories: z.array(faqCategorySchema).max(20),
   cta: faqCtaSchema,
-}).strict();
+}).strict().superRefine((content, context) => {
+  const categoryIds = content.categories.map((category) => category.id);
+  if (new Set(categoryIds).size !== categoryIds.length) {
+    context.addIssue({ code: "custom", path: ["categories"], message: "FAQ category IDs must be unique." });
+  }
+
+  const itemIds = content.categories.flatMap((category) => category.items.map((item) => item.id));
+  if (new Set(itemIds).size !== itemIds.length) {
+    context.addIssue({ code: "custom", path: ["categories"], message: "FAQ item IDs must be unique across the module." });
+  }
+});
 
 const resourceSchema = z.object({
   id: requiredShortText,
