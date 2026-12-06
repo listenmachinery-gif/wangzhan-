@@ -37,6 +37,13 @@ if (shouldRunApplicationsStage3Release(process.env)) {
     ZYRON_APPLICATIONS_NAVIGATION_RELEASE: "APPROVED_2026_12_07",
   };
   run("npx", ["prisma", "migrate", "deploy"], releaseEnvironment);
+  run("npx", [
+    "tsx",
+    "scripts/import-applications-database.ts",
+    "--write",
+    "--confirm-write=IMPORT_APPLICATIONS",
+    "--authorize-production",
+  ], releaseEnvironment);
 }
 
 if (shouldRunProductionMigrations(process.env)) {
