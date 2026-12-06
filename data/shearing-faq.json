@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "locale": "en",
+  "enabled": true,
+  "eyebrow": "KNOWLEDGE CENTER / FAQ",
+  "heading": "Shearing Machine FAQs",
+  "subheading": "Engineering Knowledge. Informed Decisions.",
+  "description": "Explore expert answers on shearing machine technology, material cutting capacity, machine selection, cutting accuracy, and sheet metal fabrication. Find the right cutting solution for your production requirements.",
+  "searchPlaceholder": "Search technical questions...",
+  "defaultCategory": "fundamentals",
+  "defaultOpenItem": "q01",
+  "cta": {
+    "heading": "Need a more specific answer?",
+    "description": "Discuss your material, cutting capacity and production requirements with our engineering team.",
+    "primaryLabel": "Talk to an Engineer",
+    "secondaryLabel": "Find Your Machine"
+  },
+  "categories": [
+    {
+      "id": "fundamentals",
+      "order": 1,
+      "title": "Machine Fundamentals",
+      "items": [
+        {
+          "id": "q01",
+          "order": 1,
+          "question": "What is a shearing machine used for?",
+          "answer": "A shearing machine, also known as a sheet metal shear or metal shearing machine, cuts metal sheets and plates into straight-edged blanks for subsequent bending, punching, welding, rolling and assembly. It is widely used in industrial sheet metal fabrication."
+        },
+        {
+          "id": "q02",
+          "order": 2,
+          "question": "How does a sheet metal shearing machine work?",
+          "answer": "A sheet metal shearing machine cuts material through the relative movement of an upper moving blade and a lower fixed blade. The applied force causes the metal to fracture along the cutting line. The hold-down system prevents material movement, while the backgauge controls the cutting dimension."
+        },
+        {
+          "id": "q03",
+          "order": 3,
+          "question": "What are the different types of metal shearing machines?",
+          "answer": "ZYRON offers five types of metal shearing machines: Foot Shearing Machine, Small Electric Shearing Machine, Energy-Saving Electric Shearing Machine, Hydraulic Swing Beam Shearing Machine and Hydraulic Guillotine Shearing Machine. These machines cover manual sheet cutting, powered mechanical cutting and heavy-duty hydraulic plate cutting."
+        },
+        {
+          "id": "q04",
+          "order": 4,
+          "question": "What is the difference between an electric and a hydraulic shearing machine?",
+          "answer": "An electric shearing machine uses a motor-driven mechanical transmission to generate cutting motion, offering fast operation for thin sheet production. A hydraulic shearing machine uses hydraulic cylinders to generate cutting force, providing greater cutting capacity for thicker materials and industrial production."
+        },
+        {
+          "id": "q05",
+          "order": 5,
+          "question": "What is the difference between a swing beam shear and a guillotine shear?",
+          "answer": "A hydraulic swing beam shear moves its upper blade along an arc around a fixed pivot. A hydraulic guillotine shear moves its blade carrier along linear guides. Swing beam shears offer a simpler structure, while guillotine shears with adjustable rake angles provide greater flexibility for thick plate cutting and distortion control."
+        }
+      ]
+    },
+    {
+      "id": "selection",
+      "order": 2,
+      "title": "Machine Selection",
+      "items": [
+        {
+          "id": "q06",
+          "order": 1,
+          "question": "What is a foot shearing machine best used for?",
+          "answer": "A foot shearing machine, also known as a stomp shear or manual sheet metal shear, uses foot-operated mechanical leverage without an electric or hydraulic drive. It is ideal for small workshops, HVAC duct fabrication, thin galvanized steel cutting and low-volume sheet metal processing."
+        },
+        {
+          "id": "q07",
+          "order": 2,
+          "question": "What is the difference between a small electric shear and an energy-saving electric shear?",
+          "answer": "A small electric shear is designed for compact workspaces and small-format sheet metal cutting. ZYRON's energy-saving electric shear range includes larger cutting formats for repetitive production. Its electromechanical drive eliminates the hydraulic power unit and associated hydraulic oil maintenance."
+        },
+        {
+          "id": "q08",
+          "order": 3,
+          "question": "How do I choose the right size shearing machine?",
+          "answer": "Select a metal shear machine with a material-specific cutting thickness rating and cutting length equal to or greater than your workpiece dimensions. For example, cutting 2 mm mild steel across a width of 3,000 mm requires a machine rated for at least 2 × 3,000 mm mild steel."
+        },
+        {
+          "id": "q09",
+          "order": 4,
+          "question": "What is the difference between an NC and a CNC shearing machine?",
+          "answer": "An NC shear controls programmed functions such as backgauge positioning and cutting sequences. A CNC shearing machine supports more advanced programmable functions, including multi-step cutting, servo positioning and automatic blade clearance or rake angle control on machines equipped with these axes."
+        },
+        {
+          "id": "q10",
+          "order": 5,
+          "question": "What is the difference between a shearing machine and a laser cutting machine?",
+          "answer": "A shearing machine performs straight-line cutting through mechanical force without creating a heat-affected zone. A laser cutting machine uses a focused laser beam to produce complex contours, holes and irregular shapes. Shearing is efficient for straight rectangular blanks, while laser cutting offers greater geometric flexibility."
+        }
+      ]
+    },
+    {
+      "id": "materials",
+      "order": 3,
+      "title": "Materials & Cutting Capacity",
+      "items": [
+        {
+          "id": "q11",
+          "order": 1,
+          "question": "What materials can a metal shearing machine cut?",
+          "answer": "A metal shearing machine can cut mild steel, carbon steel, stainless steel, galvanized steel, aluminum, copper, brass and flat color-coated steel sheets using blades rated for the respective material. Each material has a separate maximum cutting thickness rating."
+        },
+        {
+          "id": "q12",
+          "order": 2,
+          "question": "Can a shearing machine cut stainless steel?",
+          "answer": "Yes. A stainless steel shearing machine uses suitable cutting blades, sufficient cutting force and controlled blade clearance to process stainless steel sheets. Stainless steel generally requires more cutting force than mild steel of the same thickness, resulting in a lower rated cutting thickness on the same machine."
+        },
+        {
+          "id": "q13",
+          "order": 3,
+          "question": "How thick can a 6 mm hydraulic shearing machine cut?",
+          "answer": "A 6 mm rating describes the nominal thickness capacity for the specified reference material. In ZYRON's QC11K-6×3200 model-selection data, the listed capacities are 6 mm mild steel at 450 MPa tensile strength and 3 mm stainless steel at 650 MPa tensile strength, both at a maximum cutting length of 3,200 mm.",
+          "internalNote": "Model-specific data from the existing ZYRON selector dataset. Keep synchronized with the authoritative model record; do not extrapolate or represent as test certification."
+        },
+        {
+          "id": "q14",
+          "order": 4,
+          "question": "Can a sheet metal shear cut galvanized and color-coated steel?",
+          "answer": "Yes. A sheet metal shear is suitable for straight cutting of flat galvanized steel and color-coated steel sheets. Clean blade surfaces, appropriate clearance and smooth sheet supports help prevent surface scratches and coating damage during processing."
+        },
+        {
+          "id": "q15",
+          "order": 5,
+          "question": "What determines the maximum cutting capacity of a hydraulic shear?",
+          "answer": "The maximum cutting capacity of a hydraulic shear is governed by available cutting force, material shear strength, blade length, rake angle, blade geometry and machine rigidity. Cutting thickness and cutting length are specified together in the machine's technical data."
+        }
+      ]
+    },
+    {
+      "id": "quality",
+      "order": 4,
+      "title": "Cutting Accuracy & Quality",
+      "items": [
+        {
+          "id": "q16",
+          "order": 1,
+          "question": "What is blade clearance in a shearing machine?",
+          "answer": "Shearing machine blade clearance is the horizontal gap between the upper and lower cutting edges. It controls the material fracture process. Excessive clearance increases burr height and edge deformation, while insufficient clearance increases cutting resistance and blade wear."
+        },
+        {
+          "id": "q17",
+          "order": 2,
+          "question": "What is the rake angle of a shearing machine?",
+          "answer": "The shearing rake angle is the inclination of the cutting edge of the upper blade relative to the lower blade along the cutting length. A larger rake angle reduces peak cutting force, while a smaller rake angle reduces twisting and deformation of narrow strips."
+        },
+        {
+          "id": "q18",
+          "order": 3,
+          "question": "How accurate is a CNC shearing machine?",
+          "answer": "The accuracy of a CNC sheet metal shear is specified through backgauge positioning accuracy, cutting dimensional tolerance, cutting straightness and repeatability. For example, a backgauge with a positioning accuracy of ±0.1 mm has a positioning tolerance of 499.9–500.1 mm at a commanded position of 500 mm. Finished-part accuracy is a separate specification."
+        },
+        {
+          "id": "q19",
+          "order": 4,
+          "question": "Why does sheet metal develop burrs after shearing?",
+          "answer": "Excessive blade clearance, worn cutting edges, blade misalignment and unstable material clamping are the main causes of excessive burrs during sheet metal shearing. Sharp blades, correct clearance and consistent hold-down pressure improve cut-edge quality."
+        },
+        {
+          "id": "q20",
+          "order": 5,
+          "question": "How can sheet metal deformation be reduced during shearing?",
+          "answer": "Use a low rake angle within the machine's specified operating range, correctly matched blade clearance, stable hold-down pressure and adequate sheet support. These measures reduce bowing, twisting and distortion during straight-line cutting."
+        }
+      ]
+    },
+    {
+      "id": "technology",
+      "order": 5,
+      "title": "Technology & Maintenance",
+      "items": [
+        {
+          "id": "q21",
+          "order": 1,
+          "question": "What is a backgauge on a shearing machine?",
+          "answer": "A shearing machine backgauge is a positioning mechanism installed behind the cutting blades. It establishes the distance between the cutting line and the rear edge of the sheet. Manual, motorized, NC and servo-driven backgauges provide different levels of positioning automation."
+        },
+        {
+          "id": "q22",
+          "order": 2,
+          "question": "What materials are shearing machine blades made of?",
+          "answer": "Industrial shearing machine blades are manufactured from hardened alloy tool steels such as 6CrW2Si, Cr12MoV and D2. These materials provide wear resistance, cutting-edge hardness and mechanical strength for repeated metal cutting operations."
+        },
+        {
+          "id": "q23",
+          "order": 3,
+          "question": "What is the cutting speed of a shearing machine?",
+          "answer": "The cutting speed of a shearing machine is commonly expressed in strokes per minute (SPM). A machine operating at 30 SPM completes 30 cutting cycles per minute, equivalent to one cycle every two seconds. Actual production output also includes sheet feeding and positioning time."
+        },
+        {
+          "id": "q24",
+          "order": 4,
+          "question": "How do you maintain a hydraulic shearing machine?",
+          "answer": "Routine hydraulic shearing machine maintenance includes lubricating moving components, inspecting blade condition, checking blade clearance, maintaining hydraulic oil and filters, inspecting seals and checking backgauge alignment. Oil and filter replacement must follow the manufacturer's maintenance schedule."
+        },
+        {
+          "id": "q25",
+          "order": 5,
+          "question": "What safety features should an industrial shearing machine have?",
+          "answer": "An industrial metal shear requires appropriate point-of-operation guarding, emergency stopping devices and protection against access to moving components. Powered machines use safety systems appropriate to their drive and control configuration, including rear guarding and protected foot controls. Machine maintenance and blade replacement require isolation of hazardous energy and secure support of moving components."
+        }
+      ]
+    },
+    {
+      "id": "purchasing",
+      "order": 6,
+      "title": "Purchasing & Applications",
+      "items": [
+        {
+          "id": "q26",
+          "order": 1,
+          "question": "How much does a sheet metal shearing machine cost?",
+          "answer": "The shearing machine price is determined by cutting thickness, cutting length, drive type, control system and automation configuration. Manual foot shears generally have the lowest purchase cost, followed by electric shears and hydraulic machines. Heavy-duty CNC guillotine shears occupy the higher investment range."
+        },
+        {
+          "id": "q27",
+          "order": 2,
+          "question": "What industries use sheet metal shearing machines?",
+          "answer": "Industrial sheet metal shearing machines are widely used in HVAC duct manufacturing, electrical enclosures, kitchen equipment, metal furniture, automotive components, roofing systems, construction and machinery manufacturing. They prepare metal blanks for downstream fabrication processes."
+        },
+        {
+          "id": "q28",
+          "order": 3,
+          "question": "Can a hydraulic shearing machine be integrated into an automated production line?",
+          "answer": "Yes. Shearing automation combines a powered shear with automatic sheet feeding, programmable positioning, sheet support, material transfer and stacking systems. These systems reduce manual handling and improve repetitive cutting productivity."
+        },
+        {
+          "id": "q29",
+          "order": 4,
+          "question": "Do electric shearing machines consume less energy than hydraulic shears?",
+          "answer": "An electromechanical energy-saving shearing machine eliminates the hydraulic pump and its associated hydraulic power losses. For comparable thin-sheet cutting applications, an on-demand electric drive can reduce idle power consumption compared with a continuously operating conventional hydraulic power unit. Energy consumption is measured in kWh per production batch or kWh per cut."
+        },
+        {
+          "id": "q30",
+          "order": 5,
+          "question": "What information is required to get a shearing machine quotation?",
+          "answer": "To obtain a quotation for a sheet metal shear for sale, provide the material grade, maximum cutting thickness, maximum cutting length, required backgauge configuration, production volume and workshop power supply. These specifications define the machine model and equipment configuration for the quotation."
+        }
+      ]
+    }
+  ]
+}

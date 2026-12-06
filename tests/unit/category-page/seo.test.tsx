@@ -41,7 +41,10 @@ describe("category structured data", () => {
     const serialized = JSON.stringify(schemas);
     expect(serialized).toContain("https://www.zyroncnc.com/products/published-shear");
     expect(serialized).not.toContain("AggregateRating");
-    expect(serialized).not.toContain("offers");
+    expect(serialized).not.toContain('"offers":');
+    const faq = schemas.find((schema) => schema["@type"] === "FAQPage") as { mainEntity: unknown[] };
+    expect(faq.mainEntity).toHaveLength(30);
+    expect(serialized).not.toContain("authoritative model record");
   });
 
   it("omits FAQ schema when the FAQ module is hidden", () => {

@@ -5,6 +5,9 @@ export const CATEGORY_PAGE_COMPONENT_TYPES = [
   "CATEGORY_STICKY_NAV",
   "CATEGORY_OVERVIEW",
   "CATEGORY_PRODUCT_SERIES",
+  "CATEGORY_COMPARISON",
+  "CATEGORY_SHEARING_SELECTOR",
+  "CATEGORY_CORE_COMPONENT_SHOWCASE",
   "CATEGORY_ADVANTAGES",
   "CATEGORY_APPLICATIONS",
   "CATEGORY_SELECTION_GUIDE",
@@ -21,6 +24,7 @@ const text = z.string().max(5_000).refine((value) => !/<\/?script\b/i.test(value
 const shortText = z.string().max(240).refine((value) => !/<\/?script\b/i.test(value), "Script markup is not allowed.");
 const requiredShortText = shortText.trim().min(1);
 const anchor = z.string().trim().min(1).max(80).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const color = z.string().regex(/^#[0-9a-fA-F]{6}$/, "Use a six-digit hex color.");
 const mediaPath = z.string().max(2_048).refine((value) => value === "" || (value.startsWith("/") && !value.startsWith("//")), "Use a site-relative media path.");
 const safeUrl = z.string().max(2_048).refine((value) => value === "" || value.startsWith("#") || (value.startsWith("/") && !value.startsWith("//")) || value.startsWith("https://"), "Use an anchor, site-relative path, or HTTPS URL.");
 
@@ -41,12 +45,25 @@ const statSchema = z.object({ id: requiredShortText, value: requiredShortText, l
 const linkSchema = z.object({ id: requiredShortText, label: requiredShortText, href: safeUrl }).strict();
 const factSchema = z.object({ id: requiredShortText, label: requiredShortText, value: requiredShortText }).strict();
 const textItemSchema = z.object({ id: requiredShortText, title: requiredShortText, description: text }).strict();
+const diagramAnnotationSchema = z.object({
+  id: requiredShortText,
+  text: requiredShortText,
+  xPercent: z.number().min(0).max(100),
+  yPercent: z.number().min(0).max(100),
+  kind: z.enum(["CALLOUT", "CAPTION"]),
+  align: z.enum(["LEFT", "CENTER", "RIGHT"]),
+  size: z.enum(["DEFAULT", "COMPACT"]).default("DEFAULT"),
+}).strict();
 
 export const categoryHeroContentSchema = moduleBase.extend({
+  layout: z.enum(["DEFAULT", "MACHINE_SHOWCASE"]).default("DEFAULT"),
   categoryLabel: requiredShortText,
   title: requiredShortText,
   highlight: shortText,
   description: text,
+  secondaryDescription: text.default(""),
+  tags: z.array(requiredShortText).max(8).default([]),
+  emphasis: shortText.default(""),
   image: mediaPath,
   imageAlt: requiredShortText,
   backgroundImage: mediaPath,
@@ -73,11 +90,20 @@ export const categoryOverviewContentSchema = moduleBase.extend({
   image: mediaPath,
   imageAlt: requiredShortText,
   imageCaption: shortText,
+  paragraphs: z.array(text).max(8).default([]),
+  applicationCards: z.array(textItemSchema.extend({ icon: shortText.default("") }).strict()).max(12).default([]),
+  principleImage: mediaPath.default(""),
+  principleImageAlt: shortText.default(""),
+  layout: z.enum(["DEFAULT", "SHEARING_DIAGRAM"]).default("DEFAULT"),
+  diagramPosition: z.enum(["TOP", "CENTER"]).default("TOP"),
+  diagramAspectRatio: z.string().regex(/^\d+(?:\.\d+)?\s*\/\s*[1-9]\d*(?:\.\d+)?$/).default("1774 / 887"),
+  diagramAnnotations: z.array(diagramAnnotationSchema).max(20).default([]),
 }).strict();
 
 export const categoryProductCardSchema = z.object({
   id: requiredShortText,
   productId: shortText,
+  model: shortText.default(""),
   label: shortText,
   name: requiredShortText,
   subtitle: shortText,
@@ -87,14 +113,172 @@ export const categoryProductCardSchema = z.object({
   videoUrl: safeUrl,
   highlights: z.array(requiredShortText).max(8),
   href: safeUrl,
+  detailsLabel: shortText.default(""),
 }).strict();
 
 export const categoryProductSeriesContentSchema = moduleBase.extend({
   ...sectionHeading,
+  highlight: shortText.default(""),
   sourceMode: z.enum(["AUTO", "MANUAL"]),
   manualItems: z.array(categoryProductCardSchema).max(24),
   quoteLabel: requiredShortText,
   detailsLabel: requiredShortText,
+  layout: z.enum(["GRID", "SHOWCASE", "STACKED_GLASS"]).default("GRID"),
+}).strict();
+
+const comparisonProductSchema = z.object({
+  id: requiredShortText,
+  name: requiredShortText,
+  image: mediaPath,
+  imageAlt: requiredShortText,
+  href: safeUrl,
+}).strict();
+
+const comparisonTableSchema = z.object({
+  headers: z.array(requiredShortText).min(2).max(10),
+  rows: z.array(z.array(shortText).min(2).max(10)).max(30),
+}).strict().superRefine((table, context) => {
+  table.rows.forEach((row, index) => {
+    if (row.length !== table.headers.length) context.addIssue({ code: "custom", path: ["rows", index], message: "Every table row must match the header count." });
+  });
+});
+
+const titledComparisonTableSchema = z.object({
+  id: requiredShortText,
+  title: requiredShortText,
+  comparison: comparisonTableSchema,
+}).strict();
+
+export const categoryComparisonContentSchema = moduleBase.extend({
+  ...sectionHeading,
+  layout: z.enum(["DEFAULT", "SHEARING_MATRIX"]).default("DEFAULT"),
+  products: z.array(comparisonProductSchema).min(1).max(8),
+  comparison: comparisonTableSchema,
+  comparisonTables: z.array(titledComparisonTableSchema).max(4).default([]),
+  disclaimer: text,
+  secondaryDisclaimer: text.default(""),
+  ctaTitle: shortText,
+  ctaDescription: text,
+  ctaLabel: shortText,
+  ctaHref: safeUrl,
+}).strict();
+
+const selectorStepSchema = z.object({
+  id: requiredShortText,
+  number: requiredShortText,
+  title: requiredShortText,
+  description: text,
+}).strict();
+
+const calculatorSectionSchema = z.object({
+  id: requiredShortText,
+  title: requiredShortText,
+  description: text,
+}).strict();
+
+const calculatorFaqSchema = z.object({
+  id: requiredShortText,
+  question: requiredShortText,
+  answer: text.min(1),
+}).strict();
+
+const pressBrakeCalculatorContentSchema = z.object({
+  inputTitle: requiredShortText,
+  inputDescription: text,
+  resultsTitle: requiredShortText,
+  liveLabel: requiredShortText,
+  tensileStrengthLabel: requiredShortText,
+  dieModeLabel: requiredShortText,
+  dieOpeningLabel: requiredShortText,
+  bendingMethodLabel: requiredShortText,
+  unitSystemLabel: requiredShortText,
+  safetyMarginLabel: requiredShortText,
+  requiredForceLabel: requiredShortText,
+  forcePerLengthLabel: requiredShortText,
+  dieRatioLabel: requiredShortText,
+  radiusLabel: requiredShortText,
+  flangeLabel: requiredShortText,
+  capacityLabel: requiredShortText,
+  calculateLabel: requiredShortText,
+  copyResultsLabel: requiredShortText,
+  copyLinkLabel: requiredShortText,
+  printLabel: requiredShortText,
+  copiedLabel: requiredShortText,
+  materialSourceNote: text,
+  methodDisclaimer: text,
+  selectionDisclaimer: text,
+  recommendationTitle: requiredShortText,
+  recommendationDescription: text,
+  recommendationButtonLabel: requiredShortText,
+  recommendationHref: safeUrl,
+  safetyMarginDefault: z.number().min(0).max(30),
+  safetyMarginMin: z.number().min(0).max(30),
+  safetyMarginMax: z.number().min(0).max(30),
+  sections: z.array(calculatorSectionSchema).min(1).max(8),
+  faqs: z.array(calculatorFaqSchema).min(1).max(12),
+}).strict().superRefine((content, context) => {
+  if (content.safetyMarginMin > content.safetyMarginDefault || content.safetyMarginDefault > content.safetyMarginMax) {
+    context.addIssue({ code: "custom", path: ["safetyMarginDefault"], message: "Default margin must remain within the configured range." });
+  }
+  if (new Set(content.sections.map((section) => section.id)).size !== content.sections.length) {
+    context.addIssue({ code: "custom", path: ["sections"], message: "Calculator section IDs must be unique." });
+  }
+  if (new Set(content.faqs.map((faq) => faq.id)).size !== content.faqs.length) {
+    context.addIssue({ code: "custom", path: ["faqs"], message: "Calculator FAQ IDs must be unique." });
+  }
+});
+
+export const categoryShearingSelectorContentSchema = moduleBase.extend({
+  ...sectionHeading,
+  layout: z.enum(["MACHINE_SELECTOR", "PRESS_BRAKE_TONNAGE_CALCULATOR"]).default("MACHINE_SELECTOR"),
+  formTitle: requiredShortText,
+  formDescription: text,
+  materialLabel: requiredShortText,
+  materialPlaceholder: requiredShortText,
+  thicknessLabel: requiredShortText,
+  thicknessPlaceholder: requiredShortText,
+  lengthLabel: requiredShortText,
+  lengthPlaceholder: requiredShortText,
+  submitLabel: requiredShortText,
+  resetLabel: requiredShortText,
+  steps: z.array(selectorStepSchema).length(3),
+  modalTitle: requiredShortText,
+  bestMatchLabel: requiredShortText,
+  alternativeLabel: requiredShortText,
+  modelLabel: requiredShortText,
+  maxThicknessLabel: requiredShortText,
+  maxWidthLabel: requiredShortText,
+  sameCapacityLabel: requiredShortText,
+  successMessage: requiredShortText,
+  viewMachineLabel: requiredShortText,
+  quoteLabel: requiredShortText,
+  quoteHref: safeUrl,
+  noMatchTitle: requiredShortText,
+  noMatchDescription: text,
+  noMatchCtaLabel: requiredShortText,
+  noMatchCtaHref: safeUrl,
+  calculator: pressBrakeCalculatorContentSchema.optional(),
+}).strict();
+
+const coreComponentPointSchema = z.object({
+  id: requiredShortText,
+  title: requiredShortText,
+  description: requiredShortText,
+}).strict();
+
+export const categoryCoreComponentShowcaseContentSchema = moduleBase.extend({
+  moduleNumber: requiredShortText,
+  eyebrow: requiredShortText,
+  titleLineOne: requiredShortText,
+  titleLineTwo: requiredShortText,
+  subtitle: requiredShortText,
+  description: text.min(1),
+  image: mediaPath,
+  imageAlt: requiredShortText,
+  points: z.array(coreComponentPointSchema).min(1).max(8),
+  backgroundColor: color,
+  titleColor: color,
+  accentColor: color,
 }).strict();
 
 const advantageSchema = textItemSchema.extend({
@@ -108,6 +292,8 @@ const advantageSchema = textItemSchema.extend({
 export const categoryAdvantagesContentSchema = moduleBase.extend({
   ...sectionHeading,
   items: z.array(advantageSchema).min(1).max(12),
+  layout: z.enum(["TABS", "ENGINEERING_GRID"]).default("TABS"),
+  disclaimer: text.default(""),
 }).strict();
 
 const applicationSchema = textItemSchema.extend({
@@ -121,9 +307,15 @@ export const categoryApplicationsContentSchema = moduleBase.extend({
   ...sectionHeading,
   items: z.array(applicationSchema).max(24),
   exploreLabel: requiredShortText,
+  layout: z.enum(["CARDS", "PHOTO_GRID"]).default("CARDS"),
 }).strict();
 
-const factorSchema = textItemSchema.extend({ value: shortText }).strict();
+const factorSchema = textItemSchema.extend({
+  value: shortText,
+  question: shortText.default(""),
+  options: z.array(shortText).max(12).default([]),
+  icon: shortText.default(""),
+}).strict();
 const tableSchema = z.object({
   headers: z.array(requiredShortText).min(1).max(10),
   rows: z.array(z.array(shortText).min(1).max(10)).max(30),
@@ -141,6 +333,12 @@ export const categorySelectionGuideContentSchema = moduleBase.extend({
   tips: z.array(requiredShortText).max(12),
   comparison: tableSchema,
   documentLinks: z.array(linkSchema).max(12),
+  layout: z.enum(["GUIDE", "FACTOR_GRID"]).default("GUIDE"),
+  introParagraphs: z.array(text).max(6).default([]),
+  ctaTitle: shortText.default(""),
+  ctaDescription: text.default(""),
+  ctaLabel: shortText.default(""),
+  ctaHref: safeUrl.default(""),
 }).strict();
 
 const accessorySchema = textItemSchema.extend({
@@ -181,15 +379,47 @@ export const categoryGlobalStoriesContentSchema = moduleBase.extend({
   pageSize: z.number().int().min(1).max(24),
 }).strict();
 
-const faqSchema = z.object({ id: requiredShortText, question: requiredShortText, answer: text.min(1), visible: z.boolean() }).strict();
+const faqItemSchema = z.object({
+  id: requiredShortText,
+  order: z.number().int().min(1).max(999),
+  question: requiredShortText,
+  answer: text.min(1),
+  keywords: z.array(shortText).max(30).default([]),
+  enabled: z.boolean().default(true),
+  internalNote: text.default(""),
+  relatedLabel: shortText.default(""),
+  relatedHref: safeUrl.default(""),
+}).strict();
+
+const faqCategorySchema = z.object({
+  id: requiredShortText,
+  order: z.number().int().min(1).max(999),
+  title: requiredShortText,
+  enabled: z.boolean().default(true),
+  items: z.array(faqItemSchema).max(40),
+}).strict();
+
+const faqCtaSchema = z.object({
+  heading: requiredShortText,
+  description: text,
+  primaryLabel: requiredShortText,
+  primaryHref: safeUrl,
+  secondaryLabel: requiredShortText,
+  secondaryHref: safeUrl,
+}).strict();
 
 export const categoryFaqContentSchema = moduleBase.extend({
   ...sectionHeading,
-  items: z.array(faqSchema).max(40),
+  subtitle: shortText,
+  searchPlaceholder: requiredShortText,
+  defaultOpenItem: shortText,
   expandLabel: requiredShortText,
   collapseLabel: requiredShortText,
-  askLabel: requiredShortText,
-  askHref: safeUrl,
+  noResultsLabel: requiredShortText,
+  resultSingularLabel: requiredShortText,
+  resultPluralLabel: requiredShortText,
+  categories: z.array(faqCategorySchema).max(20),
+  cta: faqCtaSchema,
 }).strict();
 
 const resourceSchema = z.object({
@@ -221,6 +451,9 @@ export const categoryPageContentSchemas = {
   CATEGORY_STICKY_NAV: categoryStickyNavContentSchema,
   CATEGORY_OVERVIEW: categoryOverviewContentSchema,
   CATEGORY_PRODUCT_SERIES: categoryProductSeriesContentSchema,
+  CATEGORY_COMPARISON: categoryComparisonContentSchema,
+  CATEGORY_SHEARING_SELECTOR: categoryShearingSelectorContentSchema,
+  CATEGORY_CORE_COMPONENT_SHOWCASE: categoryCoreComponentShowcaseContentSchema,
   CATEGORY_ADVANTAGES: categoryAdvantagesContentSchema,
   CATEGORY_APPLICATIONS: categoryApplicationsContentSchema,
   CATEGORY_SELECTION_GUIDE: categorySelectionGuideContentSchema,
@@ -236,6 +469,9 @@ export const CATEGORY_PAGE_MODULE_LABELS: Record<CategoryPageComponentType, { la
   CATEGORY_STICKY_NAV: { label: "类目吸顶导航", description: "根据已启用模块自动生成页内导航" },
   CATEGORY_OVERVIEW: { label: "设备概览", description: "设备定义、工作原理、优势、应用和技术数据" },
   CATEGORY_PRODUCT_SERIES: { label: "产品系列", description: "自动读取或手动选择当前类目产品" },
+  CATEGORY_COMPARISON: { label: "机器对比", description: "产品定位、驱动方式与适用生产条件对比" },
+  CATEGORY_SHEARING_SELECTOR: { label: "智能剪板机选型", description: "根据材料、厚度和切割长度推荐真实剪板机型号" },
+  CATEGORY_CORE_COMPONENT_SHOWCASE: { label: "核心部件展示", description: "可复用于产品系列页的核心部件、图片与技术卖点展示" },
   CATEGORY_ADVANTAGES: { label: "ZYRON 优势", description: "可切换的制造、工程、配置与支持优势" },
   CATEGORY_APPLICATIONS: { label: "行业应用", description: "当前设备的工业应用场景与解决方案链接" },
   CATEGORY_SELECTION_GUIDE: { label: "选型指南", description: "选型因素、技术提示、对比表和文档" },

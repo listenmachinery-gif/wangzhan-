@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
 import { CategoryPageList } from "@/components/admin/category-pages/CategoryPageList";
@@ -46,7 +47,7 @@ describe("category page administration", () => {
   });
 
   it("creates unique ids and anchors when a repeatable category module is added", () => {
-    const document = createDefaultCategoryPageDocument(category, []);
+    const document = createDefaultCategoryPageDocument({ ...category, slug: "bending-machines" }, []);
     const definition = getCategoryModuleDefinitions(document).find((item) => item.type === "CATEGORY_FAQ")!;
     const node = createCategoryBuilderNode(definition, document);
 
@@ -60,9 +61,155 @@ describe("category page administration", () => {
     const node = document.nodes.find((item) => item.type === "CATEGORY_PRODUCT_SERIES")!;
     render(<CategoryModuleEditor node={node} onChange={vi.fn()} />);
 
-    expect(screen.getByLabelText("模块标题")).toHaveValue("Shearing Machines Solutions");
-    expect(screen.getByLabelText("数据来源")).toHaveValue("AUTO");
+    expect(screen.getByLabelText("模块标题")).toHaveValue("Five Machine Types.");
+    expect(screen.getByLabelText("强调文字")).toHaveValue("One Complete Shearing Range.");
+    expect(screen.getByLabelText("数据来源")).toHaveValue("MANUAL");
+    expect(screen.getByLabelText("展示布局")).toHaveValue("STACKED_GLASS");
+    expect(screen.getAllByLabelText("图片")).toHaveLength(5);
+    expect(screen.getAllByLabelText("详情按钮文字")[0]).toHaveValue("View Guillotine Shear");
     expect(screen.queryByLabelText(/JSON/i)).not.toBeInTheDocument();
+  });
+
+  it("edits the unified machine-showcase hero and its right-side image", () => {
+    const document = createDefaultCategoryPageDocument({ ...category, slug: "bending-machines" }, []);
+    const node = document.nodes.find((item) => item.type === "CATEGORY_HERO")!;
+    const { container } = render(<CategoryModuleEditor node={node} onChange={vi.fn()} />);
+    const editor = within(container);
+
+    expect(editor.getByLabelText("展示布局")).toHaveValue("MACHINE_SHOWCASE");
+    expect(editor.getByLabelText("模块标题")).toHaveValue("Shearing Machines");
+    expect(editor.getByLabelText("图片")).toHaveValue("/products/product-center-hero.png");
+    expect(editor.getByRole("button", { name: "从媒体库选择图片" })).toBeInTheDocument();
+  });
+
+  it("provides a valid editable default for the machine comparison module", () => {
+    const genericDocument = createDefaultCategoryPageDocument({ ...category, slug: "bending-machines" }, []);
+    const definition = getCategoryModuleDefinitions(genericDocument).find((item) => item.type === "CATEGORY_COMPARISON")!;
+    const node = createCategoryBuilderNode(definition, genericDocument);
+
+    expect(definition.contentSchema.safeParse(node.content).success).toBe(true);
+    const { container } = render(<CategoryModuleEditor node={node} onChange={vi.fn()} />);
+    expect(within(container).getByLabelText("模块标题")).toHaveValue("Find the Right Machine Category for Your Production.");
+    expect(within(container).getByText("对比产品")).toBeInTheDocument();
+  });
+
+  it("offers the reference comparison layout in the existing Shearing page editor", () => {
+    const document = createDefaultCategoryPageDocument(category, []);
+    const node = document.nodes.find((item) => item.type === "CATEGORY_COMPARISON")!;
+
+    const { container } = render(<CategoryModuleEditor node={node} onChange={vi.fn()} />);
+    const editor = within(container);
+
+    expect(editor.getByLabelText("展示布局")).toHaveValue("SHEARING_MATRIX");
+    expect(editor.getByLabelText("技术说明")).toHaveValue("Selection depends on material thickness, cutting length, accuracy and production demand.");
+    expect(editor.getByText("对比表")).toBeInTheDocument();
+  });
+
+  it("edits selector copy inside the existing Shearing category-page editor", () => {
+    const document = createDefaultCategoryPageDocument(category, []);
+    const node = document.nodes.find((item) => item.type === "CATEGORY_SHEARING_SELECTOR")!;
+
+    const { container } = render(<CategoryModuleEditor node={node} onChange={vi.fn()} />);
+    const editor = within(container);
+
+    expect(editor.getAllByLabelText("模块标题")[0]).toHaveValue("Find the Right Shearing Machine for Your Production");
+    expect(editor.getByLabelText("切割长度字段名称")).toHaveValue("Required Cutting Length");
+    expect(editor.getByLabelText("结果弹窗标题")).toHaveValue("YOUR MACHINE MATCHES");
+  });
+
+  it("edits the Bending tonnage calculator copy and configuration in the existing category-page editor", () => {
+    const document = createDefaultCategoryPageDocument({ ...category, id: "category-bending", slug: "bending-machines", name: "Bending Machines" }, []);
+    const node = document.nodes.find((item) => item.type === "CATEGORY_SHEARING_SELECTOR")!;
+
+    const { container } = render(<CategoryModuleEditor node={node} onChange={vi.fn()} />);
+    const editor = within(container);
+
+    expect(editor.getByLabelText("展示布局")).toHaveValue("PRESS_BRAKE_TONNAGE_CALCULATOR");
+    expect(editor.getAllByLabelText("模块标题")[0]).toHaveValue("Press Brake Tonnage Calculator");
+    expect(editor.getByLabelText("结果面板标题")).toHaveValue("Calculation Results");
+    expect(editor.getByLabelText("默认安全余量（%）")).toHaveValue(25);
+    expect(editor.getByLabelText("推荐按钮链接")).toHaveValue("#get-a-quote");
+    expect(editor.getByText("说明内容模块")).toBeInTheDocument();
+    expect(editor.getByText("计算器常见问题")).toBeInTheDocument();
+  });
+
+  it("creates unique ids when calculator guidance and FAQ entries are added", async () => {
+    const user = userEvent.setup();
+    const document = createDefaultCategoryPageDocument({ ...category, id: "category-bending", slug: "bending-machines", name: "Bending Machines" }, []);
+    const node = document.nodes.find((item) => item.type === "CATEGORY_SHEARING_SELECTOR")!;
+    const onChange = vi.fn();
+    const { container } = render(<CategoryModuleEditor node={node} onChange={onChange} />);
+    const editor = within(container);
+
+    await user.click(editor.getByRole("button", { name: "添加说明内容模块" }));
+    const sectionContent = onChange.mock.calls.at(-1)?.[0] as { calculator: { sections: Array<{ id: string }> } };
+    expect(new Set(sectionContent.calculator.sections.map((item) => item.id)).size).toBe(sectionContent.calculator.sections.length);
+
+    await user.click(editor.getByRole("button", { name: "添加计算器常见问题" }));
+    const faqContent = onChange.mock.calls.at(-1)?.[0] as { calculator: { faqs: Array<{ id: string }> } };
+    expect(new Set(faqContent.calculator.faqs.map((item) => item.id)).size).toBe(faqContent.calculator.faqs.length);
+  });
+
+  it("offers a valid reusable Core Components module and its complete visual controls", () => {
+    const genericDocument = createDefaultCategoryPageDocument({ ...category, slug: "bending-machines" }, []);
+    const definition = getCategoryModuleDefinitions(genericDocument).find((item) => item.type === "CATEGORY_CORE_COMPONENT_SHOWCASE")!;
+    const genericNode = createCategoryBuilderNode(definition, genericDocument);
+
+    expect(definition).toBeDefined();
+    expect(definition.contentSchema.safeParse(genericNode.content).success).toBe(true);
+
+    const shearingDocument = createDefaultCategoryPageDocument(category, []);
+    const node = shearingDocument.nodes.find((item) => item.type === "CATEGORY_CORE_COMPONENT_SHOWCASE")!;
+    const { container } = render(<CategoryModuleEditor node={node} onChange={vi.fn()} />);
+    const editor = within(container);
+
+    expect(editor.getByLabelText("模块编号")).toHaveValue("01");
+    expect(editor.getByLabelText("标题第一行")).toHaveValue("Precision");
+    expect(editor.getByLabelText("标题第二行")).toHaveValue("Shearing Blades");
+    expect(editor.getByLabelText("背景颜色")).toHaveValue("#F2F3F5");
+    expect(editor.getByLabelText("标题颜色")).toHaveValue("#22262B");
+    expect(editor.getByLabelText("强调颜色")).toHaveValue("#80C900");
+    expect(editor.getByText("核心特性")).toBeInTheDocument();
+    expect(editor.getByRole("button", { name: "从媒体库选择图片" })).toBeInTheDocument();
+  });
+
+  it("edits the shearing inquiry copy, services and submission labels in the existing page editor", () => {
+    const document = createDefaultCategoryPageDocument(category, []);
+    const node = document.nodes.find((item) => item.type === "CATEGORY_INQUIRY")!;
+    const { container } = render(<CategoryModuleEditor node={node} onChange={vi.fn()} />);
+    const editor = within(container);
+
+    expect(editor.getAllByLabelText("模块标题")[0]).toHaveValue("Tell Us About Your Shearing Requirements.");
+    expect(editor.getByLabelText("提交按钮文字")).toHaveValue("Request a Quote");
+    expect(editor.getByText("服务项目")).toBeInTheDocument();
+    expect(editor.getAllByLabelText("模块标题")).toHaveLength(5);
+  });
+
+  it("edits, adds and keeps administrator-only FAQ fields in the existing page editor", async () => {
+    const user = userEvent.setup();
+    const document = createDefaultCategoryPageDocument(category, []);
+    const node = document.nodes.find((item) => item.type === "CATEGORY_FAQ")!;
+    const onChange = vi.fn();
+
+    const { container } = render(<CategoryModuleEditor node={node} onChange={onChange} />);
+    const editor = within(container);
+
+    expect(editor.getByLabelText("搜索框占位文字")).toHaveValue("Search technical questions...");
+    expect(editor.getAllByLabelText("问题")).toHaveLength(30);
+    expect(editor.getAllByLabelText("后台备注（仅管理员可见）")).toHaveLength(30);
+    expect(editor.getByDisplayValue(/authoritative model record/)).toBeInTheDocument();
+
+    await user.click(editor.getAllByRole("button", { name: "下移第 1 项" })[1]);
+    const reorderedContent = onChange.mock.calls.at(-1)?.[0] as {
+      categories: Array<{ items: Array<{ id: string; order: number }> }>;
+    };
+    expect(reorderedContent.categories[0].items.slice(0, 2).map((item) => item.id)).toEqual(["q02", "q01"]);
+    expect(reorderedContent.categories[0].items.map((item) => item.order)).toEqual([1, 2, 3, 4, 5]);
+
+    await user.click(editor.getAllByRole("button", { name: "添加FAQ 问题" })[0]);
+    const nextContent = onChange.mock.calls.at(-1)?.[0] as { categories: Array<{ items: Array<{ id: string }> }> };
+    expect(nextContent.categories[0].items).toHaveLength(6);
+    expect(new Set(nextContent.categories[0].items.map((item) => item.id)).size).toBe(6);
   });
 
   it("lists all category records together with independent page state", () => {

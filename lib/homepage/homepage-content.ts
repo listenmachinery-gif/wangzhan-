@@ -13,8 +13,8 @@ export const homepageRedesignDocument: PageDocument = {
         description: "Engineered for exceptional accuracy, stability, and repeatability. Delivering consistent bending performance for modern metal fabrication.",
         primaryLabel: "Explore Our Press Brakes →",
         primaryHref: "/products/series/bending-machines",
-        image: "/images/products/press-brake.webp",
-        alt: "ZYRON high-precision hydraulic press brake",
+        image: "/images/home/zyron-cnc-press-brake-robotic-bending-system.webp",
+        alt: "ZYRON CNC press brake robotic bending system",
       },
     },
     {

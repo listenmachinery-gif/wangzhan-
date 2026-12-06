@@ -1,5 +1,13 @@
 import type { PageDocument, PageNode } from "@/lib/page-builder/schema";
 import type { CategoryPageCategory, CategoryPageProduct } from "@/lib/category-page/types";
+import { SHEARING_OVERVIEW_DESIGN_CONTENT } from "@/lib/category-page/shearing-overview";
+import { BENDING_OVERVIEW_DIAGRAM_CONTENT } from "@/lib/category-page/bending-overview";
+import { SHEARING_COMPARISON_DESIGN_CONTENT } from "@/lib/category-page/shearing-comparison";
+import { DEFAULT_SHEARING_SELECTOR_CONTENT } from "@/lib/category-page/shearing-selector";
+import { BENDING_TONNAGE_CALCULATOR_CONTENT } from "@/lib/category-page/bending-tonnage-calculator";
+import { createShearingFaqNode } from "@/lib/category-page/shearing-faq-document";
+import { createShearingCoreComponentsNode } from "@/lib/category-page/shearing-core-components-document";
+import { createShearingInquiryNode } from "@/lib/category-page/shearing-inquiry-document";
 
 type Profile = {
   overviewTitle: string;
@@ -252,15 +260,219 @@ function node(type: PageNode["type"], id: string, content: Record<string, unknow
   return { id, type, placement: "REPLACE_LEGACY", content, style } as PageNode;
 }
 
+const shearingProductDefinitions = [
+  {
+    slug: "hydraulic-guillotine-shear",
+    model: "QC11K",
+    name: "Hydraulic Guillotine Shearing Machine",
+    positioning: "Heavy-Duty Plate Cutting",
+    description: "Developed for demanding sheet and plate processing, the hydraulic guillotine shearing machine combines a rigid machine frame with guided blade movement and hydraulic cutting force. It provides a dependable solution for industrial manufacturers requiring stable and consistent plate cutting.",
+    image: "/products/shearing/hydraulic-guillotine-shearing-machine-transparent.png",
+    rangeImage: "/products/shearing/hydraulic-guillotine-shearing-machine-hero.png",
+    alt: "ZYRON hydraulic guillotine shearing machine for industrial metal plate cutting",
+    rangeAlt: "ZYRON hydraulic guillotine shearing machine for precision sheet metal cutting",
+    detailsLabel: "View Guillotine Shear",
+    highlights: ["Rigid Welded Machine Frame", "Guided Guillotine Cutting", "Industrial Plate Processing"],
+  },
+  {
+    slug: "hydraulic-swing-beam-shear",
+    model: "QC12Y",
+    name: "Hydraulic Swing Beam Shearing Machine",
+    positioning: "Reliable Hydraulic Cutting",
+    description: "The hydraulic swing beam shearing machine provides reliable straight-line cutting for general sheet metal fabrication. Its arc-motion cutting beam, hydraulic drive and adjustable blade clearance support stable production across compatible material thicknesses.",
+    image: "/products/shearing/hydraulic-swing-beam-shearing-machine-transparent.png",
+    rangeImage: "/products/shearing/product-range/hydraulic-swing-beam-shearing-machine.png",
+    alt: "ZYRON hydraulic swing beam shearing machine for sheet metal fabrication",
+    detailsLabel: "View Swing Beam Shear",
+    highlights: ["Hydraulic Drive System", "Swing-Beam Cutting Structure", "Adjustable Blade Clearance"],
+  },
+  {
+    slug: "energy-saving-electric-shearing-machine",
+    model: "Q11G",
+    name: "Energy-Saving Electric Shearing Machine",
+    positioning: "Energy-Efficient Electric Cutting",
+    description: "Engineered for regular sheet metal production, the energy-saving electric shearing machine combines a mechanical electric drive with practical operating efficiency. Its drive system avoids unnecessary power consumption when the machine is not performing a cutting cycle.",
+    image: "/products/shearing/energy-saving-electric-shearing-machine-transparent.png",
+    rangeImage: "/products/shearing/product-range/energy-saving-electric-shearing-machine.png",
+    alt: "ZYRON energy-saving electric shearing machine for daily sheet metal cutting",
+    detailsLabel: "View Energy-Saving Shear",
+    highlights: ["Energy-Conscious Operation", "Low-Noise Mechanical Drive", "Reliable Daily Sheet Cutting"],
+  },
+  {
+    slug: "compact-electric-shearing-machine",
+    model: "Q11G",
+    name: "Small Electric Shearing Machine",
+    positioning: "Compact Powered Cutting",
+    description: "Compact and efficient, the small electric shearing machine is designed for workshops requiring convenient powered cutting of thin metal sheets. Its compact structure makes it suitable for small factories, repair facilities and light sheet metal production.",
+    image: "/products/shearing/small-electric-shearing-machine-transparent.png",
+    rangeImage: "/products/shearing/product-range/small-electric-sheet-metal-shearing-machine.png",
+    alt: "ZYRON small electric sheet metal shearing machine for compact workshops",
+    detailsLabel: "View Small Electric Shear",
+    highlights: ["Compact Machine Design", "Electric Mechanical Drive", "Flexible Small-Batch Production"],
+  },
+  {
+    slug: "foot-shear",
+    model: "Q11",
+    name: "Foot Shearing Machine",
+    positioning: "Manual Sheet Metal Cutting",
+    description: "Designed for light-gauge sheet metal cutting, the foot-operated shearing machine provides a simple and practical solution for workshops requiring manual operation without electrical power.",
+    image: "/products/shearing/foot-operated-shearing-machine-transparent.png",
+    rangeImage: "/products/shearing/product-range/foot-operated-sheet-metal-shear.png",
+    alt: "ZYRON foot-operated sheet metal shear for manual cutting",
+    detailsLabel: "View Foot Shear",
+    highlights: ["Manual Foot-Pedal Operation", "Simple Mechanical Structure", "Suitable for Light Sheet Processing"],
+  },
+] as const;
+
+function createShearingCategoryPageDocument(category: CategoryPageCategory, products: CategoryPageProduct[]): PageDocument {
+  const productsBySlug = new Map(products.map((product) => [product.slug, product]));
+  const manualItems = shearingProductDefinitions.map((definition) => {
+    const product = productsBySlug.get(definition.slug);
+    return {
+      id: product?.id ?? `shearing-${definition.slug}`,
+      productId: product?.id ?? "",
+      model: definition.model,
+      label: definition.positioning,
+      name: definition.name,
+      subtitle: definition.positioning,
+      description: definition.description,
+      image: definition.rangeImage,
+      imageAlt: "rangeAlt" in definition ? definition.rangeAlt : definition.alt,
+      videoUrl: "",
+      highlights: [...definition.highlights],
+      href: `/products/${definition.slug}`,
+      detailsLabel: definition.detailsLabel,
+    };
+  });
+  const comparisonProducts = [...shearingProductDefinitions].reverse().map((definition) => ({
+    id: `compare-${definition.slug}`,
+    name: definition.name,
+    image: definition.image,
+    imageAlt: definition.alt,
+    href: `/products/${definition.slug}`,
+  }));
+
+  const nodes: PageNode[] = [
+    node("CATEGORY_HERO", "category-hero", {
+      enabled: true, anchorId: "hero", navigationLabel: "Hero", showInNavigation: false,
+      layout: "MACHINE_SHOWCASE",
+      categoryLabel: "SHEET METAL CUTTING SOLUTIONS",
+      title: "Industrial Shearing Machines",
+      highlight: "for Accurate Sheet Metal Cutting",
+      description: "From foot-operated shears and compact electric machines to advanced hydraulic swing-beam and guillotine systems, ZYRON provides practical sheet metal cutting solutions for different production requirements.",
+      secondaryDescription: "Designed around material thickness, cutting length, production volume and operational needs, our shearing machines help manufacturers achieve clean, consistent and reliable cutting performance.",
+      tags: ["Manual", "Electric", "Hydraulic"],
+      emphasis: "Five Machine Types. One Complete Shearing Range.",
+      image: "/products/shearing/hydraulic-guillotine-shearing-machine-hero.png",
+      imageAlt: "ZYRON hydraulic guillotine shearing machine for accurate sheet metal cutting",
+      backgroundImage: "", videoUrl: "",
+      primaryLabel: "EXPLORE OUR MACHINES", primaryHref: "#product-range",
+      secondaryLabel: "TALK TO AN ENGINEER", secondaryHref: "/contact?category=shearing-machines",
+      stats: [],
+    }, { backgroundColor: "#20252B", textColor: "#FFFFFF", minHeight: 720, paddingY: 76 }),
+    node("CATEGORY_STICKY_NAV", "category-sticky-navigation", {
+      enabled: true, anchorId: "section-navigation", navigationLabel: "Navigation", showInNavigation: false,
+      stickyOffset: 72, quoteLabel: "",
+    }, { backgroundColor: "#FFFFFF" }),
+    node("CATEGORY_OVERVIEW", "category-overview", {
+      enabled: true, anchorId: "overview", navigationLabel: "Overview", showInNavigation: true,
+      ...SHEARING_OVERVIEW_DESIGN_CONTENT,
+    }, { backgroundColor: "#F3F5F6", paddingY: 104 }),
+    node("CATEGORY_PRODUCT_SERIES", "category-product-series", {
+      enabled: true, anchorId: "product-range", navigationLabel: "Product Range", showInNavigation: true,
+      eyebrow: "PRODUCT RANGE", title: "Five Machine Types.", highlight: "One Complete Shearing Range.",
+      description: "Explore manual, electric and hydraulic sheet metal shearing solutions for different production requirements.",
+      sourceMode: "MANUAL", manualItems, quoteLabel: "Request a Quote", detailsLabel: "View Machine", layout: "STACKED_GLASS",
+    }, { backgroundColor: "#20252B", textColor: "#FFFFFF", paddingY: 104 }),
+    node("CATEGORY_COMPARISON", "category-comparison", {
+      enabled: true, anchorId: "machine-comparison", navigationLabel: "Machine Comparison", showInNavigation: true,
+      eyebrow: "MACHINE COMPARISON", title: "Find the Right Shearing Technology for Your Production.",
+      description: "Compare our five shearing machine types, from manual foot-operated shears to electric and hydraulic shears, to identify the most suitable metal shearing equipment for your production requirements.",
+      products: comparisonProducts,
+      ...SHEARING_COMPARISON_DESIGN_CONTENT,
+      ctaTitle: "Not sure which machine fits your application?",
+      ctaDescription: "Compare your material, required cutting thickness, working width and production volume with our engineering team.",
+      ctaLabel: "GET MACHINE RECOMMENDATION", ctaHref: "#machine-selector",
+    }, { backgroundColor: "#FFFFFF", paddingY: 104 }),
+    node("CATEGORY_SHEARING_SELECTOR", "category-shearing-selector", {
+      ...DEFAULT_SHEARING_SELECTOR_CONTENT,
+      navigationLabel: "Smart Machine Selector",
+    }, { backgroundColor: "#EEF1F3", paddingY: 0 }),
+    createShearingCoreComponentsNode(),
+    createShearingFaqNode(),
+    node("CATEGORY_ADVANTAGES", "category-advantages", {
+      enabled: true, anchorId: "engineering", navigationLabel: "Engineering & Core Technical Advantages", showInNavigation: true,
+      eyebrow: "ENGINEERING", title: "Engineered for Consistent Cutting Performance.",
+      description: "Stable shearing performance depends on machine structure, blade condition, material holding and positioning configuration. Explore the engineering elements that contribute to reliable sheet metal cutting across different machine types.",
+      layout: "ENGINEERING_GRID",
+      disclaimer: "Feature availability and configurations vary by machine type and model. Please confirm the actual equipment specifications with ZYRON before ordering.",
+      items: [
+        { id: "rigid-welded-frame", icon: "quality", title: "Rigid Welded Frame", subtitle: "Structural Stability", description: "A robust welded steel structure provides the foundation for stable machine operation and consistent cutting performance. Proper structural design helps maintain frame rigidity under working loads.", image: "/products/shearing/small-electric/details/welded-steel-plate-construction-clean.png", imageAlt: "Welded steel plate construction of a ZYRON shearing machine", points: [] },
+        { id: "precision-blade-system", icon: "engineering", title: "Precision Blade System", subtitle: "Controlled Cutting", description: "Carefully selected cutting blades and appropriate blade clearance support clean cutting results and reliable tool life. Proper blade adjustment according to material type and thickness is essential for consistent sheet metal cutting.", image: "/products/shearing/small-electric/details/high-alloy-tool-steel-blade-clean.png", imageAlt: "Cutting blade system of a ZYRON shearing machine", points: [] },
+        { id: "reliable-holding-system", icon: "quality", title: "Reliable Holding System", subtitle: "Material Control", description: "Where fitted, the hold-down system secures sheet material during the cutting process, helping reduce material movement and maintain stable positioning throughout the cutting cycle.", image: "/products/shearing/small-electric/details/polyurethane-hold-down-system-clean.png", imageAlt: "Material hold-down system on a ZYRON shearing machine", points: [] },
+        { id: "accurate-backgauge-positioning", icon: "engineering", title: "Accurate Backgauge Positioning", subtitle: "Repeatable Positioning", description: "Manual, motorized or NC/CNC backgauge configurations support repeatable positioning for different production requirements, helping operators achieve consistent cutting dimensions.", image: "/products/shearing/small-electric/details/manual-backgauge-clean.png", imageAlt: "Backgauge positioning system on a ZYRON shearing machine", points: [] },
+      ],
+    }, { backgroundColor: "#20252B", textColor: "#FFFFFF", paddingY: 104 }),
+    node("CATEGORY_APPLICATIONS", "category-applications", {
+      enabled: true, anchorId: "industry-applications", navigationLabel: "Industry Applications", showInNavigation: true,
+      eyebrow: "INDUSTRY APPLICATIONS", title: "Precision Cutting Across Multiple Industries.",
+      description: "ZYRON shearing machines support a wide range of sheet metal fabrication applications, from HVAC ductwork and electrical enclosures to commercial kitchen equipment, construction and general machinery manufacturing. Explore how reliable metal sheet cutting supports different production processes and industrial applications.",
+      layout: "PHOTO_GRID", exploreLabel: "View Application",
+      items: [
+        { id: "sheet-metal-fabrication", title: "Sheet Metal Fabrication", description: "Preparing sheet blanks for bending, welding and assembly.", image: "/products/shearing/small-electric/industries/sheet-metal-fabrication-and-machinery-manufacturing.webp", imageAlt: "Sheet metal blanks prepared for industrial fabrication and further processing", icon: "", href: "" },
+        { id: "hvac-ventilation", title: "HVAC & Ventilation", description: "Cutting galvanized sheets for duct manufacturing.", image: "/products/shearing/small-electric/industries/hvac-and-ventilation-systems.webp", imageAlt: "Galvanized sheet metal components used in HVAC duct manufacturing", icon: "", href: "" },
+        { id: "electrical-enclosures", title: "Electrical Enclosures", description: "Producing cabinet panels, covers and housing components.", image: "/products/shearing/small-electric/industries/electrical-and-power-distribution-equipment-manufacturing.webp", imageAlt: "Sheet metal electrical enclosures and control cabinet housings", icon: "", href: "" },
+        { id: "commercial-kitchen", title: "Commercial Kitchen Equipment", description: "Preparing stainless steel sheets for cabinets and worktops.", image: "/products/shearing/small-electric/industries/commercial-kitchen-and-foodservice-equipment-manufacturing.webp", imageAlt: "Stainless steel sheets and fabricated components for commercial kitchen equipment", icon: "", href: "" },
+        { id: "construction-roofing", title: "Construction & Roofing", description: "Cutting metal sheets for roofing and architectural applications.", image: "/products/shearing/small-electric/industries/metal-building-envelopes-and-architectural-finishes.webp", imageAlt: "Metal roofing sheets and architectural sheet metal components", icon: "", href: "" },
+        { id: "machinery-manufacturing", title: "Machinery Manufacturing", description: "Preparing sheet metal covers, guards and structural components.", image: "/products/shearing/small-electric/industries/industrial-equipment-repair-and-retrofitting.webp", imageAlt: "Sheet metal machine housings guards and structural components for machinery manufacturing", icon: "", href: "" },
+      ],
+    }, { backgroundColor: "#F3F5F6", paddingY: 104 }),
+    createShearingInquiryNode(),
+    node("CATEGORY_SELECTION_GUIDE", "category-selection-guide", {
+      enabled: true, anchorId: "selection-guide", navigationLabel: "Selection Guide", showInNavigation: true,
+      eyebrow: "SELECTION GUIDE", title: "How to Choose the Right Shearing Machine.", description: "",
+      introParagraphs: [
+        "Choosing the right sheet metal shearing machine starts with understanding your actual production requirements.",
+        "Material strength, maximum cutting thickness, working length, production frequency and positioning accuracy all influence the final machine configuration.",
+        "Our engineering team evaluates these factors to help you identify a suitable shearing machine for your workshop or manufacturing facility.",
+      ],
+      layout: "FACTOR_GRID", namingTitle: "", namingDescription: "", tips: [],
+      factors: [
+        { id: "material-type", title: "Material Type", question: "What material do you need to cut?", description: "", value: "", icon: "layers", options: ["Mild Steel", "Stainless Steel", "Galvanized Steel", "Aluminum", "Copper"] },
+        { id: "cutting-thickness", title: "Cutting Thickness", question: "What is your maximum material thickness?", description: "Confirm the actual material grade and tensile strength. Material strength and thickness both affect the required cutting capacity.", value: "", icon: "thickness", options: [] },
+        { id: "cutting-length", title: "Cutting Length", question: "What is the maximum sheet width you need to process?", description: "Specify the maximum working width required for your production.", value: "", icon: "ruler", options: [] },
+        { id: "production-volume", title: "Production Volume", question: "What is your typical production volume?", description: "", value: "", icon: "volume", options: ["Occasional Cutting", "Daily Production", "High-Volume Production"] },
+        { id: "positioning-accuracy", title: "Positioning Accuracy", question: "What kind of backgauge do you need?", description: "Choose a positioning configuration according to your production requirements and dimensional consistency needs.", value: "", icon: "target", options: ["Manual", "Motorized", "NC", "CNC"] },
+        { id: "machine-configuration", title: "Machine Configuration", question: "What configuration best fits your production?", description: "Drive system, cutting structure, feeding and support options.", value: "", icon: "settings", options: ["Drive System", "Cutting Structure", "Feeding Options", "Support Options"] },
+      ],
+      comparison: { headers: ["Selection factor"], rows: [] }, documentLinks: [],
+      ctaTitle: "Consult Our Engineers",
+      ctaDescription: "Get professional advice and a tailored shearing machine recommendation for your application.",
+      ctaLabel: "CONSULT OUR ENGINEERS", ctaHref: "/contact?category=shearing-machines",
+    }, { backgroundColor: "#F3F5F6", paddingY: 104 }),
+  ];
+
+  return {
+    schemaVersion: 1,
+    renderMode: "REPLACE_LEGACY",
+    nodes: nodes.filter((item) => ![
+      "CATEGORY_ADVANTAGES",
+      "CATEGORY_SELECTION_GUIDE",
+    ].includes(item.type)),
+  };
+}
+
 export function createDefaultCategoryPageDocument(
   category: CategoryPageCategory,
   products: CategoryPageProduct[],
 ): PageDocument {
+  if (category.slug === "shearing-machines") return createShearingCategoryPageDocument(category, products);
   const profile = profiles[category.slug] ?? genericProfile;
   const description = category.description || category.summary || profile.definition;
   const manualItems = products.map((product) => ({
     id: product.id,
     productId: product.id,
+    model: "",
     label: category.capability,
     name: product.name,
     subtitle: category.name,
@@ -270,100 +482,144 @@ export function createDefaultCategoryPageDocument(
     videoUrl: "",
     highlights: [],
     href: `/products/${product.slug}`,
+    detailsLabel: `View ${product.name}`,
   }));
-  const advantages = [
-    ["manufacturing-quality", "quality", "Manufacturing Quality", "Production-focused build", "Machine structure and component configuration are reviewed against the intended working conditions."],
-    ["global-market", "global", "Global Market Experience", "Export project coordination", "Documentation, electrical requirements and shipment planning can be coordinated for the destination market."],
-    ["professional-engineering", "engineering", "Professional Engineering", "Application-based review", "The team evaluates material, workpiece, process and production objectives before configuration."],
-    ["customized-solutions", "custom", "Customized Solutions", "Configuration flexibility", "Compatible controls, tooling and auxiliary systems can be reviewed around the real production process."],
-    ["reliable-delivery", "delivery", "Reliable Delivery", "Coordinated production and shipment", "Order documentation, production status and shipment preparation follow the confirmed project scope."],
-    ["technical-support", "support", "Technical & After-Sales Support", "Practical operating support", "Machine documentation, commissioning guidance and parts support are aligned with the supplied configuration."],
-  ].map(([id, icon, title, subtitle, body]) => ({
-    id, icon, title, subtitle, description: body, image: "", imageAlt: "", points: [],
+  const comparisonItems = products.slice(0, 7);
+  const comparisonColumns = comparisonItems.length
+    ? comparisonItems
+    : [{ id: `${category.slug}-placeholder`, slug: "", name: category.name, summary: description, image: category.heroImage }];
+  const comparisonProducts = comparisonColumns.map((product) => ({
+    id: `compare-${product.id}`,
+    name: product.name,
+    image: product.image,
+    imageAlt: `${product.name} by ZYRON`,
+    href: product.slug ? `/products/${product.slug}` : "#get-a-quote",
   }));
+  const comparisonHeaders = ["COMPARISON ITEM", ...comparisonColumns.map((product) => product.name)];
+  const comparisonValue = (value: string) => value.length > 237 ? `${value.slice(0, 237)}...` : value;
+  const comparisonRows = [
+    ["Product Positioning", ...comparisonColumns.map(() => category.capability)],
+    ["Typical Application", ...comparisonColumns.map((product) => comparisonValue(product.summary || description))],
+    ["Selection Basis", ...comparisonColumns.map(() => "Material, dimensions, process and production target")],
+    ["Configuration", ...comparisonColumns.map(() => "Configured to the confirmed application")],
+    ["Engineering Support", ...comparisonColumns.map(() => "Available from ZYRON")],
+  ];
+  const firstAccessory = profile.accessories[0] ?? genericProfile.accessories[0];
 
   const nodes: PageNode[] = [
     node("CATEGORY_HERO", "category-hero", {
-      enabled: true, anchorId: "top", navigationLabel: "Top", showInNavigation: false,
-      categoryLabel: `ZYRON ${category.capability}`, title: category.name, highlight: "", description,
+      enabled: true, anchorId: "hero", navigationLabel: "Hero", showInNavigation: false,
+      layout: "MACHINE_SHOWCASE",
+      categoryLabel: `${category.capability} SOLUTIONS`.toUpperCase(),
+      title: category.name,
+      highlight: `for ${category.capability}`,
+      description,
+      secondaryDescription: profile.definition,
+      tags: ["Industrial", "Configurable", "Production Ready"],
+      emphasis: `Complete ${category.name} Range.`,
       image: category.heroImage, imageAlt: `${category.name} by ZYRON`, backgroundImage: "", videoUrl: "",
-      primaryLabel: "Request a Quote", primaryHref: "#get-a-quote", secondaryLabel: "Watch It Run", secondaryHref: "",
+      primaryLabel: "EXPLORE OUR MACHINES", primaryHref: "#product-range",
+      secondaryLabel: "TALK TO AN ENGINEER", secondaryHref: `/contact?category=${category.slug}`,
       stats: [],
-    }, { backgroundColor: "#202328", textColor: "#FFFFFF", minHeight: 680, paddingY: 88 }),
+    }, { backgroundColor: "#20252B", textColor: "#FFFFFF", minHeight: 720, paddingY: 76 }),
     node("CATEGORY_STICKY_NAV", "category-sticky-navigation", {
       enabled: true, anchorId: "section-navigation", navigationLabel: "Navigation", showInNavigation: false,
-      stickyOffset: 64, quoteLabel: "Get a Quote",
+      stickyOffset: 72, quoteLabel: "",
     }, { backgroundColor: "#FFFFFF" }),
     node("CATEGORY_OVERVIEW", "category-overview", {
       enabled: true, anchorId: "overview", navigationLabel: "Overview", showInNavigation: true,
-      eyebrow: "Machine Overview", title: profile.overviewTitle, description,
+      eyebrow: `${category.name} OVERVIEW`.toUpperCase(), title: profile.overviewTitle, description,
       definition: profile.definition, workingPrinciple: profile.principle,
       advantages: [], applications: profile.applications.map((item) => item.title), facts: [],
       image: category.heroImage, imageAlt: `${category.name} overview`, imageCaption: "",
-    }, { backgroundColor: "#FFFFFF", paddingY: 96 }),
+      paragraphs: [profile.definition, profile.principle],
+      applicationCards: [], principleImage: "", principleImageAlt: "",
+      layout: "SHEARING_DIAGRAM", diagramPosition: "TOP", diagramAnnotations: [],
+      ...(category.slug === "bending-machines" ? BENDING_OVERVIEW_DIAGRAM_CONTENT : {}),
+    }, { backgroundColor: "#F3F5F6", paddingY: 104 }),
     node("CATEGORY_PRODUCT_SERIES", "category-product-series", {
-      enabled: true, anchorId: "models", navigationLabel: "Models", showInNavigation: true,
-      eyebrow: "Our Product Range", title: `${category.name} Solutions`, description: "Explore published ZYRON machines in this category and open the corresponding product page for verified details.",
-      sourceMode: "AUTO", manualItems, quoteLabel: "Request a Quote", detailsLabel: "View Details",
-    }, { backgroundColor: "#F5F6F7", paddingY: 96 }),
-    node("CATEGORY_ADVANTAGES", "category-advantages", {
-      enabled: true, anchorId: "why-zyron", navigationLabel: "Why ZYRON", showInNavigation: true,
-      eyebrow: "Core Strengths", title: "Why Choose ZYRON", description: "Engineering and project support organized around real production requirements.", items: advantages,
-    }, { backgroundColor: "#202328", textColor: "#FFFFFF", paddingY: 96 }),
-    node("CATEGORY_APPLICATIONS", "category-applications", {
-      enabled: true, anchorId: "industries", navigationLabel: "Industries", showInNavigation: true,
-      eyebrow: "Industrial Solutions", title: "Industry Applications", description: "Explore production environments where this equipment category can support the required process.",
-      items: profile.applications.map((item, index) => ({ id: `application-${index + 1}`, ...item, image: category.heroImage, imageAlt: `${item.title} application`, icon: "factory", href: "/contact" })),
-      exploreLabel: "Explore Solution",
-    }, { backgroundColor: "#FFFFFF", paddingY: 96 }),
-    node("CATEGORY_SELECTION_GUIDE", "category-selection-guide", {
-      enabled: true, anchorId: "selection-guide", navigationLabel: "Selection Guide", showInNavigation: true,
-      eyebrow: "Selection Guide", title: `How to Choose ${category.name}`, description: "Use confirmed production information as the basis for technical selection.",
-      namingTitle: "Model and configuration guidance", namingDescription: "Model naming and verified specifications can be added after the relevant ZYRON data has been confirmed.",
-      factors: profile.factors.map((factor, index) => ({ id: `factor-${index + 1}`, ...factor, value: "" })),
-      tips: ["Share drawings and material information for engineering review.", "Do not select a machine from one headline specification alone."],
-      comparison: { headers: ["Selection factor", "Requirement"], rows: profile.factors.map((factor) => [factor.title, factor.description]) },
-      documentLinks: [],
-    }, { backgroundColor: "#F5F6F7", paddingY: 96 }),
-    node("CATEGORY_ACCESSORIES", "category-accessories", {
-      enabled: true, anchorId: "tooling-accessories", navigationLabel: "Tooling & Accessories", showInNavigation: false,
-      eyebrow: "Machine Essentials", title: "Tooling & Accessories", description: "Confirm compatible tooling and auxiliary equipment with the selected machine configuration.",
-      items: profile.accessories.map((item, index) => ({ id: `accessory-${index + 1}`, ...item, image: category.heroImage, imageAlt: `${item.title} for ${category.name}`, videoUrl: "", highlights: [], href: "#get-a-quote" })),
-      quoteLabel: "Ask About Accessories",
-    }, { backgroundColor: "#FFFFFF", paddingY: 96 }),
-    node("CATEGORY_GLOBAL_STORIES", "category-global-stories", {
-      enabled: true, anchorId: "customers", navigationLabel: "Customers", showInNavigation: true,
-      eyebrow: "Global Delivery", title: "Global Success Stories", description: "Published ZYRON delivery records associated with this machine category appear here.",
-      sourceMode: "AUTO", manualItems: [], stats: [], tabs: ["SHIPMENTS", "STORIES", "REVIEWS"], showFilters: true, pageSize: 6,
-    }, { backgroundColor: "#F5F6F7", paddingY: 96 }),
+      enabled: true, anchorId: "product-range", navigationLabel: "Product Range", showInNavigation: true,
+      eyebrow: "PRODUCT RANGE", title: `${products.length || "Complete"} Machine Types.`, highlight: `One Complete ${category.name} Range.`,
+      description: `Explore ZYRON ${category.name.toLowerCase()} for different production requirements.`,
+      sourceMode: "MANUAL", manualItems, quoteLabel: "Request a Quote", detailsLabel: "View Machine", layout: "STACKED_GLASS",
+    }, { backgroundColor: "#20252B", textColor: "#FFFFFF", paddingY: 104 }),
+    node("CATEGORY_COMPARISON", "category-comparison", {
+      enabled: true, anchorId: "machine-comparison", navigationLabel: "Machine Comparison", showInNavigation: true,
+      eyebrow: "MACHINE COMPARISON", title: `Find the Right ${category.name} for Your Production.`,
+      description: `Compare the available ${category.name.toLowerCase()} and identify the most suitable equipment for your production requirements.`,
+      layout: "SHEARING_MATRIX", products: comparisonProducts,
+      comparison: { headers: comparisonHeaders, rows: comparisonRows },
+      disclaimer: "Selection depends on material, processing dimensions, accuracy and production demand.", secondaryDisclaimer: "",
+      ctaTitle: "Not sure which machine fits your application?",
+      ctaDescription: "Share your material, dimensions and production requirements with our engineering team.",
+      ctaLabel: "GET MACHINE RECOMMENDATION", ctaHref: "#machine-selector",
+    }, { backgroundColor: "#FFFFFF", paddingY: 104 }),
+    node("CATEGORY_SHEARING_SELECTOR", "category-shearing-selector", {
+      ...(category.slug === "bending-machines" ? BENDING_TONNAGE_CALCULATOR_CONTENT : DEFAULT_SHEARING_SELECTOR_CONTENT),
+      navigationLabel: "Smart Machine Selector",
+      ...(category.slug === "bending-machines" ? {} : {
+        title: `Find the Right ${category.name} for Your Production`,
+        description: `Match your production requirements with a suitable ${category.name.toLowerCase()} configuration.`,
+      }),
+      quoteHref: `/contact?category=${category.slug}`,
+      noMatchCtaHref: `/contact?category=${category.slug}`,
+    }, { backgroundColor: "#EEF1F3", paddingY: 0 }),
+    node("CATEGORY_CORE_COMPONENT_SHOWCASE", "category-core-components", {
+      enabled: true, anchorId: "core-components", navigationLabel: "Core Components", showInNavigation: true,
+      moduleNumber: "01", eyebrow: "CORE COMPONENTS", titleLineOne: "Engineered", titleLineTwo: firstAccessory.title,
+      subtitle: "Designed for Reliable Industrial Production.", description: firstAccessory.description,
+      image: category.heroImage, imageAlt: `${firstAccessory.title} for ${category.name}`,
+      points: [
+        { id: "engineering", title: "Engineered", description: "Application Focused" },
+        { id: "precision", title: "Precision", description: "Controlled Process" },
+        { id: "reliability", title: "Reliable", description: "Production Ready" },
+        { id: "support", title: "Supported", description: "ZYRON Engineering" },
+      ],
+      backgroundColor: "#F2F3F5", titleColor: "#22262B", accentColor: "#80C900",
+    }, { backgroundColor: "#F2F3F5", paddingY: 0 }),
     node("CATEGORY_FAQ", "category-faq", {
       enabled: true, anchorId: "faq", navigationLabel: "FAQ", showInNavigation: true,
-      eyebrow: "Technical FAQ", title: "Frequently Asked Questions", description: `Common questions about selecting and applying ${category.name.toLowerCase()}.`,
-      items: profile.faqs.map((item, index) => ({ id: `faq-${index + 1}`, ...item, visible: true })),
-      expandLabel: "Expand All", collapseLabel: "Collapse All", askLabel: "Ask Our Engineers", askHref: "#get-a-quote",
-    }, { backgroundColor: "#FFFFFF", paddingY: 96 }),
-    node("CATEGORY_RESOURCES", "category-resources", {
-      enabled: true, anchorId: "knowledge-center", navigationLabel: "Knowledge Center", showInNavigation: false,
-      eyebrow: "Knowledge Center", title: "Technical Resources", description: "Review ZYRON product knowledge and contact the engineering team for category-specific documents.",
-      sourceMode: "MANUAL",
-      items: [
-        { id: "resource-selection", type: "GUIDE", title: "Machine Selection Guidance", description: "Prepare the production information needed for an engineering review.", image: category.heroImage, imageAlt: `${category.name} selection guidance`, href: "/news" },
-        { id: "resource-operation", type: "ARTICLE", title: "Production Planning Insights", description: "Explore practical articles for planning sheet-metal and industrial production.", image: category.heroImage, imageAlt: `${category.name} production planning`, href: "/news" },
-        { id: "resource-documents", type: "MANUAL", title: "Request Technical Documents", description: "Ask for the manuals and technical documents available for a confirmed machine configuration.", image: category.heroImage, imageAlt: `${category.name} technical documents`, href: "/contact" },
-      ],
-    }, { backgroundColor: "#F5F6F7", paddingY: 96 }),
+      eyebrow: "KNOWLEDGE CENTER / FAQ", title: `${category.name} FAQs`, subtitle: "Engineering Knowledge. Informed Decisions.",
+      description: `Common questions about selecting and applying ${category.name.toLowerCase()}.`,
+      searchPlaceholder: "Search technical questions...", defaultOpenItem: "faq-1",
+      expandLabel: "Expand All", collapseLabel: "Collapse All", noResultsLabel: "No matching questions found.",
+      resultSingularLabel: "question", resultPluralLabel: "questions",
+      categories: [{
+        id: "general", order: 1, title: "General Questions", enabled: true,
+        items: profile.faqs.map((item, index) => ({
+          id: `faq-${index + 1}`, order: index + 1, ...item, keywords: [], enabled: true,
+          internalNote: "", relatedLabel: "", relatedHref: "",
+        })),
+      }],
+      cta: {
+        heading: "Need a more specific answer?",
+        description: "Discuss your production requirements with our engineering team.",
+        primaryLabel: "Ask Our Engineers", primaryHref: "#get-a-quote",
+        secondaryLabel: "Explore Products", secondaryHref: "#product-range",
+      },
+    }, { backgroundColor: "#F5F6F7", paddingY: 104 }),
+    node("CATEGORY_APPLICATIONS", "category-applications", {
+      enabled: true, anchorId: "industry-applications", navigationLabel: "Industry Applications", showInNavigation: true,
+      eyebrow: "INDUSTRY APPLICATIONS", title: "Production Solutions Across Multiple Industries.",
+      description: `Explore production environments where ZYRON ${category.name.toLowerCase()} support industrial manufacturing.`,
+      layout: "PHOTO_GRID", exploreLabel: "View Application",
+      items: profile.applications.map((item, index) => ({
+        id: `application-${index + 1}`, ...item, image: category.heroImage,
+        imageAlt: `${item.title} application for ${category.name}`, icon: "", href: "",
+      })),
+    }, { backgroundColor: "#F3F5F6", paddingY: 104 }),
     node("CATEGORY_INQUIRY", "category-inquiry", {
-      enabled: true, anchorId: "get-a-quote", navigationLabel: "Get a Quote", showInNavigation: true,
-      eyebrow: "Request a Quote", title: "Let's Find the Right Machine for Your Production.",
-      description: "Share your material specifications, processing requirements, and production goals with our team. We will help you identify the right machine configuration for your application.",
+      enabled: true, anchorId: "get-a-quote", navigationLabel: "Request a Quote", showInNavigation: true,
+      eyebrow: "REQUEST A QUOTE", title: `Tell Us About Your ${category.name} Requirements.`,
+      description: "Share your material specifications, processing requirements and production goals. Our engineering team will review the application and recommend a suitable machine configuration.",
       services: [
         { id: "service-selection", title: "Machine Selection", description: "Application-based equipment guidance." },
         { id: "service-consultation", title: "Technical Consultation", description: "Review of materials, dimensions and process." },
         { id: "service-configuration", title: "Customized Configuration", description: "Compatible options evaluated around the application." },
         { id: "service-quotation", title: "Detailed Quotation", description: "A clear scope after technical confirmation." },
       ],
-      submitLabel: "Request a Quote", successMessage: "Thank you. Our team will review your requirements and reply soon.", fallbackHref: "/contact",
-    }, { backgroundColor: "#202328", textColor: "#FFFFFF", paddingY: 96 }),
+      submitLabel: "Request a Quote", successMessage: "Thank you. Our team will review your requirements and reply soon.", fallbackHref: `/contact?category=${category.slug}`,
+    }, { backgroundColor: "#202328", textColor: "#FFFFFF", paddingY: 104 }),
   ];
 
   return { schemaVersion: 1, renderMode: "REPLACE_LEGACY", nodes };

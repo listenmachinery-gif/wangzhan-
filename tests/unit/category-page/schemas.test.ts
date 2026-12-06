@@ -30,8 +30,8 @@ const products = [
 ];
 
 describe("category page contracts", () => {
-  it("registers and validates all twelve category module types", () => {
-    expect(CATEGORY_PAGE_COMPONENT_TYPES).toHaveLength(12);
+  it("registers and validates all category module types", () => {
+    expect(CATEGORY_PAGE_COMPONENT_TYPES).toHaveLength(15);
 
     for (const type of CATEGORY_PAGE_COMPONENT_TYPES) {
       expect(categoryPageContentSchemas[type]).toBeDefined();
@@ -47,26 +47,24 @@ describe("category page contracts", () => {
     expect(() => pageDocumentSchema.parse(document)).not.toThrow();
     expect(() => parsePageDocument(document)).not.toThrow();
     expect(document.renderMode).toBe("REPLACE_LEGACY");
-    expect(document.nodes).toHaveLength(12);
-    expect(new Set(document.nodes.map((node) => node.id)).size).toBe(12);
+    expect(document.nodes).toHaveLength(10);
+    expect(new Set(document.nodes.map((node) => node.id)).size).toBe(10);
 
     const anchors = document.nodes.map((node) => {
       const content = node.content as { anchorId: string };
       return content.anchorId;
     });
-    expect(new Set(anchors).size).toBe(12);
+    expect(new Set(anchors).size).toBe(10);
     expect(anchors).toEqual([
-      "top",
+      "hero",
       "section-navigation",
       "overview",
-      "models",
-      "why-zyron",
-      "industries",
-      "selection-guide",
-      "tooling-accessories",
-      "customers",
+      "product-range",
+      "machine-comparison",
+      "machine-selector",
+      "core-components",
       "faq",
-      "knowledge-center",
+      "industry-applications",
       "get-a-quote",
     ]);
   });
@@ -86,20 +84,16 @@ describe("category page contracts", () => {
       [],
     );
 
-    const shearingSelection = shearing.nodes.find(
-      (node) => node.type === "CATEGORY_SELECTION_GUIDE",
-    )?.content as { factors: Array<{ title: string }> };
-    const bendingSelection = bending.nodes.find(
-      (node) => node.type === "CATEGORY_SELECTION_GUIDE",
-    )?.content as { factors: Array<{ title: string }> };
+    const bendingOverview = bending.nodes.find(
+      (node) => node.type === "CATEGORY_OVERVIEW",
+    )?.content as { title: string; paragraphs: string[] };
 
-    expect(shearingSelection.factors.map((factor) => factor.title)).toContain(
-      "Cutting length",
-    );
-    expect(bendingSelection.factors.map((factor) => factor.title)).toContain(
-      "Bending tonnage",
-    );
-    expect(bendingSelection.factors).not.toEqual(shearingSelection.factors);
+    expect(shearing.nodes.some((node) => node.type === "CATEGORY_SELECTION_GUIDE")).toBe(false);
+    expect(shearing.nodes.some((node) => node.type === "CATEGORY_SHEARING_SELECTOR")).toBe(true);
+    expect(bending.nodes.some((node) => node.type === "CATEGORY_SELECTION_GUIDE")).toBe(false);
+    expect(bending.nodes.some((node) => node.type === "CATEGORY_SHEARING_SELECTOR")).toBe(true);
+    expect(bendingOverview.title).toBe("What Is a Bending Machine?");
+    expect(bendingOverview.paragraphs.join(" ")).toContain("press-brake production");
   });
 
   it("rejects executable markup, unsafe links and duplicate node IDs", () => {

@@ -287,6 +287,7 @@ function LayerRow({
   onMove,
   onUp,
   onDown,
+  onDelete,
 }: {
   node: PageNode;
   index: number;
@@ -295,6 +296,7 @@ function LayerRow({
   onMove(from: number, to: number): void;
   onUp(): void;
   onDown(): void;
+  onDelete(): void;
 }) {
   const ref = useRef<HTMLLIElement>(null);
   const definition = getComponentDefinition(node.type);
@@ -349,6 +351,14 @@ function LayerRow({
         className="rounded p-1 text-neutral-500 hover:bg-white"
       >
         <ArrowDown size={15} />
+      </button>
+      <button
+        type="button"
+        onClick={onDelete}
+        aria-label={`删除 ${label}`}
+        className="rounded p-1 text-red-600 hover:bg-red-50"
+      >
+        <Trash2 size={15} />
       </button>
     </li>
   );
@@ -712,13 +722,19 @@ export function PageBuilder({
     nodes.splice(selectedIndex + 1, 0, copy);
     commit({ ...document, nodes }, copy.id);
   }
-  function remove() {
-    if (!selected) return;
-    const nodes = document.nodes.filter((node) => node.id !== selected.id);
+  function removeNode(target: PageNode) {
+    const definition = getComponentDefinition(target.type);
+    const label = definition?.label ?? target.type;
+    if (!window.confirm(`确定删除「${label}」模块吗？删除后可在保存前撤销，已发布版本也可从历史恢复。`)) return;
+    const targetIndex = document.nodes.findIndex((node) => node.id === target.id);
+    const nodes = document.nodes.filter((node) => node.id !== target.id);
     commit(
       { ...document, nodes },
-      nodes[Math.min(selectedIndex, nodes.length - 1)]?.id ?? "",
+      nodes[Math.min(targetIndex, nodes.length - 1)]?.id ?? "",
     );
+  }
+  function remove() {
+    if (selected) removeNode(selected);
   }
   function undo() {
     const previous = past.at(-1);
@@ -1068,6 +1084,7 @@ export function PageBuilder({
                   onDown={() =>
                     move(index, Math.min(document.nodes.length - 1, index + 1))
                   }
+                  onDelete={() => removeNode(node)}
                 />
               ))}
             </ul>
@@ -1115,25 +1132,27 @@ export function PageBuilder({
                 </div>
                 <ChevronRight size={18} className="text-neutral-400" />
               </div>
-              {!isManagedProductsPage ? <div className="mt-4 grid grid-cols-3 gap-2">
-                <button
-                  type="button"
-                  aria-label="复制当前组件"
-                  onClick={duplicate}
-                  disabled={isCategoryPage && ["CATEGORY_HERO", "CATEGORY_STICKY_NAV"].includes(selected.type)}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-35"
-                >
-                  <Copy size={14} />
-                  复制
-                </button>
-                <button
-                  type="button"
-                  aria-label={selected.style?.visible === false ? "恢复当前组件" : "隐藏当前组件"}
-                  onClick={() => updateStyle({ visible: selected.style?.visible === false })}
-                  className="inline-flex items-center justify-center rounded-lg border px-2 py-2 text-xs font-semibold"
-                >
-                  {selected.style?.visible === false ? "恢复" : "隐藏"}
-                </button>
+              <div className={`mt-4 grid gap-2 ${isManagedProductsPage ? "grid-cols-1" : "grid-cols-3"}`}>
+                {!isManagedProductsPage ? <>
+                  <button
+                    type="button"
+                    aria-label="复制当前组件"
+                    onClick={duplicate}
+                    disabled={isCategoryPage && ["CATEGORY_HERO", "CATEGORY_STICKY_NAV"].includes(selected.type)}
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-35"
+                  >
+                    <Copy size={14} />
+                    复制
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={selected.style?.visible === false ? "恢复当前组件" : "隐藏当前组件"}
+                    onClick={() => updateStyle({ visible: selected.style?.visible === false })}
+                    className="inline-flex items-center justify-center rounded-lg border px-2 py-2 text-xs font-semibold"
+                  >
+                    {selected.style?.visible === false ? "恢复" : "隐藏"}
+                  </button>
+                </> : null}
                 <button
                   type="button"
                   aria-label="删除当前组件"
@@ -1143,7 +1162,7 @@ export function PageBuilder({
                   <Trash2 size={14} />
                   删除
                 </button>
-              </div> : null}
+              </div>
               {editableTextKeys.length ? (
                 <div className="mt-6 border-t pt-5">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-500">单独文字样式</h3>

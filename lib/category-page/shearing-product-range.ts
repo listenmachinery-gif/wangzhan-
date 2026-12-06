@@ -1,0 +1,75 @@
+const LEGACY_TITLE = "Five Machine Types. One Complete Shearing Range.";
+const LEGACY_DESCRIPTION = "Explore ZYRON's complete range of sheet metal shearing machines, from manual and compact electric shears to advanced hydraulic cutting systems, designed for different materials, cutting capacities and production requirements.";
+
+const MACHINE_MEDIA = [
+  {
+    name: "Hydraulic Guillotine Shearing Machine",
+    model: "QC11K",
+    image: "/products/shearing/hydraulic-guillotine-shearing-machine-hero.png",
+    detailsLabel: "View Guillotine Shear",
+  },
+  {
+    name: "Hydraulic Swing Beam Shearing Machine",
+    model: "QC12Y",
+    image: "/products/shearing/product-range/hydraulic-swing-beam-shearing-machine.png",
+    detailsLabel: "View Swing Beam Shear",
+  },
+  {
+    name: "Energy-Saving Electric Shearing Machine",
+    model: "Q11G",
+    image: "/products/shearing/product-range/energy-saving-electric-shearing-machine.png",
+    detailsLabel: "View Energy-Saving Shear",
+  },
+  {
+    name: "Small Electric Shearing Machine",
+    model: "Q11G",
+    image: "/products/shearing/product-range/small-electric-sheet-metal-shearing-machine.png",
+    detailsLabel: "View Small Electric Shear",
+  },
+  {
+    name: "Foot Shearing Machine",
+    model: "Q11",
+    image: "/products/shearing/product-range/foot-operated-sheet-metal-shear.png",
+    detailsLabel: "View Foot Shear",
+  },
+] as const;
+
+export const SHEARING_PRODUCT_RANGE_HEADING = {
+  title: "Five Machine Types.",
+  highlight: "One Complete Shearing Range.",
+  description: "Explore manual, electric and hydraulic sheet metal shearing solutions for different production requirements.",
+  layout: "STACKED_GLASS" as const,
+};
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isExactLegacyShearingRange(content: Record<string, unknown>) {
+  const items = content.manualItems;
+  return content.anchorId === "product-range"
+    && content.title === LEGACY_TITLE
+    && content.description === LEGACY_DESCRIPTION
+    && content.layout === "SHOWCASE"
+    && Array.isArray(items)
+    && items.length === MACHINE_MEDIA.length
+    && items.every((item, index) => isRecord(item) && item.name === MACHINE_MEDIA[index].name);
+}
+
+function withMachineMedia(items: unknown[]) {
+  return items.map((item, index) => ({
+    ...(item as Record<string, unknown>),
+    model: MACHINE_MEDIA[index].model,
+    image: MACHINE_MEDIA[index].image,
+    detailsLabel: MACHINE_MEDIA[index].detailsLabel,
+  }));
+}
+
+export function upgradeShearingProductRangeContent(raw: unknown): unknown {
+  if (!isRecord(raw) || !isExactLegacyShearingRange(raw)) return raw;
+  return {
+    ...raw,
+    ...SHEARING_PRODUCT_RANGE_HEADING,
+    manualItems: withMachineMedia(raw.manualItems as unknown[]),
+  };
+}

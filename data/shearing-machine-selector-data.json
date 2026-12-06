@@ -1,0 +1,3609 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetName": "ZYRON Shearing Machine Selector Capacity Data",
+  "source": "User-provided revised DOCX: 做一款剪板机选型工具_校对修正版(1).docx",
+  "inputLimits": {
+    "thicknessMm": {
+      "exclusiveMin": 0,
+      "max": 60
+    },
+    "cuttingWidthMm": {
+      "exclusiveMin": 0,
+      "max": 6000
+    }
+  },
+  "materials": [
+    {
+      "id": "mild-steel",
+      "name": "Mild Steel",
+      "tensileStrengthMpa": 450
+    },
+    {
+      "id": "galvanized-steel",
+      "name": "Galvanized Steel",
+      "tensileStrengthMpa": 450
+    },
+    {
+      "id": "color-coated-steel",
+      "name": "Color-Coated Steel",
+      "tensileStrengthMpa": 450
+    },
+    {
+      "id": "stainless-steel",
+      "name": "Stainless Steel",
+      "tensileStrengthMpa": 650
+    },
+    {
+      "id": "aluminum",
+      "name": "Aluminum",
+      "tensileStrengthMpa": 250
+    },
+    {
+      "id": "copper",
+      "name": "Copper",
+      "tensileStrengthMpa": 250
+    }
+  ],
+  "machineTypes": [
+    {
+      "id": "foot",
+      "name": "Foot Shearing Machine",
+      "modelCount": 3
+    },
+    {
+      "id": "small-electric",
+      "name": "Small Electric Shearing Machine",
+      "modelCount": 7
+    },
+    {
+      "id": "energy-saving-electric",
+      "name": "Energy-Saving Electric Shearing Machine",
+      "modelCount": 16
+    },
+    {
+      "id": "hydraulic-swing-beam",
+      "name": "Hydraulic Swing Beam Shearing Machine",
+      "modelCount": 26
+    },
+    {
+      "id": "hydraulic-guillotine",
+      "name": "Hydraulic Guillotine Shearing Machine",
+      "modelCount": 28
+    }
+  ],
+  "models": [
+    {
+      "modelCode": "Q11-1X1000",
+      "machineTypeId": "foot",
+      "nominalThicknessMm": 1.0,
+      "maxCuttingWidthMm": 1000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 1.0,
+          "maxWidthMm": 1000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 1.0,
+          "maxWidthMm": 1000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 1.0,
+          "maxWidthMm": 1000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 0.5,
+          "maxWidthMm": 1000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 1.2,
+          "maxWidthMm": 1000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 1.2,
+          "maxWidthMm": 1000.0
+        }
+      }
+    },
+    {
+      "modelCode": "Q11-1X1300",
+      "machineTypeId": "foot",
+      "nominalThicknessMm": 1.0,
+      "maxCuttingWidthMm": 1300,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 1.0,
+          "maxWidthMm": 1300.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 1.0,
+          "maxWidthMm": 1300.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 1.0,
+          "maxWidthMm": 1300.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 0.5,
+          "maxWidthMm": 1300.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 1.2,
+          "maxWidthMm": 1300.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 1.2,
+          "maxWidthMm": 1300.0
+        }
+      }
+    },
+    {
+      "modelCode": "Q11-1X1500",
+      "machineTypeId": "foot",
+      "nominalThicknessMm": 1.0,
+      "maxCuttingWidthMm": 1500,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 1.0,
+          "maxWidthMm": 1500.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 1.0,
+          "maxWidthMm": 1500.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 1.0,
+          "maxWidthMm": 1500.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 0.5,
+          "maxWidthMm": 1500.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 1.2,
+          "maxWidthMm": 1500.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 1.2,
+          "maxWidthMm": 1500.0
+        }
+      }
+    },
+    {
+      "modelCode": "Q11G-2X600",
+      "machineTypeId": "small-electric",
+      "nominalThicknessMm": 2.0,
+      "maxCuttingWidthMm": 600,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 600.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 600.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 600.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 1.0,
+          "maxWidthMm": 600.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 600.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 600.0
+        }
+      }
+    },
+    {
+      "modelCode": "Q11G-2X800",
+      "machineTypeId": "small-electric",
+      "nominalThicknessMm": 2.0,
+      "maxCuttingWidthMm": 800,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 800.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 800.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 800.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 1.0,
+          "maxWidthMm": 800.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 800.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 800.0
+        }
+      }
+    },
+    {
+      "modelCode": "Q11G-2X1000",
+      "machineTypeId": "small-electric",
+      "nominalThicknessMm": 2.0,
+      "maxCuttingWidthMm": 1000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 1000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 1000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 1000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 1.0,
+          "maxWidthMm": 1000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 1000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 1000.0
+        }
+      }
+    },
+    {
+      "modelCode": "Q11G-2X1300",
+      "machineTypeId": "small-electric",
+      "nominalThicknessMm": 2.0,
+      "maxCuttingWidthMm": 1300,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 1300.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 1300.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 1300.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 1.0,
+          "maxWidthMm": 1300.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 1300.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 1300.0
+        }
+      }
+    },
+    {
+      "modelCode": "Q11G-2X1600",
+      "machineTypeId": "small-electric",
+      "nominalThicknessMm": 2.0,
+      "maxCuttingWidthMm": 1600,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 1600.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 1600.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 1600.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 1.0,
+          "maxWidthMm": 1600.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 1600.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 1600.0
+        }
+      }
+    },
+    {
+      "modelCode": "Q11G-1.5X2000",
+      "machineTypeId": "small-electric",
+      "nominalThicknessMm": 1.5,
+      "maxCuttingWidthMm": 2000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 1.5,
+          "maxWidthMm": 2000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 1.5,
+          "maxWidthMm": 2000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 1.5,
+          "maxWidthMm": 2000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 0.7,
+          "maxWidthMm": 2000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 2000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 2000.0
+        }
+      }
+    },
+    {
+      "modelCode": "Q11G-1.2X2500",
+      "machineTypeId": "small-electric",
+      "nominalThicknessMm": 1.2,
+      "maxCuttingWidthMm": 2500,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 1.2,
+          "maxWidthMm": 2500.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 1.2,
+          "maxWidthMm": 2500.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 1.2,
+          "maxWidthMm": 2500.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 0.6,
+          "maxWidthMm": 2500.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 1.6,
+          "maxWidthMm": 2500.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 1.6,
+          "maxWidthMm": 2500.0
+        }
+      }
+    },
+    {
+      "modelCode": "Q11G-2X2000",
+      "machineTypeId": "energy-saving-electric",
+      "nominalThicknessMm": 2.0,
+      "maxCuttingWidthMm": 2000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 2000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 2000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 2000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 1.0,
+          "maxWidthMm": 2000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 2000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 2000.0
+        }
+      }
+    },
+    {
+      "modelCode": "Q11G-2X2500",
+      "machineTypeId": "energy-saving-electric",
+      "nominalThicknessMm": 2.0,
+      "maxCuttingWidthMm": 2500,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 2500.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 2500.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 2500.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 1.0,
+          "maxWidthMm": 2500.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 2500.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 2500.0
+        }
+      }
+    },
+    {
+      "modelCode": "Q11G-3X600",
+      "machineTypeId": "energy-saving-electric",
+      "nominalThicknessMm": 3.0,
+      "maxCuttingWidthMm": 600,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 600.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 600.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 600.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 1.5,
+          "maxWidthMm": 600.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 600.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 600.0
+        }
+      }
+    },
+    {
+      "modelCode": "Q11G-3X800",
+      "machineTypeId": "energy-saving-electric",
+      "nominalThicknessMm": 3.0,
+      "maxCuttingWidthMm": 800,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 800.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 800.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 800.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 1.5,
+          "maxWidthMm": 800.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 800.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 800.0
+        }
+      }
+    },
+    {
+      "modelCode": "Q11G-3X1000",
+      "machineTypeId": "energy-saving-electric",
+      "nominalThicknessMm": 3.0,
+      "maxCuttingWidthMm": 1000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 1000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 1000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 1000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 1.5,
+          "maxWidthMm": 1000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 1000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 1000.0
+        }
+      }
+    },
+    {
+      "modelCode": "Q11G-3X1300",
+      "machineTypeId": "energy-saving-electric",
+      "nominalThicknessMm": 3.0,
+      "maxCuttingWidthMm": 1300,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 1300.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 1300.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 1300.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 1.5,
+          "maxWidthMm": 1300.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 5.0,
+          "maxWidthMm": 1300.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 5.0,
+          "maxWidthMm": 1300.0
+        }
+      }
+    },
+    {
+      "modelCode": "Q11G-3X1600",
+      "machineTypeId": "energy-saving-electric",
+      "nominalThicknessMm": 3.0,
+      "maxCuttingWidthMm": 1600,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 1600.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 1600.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 1600.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 1.5,
+          "maxWidthMm": 1600.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 5.0,
+          "maxWidthMm": 1600.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 5.0,
+          "maxWidthMm": 1600.0
+        }
+      }
+    },
+    {
+      "modelCode": "Q11G-3X2000",
+      "machineTypeId": "energy-saving-electric",
+      "nominalThicknessMm": 3.0,
+      "maxCuttingWidthMm": 2000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 2000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 2000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 2000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 1.5,
+          "maxWidthMm": 2000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 5.0,
+          "maxWidthMm": 2000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 5.0,
+          "maxWidthMm": 2000.0
+        }
+      }
+    },
+    {
+      "modelCode": "Q11G-3X2500",
+      "machineTypeId": "energy-saving-electric",
+      "nominalThicknessMm": 3.0,
+      "maxCuttingWidthMm": 2500,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 2500.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 2500.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 2500.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 1.5,
+          "maxWidthMm": 2500.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 5.0,
+          "maxWidthMm": 2500.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 5.0,
+          "maxWidthMm": 2500.0
+        }
+      }
+    },
+    {
+      "modelCode": "Q11G-3X3000",
+      "machineTypeId": "energy-saving-electric",
+      "nominalThicknessMm": 3.0,
+      "maxCuttingWidthMm": 3000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 3000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 3000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 3000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 1.2,
+          "maxWidthMm": 3000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 3000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 3000.0
+        }
+      }
+    },
+    {
+      "modelCode": "Q11G-4X800",
+      "machineTypeId": "energy-saving-electric",
+      "nominalThicknessMm": 4.0,
+      "maxCuttingWidthMm": 800,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 800.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 800.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 800.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 800.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 800.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 800.0
+        }
+      }
+    },
+    {
+      "modelCode": "Q11G-4X1000",
+      "machineTypeId": "energy-saving-electric",
+      "nominalThicknessMm": 4.0,
+      "maxCuttingWidthMm": 1000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 1000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 1000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 1000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 1000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 1000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 1000.0
+        }
+      }
+    },
+    {
+      "modelCode": "Q11G-4X1300",
+      "machineTypeId": "energy-saving-electric",
+      "nominalThicknessMm": 4.0,
+      "maxCuttingWidthMm": 1300,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 1300.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 1300.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 1300.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 1300.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 1300.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 1300.0
+        }
+      }
+    },
+    {
+      "modelCode": "Q11G-4X1600",
+      "machineTypeId": "energy-saving-electric",
+      "nominalThicknessMm": 4.0,
+      "maxCuttingWidthMm": 1600,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 1600.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 1600.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 1600.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 1600.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 1600.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 1600.0
+        }
+      }
+    },
+    {
+      "modelCode": "Q11G-4X2000",
+      "machineTypeId": "energy-saving-electric",
+      "nominalThicknessMm": 4.0,
+      "maxCuttingWidthMm": 2000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 2000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 2000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 2000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 2000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 7.0,
+          "maxWidthMm": 2000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 7.0,
+          "maxWidthMm": 2000.0
+        }
+      }
+    },
+    {
+      "modelCode": "Q11G-4X2500",
+      "machineTypeId": "energy-saving-electric",
+      "nominalThicknessMm": 4.0,
+      "maxCuttingWidthMm": 2500,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 2500.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 2500.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 2500.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 2500.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 7.0,
+          "maxWidthMm": 2500.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 7.0,
+          "maxWidthMm": 2500.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC12Y-4X2500",
+      "machineTypeId": "hydraulic-swing-beam",
+      "nominalThicknessMm": 4.0,
+      "maxCuttingWidthMm": 2500,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 2500.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 2500.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 2500.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 2500.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 2500.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 2500.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC12Y-4X3200",
+      "machineTypeId": "hydraulic-swing-beam",
+      "nominalThicknessMm": 4.0,
+      "maxCuttingWidthMm": 3200,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 3200.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 3200.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 3200.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 3200.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 3200.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 3200.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC12Y-4X4000",
+      "machineTypeId": "hydraulic-swing-beam",
+      "nominalThicknessMm": 4.0,
+      "maxCuttingWidthMm": 4000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 4000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 4000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 4000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 4000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 4000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 4000.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC12Y-4X6000",
+      "machineTypeId": "hydraulic-swing-beam",
+      "nominalThicknessMm": 4.0,
+      "maxCuttingWidthMm": 6000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 6000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 6000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 6000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 2.0,
+          "maxWidthMm": 6000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 6000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 6000.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC12Y-6X2500",
+      "machineTypeId": "hydraulic-swing-beam",
+      "nominalThicknessMm": 6.0,
+      "maxCuttingWidthMm": 2500,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 2500.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 2500.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 2500.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 2500.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 2500.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 2500.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC12Y-6X3200",
+      "machineTypeId": "hydraulic-swing-beam",
+      "nominalThicknessMm": 6.0,
+      "maxCuttingWidthMm": 3200,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 3200.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 3200.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 3200.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 3200.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 3200.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 3200.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC12Y-6X4000",
+      "machineTypeId": "hydraulic-swing-beam",
+      "nominalThicknessMm": 6.0,
+      "maxCuttingWidthMm": 4000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 4000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 4000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 4000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 4000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 4000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 4000.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC12Y-6X6000",
+      "machineTypeId": "hydraulic-swing-beam",
+      "nominalThicknessMm": 6.0,
+      "maxCuttingWidthMm": 6000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 6000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 6000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 6000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 6000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 6000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 6000.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC12Y-8X2500",
+      "machineTypeId": "hydraulic-swing-beam",
+      "nominalThicknessMm": 8.0,
+      "maxCuttingWidthMm": 2500,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 2500.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 2500.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 2500.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 2500.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 2500.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 2500.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC12Y-8X3200",
+      "machineTypeId": "hydraulic-swing-beam",
+      "nominalThicknessMm": 8.0,
+      "maxCuttingWidthMm": 3200,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 3200.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 3200.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 3200.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 3200.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 3200.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 3200.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC12Y-8X4000",
+      "machineTypeId": "hydraulic-swing-beam",
+      "nominalThicknessMm": 8.0,
+      "maxCuttingWidthMm": 4000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 4000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 4000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 4000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 4000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 4000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 4000.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC12Y-8X6000",
+      "machineTypeId": "hydraulic-swing-beam",
+      "nominalThicknessMm": 8.0,
+      "maxCuttingWidthMm": 6000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 6000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 6000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 6000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 6000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 6000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 6000.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC12Y-10X2500",
+      "machineTypeId": "hydraulic-swing-beam",
+      "nominalThicknessMm": 10.0,
+      "maxCuttingWidthMm": 2500,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 2500.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 2500.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 2500.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 5.0,
+          "maxWidthMm": 2500.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 2500.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 2500.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC12Y-10X3200",
+      "machineTypeId": "hydraulic-swing-beam",
+      "nominalThicknessMm": 10.0,
+      "maxCuttingWidthMm": 3200,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 3200.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 3200.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 3200.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 5.0,
+          "maxWidthMm": 3200.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 3200.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 3200.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC12Y-10X4000",
+      "machineTypeId": "hydraulic-swing-beam",
+      "nominalThicknessMm": 10.0,
+      "maxCuttingWidthMm": 4000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 4000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 4000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 4000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 5.0,
+          "maxWidthMm": 4000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 4000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 4000.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC12Y-10X6000",
+      "machineTypeId": "hydraulic-swing-beam",
+      "nominalThicknessMm": 10.0,
+      "maxCuttingWidthMm": 6000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 6000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 6000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 6000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 5.0,
+          "maxWidthMm": 6000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 6000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 6000.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC12Y-12X2500",
+      "machineTypeId": "hydraulic-swing-beam",
+      "nominalThicknessMm": 12.0,
+      "maxCuttingWidthMm": 2500,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 2500.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 2500.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 2500.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 2500.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 24.0,
+          "maxWidthMm": 2500.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 24.0,
+          "maxWidthMm": 2500.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC12Y-12X3200",
+      "machineTypeId": "hydraulic-swing-beam",
+      "nominalThicknessMm": 12.0,
+      "maxCuttingWidthMm": 3200,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 3200.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 3200.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 3200.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 3200.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 24.0,
+          "maxWidthMm": 3200.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 24.0,
+          "maxWidthMm": 3200.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC12Y-12X4000",
+      "machineTypeId": "hydraulic-swing-beam",
+      "nominalThicknessMm": 12.0,
+      "maxCuttingWidthMm": 4000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 4000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 4000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 4000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 4000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 24.0,
+          "maxWidthMm": 4000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 24.0,
+          "maxWidthMm": 4000.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC12Y-12X6000",
+      "machineTypeId": "hydraulic-swing-beam",
+      "nominalThicknessMm": 12.0,
+      "maxCuttingWidthMm": 6000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 6000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 6000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 6000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 6000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 24.0,
+          "maxWidthMm": 6000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 24.0,
+          "maxWidthMm": 6000.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC12Y-16X2500",
+      "machineTypeId": "hydraulic-swing-beam",
+      "nominalThicknessMm": 16.0,
+      "maxCuttingWidthMm": 2500,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 2500.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 2500.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 2500.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 2500.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 32.0,
+          "maxWidthMm": 2500.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 32.0,
+          "maxWidthMm": 2500.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC12Y-16X3200",
+      "machineTypeId": "hydraulic-swing-beam",
+      "nominalThicknessMm": 16.0,
+      "maxCuttingWidthMm": 3200,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 3200.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 3200.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 3200.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 3200.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 32.0,
+          "maxWidthMm": 3200.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 32.0,
+          "maxWidthMm": 3200.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC12Y-16X4000",
+      "machineTypeId": "hydraulic-swing-beam",
+      "nominalThicknessMm": 16.0,
+      "maxCuttingWidthMm": 4000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 4000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 4000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 4000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 4000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 32.0,
+          "maxWidthMm": 4000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 32.0,
+          "maxWidthMm": 4000.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC12Y-16X6000",
+      "machineTypeId": "hydraulic-swing-beam",
+      "nominalThicknessMm": 16.0,
+      "maxCuttingWidthMm": 6000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 6000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 6000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 6000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 6000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 32.0,
+          "maxWidthMm": 6000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 32.0,
+          "maxWidthMm": 6000.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC12Y-20X2500",
+      "machineTypeId": "hydraulic-swing-beam",
+      "nominalThicknessMm": 20.0,
+      "maxCuttingWidthMm": 2500,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 2500.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 2500.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 2500.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 2500.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 40.0,
+          "maxWidthMm": 2500.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 40.0,
+          "maxWidthMm": 2500.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC12Y-20X3200",
+      "machineTypeId": "hydraulic-swing-beam",
+      "nominalThicknessMm": 20.0,
+      "maxCuttingWidthMm": 3200,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 3200.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 3200.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 3200.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 3200.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 40.0,
+          "maxWidthMm": 3200.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 40.0,
+          "maxWidthMm": 3200.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC11K-6X2500",
+      "machineTypeId": "hydraulic-guillotine",
+      "nominalThicknessMm": 6.0,
+      "maxCuttingWidthMm": 2500,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 2500.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 2500.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 2500.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 2500.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 2500.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 2500.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC11K-6X3200",
+      "machineTypeId": "hydraulic-guillotine",
+      "nominalThicknessMm": 6.0,
+      "maxCuttingWidthMm": 3200,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 3200.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 3200.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 3200.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 3200.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 3200.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 3200.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC11K-6X4000",
+      "machineTypeId": "hydraulic-guillotine",
+      "nominalThicknessMm": 6.0,
+      "maxCuttingWidthMm": 4000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 4000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 4000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 4000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 4000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 4000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 4000.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC11K-6X6000",
+      "machineTypeId": "hydraulic-guillotine",
+      "nominalThicknessMm": 6.0,
+      "maxCuttingWidthMm": 6000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 6000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 6000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 6000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 3.0,
+          "maxWidthMm": 6000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 6000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 6000.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC11K-8X2500",
+      "machineTypeId": "hydraulic-guillotine",
+      "nominalThicknessMm": 8.0,
+      "maxCuttingWidthMm": 2500,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 2500.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 2500.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 2500.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 2500.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 2500.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 2500.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC11K-8X3200",
+      "machineTypeId": "hydraulic-guillotine",
+      "nominalThicknessMm": 8.0,
+      "maxCuttingWidthMm": 3200,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 3200.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 3200.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 3200.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 3200.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 3200.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 3200.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC11K-8X4000",
+      "machineTypeId": "hydraulic-guillotine",
+      "nominalThicknessMm": 8.0,
+      "maxCuttingWidthMm": 4000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 4000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 4000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 4000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 4000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 4000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 4000.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC11K-8X6000",
+      "machineTypeId": "hydraulic-guillotine",
+      "nominalThicknessMm": 8.0,
+      "maxCuttingWidthMm": 6000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 6000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 6000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 6000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 4.0,
+          "maxWidthMm": 6000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 6000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 6000.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC11K-10X2500",
+      "machineTypeId": "hydraulic-guillotine",
+      "nominalThicknessMm": 10.0,
+      "maxCuttingWidthMm": 2500,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 2500.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 2500.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 2500.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 5.0,
+          "maxWidthMm": 2500.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 2500.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 2500.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC11K-10X3200",
+      "machineTypeId": "hydraulic-guillotine",
+      "nominalThicknessMm": 10.0,
+      "maxCuttingWidthMm": 3200,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 3200.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 3200.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 3200.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 5.0,
+          "maxWidthMm": 3200.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 3200.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 3200.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC11K-10X4000",
+      "machineTypeId": "hydraulic-guillotine",
+      "nominalThicknessMm": 10.0,
+      "maxCuttingWidthMm": 4000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 4000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 4000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 4000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 5.0,
+          "maxWidthMm": 4000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 4000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 4000.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC11K-10X6000",
+      "machineTypeId": "hydraulic-guillotine",
+      "nominalThicknessMm": 10.0,
+      "maxCuttingWidthMm": 6000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 6000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 6000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 6000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 5.0,
+          "maxWidthMm": 6000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 6000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 6000.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC11K-12X2500",
+      "machineTypeId": "hydraulic-guillotine",
+      "nominalThicknessMm": 12.0,
+      "maxCuttingWidthMm": 2500,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 2500.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 2500.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 2500.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 2500.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 24.0,
+          "maxWidthMm": 2500.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 24.0,
+          "maxWidthMm": 2500.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC11K-12X3200",
+      "machineTypeId": "hydraulic-guillotine",
+      "nominalThicknessMm": 12.0,
+      "maxCuttingWidthMm": 3200,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 3200.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 3200.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 3200.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 3200.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 24.0,
+          "maxWidthMm": 3200.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 24.0,
+          "maxWidthMm": 3200.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC11K-12X4000",
+      "machineTypeId": "hydraulic-guillotine",
+      "nominalThicknessMm": 12.0,
+      "maxCuttingWidthMm": 4000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 4000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 4000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 4000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 4000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 24.0,
+          "maxWidthMm": 4000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 24.0,
+          "maxWidthMm": 4000.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC11K-12X6000",
+      "machineTypeId": "hydraulic-guillotine",
+      "nominalThicknessMm": 12.0,
+      "maxCuttingWidthMm": 6000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 6000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 6000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 6000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 6.0,
+          "maxWidthMm": 6000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 24.0,
+          "maxWidthMm": 6000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 24.0,
+          "maxWidthMm": 6000.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC11K-16X2500",
+      "machineTypeId": "hydraulic-guillotine",
+      "nominalThicknessMm": 16.0,
+      "maxCuttingWidthMm": 2500,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 2500.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 2500.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 2500.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 2500.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 32.0,
+          "maxWidthMm": 2500.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 32.0,
+          "maxWidthMm": 2500.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC11K-16X3200",
+      "machineTypeId": "hydraulic-guillotine",
+      "nominalThicknessMm": 16.0,
+      "maxCuttingWidthMm": 3200,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 3200.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 3200.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 3200.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 3200.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 32.0,
+          "maxWidthMm": 3200.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 32.0,
+          "maxWidthMm": 3200.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC11K-16X4000",
+      "machineTypeId": "hydraulic-guillotine",
+      "nominalThicknessMm": 16.0,
+      "maxCuttingWidthMm": 4000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 4000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 4000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 4000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 4000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 32.0,
+          "maxWidthMm": 4000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 32.0,
+          "maxWidthMm": 4000.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC11K-16X6000",
+      "machineTypeId": "hydraulic-guillotine",
+      "nominalThicknessMm": 16.0,
+      "maxCuttingWidthMm": 6000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 6000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 6000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 16.0,
+          "maxWidthMm": 6000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 8.0,
+          "maxWidthMm": 6000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 32.0,
+          "maxWidthMm": 6000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 32.0,
+          "maxWidthMm": 6000.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC11K-20X2500",
+      "machineTypeId": "hydraulic-guillotine",
+      "nominalThicknessMm": 20.0,
+      "maxCuttingWidthMm": 2500,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 2500.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 2500.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 2500.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 2500.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 40.0,
+          "maxWidthMm": 2500.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 40.0,
+          "maxWidthMm": 2500.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC11K-20X3200",
+      "machineTypeId": "hydraulic-guillotine",
+      "nominalThicknessMm": 20.0,
+      "maxCuttingWidthMm": 3200,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 3200.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 3200.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 3200.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 3200.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 40.0,
+          "maxWidthMm": 3200.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 40.0,
+          "maxWidthMm": 3200.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC11K-20X4000",
+      "machineTypeId": "hydraulic-guillotine",
+      "nominalThicknessMm": 20.0,
+      "maxCuttingWidthMm": 4000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 4000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 4000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 20.0,
+          "maxWidthMm": 4000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 10.0,
+          "maxWidthMm": 4000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 40.0,
+          "maxWidthMm": 4000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 40.0,
+          "maxWidthMm": 4000.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC11K-25X2500",
+      "machineTypeId": "hydraulic-guillotine",
+      "nominalThicknessMm": 25.0,
+      "maxCuttingWidthMm": 2500,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 25.0,
+          "maxWidthMm": 2500.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 25.0,
+          "maxWidthMm": 2500.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 25.0,
+          "maxWidthMm": 2500.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 2500.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 50.0,
+          "maxWidthMm": 2500.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 50.0,
+          "maxWidthMm": 2500.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC11K-25X3200",
+      "machineTypeId": "hydraulic-guillotine",
+      "nominalThicknessMm": 25.0,
+      "maxCuttingWidthMm": 3200,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 25.0,
+          "maxWidthMm": 3200.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 25.0,
+          "maxWidthMm": 3200.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 25.0,
+          "maxWidthMm": 3200.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 3200.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 50.0,
+          "maxWidthMm": 3200.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 50.0,
+          "maxWidthMm": 3200.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC11K-25X4000",
+      "machineTypeId": "hydraulic-guillotine",
+      "nominalThicknessMm": 25.0,
+      "maxCuttingWidthMm": 4000,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 25.0,
+          "maxWidthMm": 4000.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 25.0,
+          "maxWidthMm": 4000.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 25.0,
+          "maxWidthMm": 4000.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 12.0,
+          "maxWidthMm": 4000.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 50.0,
+          "maxWidthMm": 4000.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 50.0,
+          "maxWidthMm": 4000.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC11K-30X2500",
+      "machineTypeId": "hydraulic-guillotine",
+      "nominalThicknessMm": 30.0,
+      "maxCuttingWidthMm": 2500,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 30.0,
+          "maxWidthMm": 2500.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 30.0,
+          "maxWidthMm": 2500.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 30.0,
+          "maxWidthMm": 2500.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 15.0,
+          "maxWidthMm": 2500.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 60.0,
+          "maxWidthMm": 2500.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 60.0,
+          "maxWidthMm": 2500.0
+        }
+      }
+    },
+    {
+      "modelCode": "QC11K-30X3200",
+      "machineTypeId": "hydraulic-guillotine",
+      "nominalThicknessMm": 30.0,
+      "maxCuttingWidthMm": 3200,
+      "materialCapacities": {
+        "mild-steel": {
+          "material": "Mild Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 30.0,
+          "maxWidthMm": 3200.0
+        },
+        "galvanized-steel": {
+          "material": "Galvanized Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 30.0,
+          "maxWidthMm": 3200.0
+        },
+        "color-coated-steel": {
+          "material": "Color-Coated Steel",
+          "tensileStrengthMpa": 450,
+          "maxThicknessMm": 30.0,
+          "maxWidthMm": 3200.0
+        },
+        "stainless-steel": {
+          "material": "Stainless Steel",
+          "tensileStrengthMpa": 650,
+          "maxThicknessMm": 15.0,
+          "maxWidthMm": 3200.0
+        },
+        "aluminum": {
+          "material": "Aluminum",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 60.0,
+          "maxWidthMm": 3200.0
+        },
+        "copper": {
+          "material": "Copper",
+          "tensileStrengthMpa": 250,
+          "maxThicknessMm": 60.0,
+          "maxWidthMm": 3200.0
+        }
+      }
+    }
+  ],
+  "dataIntegrity": {
+    "modelCount": 80,
+    "materialCapacityRecordCount": 480,
+    "everyModelHasSixMaterialRecords": true,
+    "modelWidthSuffixMatchesCapacityWidth": true,
+    "mildSteelCapacityMatchesModelNominalThickness": true
+  },
+  "matchingNotes": [
+    "Use the selected material's own maxThicknessMm value; do not infer another material's capacity from tensile strength.",
+    "A model qualifies only when both maxThicknessMm >= requested thickness and maxWidthMm >= requested cutting width.",
+    "Do not combine thickness capacity from one model with width capacity from another model.",
+    "Tensile strength values are the fixed assumptions stated in the source document and should be displayed as reference information."
+  ]
+}

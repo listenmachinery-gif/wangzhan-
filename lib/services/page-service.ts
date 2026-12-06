@@ -49,7 +49,7 @@ export function parsePageDocument(raw: unknown): PageDocument {
 }
 
 const categoryPageComponentTypes = new Set<string>(CATEGORY_PAGE_COMPONENT_TYPES);
-const singleInstanceCategoryTypes = new Set<string>(["CATEGORY_HERO", "CATEGORY_STICKY_NAV"]);
+const singleInstanceCategoryTypes = new Set<string>(["CATEGORY_HERO", "CATEGORY_STICKY_NAV", "CATEGORY_SHEARING_SELECTOR"]);
 
 export function validateCategoryPageDocument(document: PageDocument) {
   const anchors = new Set<string>();

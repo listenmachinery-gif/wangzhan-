@@ -12,8 +12,8 @@ export function nodeStyle(node: PageNode): CSSProperties {
   };
 }
 
-export function CategorySection({ node, anchorId, children, className = "" }: { node: PageNode; anchorId: string; children: ReactNode; className?: string }) {
-  return <section id={anchorId} data-page-node={node.id} className={`categoryPageSection ${className}`} style={nodeStyle(node)}>{children}</section>;
+export function CategorySection({ node, anchorId, children, className = "", heroVariant, overviewLayout, productLayout, comparisonLayout }: { node: PageNode; anchorId: string; children: ReactNode; className?: string; heroVariant?: string; overviewLayout?: string; productLayout?: string; comparisonLayout?: string }) {
+  return <section id={anchorId} data-page-node={node.id} data-category-hero-variant={heroVariant} data-category-overview-layout={overviewLayout} data-category-product-layout={productLayout} data-category-comparison-layout={comparisonLayout} className={`categoryPageSection ${className}`} style={nodeStyle(node)}>{children}</section>;
 }
 
 export function SectionHeader({ eyebrow, title, description, light = false }: { eyebrow: string; title: string; description: string; light?: boolean }) {

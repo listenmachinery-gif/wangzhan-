@@ -57,7 +57,7 @@ describe("homepage redesign content contract", () => {
 
     expect(hero).toMatchObject({
       title: "Precision in Every Bend.",
-      image: "/images/products/press-brake.webp",
+      image: "/images/home/zyron-cnc-press-brake-robotic-bending-system.webp",
     });
     expect(about).toMatchObject({
       title: "Precision Engineering. Lasting Performance.",

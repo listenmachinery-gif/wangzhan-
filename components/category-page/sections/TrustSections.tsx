@@ -3,11 +3,13 @@ import Link from "next/link";
 import { ArrowRight, LifeBuoy, Settings2 } from "lucide-react";
 
 import { InquiryForm } from "@/components/InquiryForm";
-import { CategoryFaqList, CategoryStoryBrowser } from "@/components/category-page/CategoryInteractive";
+import { CategoryStoryBrowser } from "@/components/category-page/CategoryInteractive";
+import { CategoryFaqExplorer } from "@/components/category-page/CategoryFaqExplorer";
 import { CategorySection, SectionHeader, emptyMediaClass } from "@/components/category-page/SectionPrimitives";
 import type { CategoryPageRenderContext } from "@/lib/category-page/context";
 import type { PageNode } from "@/lib/page-builder/schema";
 import type { CategoryFaqContent, CategoryGlobalStoriesContent, CategoryInquiryContent, CategoryResourcesContent } from "@/lib/category-page/types";
+import { toPublicCategoryFaqContent } from "@/lib/category-page/shearing-faq";
 
 export function CategoryGlobalStoriesSection({ node, content, context }: { node: PageNode; content: CategoryGlobalStoriesContent; context: CategoryPageRenderContext }) {
   const items = content.sourceMode === "AUTO" ? context.shippingHighlights.map((item) => ({ id: item.id, kind: "SHIPMENTS" as const, title: item.title, description: item.summary, country: item.countryCode, equipment: item.equipmentName, date: item.shipmentDate, image: item.image, imageAlt: item.imageAlt, href: `/shipping-highlights/${item.slug}` })) : content.manualItems.map((item) => ({ ...item, kind: item.quote ? "REVIEWS" as const : "STORIES" as const }));
@@ -15,8 +17,8 @@ export function CategoryGlobalStoriesSection({ node, content, context }: { node:
 }
 
 export function CategoryFaqSection({ node, content }: { node: PageNode; content: CategoryFaqContent }) {
-  const items = content.items.filter((item) => item.visible);
-  return <CategorySection node={node} anchorId={content.anchorId}><div className="categoryPageShell max-w-[1100px]"><SectionHeader eyebrow={content.eyebrow} title={content.title} description={content.description} /><CategoryFaqList items={items} expandLabel={content.expandLabel} collapseLabel={content.collapseLabel} /><Link href={content.askHref || "#get-a-quote"} className="mt-8 inline-flex items-center gap-2 border-b-2 border-[#80C900] pb-1 text-sm font-semibold">{content.askLabel}<ArrowRight size={15} /></Link></div></CategorySection>;
+  const publicContent = toPublicCategoryFaqContent(content);
+  return <CategorySection node={node} anchorId={content.anchorId}><div className="categoryPageShell"><div className="max-w-5xl"><p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[.12em] text-[#59616A]"><span className="h-5 w-[3px] bg-[#80C900]" aria-hidden="true" />{content.eyebrow}</p><h2 className="mt-5 text-[clamp(2.35rem,4vw,3.25rem)] font-semibold leading-[1.08] tracking-[-.03em] text-[#22262B]">{content.title}</h2><p className="mt-2 text-xl font-semibold text-[#59616A] sm:text-2xl">{content.subtitle}</p><p className="mt-4 max-w-5xl text-base font-normal leading-7 text-[#59616A]">{content.description}</p></div><CategoryFaqExplorer content={publicContent} /></div></CategorySection>;
 }
 
 export function CategoryResourcesSection({ node, content }: { node: PageNode; content: CategoryResourcesContent }) {

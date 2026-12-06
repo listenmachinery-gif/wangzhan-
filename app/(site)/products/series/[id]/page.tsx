@@ -23,20 +23,24 @@ export async function generateMetadata({ params }: ProductSeriesPageProps): Prom
   const publishedCategory = await getPublishedCategoryBySlug(id);
   if (!publishedCategory) return {};
   const category = toPublicCategory(publishedCategory);
+  const shearingMetadata = id === "shearing-machines" ? {
+    title: "Industrial Shearing Machines for Sheet Metal Cutting | ZYRON",
+    description: "Explore ZYRON metal shearing machines, from foot-operated and electric shears to hydraulic swing-beam and guillotine machines for precise sheet metal cutting.",
+  } : null;
   const fallback: Metadata = {
-    title: `${category.name} | ZYRON Heavy Industry`,
-    description: category.description,
+    title: shearingMetadata?.title ?? `${category.name} | ZYRON Heavy Industry`,
+    description: shearingMetadata?.description ?? category.description,
     alternates: { canonical: getCategoryHref(category.id) },
     openGraph: {
-      title: `${category.name} | ZYRON Heavy Industry`,
-      description: category.description,
+      title: shearingMetadata?.title ?? `${category.name} | ZYRON Heavy Industry`,
+      description: shearingMetadata?.description ?? category.description,
       url: getCategoryHref(category.id),
       images: [{ url: category.heroImage, alt: category.name }],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${category.name} | ZYRON Heavy Industry`,
-      description: category.description,
+      title: shearingMetadata?.title ?? `${category.name} | ZYRON Heavy Industry`,
+      description: shearingMetadata?.description ?? category.description,
       images: [category.heroImage],
     },
   };

@@ -1,9 +1,15 @@
 import { CategoryStickyNav } from "@/components/category-page/CategoryInteractive";
-import { CategoryAccessoriesSection, CategoryAdvantagesSection, CategoryApplicationsSection, CategorySelectionGuideSection } from "@/components/category-page/sections/ContentSections";
+import { CoreComponentShowcase } from "@/components/category-page/CoreComponentShowcase";
+import { CategoryAccessoriesSection, CategoryAdvantagesSection, CategoryApplicationsSection, CategoryComparisonSection, CategorySelectionGuideSection } from "@/components/category-page/sections/ContentSections";
 import { CategoryHeroSection, CategoryOverviewSection, CategoryProductSeriesSection } from "@/components/category-page/sections/PrimarySections";
 import { CategoryFaqSection, CategoryGlobalStoriesSection, CategoryInquirySection, CategoryResourcesSection } from "@/components/category-page/sections/TrustSections";
-import { CATEGORY_PAGE_COMPONENT_TYPES, categoryAccessoriesContentSchema, categoryAdvantagesContentSchema, categoryApplicationsContentSchema, categoryFaqContentSchema, categoryGlobalStoriesContentSchema, categoryHeroContentSchema, categoryInquiryContentSchema, categoryOverviewContentSchema, categoryProductSeriesContentSchema, categoryResourcesContentSchema, categorySelectionGuideContentSchema, categoryStickyNavContentSchema, type CategoryPageComponentType } from "@/lib/category-page/schemas";
+import { CategoryShearingSelectorSection } from "@/components/category-page/sections/SelectorSection";
+import { CATEGORY_PAGE_COMPONENT_TYPES, categoryAccessoriesContentSchema, categoryAdvantagesContentSchema, categoryApplicationsContentSchema, categoryComparisonContentSchema, categoryCoreComponentShowcaseContentSchema, categoryGlobalStoriesContentSchema, categoryHeroContentSchema, categoryInquiryContentSchema, categoryOverviewContentSchema, categoryProductSeriesContentSchema, categoryResourcesContentSchema, categorySelectionGuideContentSchema, categoryShearingSelectorContentSchema, categoryStickyNavContentSchema, type CategoryPageComponentType } from "@/lib/category-page/schemas";
 import type { CategoryPageRenderContext } from "@/lib/category-page/context";
+import { upgradeShearingOverviewContent } from "@/lib/category-page/shearing-overview";
+import { upgradeShearingComparisonContent } from "@/lib/category-page/shearing-comparison";
+import { upgradeShearingProductRangeContent } from "@/lib/category-page/shearing-product-range";
+import { parseCategoryFaqContent } from "@/lib/category-page/shearing-faq";
 import type { PageDocument, PageNode } from "@/lib/page-builder/schema";
 
 const categoryTypes = new Set<string>(CATEGORY_PAGE_COMPONENT_TYPES);
@@ -31,12 +37,24 @@ function renderCategoryNode(node: PageNode, context: CategoryPageRenderContext) 
     case "CATEGORY_STICKY_NAV":
       return null;
     case "CATEGORY_OVERVIEW": {
-      const content = categoryOverviewContentSchema.safeParse(node.content);
+      const content = categoryOverviewContentSchema.safeParse(upgradeShearingOverviewContent(node.content));
       return content.success ? <CategoryOverviewSection key={node.id} node={node} content={content.data} /> : null;
     }
     case "CATEGORY_PRODUCT_SERIES": {
-      const content = categoryProductSeriesContentSchema.safeParse(node.content);
+      const content = categoryProductSeriesContentSchema.safeParse(upgradeShearingProductRangeContent(node.content));
       return content.success ? <CategoryProductSeriesSection key={node.id} node={node} content={content.data} context={context} /> : null;
+    }
+    case "CATEGORY_COMPARISON": {
+      const content = categoryComparisonContentSchema.safeParse(upgradeShearingComparisonContent(node.content));
+      return content.success ? <CategoryComparisonSection key={node.id} node={node} content={content.data} /> : null;
+    }
+    case "CATEGORY_SHEARING_SELECTOR": {
+      const content = categoryShearingSelectorContentSchema.safeParse(node.content);
+      return content.success ? <CategoryShearingSelectorSection key={node.id} node={node} content={content.data} /> : null;
+    }
+    case "CATEGORY_CORE_COMPONENT_SHOWCASE": {
+      const content = categoryCoreComponentShowcaseContentSchema.safeParse(node.content);
+      return content.success ? <CoreComponentShowcase key={node.id} node={node} content={content.data} /> : null;
     }
     case "CATEGORY_ADVANTAGES": {
       const content = categoryAdvantagesContentSchema.safeParse(node.content);
@@ -59,7 +77,7 @@ function renderCategoryNode(node: PageNode, context: CategoryPageRenderContext) 
       return content.success ? <CategoryGlobalStoriesSection key={node.id} node={node} content={content.data} context={context} /> : null;
     }
     case "CATEGORY_FAQ": {
-      const content = categoryFaqContentSchema.safeParse(node.content);
+      const content = parseCategoryFaqContent(node.content);
       return content.success ? <CategoryFaqSection key={node.id} node={node} content={content.data} /> : null;
     }
     case "CATEGORY_RESOURCES": {
@@ -82,7 +100,7 @@ function CategoryStickyNavigation({ node, nodes }: { node: PageNode; nodes: Page
     const meta = parseNavigationMeta(candidate);
     return meta && meta.enabled && meta.showInNavigation && candidate.style?.visible !== false ? [meta] : [];
   });
-  return <div data-page-node={node.id}><CategoryStickyNav links={links.map((link) => ({ anchorId: link.anchorId, label: link.navigationLabel }))} quoteLabel={parsed.data.quoteLabel} stickyOffset={parsed.data.stickyOffset} /></div>;
+  return <div data-page-node={node.id} data-category-sticky-navigation className="categoryPageSection sticky z-40 border-b border-neutral-200 bg-white/95 backdrop-blur" style={{ top: parsed.data.stickyOffset }}><CategoryStickyNav links={links.map((link) => ({ anchorId: link.anchorId, label: link.navigationLabel }))} quoteLabel={parsed.data.quoteLabel} stickyOffset={parsed.data.stickyOffset} /></div>;
 }
 
 export function CategoryPageRenderer({ document, context }: { document: PageDocument; context: CategoryPageRenderContext }) {

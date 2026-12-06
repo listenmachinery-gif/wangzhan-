@@ -4,6 +4,17 @@ import { shouldRunProductionMigrations } from "@/lib/deployment/production-migra
 import { shouldRunProductionPasswordReset } from "@/lib/deployment/production-password-reset-gate";
 import { shouldRunProductionProductsPublication } from "@/lib/deployment/production-products-publication-gate";
 import { shouldRunReelShearRemoval } from "@/lib/deployment/reel-shear-removal-gate";
+import { shouldRunShearingSelectorPublication } from "@/lib/deployment/shearing-selector-publication-gate";
+import { shouldRunShearingRangeModelsPublication } from "@/lib/deployment/shearing-range-models-publication-gate";
+import { shouldRunShearingStreamlinePublication } from "@/lib/deployment/shearing-streamline-publication-gate";
+import { shouldRunShearingFaqPublication } from "@/lib/deployment/shearing-faq-publication-gate";
+import { shouldRunShearingCoreComponentsPublication } from "@/lib/deployment/shearing-core-components-publication-gate";
+import { shouldRunShearingOverviewPublication } from "@/lib/deployment/shearing-overview-publication-gate";
+import { shouldRunUnifiedCategoryPagesPublication } from "@/lib/deployment/unified-category-pages-publication-gate";
+import { shouldRunBendingOverviewPublication } from "@/lib/deployment/bending-overview-publication-gate";
+import { shouldRunBendingProductRangePublication } from "@/lib/deployment/bending-product-range-publication-gate";
+import { shouldRunBendingComparisonPublication } from "@/lib/deployment/bending-comparison-publication-gate";
+import { shouldRunBendingTonnageCalculatorPublication } from "@/lib/deployment/bending-tonnage-calculator-publication-gate";
 
 function run(command: string, args: string[]) {
   const result = spawnSync(command, args, { stdio: "inherit", env: process.env });
@@ -35,3 +46,59 @@ if (shouldRunProductionProductsPublication(process.env)) {
   console.log("Approved one-time Products page publication gate is active.");
   run("npm", ["run", "products:publish", "--", "--apply"]);
 }
+
+if (shouldRunShearingSelectorPublication(process.env)) {
+  console.log("Approved one-time Shearing selector publication gate is active.");
+  run("npm", ["run", "shearing-selector:publish", "--", "--apply"]);
+}
+
+if (shouldRunShearingRangeModelsPublication(process.env)) {
+  console.log("Approved one-time Shearing range-model publication gate is active.");
+  run("npm", ["run", "shearing-range-models:publish", "--", "--apply"]);
+}
+
+if (shouldRunShearingStreamlinePublication(process.env)) {
+  console.log("Approved one-time Shearing streamline publication gate is active.");
+  run("npm", ["run", "shearing-streamline:publish", "--", "--apply"]);
+}
+
+if (shouldRunShearingFaqPublication(process.env)) {
+  console.log("Approved one-time Shearing FAQ publication gate is active.");
+  run("npm", ["run", "shearing-faq:publish", "--", "--apply"]);
+}
+
+if (shouldRunShearingCoreComponentsPublication(process.env)) {
+  console.log("Approved one-time Shearing Core Components publication gate is active.");
+  run("npm", ["run", "shearing-core-components:publish", "--", "--apply"]);
+}
+
+if (shouldRunShearingOverviewPublication(process.env)) {
+  console.log("Approved one-time Shearing overview publication gate is active.");
+  run("npm", ["run", "shearing-overview:publish", "--", "--apply"]);
+}
+
+if (shouldRunUnifiedCategoryPagesPublication(process.env)) {
+  console.log("Approved one-time unified category-page publication gate is active.");
+  run("npm", ["run", "category-pages:publish-unified", "--", "--apply"]);
+}
+
+if (shouldRunBendingOverviewPublication(process.env)) {
+  console.log("Approved one-time Bending overview publication gate is active.");
+  run("npm", ["run", "bending-overview:publish", "--", "--apply"]);
+}
+
+if (shouldRunBendingProductRangePublication(process.env)) {
+  console.log("Approved one-time Bending product range publication gate is active.");
+  run("npm", ["run", "bending-product-range:publish", "--", "--apply"]);
+}
+
+if (shouldRunBendingComparisonPublication(process.env)) {
+  console.log("Approved one-time Bending comparison publication gate is active.");
+  run("npm", ["run", "bending-comparison:publish", "--", "--apply"]);
+}
+
+if (shouldRunBendingTonnageCalculatorPublication(process.env)) {
+  console.log("Approved one-time Bending tonnage calculator publication gate is active.");
+  run("npm", ["run", "bending-tonnage-calculator:publish", "--", "--apply"]);
+}
+
