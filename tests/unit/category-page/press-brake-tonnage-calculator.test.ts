@@ -111,6 +111,9 @@ describe("press brake tonnage calculator", () => {
     };
 
     expect(parseCalculatorState(serializeCalculatorState(state))).toEqual(state);
-    expect(parseCalculatorState(new URLSearchParams("pb_t=oops&pb_margin=99"))).toEqual(DEFAULT_PRESS_BRAKE_CALCULATOR_STATE);
+    expect(parseCalculatorState(new URLSearchParams("pb_t=oops&pb_l=1750&pb_margin=99"))).toEqual({
+      ...DEFAULT_PRESS_BRAKE_CALCULATOR_STATE,
+      bendLengthMm: 1750,
+    });
   });
 });

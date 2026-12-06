@@ -164,24 +164,34 @@ export function serializeCalculatorState(state: PressBrakeCalculatorState) {
 
 export function parseCalculatorState(params: URLSearchParams): PressBrakeCalculatorState {
   if (!URL_KEYS.some((key) => params.has(key))) return DEFAULT_PRESS_BRAKE_CALCULATOR_STATE;
-  const materialId = params.get("pb_material") ?? "";
-  const dieMode = params.get("pb_die_mode") as DieOpeningMode | null;
-  const bendingMethod = params.get("pb_method") as BendingMethod | null;
-  const unitSystem = params.get("pb_unit") as UnitSystem | null;
-  const candidate: PressBrakeCalculatorState = {
-    materialId,
-    tensileStrengthMpa: Number(params.get("pb_uts")),
-    thicknessMm: Number(params.get("pb_t")),
-    bendLengthMm: Number(params.get("pb_l")),
-    dieMode: dieMode ?? "optimal",
-    customDieOpeningMm: Number(params.get("pb_v")),
-    bendingMethod: bendingMethod ?? "air",
-    unitSystem: unitSystem ?? "metric",
-    safetyMarginPercent: Number(params.get("pb_margin")),
+  const numeric = (key: string, fallback: number, minimum: number, maximum: number) => {
+    const raw = params.get(key);
+    if (raw === null || raw.trim() === "") return fallback;
+    const value = Number(raw);
+    return Number.isFinite(value) && value >= minimum && value <= maximum ? value : fallback;
   };
-  if (!["minimum", "optimal", "maximum", "custom"].includes(candidate.dieMode)
-    || !["air", "bottoming", "coining"].includes(candidate.bendingMethod)
-    || !["metric", "imperial"].includes(candidate.unitSystem)
-    || Object.keys(validatePressBrakeCalculatorInput(candidate)).length) return DEFAULT_PRESS_BRAKE_CALCULATOR_STATE;
-  return candidate;
+  const requestedMaterial = params.get("pb_material");
+  const requestedDieMode = params.get("pb_die_mode");
+  const requestedMethod = params.get("pb_method");
+  const requestedUnit = params.get("pb_unit");
+
+  return {
+    materialId: requestedMaterial && PRESS_BRAKE_MATERIALS.some((material) => material.id === requestedMaterial)
+      ? requestedMaterial
+      : DEFAULT_PRESS_BRAKE_CALCULATOR_STATE.materialId,
+    tensileStrengthMpa: numeric("pb_uts", DEFAULT_PRESS_BRAKE_CALCULATOR_STATE.tensileStrengthMpa, Number.EPSILON, 5_000),
+    thicknessMm: numeric("pb_t", DEFAULT_PRESS_BRAKE_CALCULATOR_STATE.thicknessMm, Number.EPSILON, 60),
+    bendLengthMm: numeric("pb_l", DEFAULT_PRESS_BRAKE_CALCULATOR_STATE.bendLengthMm, Number.EPSILON, 20_000),
+    dieMode: requestedDieMode && ["minimum", "optimal", "maximum", "custom"].includes(requestedDieMode)
+      ? requestedDieMode as DieOpeningMode
+      : DEFAULT_PRESS_BRAKE_CALCULATOR_STATE.dieMode,
+    customDieOpeningMm: numeric("pb_v", DEFAULT_PRESS_BRAKE_CALCULATOR_STATE.customDieOpeningMm, Number.EPSILON, 2_000),
+    bendingMethod: requestedMethod && ["air", "bottoming", "coining"].includes(requestedMethod)
+      ? requestedMethod as BendingMethod
+      : DEFAULT_PRESS_BRAKE_CALCULATOR_STATE.bendingMethod,
+    unitSystem: requestedUnit && ["metric", "imperial"].includes(requestedUnit)
+      ? requestedUnit as UnitSystem
+      : DEFAULT_PRESS_BRAKE_CALCULATOR_STATE.unitSystem,
+    safetyMarginPercent: numeric("pb_margin", DEFAULT_PRESS_BRAKE_CALCULATOR_STATE.safetyMarginPercent, 0, 30),
+  };
 }

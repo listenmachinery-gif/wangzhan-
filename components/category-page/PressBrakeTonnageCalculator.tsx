@@ -130,6 +130,10 @@ function resultText(state: PressBrakeCalculatorState, result: NonNullable<Return
   ].join("\n");
 }
 
+function safeJsonForHtml(value: unknown) {
+  return JSON.stringify(value).replace(/</g, "\\u003c");
+}
+
 export function PressBrakeTonnageCalculator({ content }: { content: CategoryShearingSelectorContent }) {
   const calculator = content.calculator as CalculatorContent;
   const defaultState = useMemo(() => ({
@@ -137,13 +141,17 @@ export function PressBrakeTonnageCalculator({ content }: { content: CategoryShea
     safetyMarginPercent: calculator.safetyMarginDefault,
   }), [calculator.safetyMarginDefault]);
   const [state, setState] = useState<PressBrakeCalculatorState>(defaultState);
-  const [copied, setCopied] = useState<"results" | "link" | null>(null);
+  const [copied, setCopied] = useState<"results" | "link" | "error" | null>(null);
   const resultsRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const restored = parseCalculatorState(new URLSearchParams(window.location.search));
-    setState(restored === DEFAULT_PRESS_BRAKE_CALCULATOR_STATE ? defaultState : restored);
-  }, [defaultState]);
+    const candidate = restored === DEFAULT_PRESS_BRAKE_CALCULATOR_STATE ? defaultState : restored;
+    setState({
+      ...candidate,
+      safetyMarginPercent: Math.min(calculator.safetyMarginMax, Math.max(calculator.safetyMarginMin, candidate.safetyMarginPercent)),
+    });
+  }, [calculator.safetyMarginMax, calculator.safetyMarginMin, defaultState]);
 
   const errors = validatePressBrakeCalculatorInput(state);
   const result = calculatePressBrakeTonnage(state);
@@ -170,19 +178,33 @@ export function PressBrakeTonnageCalculator({ content }: { content: CategoryShea
   }
 
   async function copyResults() {
-    if (!result || !navigator.clipboard) return;
-    await navigator.clipboard.writeText(resultText(state, result));
-    setCopied("results");
+    if (!result || !navigator.clipboard) {
+      setCopied("error");
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(resultText(state, result));
+      setCopied("results");
+    } catch {
+      setCopied("error");
+    }
   }
 
   async function copyLink() {
-    if (!result || !navigator.clipboard) return;
+    if (!result || !navigator.clipboard) {
+      setCopied("error");
+      return;
+    }
     const url = new URL(window.location.href);
     url.search = serializeCalculatorState(state).toString();
     url.hash = "machine-selector";
     window.history.replaceState({}, "", url);
-    await navigator.clipboard.writeText(url.toString());
-    setCopied("link");
+    try {
+      await navigator.clipboard.writeText(url.toString());
+      setCopied("link");
+    } catch {
+      setCopied("error");
+    }
   }
 
   const webApplicationJsonLd = {
@@ -197,7 +219,7 @@ export function PressBrakeTonnageCalculator({ content }: { content: CategoryShea
 
   return (
     <div className="pressBrakeCalculator" data-press-brake-tonnage-calculator>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webApplicationJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonForHtml(webApplicationJsonLd) }} />
       <div className="pressBrakeCalculatorGrid">
         <form
           className="pressBrakeCalculatorInputs"
@@ -314,6 +336,14 @@ export function PressBrakeTonnageCalculator({ content }: { content: CategoryShea
           </header>
           {result ? (
             <>
+              <dl className="pressBrakeCalculatorPrintSummary" aria-label="Calculation inputs">
+                <div><dt>Material</dt><dd>{PRESS_BRAKE_MATERIALS.find((material) => material.id === state.materialId)?.name ?? state.materialId}</dd></div>
+                <div><dt>UTS</dt><dd>{format(state.tensileStrengthMpa)} MPa</dd></div>
+                <div><dt>Sheet Thickness</dt><dd>{format(state.thicknessMm)} mm</dd></div>
+                <div><dt>Bend Length</dt><dd>{format(state.bendLengthMm)} mm</dd></div>
+                <div><dt>V-Die Opening</dt><dd>{format(result.dieOpeningMm)} mm</dd></div>
+                <div><dt>Bending Method</dt><dd>{PRESS_BRAKE_BENDING_METHODS.find((method) => method.id === state.bendingMethod)?.name}</dd></div>
+              </dl>
               <div className="pressBrakeCalculatorPrimaryResult">
                 <span>{calculator.requiredForceLabel}</span>
                 {state.unitSystem === "metric" ? (
@@ -332,8 +362,8 @@ export function PressBrakeTonnageCalculator({ content }: { content: CategoryShea
               </dl>
               <p className="pressBrakeCalculatorMethodNote">{calculator.methodDisclaimer}</p>
               <div className="pressBrakeCalculatorResultActions">
-                <button type="button" onClick={copyResults}>{copied === "results" ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}{copied === "results" ? calculator.copiedLabel : calculator.copyResultsLabel}</button>
-                <button type="button" onClick={copyLink}>{copied === "link" ? <Check size={16} aria-hidden="true" /> : <Link2 size={16} aria-hidden="true" />}{copied === "link" ? calculator.copiedLabel : calculator.copyLinkLabel}</button>
+                <button type="button" onClick={copyResults}>{copied === "results" ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}{copied === "results" ? calculator.copiedLabel : copied === "error" ? "Copy failed" : calculator.copyResultsLabel}</button>
+                <button type="button" onClick={copyLink}>{copied === "link" ? <Check size={16} aria-hidden="true" /> : <Link2 size={16} aria-hidden="true" />}{copied === "link" ? calculator.copiedLabel : copied === "error" ? "Copy failed" : calculator.copyLinkLabel}</button>
                 <button type="button" onClick={() => window.print()}><Printer size={16} aria-hidden="true" />{calculator.printLabel}</button>
               </div>
             </>

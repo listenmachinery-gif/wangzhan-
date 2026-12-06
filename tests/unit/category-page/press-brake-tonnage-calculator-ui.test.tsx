@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -114,5 +114,50 @@ describe("PressBrakeTonnageCalculator", () => {
 
     await user.click(screen.getByRole("button", { name: "Print Results" }));
     expect(print).toHaveBeenCalledOnce();
+  });
+
+  it("escapes editable text in JSON-LD and includes calculation inputs in the print summary", () => {
+    const unsafeContent = {
+      ...BENDING_TONNAGE_CALCULATOR_CONTENT,
+      description: "Safe description </script><script>alert(1)</script>",
+    };
+    const { container } = render(<PressBrakeTonnageCalculator content={unsafeContent} />);
+    const jsonLd = container.querySelector('script[type="application/ld+json"]');
+
+    expect(jsonLd?.textContent).toContain("\\u003c/script>");
+    expect(jsonLd?.textContent).not.toContain("</script>");
+    expect(container.querySelector(".pressBrakeCalculatorPrintSummary")).toHaveTextContent(
+      "Mild Steel S235 / Q235 / A36",
+    );
+    expect(container.querySelector(".pressBrakeCalculatorPrintSummary")).toHaveTextContent("Air Bending");
+  });
+
+  it("restores URL values while clamping the margin to the editable CMS range", async () => {
+    window.history.replaceState({}, "", `${window.location.pathname}?${new URLSearchParams({
+      pb_material: "stainless-steel-304",
+      pb_uts: "650",
+      pb_t: "4",
+      pb_l: "1200",
+      pb_die_mode: "optimal",
+      pb_v: "24",
+      pb_method: "air",
+      pb_unit: "metric",
+      pb_margin: "25",
+    })}`);
+    const rangedContent = {
+      ...BENDING_TONNAGE_CALCULATOR_CONTENT,
+      calculator: {
+        ...BENDING_TONNAGE_CALCULATOR_CONTENT.calculator!,
+        safetyMarginDefault: 15,
+        safetyMarginMin: 10,
+        safetyMarginMax: 20,
+      },
+    };
+    render(<PressBrakeTonnageCalculator content={rangedContent} />);
+
+    await waitFor(() => expect(screen.getByLabelText("Material")).toHaveValue("stainless-steel-304"));
+    expect(screen.getByLabelText("Sheet Thickness")).toHaveValue(4);
+    expect(screen.getByLabelText("Safety Margin")).toHaveValue("20");
+    expect(screen.getByText(/Includes 20% safety margin/)).toBeInTheDocument();
   });
 });

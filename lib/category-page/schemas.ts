@@ -219,6 +219,12 @@ const pressBrakeCalculatorContentSchema = z.object({
   if (content.safetyMarginMin > content.safetyMarginDefault || content.safetyMarginDefault > content.safetyMarginMax) {
     context.addIssue({ code: "custom", path: ["safetyMarginDefault"], message: "Default margin must remain within the configured range." });
   }
+  if (new Set(content.sections.map((section) => section.id)).size !== content.sections.length) {
+    context.addIssue({ code: "custom", path: ["sections"], message: "Calculator section IDs must be unique." });
+  }
+  if (new Set(content.faqs.map((faq) => faq.id)).size !== content.faqs.length) {
+    context.addIssue({ code: "custom", path: ["faqs"], message: "Calculator FAQ IDs must be unique." });
+  }
 });
 
 export const categoryShearingSelectorContentSchema = moduleBase.extend({

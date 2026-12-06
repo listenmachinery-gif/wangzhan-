@@ -1768,6 +1768,7 @@
 
 .pressBrakeCalculatorInputs {
   padding: clamp(28px, 3vw, 46px);
+  background: #f5f6f7;
 }
 
 .pressBrakeCalculatorInputs > header p,
@@ -2121,6 +2122,10 @@
   place-items: center;
   color: #707981;
   text-align: center;
+}
+
+.pressBrakeCalculatorPrintSummary {
+  display: none;
 }
 
 .pressBrakeCalculatorSelectionNote {
@@ -2652,16 +2657,16 @@
 }
 
 @media print {
-  body * {
+  body:has([data-press-brake-tonnage-calculator]) * {
     visibility: hidden;
   }
 
-  .categoryShearingSelector,
-  .categoryShearingSelector * {
+  body:has([data-press-brake-tonnage-calculator]) .categoryShearingSelector,
+  body:has([data-press-brake-tonnage-calculator]) .categoryShearingSelector * {
     visibility: visible;
   }
 
-  .categoryShearingSelector {
+  body:has([data-press-brake-tonnage-calculator]) .categoryShearingSelector {
     position: absolute;
     inset: 0;
     overflow: visible;
@@ -2692,6 +2697,33 @@
     border-color: #777;
     box-shadow: none;
     break-inside: avoid;
+  }
+
+  .pressBrakeCalculatorPrintSummary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+    margin: 22px 0 0;
+    padding: 18px 0;
+    border-bottom: 1px solid #aaa;
+  }
+
+  .pressBrakeCalculatorPrintSummary div {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 10px;
+  }
+
+  .pressBrakeCalculatorPrintSummary dt {
+    color: #555;
+    font-size: 10pt;
+    font-weight: 700;
+  }
+
+  .pressBrakeCalculatorPrintSummary dd {
+    margin: 0;
+    color: #111;
+    font-size: 10pt;
   }
 }
 

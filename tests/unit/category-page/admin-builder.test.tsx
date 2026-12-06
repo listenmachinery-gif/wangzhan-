@@ -133,6 +133,23 @@ describe("category page administration", () => {
     expect(editor.getByText("计算器常见问题")).toBeInTheDocument();
   });
 
+  it("creates unique ids when calculator guidance and FAQ entries are added", async () => {
+    const user = userEvent.setup();
+    const document = createDefaultCategoryPageDocument({ ...category, id: "category-bending", slug: "bending-machines", name: "Bending Machines" }, []);
+    const node = document.nodes.find((item) => item.type === "CATEGORY_SHEARING_SELECTOR")!;
+    const onChange = vi.fn();
+    const { container } = render(<CategoryModuleEditor node={node} onChange={onChange} />);
+    const editor = within(container);
+
+    await user.click(editor.getByRole("button", { name: "添加说明内容模块" }));
+    const sectionContent = onChange.mock.calls.at(-1)?.[0] as { calculator: { sections: Array<{ id: string }> } };
+    expect(new Set(sectionContent.calculator.sections.map((item) => item.id)).size).toBe(sectionContent.calculator.sections.length);
+
+    await user.click(editor.getByRole("button", { name: "添加计算器常见问题" }));
+    const faqContent = onChange.mock.calls.at(-1)?.[0] as { calculator: { faqs: Array<{ id: string }> } };
+    expect(new Set(faqContent.calculator.faqs.map((item) => item.id)).size).toBe(faqContent.calculator.faqs.length);
+  });
+
   it("offers a valid reusable Core Components module and its complete visual controls", () => {
     const genericDocument = createDefaultCategoryPageDocument({ ...category, slug: "bending-machines" }, []);
     const definition = getCategoryModuleDefinitions(genericDocument).find((item) => item.type === "CATEGORY_CORE_COMPONENT_SHOWCASE")!;

@@ -70,4 +70,14 @@ describe("bending tonnage calculator document", () => {
     });
     expect(second).toEqual(first);
   });
+
+  it("rejects duplicate calculator section and FAQ ids", () => {
+    const duplicateSections = structuredClone(BENDING_TONNAGE_CALCULATOR_CONTENT);
+    duplicateSections.calculator!.sections[1].id = duplicateSections.calculator!.sections[0].id;
+    const duplicateFaqs = structuredClone(BENDING_TONNAGE_CALCULATOR_CONTENT);
+    duplicateFaqs.calculator!.faqs[1].id = duplicateFaqs.calculator!.faqs[0].id;
+
+    expect(categoryShearingSelectorContentSchema.safeParse(duplicateSections).success).toBe(false);
+    expect(categoryShearingSelectorContentSchema.safeParse(duplicateFaqs).success).toBe(false);
+  });
 });
