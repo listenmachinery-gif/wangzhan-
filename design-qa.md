@@ -1,3 +1,46 @@
+# Bending Machines smart selector — press-brake tonnage calculator QA
+
+Date: 2026-12-06
+
+## Functional checks
+
+- The Bending Machines SMART MACHINE SELECTOR renders the real tonnage calculator while the other category selectors keep their existing behavior.
+- Metric and imperial units, ten materials, custom tensile strength, bending method, sheet thickness, bending length, V-die selection and custom die width all participate in the calculation.
+- The verified 3 mm mild-steel example (450 MPa, 1000 mm, V24, air bending) returns 239.625 kN, 24.43 metric tons, 26.93 US tons, 3.84 mm estimated inside radius and 18.72 mm minimum flange.
+- Safety margin changes are constrained by the editable CMS minimum and maximum, including values restored from a shared URL.
+- Copy result, copy link, reset and print actions expose user feedback and preserve keyboard focus behavior.
+- The initial server HTML contains the calculator education and FAQ content; JSON-LD safely serializes editable CMS copy.
+
+## Visual checks
+
+- Local rendered checks at 1440 px and 390 px confirmed the input panel, results panel, recommendation and engineering notes remain readable without horizontal overflow.
+- The input panel uses the specified light industrial gray, while results retain the restrained ZYRON green and graphite hierarchy.
+- Print mode is scoped to this calculator only and includes a compact input summary plus calculated results.
+- The module content and limits remain editable in the existing category-page manager.
+
+Final result: passed
+
+---
+
+# Shearing Machines overview — updated mechanism diagram QA
+
+Date: 2026-12-06
+
+- Supplied diagram: `/Users/zhangmingwei/Downloads/guillotine-vs-swing-beam-shear-cutting-mechanism.png`
+- Annotation reference: `/Users/zhangmingwei/Desktop/42bf8f08-e5ab-468f-9313-192dd22ca062.png`
+
+## Visual checks
+
+- The new supplied diagram is used without cropping or distortion and is centered horizontally and vertically in the right Overview column.
+- Top Blade, Plate, Bottom Blade and Blade Gap labels reproduce the reference wording and percentage positions for both mechanisms.
+- The footer captions are `Guillotine` and `Swing beam shear`; both use the same compact caption scale as the Bending overview and remain on one line.
+- Desktop and mobile rendered checks keep every annotation inside the image stage and report no page-level horizontal overflow.
+- The existing Shearing Overview heading and paragraphs are preserved; the publication transform changes only the diagram presentation fields.
+
+Final result: passed
+
+---
+
 # Bending Machines comparison — two-table QA
 
 Date: 2026-12-05
