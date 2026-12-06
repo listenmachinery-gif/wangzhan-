@@ -2315,13 +2315,14 @@
   min-height: 620px;
   place-items: center;
   padding: clamp(32px, 4vw, 58px);
-  background: #f7f8fa;
+  background: #fff;
 }
 
-.pressBrakeForceDiagram svg {
+.pressBrakeForceDiagram img {
   display: block;
   width: min(100%, 590px);
   height: auto;
+  object-fit: contain;
 }
 
 .pressBrakeForceForm {
@@ -2927,7 +2928,7 @@
     padding: 28px 22px;
   }
 
-  .pressBrakeForceDiagram svg {
+  .pressBrakeForceDiagram img {
     width: min(100%, 520px);
   }
 
