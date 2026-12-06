@@ -37,6 +37,10 @@ describe("bending FAQ publication gate", () => {
       VERCEL_GIT_COMMIT_MESSAGE: BENDING_CONTENT_PUBLICATION_COMMIT,
     })).toBe(true);
     expect(shouldRunBendingFaqPublication({
+      VERCEL_ENV: "production",
+      VERCEL_GIT_COMMIT_MESSAGE: `${BENDING_CONTENT_PUBLICATION_COMMIT}\n\nAuthorized squash release.`,
+    })).toBe(true);
+    expect(shouldRunBendingFaqPublication({
       VERCEL_ENV: "preview",
       VERCEL_GIT_COMMIT_MESSAGE: BENDING_CONTENT_PUBLICATION_COMMIT,
     })).toBe(false);
