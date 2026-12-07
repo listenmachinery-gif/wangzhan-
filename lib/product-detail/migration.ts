@@ -74,7 +74,13 @@ function cards(value: unknown, prefix: string) {
     const item = record(raw);
     const title = typeof item.title === "string" ? item.title : "";
     const description = typeof item.text === "string" ? item.text : typeof item.body === "string" ? item.body : "";
-    return title && description ? [{ id: id(prefix, title, index), title, description }] : [];
+    return title && description ? [{
+      id: id(prefix, title, index),
+      title,
+      description,
+      image: typeof item.image === "string" && item.image.startsWith("/") ? item.image : "",
+      imageAlt: typeof item.alt === "string" ? item.alt : "",
+    }] : [];
   });
 }
 
@@ -147,7 +153,11 @@ export function createProductDetailDraft(source: ProductDetailMigrationSource): 
   const appCards = cards(applications, "application");
   const appItems = appCards.length ? appCards : source.legacy.applications.map((title, index) => ({ id: id("application", title, index), title, description: `${source.name} application: ${title}.` }));
   const finalApplications = (appItems.length ? appItems : [{ id: "application-review-required", title: "Application pending verification", description: "Confirm the actual workpiece and industry application before publication." }]).map((item) => ({
-    ...item, productOrPart: item.title, image: "", imageAlt: "", href: `/products/${source.slug}`,
+    ...item,
+    productOrPart: item.title,
+    image: "image" in item ? item.image : "",
+    imageAlt: "imageAlt" in item ? item.imageAlt : "",
+    href: `/products/${source.slug}`,
   }));
 
   const overviewParagraphs = strings(overview.paragraphs);
@@ -199,7 +209,7 @@ export function createProductDetailDraft(source: ProductDetailMigrationSource): 
         highlights: source.legacy.specs.slice(0, 4).map((spec) => ({ label: spec.label, value: spec.value })),
         image: { src: imageSrc, alt: imageAlt, caption: "" },
       },
-      "core-advantages": { eyebrow: "CORE ADVANTAGES", title: typeof advantages.title === "string" ? advantages.title : "Core Advantages", description: "", items: finalAdvantages.map((item) => ({ ...item, image: "", imageAlt: "" })) },
+      "core-advantages": { eyebrow: "CORE ADVANTAGES", title: typeof advantages.title === "string" ? advantages.title : "Core Advantages", description: "", items: finalAdvantages.map((item) => ({ ...item, image: "image" in item ? item.image : "", imageAlt: "imageAlt" in item ? item.imageAlt : "" })) },
       "product-details": { eyebrow: "PRODUCT DETAILS", title: record(details).title as string || "Product Details", description: "", items: finalDetails },
       "material-versatility": { eyebrow: "MATERIAL VERSATILITY", title: typeof materialGuidance.title === "string" ? materialGuidance.title : "Material Versatility", description: "", items: materialItems, note: typeof materialGuidance.note === "string" ? materialGuidance.note : "Confirm material grade and model capacity before production." },
       "technical-specifications": { eyebrow: "TECHNICAL SPECIFICATIONS", title: typeof technical.title === "string" ? technical.title : "Technical Specifications", description: strings(technical.paragraphs)[0] ?? "Model-specific technical data.", columns: finalColumns, rows: finalRows, note: "Specifications are subject to the selected model and confirmed quotation." },

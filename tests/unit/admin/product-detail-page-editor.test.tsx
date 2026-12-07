@@ -51,6 +51,18 @@ describe("unified product detail page builder", () => {
     }));
   });
 
+  it("lets an administrator explicitly complete migration review", () => {
+    const onChange = vi.fn();
+    render(<ProductDetailPageEditor content={content} onChange={onChange} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "标记为已核对" }));
+
+    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({
+      migrationStatus: "ready",
+      reviewNotes: [],
+    }));
+  });
+
   it("visually edits specification columns and rows without changing units", () => {
     const onChange = vi.fn();
     render(<ProductDetailPageEditor content={content} onChange={onChange} />);

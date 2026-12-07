@@ -200,8 +200,15 @@ export function ProductDetailPageEditor({ content, onChange }: { content: Produc
 
   return <div>
     <div className={`mb-4 rounded-lg border px-3 py-2 text-xs ${content.migrationStatus === "ready" ? "border-green-200 bg-green-50 text-green-800" : "border-amber-200 bg-amber-50 text-amber-900"}`}>
-      <strong>{content.migrationStatus === "ready" ? "迁移数据已通过发布检查" : "迁移草稿需要人工核对"}</strong>
-      {content.reviewNotes.length ? <ul className="mt-1 list-disc pl-4">{content.reviewNotes.map((note) => <li key={note}>{note}</li>)}</ul> : null}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <strong>{content.migrationStatus === "ready" ? "迁移数据已通过发布检查" : "迁移草稿需要人工核对"}</strong>
+        {content.migrationStatus === "needs-review" ? <button
+          type="button"
+          onClick={() => onChange({ ...content, migrationStatus: "ready", reviewNotes: [] })}
+          className="min-h-9 rounded-lg border border-amber-400 bg-white px-3 font-semibold text-amber-950 transition hover:border-[#80C900] hover:text-[#416500] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#80C900]"
+        >标记为已核对</button> : null}
+      </div>
+      {content.reviewNotes.length ? <ul className="mt-2 list-disc pl-4">{content.reviewNotes.map((note) => <li key={note}>{note}</li>)}</ul> : null}
     </div>
     <div role="tablist" aria-label="产品详情页编辑模块" className="mb-5 flex gap-2 overflow-x-auto pb-2">{tabs.map((tab) => <button key={tab.key} type="button" role="tab" aria-selected={active === tab.key} onClick={() => setActive(tab.key)} className={`shrink-0 rounded-full px-3 py-2 text-xs font-semibold ${active === tab.key ? "bg-[#80C900] text-[#1c250f]" : "bg-neutral-100 text-neutral-600"}`}>{tab.label}</button>)}</div>
     <div role="tabpanel" aria-label={tabLabel}>{panels[active]()}</div>

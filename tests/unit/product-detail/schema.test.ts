@@ -47,7 +47,9 @@ describe("product detail page schema", () => {
 
   it("rejects missing modules, unsafe HTML and off-site media URLs", () => {
     const complete = createProductDetailDraft(source);
-    const { overview: _removed, ...missingOverview } = complete.sections;
+    const missingOverview = Object.fromEntries(
+      Object.entries(complete.sections).filter(([key]) => key !== "overview"),
+    );
     expect(() => productDetailPageContentSchema.parse({ ...complete, sections: missingOverview })).toThrow();
     expect(() => productDetailPageContentSchema.parse({
       ...complete,

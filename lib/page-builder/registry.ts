@@ -276,7 +276,7 @@ componentRegistry.push(define({
     legacy: { highlights: [], specs: [], applications: [], options: [] },
   }) as unknown as Record<string, unknown>,
   contentSchema: productDetailPageContentSchema,
-  editorFields: [],
+  editorFields: [{ key: "schemaVersion", label: "结构版本", kind: "number" }],
 }));
 
 

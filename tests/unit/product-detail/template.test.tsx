@@ -58,5 +58,20 @@ describe("ProductDetailPageTemplate", () => {
     expect(container.querySelector("script[data-product-schema]")?.textContent).toContain('"name":"Precision Machine"');
     expect(container.querySelector("script[data-breadcrumb-schema]")?.textContent).toContain('"BreadcrumbList"');
   });
+
+  it("renders every configured section image and application link", () => {
+    const withMedia = structuredClone(content);
+    withMedia.sections["core-advantages"].items[0].image = "/products/advantage.png";
+    withMedia.sections["core-advantages"].items[0].imageAlt = "Rigid frame close-up";
+    withMedia.sections["industry-applications"].items[0].image = "/products/application.png";
+    withMedia.sections["industry-applications"].items[0].imageAlt = "Cabinet application";
+    withMedia.sections["industry-applications"].items[0].href = "/applications/cabinets";
+    render(<ProductDetailPageTemplate content={withMedia} />);
+
+    expect(screen.getByAltText("Rigid frame close-up")).toBeInTheDocument();
+    expect(screen.getByAltText("Safety guard")).toBeInTheDocument();
+    expect(screen.getByAltText("Cabinet application")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Cabinets/i })).toHaveAttribute("href", "/applications/cabinets");
+  });
 });
 
