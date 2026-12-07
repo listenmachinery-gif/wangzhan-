@@ -69,6 +69,12 @@ const LEGACY_LASER_FAQ: CategoryFaqContent = categoryFaqContentSchema.parse({
   },
 });
 
+const PRODUCTION_LEGACY_LASER_FAQ: CategoryFaqContent = categoryFaqContentSchema.parse({
+  ...LEGACY_LASER_FAQ,
+  title: "Fiber Laser Cutting Machine Series FAQs",
+  description: "Common questions about selecting and applying fiber laser cutting machine series.",
+});
+
 function structurallyEqual(left: unknown, right: unknown): boolean {
   if (Object.is(left, right)) return true;
   if (Array.isArray(left) || Array.isArray(right)) {
@@ -132,6 +138,9 @@ export function createLaserFaqContent(): CategoryFaqContent {
  */
 export function upgradeLaserFaqContent(value: unknown): unknown {
   const parsed = categoryFaqContentSchema.safeParse(value);
-  if (!parsed.success || !structurallyEqual(parsed.data, LEGACY_LASER_FAQ)) return value;
+  if (!parsed.success) return value;
+  const isGeneratedLegacy = structurallyEqual(parsed.data, LEGACY_LASER_FAQ)
+    || structurallyEqual(parsed.data, PRODUCTION_LEGACY_LASER_FAQ);
+  if (!isGeneratedLegacy) return value;
   return createLaserFaqContent();
 }

@@ -148,6 +148,20 @@ describe("laser FAQ document", () => {
     });
   });
 
+  it("upgrades the exact legacy title generated from the production category name", () => {
+    const productionLegacy = legacyLaserFaq();
+    productionLegacy.title = "Fiber Laser Cutting Machine Series FAQs";
+    productionLegacy.description = "Common questions about selecting and applying fiber laser cutting machine series.";
+
+    const upgraded = upgradeLaserFaqContent(productionLegacy);
+
+    expect(upgraded).toMatchObject({
+      title: "Fiber Laser Cutting Machine FAQs",
+      defaultOpenItem: "machine-fundamentals-01",
+    });
+    expect(categoryFaqContentSchema.parse(upgraded).categories).toHaveLength(6);
+  });
+
   it("preserves administrator-edited FAQ content instead of reseeding it", () => {
     const edited = legacyLaserFaq();
     edited.title = "Administrator Laser Knowledge";
