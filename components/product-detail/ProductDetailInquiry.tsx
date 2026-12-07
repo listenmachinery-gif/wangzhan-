@@ -1,0 +1,86 @@
+"use client";
+
+import { ArrowRight } from "lucide-react";
+import { useState, type FormEvent } from "react";
+
+import type { ProductDetailPageContent } from "@/lib/product-detail/schema";
+
+type QuoteContent = ProductDetailPageContent["sections"]["request-a-quote"];
+type SubmitState = "idle" | "sending" | "success" | "error";
+
+function value(form: FormData, key: string) {
+  const item = form.get(key);
+  return typeof item === "string" ? item.trim() : "";
+}
+
+export function ProductDetailInquiry({ content, productName, productId, slug }: { content: QuoteContent; productName: string; productId: string; slug: string }) {
+  const [state, setState] = useState<SubmitState>("idle");
+  const [message, setMessage] = useState("");
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (state === "sending") return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    setState("sending");
+    setMessage("");
+    try {
+      const response = await fetch("/api/inquiry", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          name: value(data, "name"),
+          company: value(data, "company"),
+          email: value(data, "email"),
+          whatsapp: value(data, "phone"),
+          country: value(data, "country"),
+          destinationCountry: value(data, "country"),
+          productInterest: productName,
+          productId,
+          productSlug: slug,
+          productName,
+          requirement: value(data, "requirement"),
+          sourcePage: `/products/${slug}`,
+          website: value(data, "website"),
+        }),
+      });
+      const result = await response.json() as { message?: string };
+      if (!response.ok) throw new Error(result.message || "Inquiry could not be sent.");
+      setState("success");
+      setMessage(result.message || content.successMessage);
+      form.reset();
+    } catch (error) {
+      setState("error");
+      setMessage(error instanceof Error ? error.message : "Inquiry could not be sent. Please try again.");
+    }
+  }
+
+  const fields = content.fields;
+  return (
+    <form aria-label={`Request a quote for ${productName}`} onSubmit={submit} noValidate className="bg-white p-6 text-[#22262B] shadow-[0_24px_70px_rgba(10,18,24,0.18)] sm:p-8 lg:p-10">
+      <input className="sr-only" readOnly name="productInterest" value={productName} />
+      <input className="sr-only" readOnly name="sourcePage" value={`/products/${slug}`} />
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5F9500]">Request a Quote</p>
+      <h3 className="mt-3 text-3xl font-semibold tracking-tight">{content.formHeading}</h3>
+      <p className="mt-3 leading-7 text-neutral-600">{content.formDescription}</p>
+      <div className="mt-7 grid gap-4 sm:grid-cols-2">
+        {(["name", "company", "email", "phone", "country"] as const).map((key) => (
+          <label key={key} className="grid gap-2 text-sm font-semibold text-neutral-700">
+            {fields[key].label}{fields[key].required ? " *" : ""}
+            <input name={key} type={key === "email" ? "email" : "text"} required={fields[key].required} placeholder={fields[key].placeholder} className="min-h-11 border border-neutral-300 px-3 font-normal outline-none transition focus:border-[#80C900] focus:ring-2 focus:ring-[#80C900]/20" />
+          </label>
+        ))}
+        <label className="grid gap-2 text-sm font-semibold text-neutral-700 sm:col-span-2">
+          {fields.requirement.label}{fields.requirement.required ? " *" : ""}
+          <textarea name="requirement" required={fields.requirement.required} maxLength={10_000} placeholder={fields.requirement.placeholder} className="min-h-36 border border-neutral-300 px-3 py-3 font-normal outline-none transition focus:border-[#80C900] focus:ring-2 focus:ring-[#80C900]/20" />
+        </label>
+      </div>
+      <label className="sr-only" aria-hidden>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+      <button type="submit" disabled={state === "sending"} className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-[#80C900] px-6 text-sm font-semibold text-[#15191D] transition hover:bg-[#91DF12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#80C900] disabled:opacity-60">
+        {state === "sending" ? "SENDING..." : content.submitLabel}<ArrowRight aria-hidden size={17} />
+      </button>
+      {message ? <p role="status" className={`mt-4 text-sm ${state === "success" ? "text-green-700" : "text-red-700"}`}>{message}</p> : null}
+    </form>
+  );
+}
+
