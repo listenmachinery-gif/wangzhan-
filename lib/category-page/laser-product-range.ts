@@ -13,6 +13,7 @@ export const LASER_PRODUCT_RANGE_DEFINITIONS = [
       "Flexible processing of different sheet metal materials",
     ],
     image: "/products/laser/range/single-table-fiber-laser-cutting-machine.png",
+    detailsLabel: "View Single-Table Laser Cutter",
     enabled: true,
   },
   {
@@ -27,6 +28,7 @@ export const LASER_PRODUCT_RANGE_DEFINITIONS = [
       "Flexible configuration for mixed production requirements",
     ],
     image: "/products/laser/range/sheet-and-tube-fiber-laser-cutting-machine.png",
+    detailsLabel: "View Sheet & Tube Laser Cutter",
     enabled: true,
   },
   {
@@ -41,6 +43,7 @@ export const LASER_PRODUCT_RANGE_DEFINITIONS = [
       "Flexible chuck and handling configurations for different tube sizes",
     ],
     image: "/products/laser/range/fiber-laser-tube-cutting-machine.png",
+    detailsLabel: "View Tube Laser Cutter",
     enabled: true,
   },
 ] as const;
@@ -76,7 +79,7 @@ function productItem(definition: typeof LASER_PRODUCT_RANGE_DEFINITIONS[number],
     highlights: [...definition.highlights],
     href: `/products/${definition.slug}`,
     quoteLabel: "Request a Quote",
-    detailsLabel: "View Details",
+    detailsLabel: definition.detailsLabel,
     updatedAt: typeof current.updatedAt === "string" && current.updatedAt ? current.updatedAt : UPDATED_AT,
   };
 }
@@ -144,12 +147,24 @@ export function upgradeLaserProductRangeContent(raw: unknown): unknown {
           image: definition.image,
           imageAlt: `${definition.name} by ZYRON`,
           imageTitle: definition.name,
+          detailsLabel: definition.detailsLabel,
         } : item;
       }),
     };
   }
   if (raw.layout === "STACKED_GLASS"
-    && LASER_PRODUCT_RANGE_DEFINITIONS.every((item) => slugs.has(item.slug))) return raw;
+    && LASER_PRODUCT_RANGE_DEFINITIONS.every((item) => slugs.has(item.slug))) {
+    let changed = false;
+    const manualItems = (raw.manualItems as unknown[]).map((value) => {
+      if (!isRecord(value)) return value;
+      const definition = LASER_PRODUCT_RANGE_DEFINITIONS.find((candidate) => candidate.slug === slugFromItem(value));
+      const currentLabel = typeof value.detailsLabel === "string" ? value.detailsLabel : "";
+      if (!definition || (currentLabel && currentLabel !== "View Details" && currentLabel !== "View")) return value;
+      changed = true;
+      return { ...value, detailsLabel: definition.detailsLabel };
+    });
+    return changed ? { ...raw, manualItems } : raw;
+  }
   const isLegacyLaserRange = raw.eyebrow === "PRODUCT RANGE"
     && LASER_PRODUCT_RANGE_DEFINITIONS.every((item) => slugs.has(item.slug))
     && slugs.has(LASER_EXCHANGE_TABLE_SLUG);

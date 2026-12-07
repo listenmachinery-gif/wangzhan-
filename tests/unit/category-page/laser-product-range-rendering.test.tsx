@@ -30,5 +30,9 @@ describe("laser product range rendering", () => {
     expect(within(range).getAllByRole("button", { name: /Request a Quote for/ })).toHaveLength(3);
     expect(range.querySelectorAll("img")).toHaveLength(3);
     expect([...range.querySelectorAll("[data-category-machine-model]")].map((item) => item.textContent)).toEqual(["ZYS", "ZYST", "ZYT"]);
+    expect(range.textContent).toContain("View Single-Table Laser Cutter");
+    expect(range.textContent).toContain("View Sheet & Tube Laser Cutter");
+    expect(range.textContent).toContain("View Tube Laser Cutter");
+    expect(range.textContent).not.toContain("View Details");
   });
 });

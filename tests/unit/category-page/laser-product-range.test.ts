@@ -22,6 +22,11 @@ describe("laser cutting product range", () => {
     expect(parsed.manualItems[3]).toMatchObject({ productId: "exchange-product-id", enabled: false, href: `/products/${LASER_EXCHANGE_TABLE_SLUG}` });
     expect(parsed.manualItems[0].highlights).toHaveLength(3);
     expect(parsed.manualItems.filter((item) => item.enabled).map((item) => item.model)).toEqual(["ZYS", "ZYST", "ZYT"]);
+    expect(parsed.manualItems.filter((item) => item.enabled).map((item) => item.detailsLabel)).toEqual([
+      "View Single-Table Laser Cutter",
+      "View Sheet & Tube Laser Cutter",
+      "View Tube Laser Cutter",
+    ]);
     expect(parsed.manualItems.filter((item) => item.enabled).map((item) => item.image)).toEqual([
       "/products/laser/range/single-table-fiber-laser-cutting-machine.png",
       "/products/laser/range/sheet-and-tube-fiber-laser-cutting-machine.png",
