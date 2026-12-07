@@ -85,7 +85,17 @@ async function migrationPrincipal(database: PrismaClient, email: string): Promis
   return { id: user.id, email: user.email, name: user.name, roles };
 }
 
-export async function migrateUnifiedProductDetailPages({ database, apply = false, editorEmail = "admin@zyroncnc.com" }: { database: PrismaClient; apply?: boolean; editorEmail?: string }) {
+export async function migrateUnifiedProductDetailPages({
+  database,
+  apply = false,
+  publishReady = false,
+  editorEmail = "admin@zyroncnc.com",
+}: {
+  database: PrismaClient;
+  apply?: boolean;
+  publishReady?: boolean;
+  editorEmail?: string;
+}) {
   const products = await loadProducts(database);
   const pages = await database.sitePage.findMany({ where: { pageType: "PRODUCT", slug: { startsWith: "product-" } }, select: { id: true, slug: true, version: true, draftContent: true } });
   const plan = planProductDetailDrafts(products, pages.map((page) => ({ id: page.id, slug: page.slug, version: page.version, draft: safePageDocument(page.draftContent) })));
@@ -108,6 +118,7 @@ export async function migrateUnifiedProductDetailPages({ database, apply = false
     blocked: plan.blocked,
     createdPageIds: [] as string[],
     updatedPageIds: [] as string[],
+    publishedPageIds: [] as string[],
   };
   if (!apply) return report;
 
@@ -117,11 +128,21 @@ export async function migrateUnifiedProductDetailPages({ database, apply = false
     const source = sources.get(item.productId)!;
     const page = await service.create(principal, { name: `${source.name} Product Detail`, slug: item.pageSlug, pageType: "PRODUCT", document: productDetailDocument(drafts.get(item.productId)!) });
     report.createdPageIds.push(page.id);
+    const draft = drafts.get(item.productId)!;
+    if (publishReady && draft.migrationStatus === "ready" && !draft.reviewNotes.length) {
+      const published = await service.publish(principal, page.id, { version: page.version });
+      report.publishedPageIds.push(published.id);
+    }
   }
   for (const item of plan.update) {
     const source = sources.get(item.productId)!;
     const page = await service.saveDraft(principal, item.pageId, { name: `${source.name} Product Detail`, version: item.version, document: productDetailDocument(drafts.get(item.productId)!) });
     report.updatedPageIds.push(page.id);
+    const draft = drafts.get(item.productId)!;
+    if (publishReady && draft.migrationStatus === "ready" && !draft.reviewNotes.length) {
+      const published = await service.publish(principal, page.id, { version: page.version });
+      report.publishedPageIds.push(published.id);
+    }
   }
   return report;
 }
@@ -131,7 +152,12 @@ async function main() {
   if (!connectionString) throw new Error("DATABASE_URL is required.");
   const database = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
   try {
-    const result = await migrateUnifiedProductDetailPages({ database, apply: process.argv.includes("--apply"), editorEmail: process.env.TARGET_ADMIN_EMAIL ?? "admin@zyroncnc.com" });
+    const result = await migrateUnifiedProductDetailPages({
+      database,
+      apply: process.argv.includes("--apply"),
+      publishReady: process.argv.includes("--publish-ready"),
+      editorEmail: process.env.TARGET_ADMIN_EMAIL ?? "admin@zyroncnc.com",
+    });
     console.log(JSON.stringify(result, null, 2));
   } finally {
     await database.$disconnect();

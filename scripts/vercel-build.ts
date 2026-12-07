@@ -19,6 +19,7 @@ import { shouldRunBendingFaqPublication } from "@/lib/deployment/bending-faq-pub
 import { shouldRunApplicationsStage3Release } from "@/lib/deployment/applications-stage3-release-gate";
 import { shouldRunLaserOverviewPublication } from "@/lib/deployment/laser-overview-publication-gate";
 import { shouldRunLaserProductRangePublication } from "@/lib/deployment/laser-product-range-publication-gate";
+import { shouldRunProductDetailMigration } from "@/lib/deployment/product-detail-migration-gate";
 
 function run(command: string, args: string[], environment: Record<string, string> = {}) {
   const result = spawnSync(command, args, {
@@ -150,5 +151,10 @@ if (shouldRunLaserOverviewPublication(process.env)) {
 if (shouldRunLaserProductRangePublication(process.env)) {
   console.log("Production Laser product range publication is active.");
   run("npm", ["run", "laser-product-range:publish", "--", "--apply"]);
+}
+
+if (shouldRunProductDetailMigration(process.env)) {
+  console.log("Production unified product detail migration is active.");
+  run("npm", ["run", "product-pages:migrate", "--", "--apply", "--publish-ready"]);
 }
 
