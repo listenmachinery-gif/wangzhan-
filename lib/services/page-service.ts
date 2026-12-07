@@ -9,6 +9,7 @@ import { CATEGORY_PAGE_COMPONENT_TYPES } from "@/lib/category-page/schemas";
 import { db } from "@/lib/db/client";
 import { getComponentDefinition } from "@/lib/page-builder/registry";
 import { pageDocumentSchema, type PageDocument, type PageNode } from "@/lib/page-builder/schema";
+import { productDetailPublicationIssues } from "@/lib/product-detail/publishing";
 
 type Revalidate = (path: string) => void | Promise<void>;
 
@@ -78,8 +79,12 @@ export function validateCategoryPageDocument(document: PageDocument) {
   }
 }
 
-function validateDocumentForPageType(pageType: string, document: PageDocument) {
+function validateDocumentForPageType(pageType: string, pageSlug: string, document: PageDocument, forPublication = false) {
   if (pageType === "CATEGORY") validateCategoryPageDocument(document);
+  if (pageType === "PRODUCT" && forPublication) {
+    const issues = productDetailPublicationIssues(document, pageSlug);
+    if (issues.length) throw new PageValidationError(issues.join(" "));
+  }
 }
 
 function json(document: PageDocument) {
@@ -197,7 +202,7 @@ export class PageService {
     if (!can(principal, "page.write")) throw new PagePermissionError("Page write permission is required.");
     const input = pageCreateSchema.parse(rawInput);
     const document = parsePageDocument(input.document);
-    validateDocumentForPageType(input.pageType, document);
+    validateDocumentForPageType(input.pageType, input.slug, document);
     try {
       return await this.database.$transaction(async (transaction) => {
         const page = await transaction.sitePage.create({
@@ -222,7 +227,7 @@ export class PageService {
       return await this.database.$transaction(async (transaction) => {
       const current = await transaction.sitePage.findUnique({ where: { id } });
       if (!current) throw new PageNotFoundError("Page was not found.");
-      validateDocumentForPageType(current.pageType, document);
+      validateDocumentForPageType(current.pageType, current.slug, document);
       const nextVersion = current.version + 1;
       const changed = await transaction.sitePage.updateMany({
         where: { id, version: input.version },
@@ -252,7 +257,7 @@ export class PageService {
       const current = await transaction.sitePage.findUnique({ where: { id } });
       if (!current) throw new PageNotFoundError("Page was not found.");
       const document = parsePageDocument(current.draftContent);
-      validateDocumentForPageType(current.pageType, document);
+      validateDocumentForPageType(current.pageType, current.slug, document, true);
       const nextVersion = current.version + 1;
       const publishedAt = new Date();
       const changed = await transaction.sitePage.updateMany({
@@ -302,7 +307,7 @@ export class PageService {
       ]);
       if (!current || !target) throw new PageNotFoundError("Page or target version was not found.");
       const document = parsePageDocument(target.snapshot);
-      validateDocumentForPageType(current.pageType, document);
+      validateDocumentForPageType(current.pageType, current.slug, document);
       const nextVersion = current.version + 1;
       const changed = await transaction.sitePage.updateMany({
         where: { id, version: input.version },

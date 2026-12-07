@@ -30,6 +30,7 @@ import { getPublishedProductBySlug } from "@/lib/repositories/product-repository
 import { getPublishedPageBySlug } from "@/lib/repositories/page-repository";
 import { resolveProductPageLayout, type ProductPageLayout } from "@/lib/page-builder/product-page-layout";
 import { overlayPublishedSeo } from "@/lib/repositories/seo-repository";
+import { productDetailMetadata, resolvePublishedProductDetail } from "@/lib/product-detail/publication";
 
 export const dynamic = "force-dynamic";
 
@@ -44,9 +45,14 @@ async function trackedProduct(
   content: ReactNode | ((slots: ProductPageLayout["slots"]) => ReactNode),
 ) {
   const document = await getPublishedPageBySlug(`product-${identity.productSlug}`);
-  const { before, after, inner, slots, replacement } = resolveProductPageLayout(document);
+  const unified = resolvePublishedProductDetail(document, identity.productSlug);
+  if (unified && document) {
+    return <><ProductViewTracker {...identity} /><PageRenderer document={document} /></>;
+  }
+  const legacyDocument = document ? { ...document, nodes: document.nodes.filter((node) => node.type !== "PRODUCT_DETAIL_PAGE") } : null;
+  const { before, after, inner, slots, replacement } = resolveProductPageLayout(legacyDocument);
   const render = (nodes: typeof before) =>
-    document && nodes.length ? <PageRenderer document={{ ...document, nodes }} /> : null;
+    legacyDocument && nodes.length ? <PageRenderer document={{ ...legacyDocument, nodes }} /> : null;
   const supportsInnerSlots = typeof content === "function";
   const productContent = supportsInnerSlots ? content(slots) : content;
   const trailingNodes = supportsInnerSlots ? after : [...after, ...inner];
@@ -951,7 +957,10 @@ async function fallbackProductMetadata({ params }: ProductDetailProps): Promise<
 
 export async function generateMetadata(props: ProductDetailProps): Promise<Metadata> {
   const { id } = await props.params;
-  return overlayPublishedSeo(`/products/${id}`, await fallbackProductMetadata(props));
+  const fallback = await fallbackProductMetadata(props);
+  const document = await getPublishedPageBySlug(`product-${id}`);
+  const unified = resolvePublishedProductDetail(document, id);
+  return unified ? productDetailMetadata(unified) : overlayPublishedSeo(`/products/${id}`, fallback);
 }
 
 export default async function ProductDetailPage({ params }: ProductDetailProps) {
