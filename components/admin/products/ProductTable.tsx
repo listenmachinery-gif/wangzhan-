@@ -11,7 +11,7 @@ type ProductRow = {
   _count: { sections: number; models: number };
 };
 
-export function ProductTable({ items }: { items: ProductRow[] }) {
+export function ProductTable({ items, pageIds = {} }: { items: ProductRow[]; pageIds?: Record<string, string> }) {
   return (
     <div className="overflow-x-auto rounded-xl border border-neutral-200 bg-white">
       <table className="min-w-full text-left text-sm">
@@ -25,7 +25,7 @@ export function ProductTable({ items }: { items: ProductRow[] }) {
               <td className="px-4 py-4 text-neutral-700">{product.category.name}</td>
               <td className="px-4 py-4"><span className="rounded-full bg-neutral-100 px-2 py-1 text-xs">{formatAdminEnum(product.status)}</span></td>
               <td className="px-4 py-4 text-neutral-600">{product._count.sections} / {product._count.models}</td>
-              <td className="px-4 py-4"><Link className="font-medium text-[#5F9500] hover:underline" href={`/admin/products/${product.id}`}>编辑</Link></td>
+              <td className="px-4 py-4"><div className="flex flex-wrap gap-3"><Link className="font-medium text-[#5F9500] hover:underline" href={`/admin/products/${product.id}`}>编辑产品</Link>{pageIds[product.slug] ? <Link className="font-medium text-neutral-700 hover:text-[#5F9500] hover:underline" href={`/admin/pages/${pageIds[product.slug]}/edit`}>页面设计</Link> : <span className="text-xs text-amber-700">详情页待初始化</span>}</div></td>
             </tr>
           ))}
           {items.length === 0 ? <tr><td colSpan={5} className="px-4 py-10 text-center text-neutral-500">没有符合条件的产品。</td></tr> : null}
