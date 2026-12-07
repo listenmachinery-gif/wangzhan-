@@ -1,6 +1,7 @@
 import { categoryFaqContentSchema } from "@/lib/category-page/schemas";
 import type { CategoryFaqContent } from "@/lib/category-page/types";
 import type { CategoryFaqPublicContent } from "@/components/category-page/CategoryFaqExplorer";
+import { upgradeLaserFaqContent } from "@/lib/category-page/laser-faq-document";
 
 type LegacyFaqContent = {
   enabled?: boolean;
@@ -68,7 +69,7 @@ export function upgradeCategoryFaqContent(value: unknown): unknown {
 }
 
 export function parseCategoryFaqContent(value: unknown) {
-  return categoryFaqContentSchema.safeParse(upgradeCategoryFaqContent(value));
+  return categoryFaqContentSchema.safeParse(upgradeLaserFaqContent(upgradeCategoryFaqContent(value)));
 }
 
 export function toPublicCategoryFaqContent(content: CategoryFaqContent): CategoryFaqPublicContent {

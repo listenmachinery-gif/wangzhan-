@@ -1,0 +1,234 @@
+{
+  "pageSlug": "laser-cutting-machines",
+  "pagePath": "/products/series/laser-cutting-machines",
+  "eyebrow": "KNOWLEDGE CENTER / FAQ",
+  "title": "Fiber Laser Cutting Machine FAQs",
+  "subtitle": "Engineering Knowledge. Smarter Laser Cutting Decisions.",
+  "description": "Explore expert answers on fiber laser cutting machines, laser power selection, material cutting capacity, assist gas technologies, cutting accuracy, CNC control systems and maintenance. Understand key technical differences between sheet metal laser cutters, sheet-and-tube laser cutting machines and dedicated tube laser cutters to select the right solution for your production requirements.",
+  "topicLabel": "Explore by Topic",
+  "searchPlaceholder": "Search technical questions...",
+  "categories": [
+    {
+      "id": "machine-fundamentals",
+      "order": 1,
+      "title": "Machine Fundamentals",
+      "questions": [
+        {
+          "id": "machine-fundamentals-01",
+          "order": 1,
+          "question": "What is a fiber laser cutting machine?",
+          "answer": "A fiber laser cutting machine is a CNC-controlled metal cutting system that uses a concentrated laser beam to melt or vaporize material along a programmed path. An assist gas removes molten material from the cutting zone, producing precise contours, holes and profiles. Fiber laser cutters are used to process mild steel, stainless steel, aluminum and other compatible metals."
+        },
+        {
+          "id": "machine-fundamentals-02",
+          "order": 2,
+          "question": "How does a CNC fiber laser cutting machine work?",
+          "answer": "A CNC fiber laser cutting machine generates laser energy through a fiber laser source and delivers it to a cutting head through an optical fiber. Focusing optics concentrate the beam onto the material surface, while the CNC system coordinates axis movement, laser output, piercing and assist gas delivery. Cutting parameters are adjusted according to material type, thickness and required edge quality."
+        },
+        {
+          "id": "machine-fundamentals-03",
+          "order": 3,
+          "question": "What are the main types of fiber laser cutting machines?",
+          "answer": "Fiber laser cutting machines are commonly classified by their processing format. A sheet metal laser cutting machine is designed for flat plates and sheets. A sheet-and-tube laser cutting machine combines flat sheet processing with compatible tube cutting. A dedicated fiber tube laser cutting machine uses rotary chucks and specialized controls to process tubes and structural profiles."
+        },
+        {
+          "id": "machine-fundamentals-04",
+          "order": 4,
+          "question": "What is the difference between fiber laser cutting and CO2 laser cutting?",
+          "answer": "Fiber laser cutting uses a solid-state laser source, typically operating near a wavelength of 1 μm, while conventional CO2 laser cutting uses a gas laser operating near 10.6 μm. Fiber lasers generally offer higher electrical efficiency and strong processing performance on many metals, especially thin sheets. Actual cutting quality and speed depend on material, laser power, beam characteristics and process settings."
+        },
+        {
+          "id": "machine-fundamentals-05",
+          "order": 5,
+          "question": "What is the difference between laser cutting, plasma cutting and mechanical shearing?",
+          "answer": "Laser cutting uses focused thermal energy to produce complex contours and fine features. Plasma cutting uses an electrically conductive gas arc to cut conductive metals and is often selected for suitable thicker-plate applications. Mechanical shearing uses opposing blades for straight-line separation without a thermal cutting process. The optimal method depends on geometry, material thickness, required edge quality and production cost."
+        }
+      ]
+    },
+    {
+      "id": "machine-selection",
+      "order": 2,
+      "title": "Machine Selection",
+      "questions": [
+        {
+          "id": "machine-selection-01",
+          "order": 1,
+          "question": "How do I choose the right fiber laser cutting machine?",
+          "answer": "Select a fiber laser cutting machine based on material type, maximum and typical cutting thickness, sheet or tube dimensions, required edge quality and production volume. Laser power is only one selection factor. Cutting table size, machine rigidity, CNC control, cutting head capability, assist gas supply and automation requirements also determine whether a machine is suitable."
+        },
+        {
+          "id": "machine-selection-02",
+          "order": 2,
+          "question": "What is the difference between a sheet laser cutter and a sheet-and-tube laser cutting machine?",
+          "answer": "A sheet laser cutter is optimized for processing flat metal sheets using an X-Y cutting platform. A sheet-and-tube laser cutting machine integrates compatible sheet processing with a tube-cutting mechanism, typically incorporating rotary chucks. The combined system offers greater processing flexibility, while a dedicated sheet cutter may be preferable for applications requiring maximum flat-sheet throughput."
+        },
+        {
+          "id": "machine-selection-03",
+          "order": 3,
+          "question": "When should I choose a dedicated fiber tube laser cutting machine?",
+          "answer": "A dedicated fiber tube laser cutting machine is suitable when production primarily involves round, square or rectangular tubes and compatible structural profiles. Its chuck system, rotary axis control, tube-support mechanisms and specialized nesting software are designed for continuous tube processing. For high-volume tube production, automatic feeding and unloading systems can further improve efficiency."
+        },
+        {
+          "id": "machine-selection-04",
+          "order": 4,
+          "question": "How do I choose between 3 kW, 6 kW, 12 kW and higher laser power?",
+          "answer": "Laser power should be selected according to the material thickness range, desired cutting speed, edge quality, assist gas strategy and required production capacity. Higher power can improve processing capability and throughput under suitable conditions, but does not guarantee proportionally faster cutting. The final selection should be based on manufacturer-validated cutting data and representative sample-cutting tests."
+        },
+        {
+          "id": "machine-selection-05",
+          "order": 5,
+          "question": "What is the difference between a single-table and exchange-table fiber laser cutting machine?",
+          "answer": "A single-table fiber laser cutting machine uses one cutting platform for material loading, processing and unloading. An exchange-table laser cutter alternates between two tables, allowing loading and unloading to overlap with cutting operations. Exchange tables can reduce non-cutting time in repetitive production, although overall output still depends on cutting cycle duration, material handling and workflow organization."
+        }
+      ]
+    },
+    {
+      "id": "materials-cutting-capacity",
+      "order": 3,
+      "title": "Materials & Cutting Capacity",
+      "questions": [
+        {
+          "id": "materials-cutting-capacity-01",
+          "order": 1,
+          "question": "What materials can a fiber laser cutting machine cut?",
+          "answer": "Fiber laser cutting machines can process a wide range of compatible metals, including mild steel, carbon steel, stainless steel, galvanized steel, aluminum, copper and brass. Cutting performance varies with material composition, surface condition, reflectivity, thickness and assist gas selection. Highly reflective metals require a compatible laser source and appropriate back-reflection protection."
+        },
+        {
+          "id": "materials-cutting-capacity-02",
+          "order": 2,
+          "question": "How thick can a fiber laser cutting machine cut?",
+          "answer": "Maximum cutting thickness depends on laser power, material grade, beam characteristics, focusing optics and assist gas conditions. The maximum thickness that can be separated is not necessarily the maximum thickness suitable for continuous production-quality cutting. Reliable machine selection should evaluate cutting speed, edge roughness, dross formation and process stability at the required thickness."
+        },
+        {
+          "id": "materials-cutting-capacity-03",
+          "order": 3,
+          "question": "Can a fiber laser cutter cut stainless steel without oxidation?",
+          "answer": "Yes. Fiber laser cutting with suitable high-purity nitrogen can produce stainless steel cut edges with minimal oxidation because nitrogen does not support the oxidation reaction associated with oxygen-assisted cutting. Consistent edge quality requires correct gas purity, pressure, focus position, nozzle configuration and cutting speed."
+        },
+        {
+          "id": "materials-cutting-capacity-04",
+          "order": 4,
+          "question": "Can fiber laser cutting machines cut aluminum, copper and brass?",
+          "answer": "Yes, provided the laser source and cutting system are rated for these materials. Aluminum, copper and brass have different thermal and optical properties from carbon steel, requiring material-specific cutting parameters. Copper and brass can create significant back-reflection risks, making appropriate source protection, process control and validated settings essential."
+        },
+        {
+          "id": "materials-cutting-capacity-05",
+          "order": 5,
+          "question": "How does material thickness affect fiber laser cutting speed and power requirements?",
+          "answer": "As material thickness increases, more energy is generally required to establish and maintain a stable cutting process, and achievable cutting speed usually decreases. The relationship is not linear because piercing, heat transfer, molten-metal removal and gas dynamics also affect performance. Laser power, cutting speed and gas parameters must therefore be selected together rather than independently."
+        }
+      ]
+    },
+    {
+      "id": "cutting-accuracy-quality",
+      "order": 4,
+      "title": "Cutting Accuracy & Quality",
+      "questions": [
+        {
+          "id": "cutting-accuracy-quality-01",
+          "order": 1,
+          "question": "What determines the cutting accuracy of a fiber laser cutting machine?",
+          "answer": "Cutting accuracy depends on machine positioning accuracy, repeatability, thermal stability, mechanical rigidity, motion control, beam alignment and process parameters. Cutting kerf width, material distortion and toolpath compensation also affect final part dimensions. CNC positioning accuracy should not be confused with the dimensional accuracy achieved on finished workpieces."
+        },
+        {
+          "id": "cutting-accuracy-quality-02",
+          "order": 2,
+          "question": "What causes burrs and dross in fiber laser cutting?",
+          "answer": "Burrs and dross occur when molten material is not fully expelled from the cutting kerf. Common causes include incorrect cutting speed, unsuitable focus position, insufficient or unstable assist gas flow, nozzle misalignment and inappropriate nozzle geometry. Surface contamination and variations in material composition can also influence dross formation. Troubleshooting should identify the underlying process condition before changing parameters."
+        },
+        {
+          "id": "cutting-accuracy-quality-03",
+          "order": 3,
+          "question": "How does laser focus position affect cutting quality?",
+          "answer": "Focus position determines the distribution of laser energy through the material thickness and directly influences kerf geometry, cut-edge condition and process stability. Different materials, thicknesses and assist gases require different focal settings. An incorrect focus position can produce excessive taper, rough edges, incomplete cutting or increased dross."
+        },
+        {
+          "id": "cutting-accuracy-quality-04",
+          "order": 4,
+          "question": "What is the difference between oxygen, nitrogen and compressed-air laser cutting?",
+          "answer": "Oxygen supports an exothermic reaction during cutting and is commonly used for suitable mild steel applications, particularly at greater thicknesses. Nitrogen primarily removes molten material without promoting oxidation, making it suitable for clean stainless steel and aluminum edges. Compressed air can reduce assist gas costs in suitable applications, but cut-edge oxidation and finish depend on air quality and process conditions."
+        },
+        {
+          "id": "cutting-accuracy-quality-05",
+          "order": 5,
+          "question": "How can laser cutting quality be improved on thick metal plates?",
+          "answer": "Improving thick-plate laser cutting requires coordinated optimization of piercing strategy, laser power, beam characteristics, focal position, cutting speed, nozzle condition and assist gas delivery. Material consistency and stable machine operation are equally important. Process validation should examine edge roughness, taper, dross, heat effects and repeatability rather than cutting speed alone."
+        }
+      ]
+    },
+    {
+      "id": "laser-technology-maintenance",
+      "order": 5,
+      "title": "Laser Technology & Maintenance",
+      "questions": [
+        {
+          "id": "laser-technology-maintenance-01",
+          "order": 1,
+          "question": "What are the main components of a CNC fiber laser cutting machine?",
+          "answer": "A CNC fiber laser cutting machine typically consists of a fiber laser source, laser cutting head, motion system, machine bed, CNC controller, servo drives, cooling system, assist gas supply and dust extraction system. Each component contributes to cutting stability, positional control and operational reliability. Tube cutting systems additionally incorporate rotary chucks and tube-support mechanisms."
+        },
+        {
+          "id": "laser-technology-maintenance-02",
+          "order": 2,
+          "question": "What is the function of an autofocus laser cutting head?",
+          "answer": "An autofocus laser cutting head adjusts the focal position through a motorized optical mechanism according to programmed cutting parameters. It enables more efficient transitions between material types and thicknesses while reducing manual focus adjustments. Autofocus improves process flexibility, but correct calibration, nozzle alignment and material-specific settings remain essential for consistent results."
+        },
+        {
+          "id": "laser-technology-maintenance-03",
+          "order": 3,
+          "question": "How does a CNC controller improve fiber laser cutting performance?",
+          "answer": "A CNC laser cutting controller coordinates machine-axis motion, toolpath execution, laser output, piercing sequences, cutting speed and configured auxiliary functions. Advanced systems may support automatic edge finding, nesting integration, process monitoring, height control and collision protection. Cutting performance depends on both the controller's capabilities and the machine's actual hardware configuration."
+        },
+        {
+          "id": "laser-technology-maintenance-04",
+          "order": 4,
+          "question": "What maintenance does a fiber laser cutting machine require?",
+          "answer": "Routine maintenance includes inspecting protective windows, cleaning or replacing nozzles, checking cooling-system conditions, maintaining guide rails and transmission components, examining gas connections and ensuring effective dust extraction. Operators should also verify cutting head calibration and follow manufacturer-defined maintenance intervals. Optical components must be handled using approved procedures."
+        },
+        {
+          "id": "laser-technology-maintenance-05",
+          "order": 5,
+          "question": "How long does a fiber laser source last?",
+          "answer": "The service life of a fiber laser source depends on its design, operating load, cooling performance, environmental conditions and maintenance history. Laser sources may provide many years of industrial operation, but a nominal source lifetime does not represent a guaranteed service interval for the complete cutting machine. Actual reliability should be evaluated using manufacturer specifications, warranty conditions and maintenance requirements."
+        }
+      ]
+    },
+    {
+      "id": "purchasing-production",
+      "order": 6,
+      "title": "Purchasing & Production",
+      "questions": [
+        {
+          "id": "purchasing-production-01",
+          "order": 1,
+          "question": "What factors affect the price of a fiber laser cutting machine?",
+          "answer": "Fiber laser cutting machine prices depend on laser power, processing format, machine dimensions, cutting head specification, CNC controller, motion components, automation level and auxiliary equipment. Exchange tables, automatic loading systems, tube-cutting mechanisms and high-power configurations can increase investment costs. Equipment evaluation should consider total ownership cost rather than purchase price alone."
+        },
+        {
+          "id": "purchasing-production-02",
+          "order": 2,
+          "question": "What is the operating cost of a fiber laser cutting machine?",
+          "answer": "Operating costs include electrical consumption, assist gas, protective windows, nozzles, consumables, maintenance and labor. Cost per part is also influenced by material utilization, cutting time, piercing frequency and machine availability. A reliable operating-cost estimate should use actual cutting parameters, energy rates, gas consumption and production data instead of a fixed universal value."
+        },
+        {
+          "id": "purchasing-production-03",
+          "order": 3,
+          "question": "How can nesting software improve laser cutting productivity?",
+          "answer": "Laser nesting software arranges cutting patterns within available sheet or tube stock to improve material utilization and reduce waste. Depending on software capabilities and part requirements, advanced nesting strategies may optimize cutting sequences, reduce unnecessary travel and support common-line cutting or automated scheduling. Benefits depend on component geometry, material specifications and production mix."
+        },
+        {
+          "id": "purchasing-production-04",
+          "order": 4,
+          "question": "Can a fiber laser cutting machine support automated production?",
+          "answer": "Yes. Fiber laser cutting machines can be integrated with compatible automatic loading and unloading systems, exchange tables, material storage towers and production management software. Dedicated tube laser cutters may support automatic bundle loading and finished-part collection. Automation can reduce manual handling and improve machine utilization when appropriately matched to production volume and workflow requirements."
+        },
+        {
+          "id": "purchasing-production-05",
+          "order": 5,
+          "question": "What information is required to select the right fiber laser cutting machine?",
+          "answer": "A machine selection should begin with material type, thickness range, maximum sheet or tube dimensions, required cutting quality and production volume. Additional information includes preferred assist gas, laser power expectations, available factory utilities and automation requirements. Providing representative CAD drawings and sample parts allows more accurate evaluation of cutting performance, machine configuration and production efficiency."
+        }
+      ]
+    }
+  ]
+}

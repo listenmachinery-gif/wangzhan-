@@ -17,6 +17,13 @@ const category: CategoryPageCategory = {
   capability: "Precision Cutting",
 };
 
+const laserCategory: CategoryPageCategory = {
+  ...category,
+  id: "category-laser",
+  slug: "laser-cutting-machines",
+  name: "Laser Cutting Machines",
+};
+
 describe("category overview module editor", () => {
   it("shows upgraded Shearing diagram fields and returns normalized editable annotations", () => {
     const document = createDefaultCategoryPageDocument(category, []);
@@ -49,5 +56,22 @@ describe("category overview module editor", () => {
     expect(updated.title).toBe("What Is a Shearing Machine?");
     expect(updated.layout).toBe("SHEARING_DIAGRAM");
     expect((updated.diagramAnnotations as Array<{ text: string }>)[0].text).toBe("Upper Blade");
+  });
+
+  it("exposes all laser FAQ categories and questions through the existing page editor", () => {
+    const document = createDefaultCategoryPageDocument(laserCategory, []);
+    const node = document.nodes.find((item) => item.type === "CATEGORY_FAQ")!;
+    const onChange = vi.fn();
+
+    render(<CategoryModuleEditor node={node} onChange={onChange} />);
+
+    expect(screen.getByDisplayValue("Machine Fundamentals")).toHaveAccessibleName("模块标题");
+    expect(screen.getAllByLabelText("问题")).toHaveLength(30);
+    expect(screen.getAllByLabelText("回答")).toHaveLength(30);
+
+    fireEvent.change(screen.getByDisplayValue("Machine Fundamentals"), { target: { value: "Edited Machine Fundamentals" } });
+
+    const updated = onChange.mock.calls.at(-1)?.[0] as { categories: Array<{ title: string }> };
+    expect(updated.categories[0]?.title).toBe("Edited Machine Fundamentals");
   });
 });

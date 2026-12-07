@@ -13,6 +13,7 @@ import { upgradeShearingProductRangeContent } from "@/lib/category-page/shearing
 import { isLaserProductRangeContent, upgradeLaserProductRangeContent } from "@/lib/category-page/laser-product-range";
 import { upgradeLaserPowerSelectorContent } from "@/lib/category-page/laser-power-calculator";
 import { upgradeCategoryFaqContent } from "@/lib/category-page/shearing-faq";
+import { upgradeLaserFaqContent } from "@/lib/category-page/laser-faq-document";
 import type { PageNode } from "@/lib/page-builder/schema";
 
 const labels: Record<string, string> = {
@@ -138,7 +139,7 @@ export function CategoryModuleEditor({ node, onChange }: { node: PageNode; onCha
       : node.type === "CATEGORY_SHEARING_SELECTOR"
         ? upgradeLaserPowerSelectorContent(node.content)
       : node.type === "CATEGORY_FAQ"
-        ? upgradeCategoryFaqContent(node.content)
+        ? upgradeLaserFaqContent(upgradeCategoryFaqContent(node.content))
       : node.content;
   const parsedOverview = node.type === "CATEGORY_OVERVIEW" ? categoryOverviewContentSchema.safeParse(upgraded) : null;
   const parsedProductRange = node.type === "CATEGORY_PRODUCT_SERIES" ? categoryProductSeriesContentSchema.safeParse(upgraded) : null;
