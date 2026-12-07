@@ -4,6 +4,8 @@ import { expect, test } from "@playwright/test";
 
 import { importLegacyCatalogue } from "../../lib/migration/catalogue-importer";
 import { readLegacyCatalogue } from "../../lib/migration/legacy-product-reader";
+import { createProductDetailDraft, productDetailDocument } from "../../lib/product-detail/migration";
+import { migrateUnifiedProductDetailPages } from "../../scripts/migrate-unified-product-detail-pages";
 
 let connectionString: string;
 
@@ -16,6 +18,18 @@ test.beforeAll(async () => {
   await database.productCategory.deleteMany();
   const catalogue = await readLegacyCatalogue({ includePageContent: true });
   await importLegacyCatalogue({ database, catalogue, write: true });
+  const role = await database.role.upsert({
+    where: { key: "SUPER_ADMIN" },
+    update: {},
+    create: { key: "SUPER_ADMIN", name: "Super Administrator" },
+  });
+  const administrator = await database.user.upsert({
+    where: { email: "admin@zyroncnc.com" },
+    update: { isActive: true },
+    create: { email: "admin@zyroncnc.com", name: "E2E Publisher", passwordHash: "e2e", isActive: true },
+  });
+  await database.userRole.createMany({ data: [{ userId: administrator.id, roleId: role.id }], skipDuplicates: true });
+  await migrateUnifiedProductDetailPages({ database, apply: true, publishReady: true });
   const category = await database.productCategory.create({
     data: {
       slug: "cms-only-test-category",
@@ -25,7 +39,7 @@ test.beforeAll(async () => {
       publishedAt: new Date(),
     },
   });
-  await database.product.create({
+  const cmsProduct = await database.product.create({
     data: {
       categoryId: category.id,
       slug: "cms-only-test-machine",
@@ -48,6 +62,36 @@ test.beforeAll(async () => {
       },
     },
   });
+  const cmsContent = createProductDetailDraft({
+    productId: cmsProduct.id,
+    slug: cmsProduct.slug,
+    name: cmsProduct.name,
+    summary: cmsProduct.summary,
+    description: cmsProduct.description,
+    categoryName: category.name,
+    image: "/products/product-center-hero.png",
+    imageAlt: "CMS only test machine",
+    modules: [],
+    legacy: {
+      highlights: ["CMS managed product"],
+      specs: [{ label: "Model", value: "CMS-100" }],
+      applications: ["CMS verification"],
+      options: ["CMS configuration"],
+    },
+  });
+  const cmsDocument = productDetailDocument(cmsContent) as unknown as Prisma.InputJsonValue;
+  await database.sitePage.create({
+    data: {
+      name: "CMS Only Test Machine Product Detail",
+      slug: "product-cms-only-test-machine",
+      pageType: "PRODUCT",
+      status: "PUBLISHED",
+      draftContent: cmsDocument,
+      publishedContent: cmsDocument,
+      publishedVersion: 1,
+      publishedAt: new Date(),
+    },
+  });
   await database.$disconnect();
 });
 
@@ -57,6 +101,7 @@ test.afterAll(async () => {
     where: { slug: "foot-shear" },
     data: { status: "PUBLISHED", publishedAt: new Date() },
   });
+  await database.sitePage.deleteMany({ where: { slug: "product-cms-only-test-machine" } });
   await database.product.deleteMany({ where: { slug: "cms-only-test-machine" } });
   await database.productCategory.deleteMany({ where: { slug: "cms-only-test-category" } });
   await database.$disconnect();
@@ -65,17 +110,17 @@ test.afterAll(async () => {
 test("renders database-published products at unchanged URLs with the shared layout", async ({ page }) => {
   await page.goto("/products/compact-electric-shearing-machine");
   await expect(page).toHaveURL(/\/products\/compact-electric-shearing-machine$/);
-  await expect(page.locator("main[data-standard-product='compact-electric-shearing-machine']")).toBeVisible();
-  await expect(page.getByRole("heading", { level: 1, name: "Small Electric Shearing Machine" })).toBeVisible();
-  await expect(page.locator("[data-product-module]")).toHaveCount(10);
-  expect(await page.locator("script[data-faq-schema]").textContent()).toContain("FAQPage");
+  await expect(page.locator("[data-product-detail-page='compact-electric-shearing-machine']")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /Electric Shearing Machine/ })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Product sections" })).toBeVisible();
+  await expect(page.locator("main > section")).toHaveCount(8);
   await expect(page.locator("link[rel='canonical']")).toHaveAttribute("href", /\/products\/compact-electric-shearing-machine$/);
-  await page.getByRole("link", { name: "View Models" }).click();
-  await expect(page).toHaveURL(/#models$/);
-  await expect(page.locator("section#models")).toBeInViewport();
-  await expect(page.getByRole("link", { name: "Request a Quote" }).first()).toHaveAttribute("href", "#quote");
+  await page.getByRole("link", { name: "View Specifications" }).click();
+  await expect(page).toHaveURL(/#technical-specifications$/);
+  await expect(page.locator("section#technical-specifications")).toBeInViewport();
+  await expect(page.getByRole("link", { name: "Request a Quote" }).first()).toHaveAttribute("href", "#request-a-quote");
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.locator("[data-technical-table-scroll]").first()).toHaveCSS("overflow-x", "auto");
+  await expect(page.locator("section#technical-specifications .overflow-x-auto")).toHaveCSS("overflow-x", "auto");
 });
 
 test("makes a CMS-only product discoverable with metadata and media", async ({ page }) => {
