@@ -1,0 +1,167 @@
+import { z } from "zod";
+
+export const PRODUCT_DETAIL_ANCHORS = [
+  "overview",
+  "core-advantages",
+  "product-details",
+  "material-versatility",
+  "technical-specifications",
+  "optional-configurations",
+  "industry-applications",
+  "request-a-quote",
+] as const;
+
+export type ProductDetailAnchor = (typeof PRODUCT_DETAIL_ANCHORS)[number];
+
+const text = z.string().trim().min(1).max(20_000).refine(
+  (value) => !/<\/?script\b/i.test(value),
+  "Script markup is not allowed.",
+);
+const shortText = text.max(320);
+const optionalShortText = z.string().trim().max(320).refine(
+  (value) => !/<\/?script\b/i.test(value),
+  "Script markup is not allowed.",
+);
+const mediaUrl = z.string().trim().min(1).max(2_048).refine(
+  (value) => value.startsWith("/") && !value.startsWith("//"),
+  "Media must use a site-relative URL.",
+);
+const optionalMediaUrl = z.string().trim().max(2_048).refine(
+  (value) => !value || (value.startsWith("/") && !value.startsWith("//")),
+  "Media must use a site-relative URL.",
+);
+const link = z.string().trim().min(1).max(2_048).refine(
+  (value) => (value.startsWith("/") && !value.startsWith("//")) || value.startsWith("#") || value.startsWith("https://"),
+  "Links must be site-relative, an anchor, or HTTPS.",
+);
+const id = z.string().trim().min(1).max(96).regex(/^[a-zA-Z0-9_-]+$/);
+const sectionHeading = z.object({
+  eyebrow: shortText,
+  title: shortText,
+  description: z.string().trim().max(5_000),
+}).strict();
+const image = z.object({
+  src: mediaUrl,
+  alt: shortText,
+  caption: optionalShortText,
+}).strict();
+
+export const productDetailPageContentSchema = z.object({
+  schemaVersion: z.literal(1),
+  productId: z.string().trim().min(1).max(128),
+  slug: z.string().trim().min(1).max(160).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  migrationStatus: z.enum(["ready", "needs-review"]),
+  sourceFingerprint: z.string().trim().min(1).max(128),
+  reviewNotes: z.array(shortText).max(50),
+  hero: z.object({
+    eyebrow: shortText,
+    title: shortText,
+    paragraphs: z.array(text).min(1).max(2),
+    highlights: z.array(shortText).min(1).max(3),
+    image: mediaUrl,
+    imageAlt: shortText,
+    imageCaption: optionalShortText,
+    imagePosition: z.enum(["center", "top", "bottom", "left", "right"]),
+    imageScale: z.number().min(0.5).max(1.5),
+    primaryCta: z.object({ label: shortText, href: link }).strict(),
+    secondaryCta: z.object({ label: shortText, href: link }).strict(),
+  }).strict(),
+  sections: z.object({
+    overview: sectionHeading.extend({
+      paragraphs: z.array(text).min(1).max(6),
+      highlights: z.array(z.object({ label: shortText, value: shortText }).strict()).max(8),
+      image: image,
+    }).strict(),
+    "core-advantages": sectionHeading.extend({
+      items: z.array(z.object({
+        id,
+        title: shortText,
+        description: text,
+        image: optionalMediaUrl,
+        imageAlt: optionalShortText,
+      }).strict()).min(1).max(12),
+    }).strict(),
+    "product-details": sectionHeading.extend({
+      items: z.array(z.object({
+        id,
+        image: mediaUrl,
+        alt: shortText,
+        caption: optionalShortText,
+        componentName: shortText,
+        technicalDescription: text,
+      }).strict()).min(1).max(30),
+    }).strict(),
+    "material-versatility": sectionHeading.extend({
+      items: z.array(z.object({
+        id,
+        material: shortText,
+        capability: text,
+        limitations: text,
+        verified: z.boolean(),
+      }).strict()).min(1).max(30),
+      note: text,
+    }).strict(),
+    "technical-specifications": sectionHeading.extend({
+      columns: z.array(z.object({ key: id, label: shortText, unit: optionalShortText }).strict()).max(30),
+      rows: z.array(z.object({ id, cells: z.record(id, z.string().max(5_000)) }).strict()).max(1_000),
+      note: z.string().trim().max(5_000),
+    }).strict().superRefine((value, context) => {
+      const keys = value.columns.map((column) => column.key);
+      if (new Set(keys).size !== keys.length) context.addIssue({ code: "custom", path: ["columns"], message: "Specification column keys must be unique." });
+      value.rows.forEach((row, rowIndex) => {
+        const rowKeys = Object.keys(row.cells);
+        if (rowKeys.length !== keys.length || rowKeys.some((key) => !keys.includes(key))) {
+          context.addIssue({ code: "custom", path: ["rows", rowIndex, "cells"], message: "Every specification row must match the declared columns." });
+        }
+      });
+    }),
+    "optional-configurations": sectionHeading.extend({
+      items: z.array(z.object({
+        id,
+        title: shortText,
+        description: text,
+        image: optionalMediaUrl,
+        imageAlt: optionalShortText,
+        compatibleModels: z.array(shortText).max(100),
+        availability: z.enum(["standard", "optional", "custom"]),
+      }).strict()).min(1).max(40),
+    }).strict(),
+    "industry-applications": sectionHeading.extend({
+      items: z.array(z.object({
+        id,
+        title: shortText,
+        description: text,
+        productOrPart: shortText,
+        image: optionalMediaUrl,
+        imageAlt: optionalShortText,
+        href: link,
+      }).strict()).min(1).max(40),
+    }).strict(),
+    "request-a-quote": sectionHeading.extend({
+      services: z.array(z.object({ id, number: shortText, title: shortText, description: text }).strict()).min(1).max(8),
+      formHeading: shortText,
+      formDescription: text,
+      submitLabel: shortText,
+      successMessage: text,
+      fields: z.object({
+        name: z.object({ label: shortText, placeholder: optionalShortText, required: z.boolean() }).strict(),
+        company: z.object({ label: shortText, placeholder: optionalShortText, required: z.boolean() }).strict(),
+        email: z.object({ label: shortText, placeholder: optionalShortText, required: z.boolean() }).strict(),
+        phone: z.object({ label: shortText, placeholder: optionalShortText, required: z.boolean() }).strict(),
+        country: z.object({ label: shortText, placeholder: optionalShortText, required: z.boolean() }).strict(),
+        requirement: z.object({ label: shortText, placeholder: optionalShortText, required: z.boolean() }).strict(),
+      }).strict(),
+    }).strict(),
+  }).strict(),
+  seo: z.object({
+    title: shortText,
+    description: text.max(1_000),
+    canonical: z.string().trim().regex(/^\/products\/[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    openGraphImage: mediaUrl,
+    openGraphImageAlt: shortText,
+    robotsIndex: z.boolean(),
+  }).strict(),
+}).strict();
+
+export type ProductDetailPageContent = z.infer<typeof productDetailPageContentSchema>;
+
