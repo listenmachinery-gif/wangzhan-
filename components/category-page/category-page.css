@@ -528,6 +528,21 @@
   transform-origin: right bottom;
 }
 
+.categoryHeroShowcaseFiberLaser .categoryHeroShowcaseDescriptions p {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.categoryHeroShowcaseFiberLaser .categoryHeroShowcaseTags span {
+  white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+  .categoryHeroShowcaseFiberLaser .categoryHeroShowcaseMachine {
+    transform: translate(1%, -10%) scale(.98);
+  }
+}
+
 @media (max-width: 1279px) {
   .categoryHeroShowcaseInner {
     grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);

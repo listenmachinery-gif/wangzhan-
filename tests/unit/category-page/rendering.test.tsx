@@ -143,6 +143,33 @@ describe("category page rendering", () => {
     );
   });
 
+  it("applies the fiber-laser hero alignment without changing its published copy", () => {
+    const document = createDefaultCategoryPageDocument(category, products);
+    const description = "From single-table fiber laser cutting machines to integrated sheet and tube laser cutting systems, ZYRON provides advanced laser cutting solutions for different material types, thicknesses and production requirements.";
+    const secondaryDescription = "Combining high cutting speed, precise CNC control and consistent cutting quality, our fiber laser cutting machines help manufacturers improve productivity, reduce material waste and achieve reliable cutting performance.";
+    const tags = ["Sheet Metal Laser Cutting", "Sheet and Tube Laser Cutting", "Tube Laser Cutting"];
+    document.nodes = document.nodes.map((node) => node.type === "CATEGORY_HERO"
+      ? {
+        ...node,
+        content: {
+          ...(node.content as Record<string, unknown>),
+          categoryLabel: "PRECISION FIBER LASER CUTTING SOLUTIONS",
+          description,
+          secondaryDescription,
+          tags,
+        },
+      }
+      : node);
+
+    const { container } = renderCategory(document);
+    const hero = container.querySelector('[data-page-node="category-hero"]');
+
+    expect(hero).toHaveClass("categoryHeroShowcaseFiberLaser");
+    expect(within(hero as HTMLElement).getByText(description)).toBeInTheDocument();
+    expect(within(hero as HTMLElement).getByText(secondaryDescription)).toBeInTheDocument();
+    for (const tag of tags) expect(within(hero as HTMLElement).getByText(tag)).toBeInTheDocument();
+  });
+
   it("upgrades the previously published shearing hero image without changing later modules", () => {
     const document = createDefaultCategoryPageDocument(category, products);
     document.nodes = document.nodes.map((node) => node.type === "CATEGORY_HERO"

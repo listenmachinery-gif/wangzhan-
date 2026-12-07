@@ -13,12 +13,13 @@ export function CategoryHeroSection({ node, content }: { node: PageNode; content
     || (content.categoryLabel === "SHEET METAL CUTTING SOLUTIONS"
       && content.title === "Industrial Shearing Machines"
       && Boolean(content.secondaryDescription && content.tags.length && content.emphasis));
+  const isFiberLaserShowcase = content.categoryLabel === "PRECISION FIBER LASER CUTTING SOLUTIONS";
   const heroImage = content.image || content.backgroundImage;
   const shearingHeroImage = content.image === "/products/shearing/hydraulic-guillotine-shearing-machine-transparent.png"
     ? "/products/shearing/hydraulic-guillotine-shearing-machine-hero.png"
     : heroImage;
   if (isShearingShowcase) {
-    return <CategorySection node={node} anchorId={content.anchorId} heroVariant="shearing-showcase" className="categoryHeroShowcase">
+    return <CategorySection node={node} anchorId={content.anchorId} heroVariant="shearing-showcase" className={`categoryHeroShowcase${isFiberLaserShowcase ? " categoryHeroShowcaseFiberLaser" : ""}`}>
       <Image src="/products/explorer/industrial-studio-background.webp" alt="" fill priority sizes="100vw" className="categoryHeroShowcaseBackground" />
       <div className="categoryHeroShowcaseShade" aria-hidden="true" />
       <div className="categoryHeroShowcaseInner">
