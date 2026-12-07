@@ -36,6 +36,7 @@ import { ProductApplicationsEditor } from "@/components/admin/pages/ProductAppli
 import { ProductionSolutionsEditor } from "@/components/admin/pages/ProductionSolutionsEditor";
 import { EngineeringSupportEditor } from "@/components/admin/pages/EngineeringSupportEditor";
 import { ProductInquiryEditor } from "@/components/admin/pages/ProductInquiryEditor";
+import { ProductDetailPageEditor } from "@/components/admin/product-detail/ProductDetailPageEditor";
 import { CategoryModuleEditor } from "@/components/admin/category-pages/CategoryModuleEditor";
 import { CategoryPageTemplate } from "@/components/category-page/CategoryPageTemplate";
 import { PageRenderer } from "@/components/page-builder/PageRenderer";
@@ -63,6 +64,7 @@ import { productApplicationsContentSchema } from "@/lib/product-applications/con
 import { productionSolutionsContentSchema } from "@/lib/production-solutions/config";
 import { engineeringSupportContentSchema } from "@/lib/engineering-support/config";
 import { productInquiryContentSchema } from "@/lib/product-inquiry/config";
+import { productDetailPageContentSchema } from "@/lib/product-detail/schema";
 import { createCategoryBuilderNode, getCategoryModuleDefinitions } from "@/lib/category-page/admin";
 import type { CategoryPageRenderContext } from "@/lib/category-page/context";
 
@@ -1297,6 +1299,15 @@ export function PageBuilder({
                 ) : selected.type === "PRODUCT_INQUIRY" && productInquiryContentSchema.safeParse(selected.content).success ? (
                   <ProductInquiryEditor
                     content={productInquiryContentSchema.parse(selected.content)}
+                    onChange={(content) => {
+                      const nodes = [...document.nodes];
+                      nodes[selectedIndex] = { ...selected, content } as PageNode;
+                      commit({ ...document, nodes });
+                    }}
+                  />
+                ) : selected.type === "PRODUCT_DETAIL_PAGE" && productDetailPageContentSchema.safeParse(selected.content).success ? (
+                  <ProductDetailPageEditor
+                    content={productDetailPageContentSchema.parse(selected.content)}
                     onChange={(content) => {
                       const nodes = [...document.nodes];
                       nodes[selectedIndex] = { ...selected, content } as PageNode;

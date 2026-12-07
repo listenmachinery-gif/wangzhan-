@@ -1,0 +1,209 @@
+"use client";
+
+import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
+import { useState, type ReactNode } from "react";
+
+import { MediaAssetPicker } from "@/components/admin/pages/MediaAssetPicker";
+import type { ProductDetailPageContent } from "@/lib/product-detail/schema";
+
+type Sections = ProductDetailPageContent["sections"];
+type SectionKey = keyof Sections;
+type TabKey = "hero" | SectionKey | "seo";
+
+const tabs: Array<{ key: TabKey; label: string }> = [
+  { key: "hero", label: "Banner" },
+  { key: "overview", label: "概览" },
+  { key: "core-advantages", label: "核心优势" },
+  { key: "product-details", label: "产品细节" },
+  { key: "material-versatility", label: "材料适用" },
+  { key: "technical-specifications", label: "技术参数" },
+  { key: "optional-configurations", label: "可选配置" },
+  { key: "industry-applications", label: "行业应用" },
+  { key: "request-a-quote", label: "询盘模块" },
+  { key: "seo", label: "SEO" },
+];
+
+const inputClass = "mt-1 h-10 w-full rounded-lg border border-neutral-300 bg-white px-3 text-sm outline-none focus:border-[#80C900] focus:ring-2 focus:ring-[#80C900]/20";
+const areaClass = "mt-1 min-h-24 w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#80C900] focus:ring-2 focus:ring-[#80C900]/20";
+
+function makeId(prefix: string) {
+  return `${prefix}-${Date.now().toString(36)}`;
+}
+
+function move<T>(items: T[], index: number, direction: -1 | 1) {
+  const target = index + direction;
+  if (target < 0 || target >= items.length) return items;
+  const next = [...items];
+  [next[index], next[target]] = [next[target], next[index]];
+  return next;
+}
+
+function Field({ label, children }: { label: string; children: ReactNode }) {
+  return <label className="block text-xs font-semibold text-neutral-700">{label}{children}</label>;
+}
+
+function TextField({ label, value, onChange, multiline = false }: { label: string; value: string; onChange(value: string): void; multiline?: boolean }) {
+  return <Field label={label}>{multiline
+    ? <textarea aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className={areaClass} />
+    : <input aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className={inputClass} />}</Field>;
+}
+
+function MediaField({ label, value, alt, onChange }: { label: string; value: string; alt: string; onChange(value: string, alt?: string): void }) {
+  return <div>
+    <TextField label={label} value={value} onChange={(next) => onChange(next)} />
+    <div className="mt-2"><MediaAssetPicker kind="image" label={`从媒体库选择${label}`} onSelect={(media) => onChange(media.url, media.altText || alt)} /></div>
+  </div>;
+}
+
+function ListActions({ index, count, onMove, onDelete }: { index: number; count: number; onMove(direction: -1 | 1): void; onDelete(): void }) {
+  return <div className="flex gap-1">
+    <button type="button" aria-label="上移项目" disabled={index === 0} onClick={() => onMove(-1)} className="rounded border p-1.5 disabled:opacity-30"><ArrowUp className="size-4" /></button>
+    <button type="button" aria-label="下移项目" disabled={index === count - 1} onClick={() => onMove(1)} className="rounded border p-1.5 disabled:opacity-30"><ArrowDown className="size-4" /></button>
+    <button type="button" aria-label="删除项目" disabled={count <= 1} onClick={onDelete} className="rounded border p-1.5 text-red-600 disabled:opacity-30"><Trash2 className="size-4" /></button>
+  </div>;
+}
+
+function AddButton({ label, onClick }: { label: string; onClick(): void }) {
+  return <button type="button" aria-label={label} onClick={onClick} className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-lg border border-[#80C900] px-3 text-sm font-semibold text-[#4f7e00]"><Plus className="size-4" />{label}</button>;
+}
+
+function Panel({ title, description, children }: { title: string; description: string; children: ReactNode }) {
+  return <section className="space-y-4" aria-label={title}>
+    <div><h3 className="text-sm font-semibold text-neutral-950">{title}</h3><p className="mt-1 text-xs leading-5 text-neutral-500">{description}</p></div>
+    {children}
+  </section>;
+}
+
+function HeadingFields({ section, onChange }: { section: { eyebrow: string; title: string; description: string }; onChange(patch: Partial<typeof section>): void }) {
+  return <div className="grid gap-3">
+    <TextField label="顶部小标题" value={section.eyebrow} onChange={(eyebrow) => onChange({ eyebrow })} />
+    <TextField label="模块主标题" value={section.title} onChange={(title) => onChange({ title })} />
+    <TextField label="模块说明" value={section.description} onChange={(description) => onChange({ description })} multiline />
+  </div>;
+}
+
+export function ProductDetailPageEditor({ content, onChange }: { content: ProductDetailPageContent; onChange(content: ProductDetailPageContent): void }) {
+  const [active, setActive] = useState<TabKey>("hero");
+  const tabLabel = tabs.find((tab) => tab.key === active)?.label ?? "内容";
+
+  function patchSection<K extends SectionKey>(key: K, patch: Partial<Sections[K]>) {
+    onChange({ ...content, sections: { ...content.sections, [key]: { ...content.sections[key], ...patch } } });
+  }
+
+  function renderHero() {
+    const hero = content.hero;
+    return <Panel title="产品 Banner" description="前台使用英文；设备图保持完整比例。图片选择后仍可单独修改 ALT 和说明。">
+      <div className="grid gap-3">
+        <TextField label="Banner 顶部小标题" value={hero.eyebrow} onChange={(eyebrow) => onChange({ ...content, hero: { ...hero, eyebrow } })} />
+        <TextField label="Banner 主标题" value={hero.title} onChange={(title) => onChange({ ...content, hero: { ...hero, title } })} />
+        {hero.paragraphs.map((paragraph, index) => <TextField key={index} label={`Banner 说明 ${index + 1}`} value={paragraph} multiline onChange={(value) => onChange({ ...content, hero: { ...hero, paragraphs: hero.paragraphs.map((item, itemIndex) => itemIndex === index ? value : item) } })} />)}
+        <TextField label="卖点（每行一条，最多 3 条）" value={hero.highlights.join("\n")} multiline onChange={(value) => onChange({ ...content, hero: { ...hero, highlights: value.split("\n").map((item) => item.trim()).filter(Boolean).slice(0, 3) } })} />
+        <MediaField label="设备主图" value={hero.image} alt={hero.imageAlt} onChange={(image, imageAlt) => onChange({ ...content, hero: { ...hero, image, imageAlt: imageAlt ?? hero.imageAlt } })} />
+        <TextField label="设备主图 ALT" value={hero.imageAlt} onChange={(imageAlt) => onChange({ ...content, hero: { ...hero, imageAlt } })} />
+        <TextField label="设备主图说明" value={hero.imageCaption} onChange={(imageCaption) => onChange({ ...content, hero: { ...hero, imageCaption } })} />
+        <div className="grid grid-cols-2 gap-3"><Field label="图片位置"><select aria-label="图片位置" value={hero.imagePosition} onChange={(event) => onChange({ ...content, hero: { ...hero, imagePosition: event.target.value as typeof hero.imagePosition } })} className={inputClass}><option value="center">居中</option><option value="top">顶部</option><option value="bottom">底部</option><option value="left">左侧</option><option value="right">右侧</option></select></Field><Field label="图片缩放"><input aria-label="图片缩放" type="number" min="0.5" max="1.5" step="0.05" value={hero.imageScale} onChange={(event) => onChange({ ...content, hero: { ...hero, imageScale: Number(event.target.value) } })} className={inputClass} /></Field></div>
+        <div className="grid grid-cols-2 gap-3"><TextField label="主按钮文字" value={hero.primaryCta.label} onChange={(label) => onChange({ ...content, hero: { ...hero, primaryCta: { ...hero.primaryCta, label } } })} /><TextField label="主按钮链接" value={hero.primaryCta.href} onChange={(href) => onChange({ ...content, hero: { ...hero, primaryCta: { ...hero.primaryCta, href } } })} /></div>
+        <div className="grid grid-cols-2 gap-3"><TextField label="次按钮文字" value={hero.secondaryCta.label} onChange={(label) => onChange({ ...content, hero: { ...hero, secondaryCta: { ...hero.secondaryCta, label } } })} /><TextField label="次按钮链接" value={hero.secondaryCta.href} onChange={(href) => onChange({ ...content, hero: { ...hero, secondaryCta: { ...hero.secondaryCta, href } } })} /></div>
+      </div>
+    </Panel>;
+  }
+
+  function renderOverview() {
+    const section = content.sections.overview;
+    return <Panel title="Overview" description="编辑概览正文、关键参数摘要和右侧图片。">
+      <HeadingFields section={section} onChange={(patch) => patchSection("overview", patch)} />
+      <TextField label="概览正文（每行一段）" value={section.paragraphs.join("\n")} multiline onChange={(value) => patchSection("overview", { paragraphs: value.split("\n").map((item) => item.trim()).filter(Boolean) })} />
+      {section.highlights.map((item, index) => <div key={index} className="grid grid-cols-2 gap-3 rounded-lg border p-3"><TextField label={`参数名称 ${index + 1}`} value={item.label} onChange={(label) => patchSection("overview", { highlights: section.highlights.map((entry, itemIndex) => itemIndex === index ? { ...entry, label } : entry) })} /><TextField label={`参数值 ${index + 1}`} value={item.value} onChange={(value) => patchSection("overview", { highlights: section.highlights.map((entry, itemIndex) => itemIndex === index ? { ...entry, value } : entry) })} /></div>)}
+      <AddButton label="新增概览参数" onClick={() => patchSection("overview", { highlights: [...section.highlights, { label: "New item", value: "Value" }] })} />
+      <MediaField label="概览图片" value={section.image.src} alt={section.image.alt} onChange={(src, alt) => patchSection("overview", { image: { ...section.image, src, alt: alt ?? section.image.alt } })} />
+      <TextField label="概览图片 ALT" value={section.image.alt} onChange={(alt) => patchSection("overview", { image: { ...section.image, alt } })} />
+      <TextField label="概览图片说明" value={section.image.caption} onChange={(caption) => patchSection("overview", { image: { ...section.image, caption } })} />
+    </Panel>;
+  }
+
+  function renderAdvantages() {
+    const section = content.sections["core-advantages"];
+    return <Panel title="Core Advantages" description="优势可排序，并可为每项配置独立图片。"><HeadingFields section={section} onChange={(patch) => patchSection("core-advantages", patch)} />
+      {section.items.map((item, index) => <article key={item.id} className="space-y-3 rounded-lg border p-3"><div className="flex items-center justify-between"><strong className="text-xs">优势 {index + 1}</strong><ListActions index={index} count={section.items.length} onMove={(direction) => patchSection("core-advantages", { items: move(section.items, index, direction) })} onDelete={() => patchSection("core-advantages", { items: section.items.filter((_, itemIndex) => itemIndex !== index) })} /></div><TextField label="优势标题" value={item.title} onChange={(title) => patchSection("core-advantages", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, title } : entry) })} /><TextField label="优势说明" value={item.description} multiline onChange={(description) => patchSection("core-advantages", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, description } : entry) })} /><MediaField label="优势图片" value={item.image} alt={item.imageAlt} onChange={(image, imageAlt) => patchSection("core-advantages", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, image, imageAlt: imageAlt ?? entry.imageAlt } : entry) })} /><TextField label="优势图片 ALT" value={item.imageAlt} onChange={(imageAlt) => patchSection("core-advantages", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, imageAlt } : entry) })} /></article>)}
+      <AddButton label="新增核心优势" onClick={() => patchSection("core-advantages", { items: [...section.items, { id: makeId("advantage"), title: "New advantage", description: "Add verified product-specific content.", image: "", imageAlt: "" }] })} />
+    </Panel>;
+  }
+
+  function renderDetails() {
+    const section = content.sections["product-details"];
+    return <Panel title="Product Details" description="管理产品细节图、ALT、说明与对应技术文字。"><HeadingFields section={section} onChange={(patch) => patchSection("product-details", patch)} />
+      {section.items.map((item, index) => <article key={item.id} className="space-y-3 rounded-lg border p-3"><div className="flex items-center justify-between"><strong className="text-xs">细节 {index + 1}</strong><ListActions index={index} count={section.items.length} onMove={(direction) => patchSection("product-details", { items: move(section.items, index, direction) })} onDelete={() => patchSection("product-details", { items: section.items.filter((_, itemIndex) => itemIndex !== index) })} /></div><TextField label="部件名称" value={item.componentName} onChange={(componentName) => patchSection("product-details", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, componentName } : entry) })} /><TextField label="技术说明" value={item.technicalDescription} multiline onChange={(technicalDescription) => patchSection("product-details", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, technicalDescription } : entry) })} /><MediaField label="细节图片" value={item.image} alt={item.alt} onChange={(image, alt) => patchSection("product-details", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, image, alt: alt ?? entry.alt } : entry) })} /><TextField label="图片 ALT" value={item.alt} onChange={(alt) => patchSection("product-details", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, alt } : entry) })} /><TextField label="图片说明" value={item.caption} onChange={(caption) => patchSection("product-details", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, caption } : entry) })} /></article>)}
+      <AddButton label="新增产品细节" onClick={() => patchSection("product-details", { items: [...section.items, { id: makeId("detail"), image: content.hero.image, alt: content.hero.imageAlt, caption: "", componentName: "New detail", technicalDescription: "Add verified technical detail." }] })} />
+    </Panel>;
+  }
+
+  function renderMaterials() {
+    const section = content.sections["material-versatility"];
+    return <Panel title="Material Versatility" description="只有经过核实的材料能力才应标记为已验证。"><HeadingFields section={section} onChange={(patch) => patchSection("material-versatility", patch)} />
+      {section.items.map((item, index) => <article key={item.id} className="space-y-3 rounded-lg border p-3"><div className="flex items-center justify-between"><strong className="text-xs">材料 {index + 1}</strong><ListActions index={index} count={section.items.length} onMove={(direction) => patchSection("material-versatility", { items: move(section.items, index, direction) })} onDelete={() => patchSection("material-versatility", { items: section.items.filter((_, itemIndex) => itemIndex !== index) })} /></div><TextField label="材料名称" value={item.material} onChange={(material) => patchSection("material-versatility", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, material } : entry) })} /><TextField label="适用能力" value={item.capability} multiline onChange={(capability) => patchSection("material-versatility", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, capability } : entry) })} /><TextField label="限制说明" value={item.limitations} multiline onChange={(limitations) => patchSection("material-versatility", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, limitations } : entry) })} /><label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={item.verified} onChange={(event) => patchSection("material-versatility", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, verified: event.target.checked } : entry) })} />数据已经核实</label></article>)}
+      <AddButton label="新增适用材料" onClick={() => patchSection("material-versatility", { items: [...section.items, { id: makeId("material"), material: "New material", capability: "Add verified capability.", limitations: "Confirm before production.", verified: false }] })} />
+      <TextField label="材料模块注释" value={section.note} multiline onChange={(note) => patchSection("material-versatility", { note })} />
+    </Panel>;
+  }
+
+  function renderSpecifications() {
+    const section = content.sections["technical-specifications"];
+    const updateColumn = (index: number, patch: Partial<(typeof section.columns)[number]>) => patchSection("technical-specifications", { columns: section.columns.map((item, itemIndex) => itemIndex === index ? { ...item, ...patch } : item) });
+    const addColumn = () => {
+      const key = makeId("column");
+      patchSection("technical-specifications", { columns: [...section.columns, { key, label: "New column", unit: "" }], rows: section.rows.map((row) => ({ ...row, cells: { ...row.cells, [key]: "" } })) });
+    };
+    const removeColumn = (index: number) => {
+      const key = section.columns[index].key;
+      patchSection("technical-specifications", { columns: section.columns.filter((_, itemIndex) => itemIndex !== index), rows: section.rows.map((row) => ({ ...row, cells: Object.fromEntries(Object.entries(row.cells).filter(([cellKey]) => cellKey !== key)) })) });
+    };
+    return <Panel title="Technical Specifications" description="所有值和单位均按原始真实数据保存；可视化增加、删除和排序行列。"><HeadingFields section={section} onChange={(patch) => patchSection("technical-specifications", patch)} />
+      <div className="space-y-3"><h4 className="text-xs font-semibold">参数列</h4>{section.columns.map((column, index) => <div key={column.key} className="grid gap-2 rounded-lg border p-3 sm:grid-cols-[1fr_0.7fr_auto]"><TextField label={`列 ${index + 1} 名称`} value={column.label} onChange={(label) => updateColumn(index, { label })} /><TextField label={`列 ${index + 1} 单位`} value={column.unit} onChange={(unit) => updateColumn(index, { unit })} /><button type="button" aria-label={`删除参数列 ${index + 1}`} onClick={() => removeColumn(index)} className="mt-5 rounded border p-2 text-red-600"><Trash2 className="size-4" /></button></div>)}<AddButton label="新增参数列" onClick={addColumn} /></div>
+      <div className="space-y-3"><h4 className="text-xs font-semibold">参数行</h4>{section.rows.map((row, rowIndex) => <div key={row.id} className="rounded-lg border p-3"><div className="mb-2 flex items-center justify-between"><strong className="text-xs">第 {rowIndex + 1} 行</strong><div className="flex gap-1"><button type="button" aria-label={`上移参数行 ${rowIndex + 1}`} onClick={() => patchSection("technical-specifications", { rows: move(section.rows, rowIndex, -1) })} className="rounded border p-1.5"><ArrowUp className="size-4" /></button><button type="button" aria-label={`下移参数行 ${rowIndex + 1}`} onClick={() => patchSection("technical-specifications", { rows: move(section.rows, rowIndex, 1) })} className="rounded border p-1.5"><ArrowDown className="size-4" /></button><button type="button" aria-label={`删除参数行 ${rowIndex + 1}`} onClick={() => patchSection("technical-specifications", { rows: section.rows.filter((_, index) => index !== rowIndex) })} className="rounded border p-1.5 text-red-600"><Trash2 className="size-4" /></button></div></div><div className="grid gap-2">{section.columns.map((column) => <TextField key={column.key} label={`${column.label}${column.unit ? ` (${column.unit})` : ""}`} value={row.cells[column.key] ?? ""} onChange={(value) => patchSection("technical-specifications", { rows: section.rows.map((entry, index) => index === rowIndex ? { ...entry, cells: { ...entry.cells, [column.key]: value } } : entry) })} />)}</div></div>)}<AddButton label="新增参数行" onClick={() => patchSection("technical-specifications", { rows: [...section.rows, { id: makeId("specification"), cells: Object.fromEntries(section.columns.map((column) => [column.key, ""])) }] })} /></div>
+      <TextField label="参数表注释" value={section.note} multiline onChange={(note) => patchSection("technical-specifications", { note })} />
+    </Panel>;
+  }
+
+  function renderOptions() {
+    const section = content.sections["optional-configurations"];
+    return <Panel title="Optional Configurations" description="编辑配置、图片、兼容型号和可用状态。"><HeadingFields section={section} onChange={(patch) => patchSection("optional-configurations", patch)} />{section.items.map((item, index) => <article key={item.id} className="space-y-3 rounded-lg border p-3"><div className="flex items-center justify-between"><strong className="text-xs">配置 {index + 1}</strong><ListActions index={index} count={section.items.length} onMove={(direction) => patchSection("optional-configurations", { items: move(section.items, index, direction) })} onDelete={() => patchSection("optional-configurations", { items: section.items.filter((_, itemIndex) => itemIndex !== index) })} /></div><TextField label="配置名称" value={item.title} onChange={(title) => patchSection("optional-configurations", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, title } : entry) })} /><TextField label="配置说明" value={item.description} multiline onChange={(description) => patchSection("optional-configurations", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, description } : entry) })} /><MediaField label="配置图片" value={item.image} alt={item.imageAlt} onChange={(image, imageAlt) => patchSection("optional-configurations", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, image, imageAlt: imageAlt ?? entry.imageAlt } : entry) })} /><TextField label="图片 ALT" value={item.imageAlt} onChange={(imageAlt) => patchSection("optional-configurations", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, imageAlt } : entry) })} /><TextField label="兼容型号（逗号分隔）" value={item.compatibleModels.join(", ")} onChange={(value) => patchSection("optional-configurations", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, compatibleModels: value.split(",").map((model) => model.trim()).filter(Boolean) } : entry) })} /><Field label="可用状态"><select aria-label="可用状态" value={item.availability} onChange={(event) => patchSection("optional-configurations", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, availability: event.target.value as typeof item.availability } : entry) })} className={inputClass}><option value="standard">标准</option><option value="optional">可选</option><option value="custom">定制</option></select></Field></article>)}<AddButton label="新增可选配置" onClick={() => patchSection("optional-configurations", { items: [...section.items, { id: makeId("option"), title: "New configuration", description: "Add verified configuration details.", image: "", imageAlt: "", compatibleModels: [], availability: "optional" }] })} /></Panel>;
+  }
+
+  function renderApplications() {
+    const section = content.sections["industry-applications"];
+    return <Panel title="Industry Applications" description="每个行业应用可以独立设置图片、产品/工件和真实链接。"><HeadingFields section={section} onChange={(patch) => patchSection("industry-applications", patch)} />{section.items.map((item, index) => <article key={item.id} className="space-y-3 rounded-lg border p-3"><div className="flex items-center justify-between"><strong className="text-xs">应用 {index + 1}</strong><ListActions index={index} count={section.items.length} onMove={(direction) => patchSection("industry-applications", { items: move(section.items, index, direction) })} onDelete={() => patchSection("industry-applications", { items: section.items.filter((_, itemIndex) => itemIndex !== index) })} /></div><TextField label="行业/应用标题" value={item.title} onChange={(title) => patchSection("industry-applications", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, title } : entry) })} /><TextField label="应用说明" value={item.description} multiline onChange={(description) => patchSection("industry-applications", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, description } : entry) })} /><TextField label="对应产品或工件" value={item.productOrPart} onChange={(productOrPart) => patchSection("industry-applications", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, productOrPart } : entry) })} /><MediaField label="应用图片" value={item.image} alt={item.imageAlt} onChange={(image, imageAlt) => patchSection("industry-applications", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, image, imageAlt: imageAlt ?? entry.imageAlt } : entry) })} /><TextField label="图片 ALT" value={item.imageAlt} onChange={(imageAlt) => patchSection("industry-applications", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, imageAlt } : entry) })} /><TextField label="详情链接" value={item.href} onChange={(href) => patchSection("industry-applications", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, href } : entry) })} /></article>)}<AddButton label="新增行业应用" onClick={() => patchSection("industry-applications", { items: [...section.items, { id: makeId("application"), title: "New application", description: "Add verified application content.", productOrPart: "Workpiece", image: "", imageAlt: "", href: `/products/${content.slug}` }] })} /></Panel>;
+  }
+
+  function renderQuote() {
+    const section = content.sections["request-a-quote"];
+    const fieldKeys = Object.keys(section.fields) as Array<keyof typeof section.fields>;
+    return <Panel title="Request a Quote" description="该模块继续使用现有真实询盘接口；这里编辑展示文字和字段要求。"><HeadingFields section={section} onChange={(patch) => patchSection("request-a-quote", patch)} />{section.services.map((item, index) => <div key={item.id} className="grid gap-2 rounded-lg border p-3"><TextField label="序号" value={item.number} onChange={(number) => patchSection("request-a-quote", { services: section.services.map((entry, itemIndex) => itemIndex === index ? { ...entry, number } : entry) })} /><TextField label="服务标题" value={item.title} onChange={(title) => patchSection("request-a-quote", { services: section.services.map((entry, itemIndex) => itemIndex === index ? { ...entry, title } : entry) })} /><TextField label="服务说明" value={item.description} multiline onChange={(description) => patchSection("request-a-quote", { services: section.services.map((entry, itemIndex) => itemIndex === index ? { ...entry, description } : entry) })} /></div>)}<AddButton label="新增服务步骤" onClick={() => patchSection("request-a-quote", { services: [...section.services, { id: makeId("service"), number: String(section.services.length + 1).padStart(2, "0"), title: "New service", description: "Add service details." }] })} /><TextField label="表单标题" value={section.formHeading} onChange={(formHeading) => patchSection("request-a-quote", { formHeading })} /><TextField label="表单说明" value={section.formDescription} multiline onChange={(formDescription) => patchSection("request-a-quote", { formDescription })} /><TextField label="提交按钮文字" value={section.submitLabel} onChange={(submitLabel) => patchSection("request-a-quote", { submitLabel })} /><TextField label="提交成功提示" value={section.successMessage} onChange={(successMessage) => patchSection("request-a-quote", { successMessage })} /><div className="space-y-3">{fieldKeys.map((key) => <div key={key} className="grid gap-2 rounded-lg border p-3"><strong className="text-xs uppercase">{key}</strong><TextField label="字段名称" value={section.fields[key].label} onChange={(label) => patchSection("request-a-quote", { fields: { ...section.fields, [key]: { ...section.fields[key], label } } })} /><TextField label="占位文字" value={section.fields[key].placeholder} onChange={(placeholder) => patchSection("request-a-quote", { fields: { ...section.fields, [key]: { ...section.fields[key], placeholder } } })} /><label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={section.fields[key].required} onChange={(event) => patchSection("request-a-quote", { fields: { ...section.fields, [key]: { ...section.fields[key], required: event.target.checked } } })} />必填</label></div>)}</div></Panel>;
+  }
+
+  function renderSeo() {
+    const seo = content.seo;
+    return <Panel title="SEO 设置" description="发布后由服务端输出，不覆盖网站其他页面的 SEO。"><TextField label="SEO 标题" value={seo.title} onChange={(title) => onChange({ ...content, seo: { ...seo, title } })} /><TextField label="SEO 描述" value={seo.description} multiline onChange={(description) => onChange({ ...content, seo: { ...seo, description } })} /><TextField label="Canonical 路径" value={seo.canonical} onChange={(canonical) => onChange({ ...content, seo: { ...seo, canonical } })} /><MediaField label="社交分享图片" value={seo.openGraphImage} alt={seo.openGraphImageAlt} onChange={(openGraphImage, openGraphImageAlt) => onChange({ ...content, seo: { ...seo, openGraphImage, openGraphImageAlt: openGraphImageAlt ?? seo.openGraphImageAlt } })} /><TextField label="社交分享图片 ALT" value={seo.openGraphImageAlt} onChange={(openGraphImageAlt) => onChange({ ...content, seo: { ...seo, openGraphImageAlt } })} /><label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={seo.robotsIndex} onChange={(event) => onChange({ ...content, seo: { ...seo, robotsIndex: event.target.checked } })} />允许搜索引擎收录</label></Panel>;
+  }
+
+  const panels: Record<TabKey, () => ReactNode> = {
+    hero: renderHero,
+    overview: renderOverview,
+    "core-advantages": renderAdvantages,
+    "product-details": renderDetails,
+    "material-versatility": renderMaterials,
+    "technical-specifications": renderSpecifications,
+    "optional-configurations": renderOptions,
+    "industry-applications": renderApplications,
+    "request-a-quote": renderQuote,
+    seo: renderSeo,
+  };
+
+  return <div>
+    <div className={`mb-4 rounded-lg border px-3 py-2 text-xs ${content.migrationStatus === "ready" ? "border-green-200 bg-green-50 text-green-800" : "border-amber-200 bg-amber-50 text-amber-900"}`}>
+      <strong>{content.migrationStatus === "ready" ? "迁移数据已通过发布检查" : "迁移草稿需要人工核对"}</strong>
+      {content.reviewNotes.length ? <ul className="mt-1 list-disc pl-4">{content.reviewNotes.map((note) => <li key={note}>{note}</li>)}</ul> : null}
+    </div>
+    <div role="tablist" aria-label="产品详情页编辑模块" className="mb-5 flex gap-2 overflow-x-auto pb-2">{tabs.map((tab) => <button key={tab.key} type="button" role="tab" aria-selected={active === tab.key} onClick={() => setActive(tab.key)} className={`shrink-0 rounded-full px-3 py-2 text-xs font-semibold ${active === tab.key ? "bg-[#80C900] text-[#1c250f]" : "bg-neutral-100 text-neutral-600"}`}>{tab.label}</button>)}</div>
+    <div role="tabpanel" aria-label={tabLabel}>{panels[active]()}</div>
+  </div>;
+}

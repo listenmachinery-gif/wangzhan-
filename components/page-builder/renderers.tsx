@@ -42,6 +42,8 @@ import { EngineeringSupport } from "@/components/products/EngineeringSupport";
 import type { EngineeringSupportContent } from "@/lib/engineering-support/config";
 import { ProductInquiry } from "@/components/products/ProductInquiry";
 import type { ProductInquiryContent } from "@/lib/product-inquiry/config";
+import { ProductDetailPageTemplate } from "@/components/product-detail/ProductDetailPageTemplate";
+import type { ProductDetailPageContent } from "@/lib/product-detail/schema";
 
 type Content = Record<string, unknown>;
 type Item = { title: string; body?: string; description?: string; image?: string; href?: string };
@@ -76,6 +78,8 @@ function Advantages({ content }: { content: Content }) {
 
 export function renderNodeContent(type: PageComponentType, content: Content, children: ReactNode) {
   switch (type) {
+    case "PRODUCT_DETAIL_PAGE":
+      return <ProductDetailPageTemplate content={content as ProductDetailPageContent} />;
     case "PRODUCT_EXPLORER": {
       const explorerContent = content as ProductExplorerContent;
       const previewCategories: ProductExplorerViewCategory[] = explorerContent.categories.map((category) => ({

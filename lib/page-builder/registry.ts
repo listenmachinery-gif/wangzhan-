@@ -43,6 +43,8 @@ import {
   CATEGORY_PAGE_MODULE_LABELS,
   categoryPageContentSchemas,
 } from "@/lib/category-page/schemas";
+import { createProductDetailDraft } from "@/lib/product-detail/migration";
+import { productDetailPageContentSchema } from "@/lib/product-detail/schema";
 
 export type EditorFieldKind = "text" | "textarea" | "url" | "number" | "boolean" | "list" | "json";
 
@@ -255,6 +257,27 @@ export const componentRegistry: ComponentDefinition[] = [
     editorFields: [{ key: "eyebrow", label: "眉题", kind: "text" }, { key: "heading", label: "表单标题", kind: "text" }, { key: "description", label: "补充说明", kind: "textarea" }],
   }),
 ];
+
+componentRegistry.push(define({
+  type: "PRODUCT_DETAIL_PAGE",
+  label: "统一产品详情页",
+  group: "外贸业务",
+  description: "产品 Banner、八个固定内容模块、真实参数表、询盘与 SEO 的统一编辑入口",
+  defaultContent: createProductDetailDraft({
+    productId: "new-product",
+    slug: "new-product",
+    name: "New Product",
+    summary: "Add the verified product summary before publication.",
+    description: "Add the verified product overview before publication.",
+    categoryName: "Industrial Machinery",
+    image: "/products/hydraulic-press-brake-hero.png",
+    imageAlt: "ZYRON industrial machine",
+    modules: [],
+    legacy: { highlights: [], specs: [], applications: [], options: [] },
+  }) as unknown as Record<string, unknown>,
+  contentSchema: productDetailPageContentSchema,
+  editorFields: [],
+}));
 
 
 componentRegistry.push(

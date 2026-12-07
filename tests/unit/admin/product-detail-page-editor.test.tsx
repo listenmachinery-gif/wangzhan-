@@ -1,0 +1,72 @@
+// @vitest-environment jsdom
+
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { ProductDetailPageEditor } from "@/components/admin/product-detail/ProductDetailPageEditor";
+import { PageRenderer } from "@/components/page-builder/PageRenderer";
+import { createProductDetailDraft, productDetailDocument } from "@/lib/product-detail/migration";
+import { getComponentDefinition } from "@/lib/page-builder/registry";
+
+const content = createProductDetailDraft({
+  productId: "product-1",
+  slug: "test-machine",
+  name: "Test Machine",
+  summary: "Verified summary.",
+  description: "Verified overview.",
+  categoryName: "Test Machines",
+  image: "/products/test-machine.png",
+  imageAlt: "ZYRON Test Machine",
+  modules: [],
+  legacy: {
+    highlights: ["Rigid frame"],
+    specs: [{ label: "Model", value: "TM-100" }],
+    applications: ["Metal fabrication"],
+    options: ["Safety guard"],
+  },
+});
+
+afterEach(cleanup);
+
+describe("unified product detail page builder", () => {
+  it("registers and server-renders the complete product page component", () => {
+    const definition = getComponentDefinition("PRODUCT_DETAIL_PAGE");
+    expect(definition?.label).toBe("统一产品详情页");
+    expect(definition?.contentSchema.safeParse(content).success).toBe(true);
+
+    render(<PageRenderer document={productDetailDocument(content)} />);
+    expect(screen.getByRole("heading", { level: 1, name: "Test Machine" })).toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: "Product sections" })).toBeInTheDocument();
+  });
+
+  it("edits English content through Chinese structured controls", () => {
+    const onChange = vi.fn();
+    render(<ProductDetailPageEditor content={content} onChange={onChange} />);
+
+    expect(screen.getByRole("tab", { name: "Banner" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "技术参数" })).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Banner 主标题"), { target: { value: "Updated Machine" } });
+    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({
+      hero: expect.objectContaining({ title: "Updated Machine" }),
+    }));
+  });
+
+  it("visually edits specification columns and rows without changing units", () => {
+    const onChange = vi.fn();
+    render(<ProductDetailPageEditor content={content} onChange={onChange} />);
+    fireEvent.click(screen.getByRole("tab", { name: "技术参数" }));
+
+    const panel = screen.getByRole("tabpanel", { name: "技术参数" });
+    expect(within(panel).getByDisplayValue("Model")).toBeInTheDocument();
+    fireEvent.click(within(panel).getByRole("button", { name: "新增参数列" }));
+    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({
+      sections: expect.objectContaining({
+        "technical-specifications": expect.objectContaining({
+          columns: expect.arrayContaining([expect.objectContaining({ unit: "" })]),
+        }),
+      }),
+    }));
+    fireEvent.click(within(panel).getByRole("button", { name: "新增参数行" }));
+    expect(onChange).toHaveBeenCalled();
+  });
+});
