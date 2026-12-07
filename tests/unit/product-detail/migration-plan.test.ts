@@ -28,4 +28,14 @@ describe("product detail migration planning", () => {
     expect(plan.update).toHaveLength(0);
     expect(plan.preserve).toHaveLength(1);
   });
+
+  it("never refreshes the draft of an already published unified page", () => {
+    const plan = planProductDetailDrafts(
+      [{ id: "p3", slug: "three" }],
+      [{ id: "page-3", slug: "product-three", version: 9, draft: unified, published: true }],
+      { refreshNeedsReview: true },
+    );
+    expect(plan.update).toHaveLength(0);
+    expect(plan.preserve).toHaveLength(1);
+  });
 });

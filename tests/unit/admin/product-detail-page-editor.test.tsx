@@ -53,7 +53,11 @@ describe("unified product detail page builder", () => {
 
   it("lets an administrator explicitly complete migration review", () => {
     const onChange = vi.fn();
-    render(<ProductDetailPageEditor content={content} onChange={onChange} />);
+    render(<ProductDetailPageEditor content={{
+      ...content,
+      migrationStatus: "needs-review",
+      reviewNotes: ["Confirm the migrated content."],
+    }} onChange={onChange} />);
 
     fireEvent.click(screen.getByRole("button", { name: "标记为已核对" }));
 

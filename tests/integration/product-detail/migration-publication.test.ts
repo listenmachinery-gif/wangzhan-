@@ -82,6 +82,40 @@ describe("product detail production migration", () => {
     const review = await db.sitePage.findUniqueOrThrow({ where: { slug: "product-review-machine" } });
     expect(review.status).toBe("DRAFT");
     expect(review.publishedContent).toBeNull();
+
+    const reviewProduct = await db.product.findUniqueOrThrow({ where: { slug: "review-machine" } });
+    await db.productSection.createMany({
+      data: completeSections.map((section, position) => ({
+        productId: reviewProduct.id,
+        type: section.type,
+        position,
+        content: section.content as Prisma.InputJsonValue,
+      })),
+    });
+
+    const refreshed = await migrateUnifiedProductDetailPages({
+      database: db,
+      apply: true,
+      publishReady: true,
+    });
+    expect(refreshed).toMatchObject({
+      totalProducts: 2,
+      updateCount: 1,
+      preservedCount: 1,
+      readyCount: 2,
+      needsReviewCount: 0,
+    });
+    expect(refreshed.publishedPageIds).toHaveLength(1);
+    await expect(db.sitePage.findUniqueOrThrow({ where: { slug: "product-review-machine" } }))
+      .resolves.toMatchObject({ status: "PUBLISHED" });
+
+    const idempotent = await migrateUnifiedProductDetailPages({
+      database: db,
+      apply: true,
+      publishReady: true,
+    });
+    expect(idempotent).toMatchObject({ createCount: 0, updateCount: 0, preservedCount: 2 });
+    expect(idempotent.publishedPageIds).toHaveLength(0);
   });
 
   it("migrates the complete legacy catalogue without aborting production", async () => {

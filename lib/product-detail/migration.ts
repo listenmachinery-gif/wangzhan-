@@ -253,3 +253,9 @@ export function shouldInitializeProductDetail(document: PageDocument | null | un
   return !document?.nodes.some((node) => node.type === ("PRODUCT_DETAIL_PAGE" as PageNode["type"]));
 }
 
+export function shouldRefreshProductDetail(document: PageDocument | null | undefined) {
+  const node = document?.nodes.find((item) => item.type === ("PRODUCT_DETAIL_PAGE" as PageNode["type"]));
+  const parsed = productDetailPageContentSchema.safeParse(node?.content);
+  return parsed.success && parsed.data.migrationStatus === "needs-review";
+}
+

@@ -100,8 +100,21 @@ export async function migrateUnifiedProductDetailPages({
   editorEmail?: string;
 }) {
   const products = await loadProducts(database);
-  const pages = await database.sitePage.findMany({ where: { pageType: "PRODUCT", slug: { startsWith: "product-" } }, select: { id: true, slug: true, version: true, draftContent: true } });
-  const plan = planProductDetailDrafts(products, pages.map((page) => ({ id: page.id, slug: page.slug, version: page.version, draft: safePageDocument(page.draftContent) })));
+  const pages = await database.sitePage.findMany({
+    where: { pageType: "PRODUCT", slug: { startsWith: "product-" } },
+    select: { id: true, slug: true, version: true, draftContent: true, publishedAt: true, publishedContent: true },
+  });
+  const plan = planProductDetailDrafts(
+    products,
+    pages.map((page) => ({
+      id: page.id,
+      slug: page.slug,
+      version: page.version,
+      draft: safePageDocument(page.draftContent),
+      published: Boolean(page.publishedAt && page.publishedContent),
+    })),
+    { refreshNeedsReview: true },
+  );
   const sources = new Map(products.map((product) => [product.id, productSource(product)]));
   const drafts = new Map([...sources].map(([id, source]) => [id, createProductDetailDraft(source)]));
   const completeness = products.map((product) => {
