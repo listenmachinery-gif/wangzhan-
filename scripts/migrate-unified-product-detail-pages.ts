@@ -4,7 +4,7 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@prisma/client";
 
 import { products as legacyProducts } from "../data/products";
-import { ROLES, type Principal, type RoleKey } from "../lib/auth/permissions";
+import { can, ROLES, type Principal, type RoleKey } from "../lib/auth/permissions";
 import { createProductDetailDraft, productDetailDocument, type ProductDetailMigrationSource } from "../lib/product-detail/migration";
 import { planProductDetailDrafts } from "../lib/product-detail/migration-plan";
 import { parsePageDocument, PageService } from "../lib/services/page-service";
@@ -81,8 +81,11 @@ async function migrationPrincipal(database: PrismaClient, email: string): Promis
   const user = await database.user.findUnique({ where: { email }, include: { roles: { include: { role: true } } } });
   if (!user || !user.isActive) throw new Error(`Active page editor not found: ${email}`);
   const roles = user.roles.map(({ role }) => role.key).filter((role): role is RoleKey => ROLES.includes(role as RoleKey));
-  if (!roles.includes("ADMIN") && !roles.includes("CONTENT_EDITOR")) throw new Error("The migration user must have page editing permission.");
-  return { id: user.id, email: user.email, name: user.name, roles };
+  const principal = { id: user.id, email: user.email, name: user.name, roles } satisfies Principal;
+  if (!can(principal, "page.write") || !can(principal, "page.publish")) {
+    throw new Error("The migration user must have page editing and publishing permission.");
+  }
+  return principal;
 }
 
 export async function migrateUnifiedProductDetailPages({

@@ -3,6 +3,8 @@ import { afterAll, beforeEach, describe, expect, it } from "vitest";
 
 import { db } from "@/lib/db/client";
 import { resetTestDatabase } from "@/lib/db/test-database";
+import { importLegacyCatalogue } from "@/lib/migration/catalogue-importer";
+import { readLegacyCatalogue } from "@/lib/migration/legacy-product-reader";
 import { parsePageDocument } from "@/lib/services/page-service";
 import { migrateUnifiedProductDetailPages } from "@/scripts/migrate-unified-product-detail-pages";
 
@@ -21,7 +23,7 @@ describe("product detail production migration", () => {
   beforeEach(async () => {
     await resetTestDatabase();
     const [role, user, category] = await Promise.all([
-      db.role.create({ data: { key: "ADMIN", name: "Administrator" } }),
+      db.role.create({ data: { key: "SUPER_ADMIN", name: "Super Administrator" } }),
       db.user.create({ data: { email: "admin@zyroncnc.com", name: "Publisher", passwordHash: "test", isActive: true } }),
       db.productCategory.create({ data: { name: "Verified Machines", slug: "verified-machines", status: "PUBLISHED", publishedAt: new Date() } }),
     ]);
@@ -80,5 +82,21 @@ describe("product detail production migration", () => {
     const review = await db.sitePage.findUniqueOrThrow({ where: { slug: "product-review-machine" } });
     expect(review.status).toBe("DRAFT");
     expect(review.publishedContent).toBeNull();
+  });
+
+  it("migrates the complete legacy catalogue without aborting production", async () => {
+    await resetTestDatabase();
+    const [role, user] = await Promise.all([
+      db.role.create({ data: { key: "ADMIN", name: "Administrator" } }),
+      db.user.create({ data: { email: "admin@zyroncnc.com", name: "Publisher", passwordHash: "test", isActive: true } }),
+    ]);
+    await db.userRole.create({ data: { userId: user.id, roleId: role.id } });
+    const catalogue = await readLegacyCatalogue({ includePageContent: true });
+    await importLegacyCatalogue({ database: db, catalogue, write: true });
+
+    const report = await migrateUnifiedProductDetailPages({ database: db, apply: true, publishReady: true });
+
+    expect(report.totalProducts).toBeGreaterThan(0);
+    expect(report.createdPageIds.length + report.updatedPageIds.length + report.preservedCount).toBe(report.totalProducts);
   });
 });
