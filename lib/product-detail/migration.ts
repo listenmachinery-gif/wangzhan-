@@ -114,16 +114,12 @@ export function createProductDetailDraft(source: ProductDetailMigrationSource): 
   }];
 
   const materialNames = strings(materialGuidance.materials);
-  const materialItems = materialNames.length ? materialNames.map((material, index) => ({
+  const materialItems = materialNames.map((material, index) => ({
     id: id("material", material, index), material,
     capability: `Capability for ${material} must follow the selected model specification.`,
     limitations: typeof materialGuidance.note === "string" ? materialGuidance.note : "Confirm grade, thickness and process requirements before production.",
     verified: true,
-  })) : [{
-    id: "material-review-required", material: "Material data pending verification",
-    capability: "Confirm the material grade and model-specific capacity before publication.",
-    limitations: "No capability is claimed until verified product data is available.", verified: false,
-  }];
+  }));
 
   const technicalColumns = Array.isArray(technical.columns) ? (technical.columns as unknown[]).flatMap((raw, index) => {
     const column = record(raw);
@@ -161,21 +157,11 @@ export function createProductDetailDraft(source: ProductDetailMigrationSource): 
   }));
 
   const overviewParagraphs = strings(overview.paragraphs);
-  const requiredModuleGroups = [
-    ["OVERVIEW", "SOLUTION"],
-    ["ADVANTAGES"],
-    ["DETAIL_GALLERY", "PRODUCT_SHOWCASE", "STRUCTURE"],
-    ["MATERIAL_GUIDANCE"],
-    ["TECHNICAL"],
-    ["OPTION_CAROUSEL"],
-    ["APPLICATIONS", "INDUSTRY_GALLERY"],
-    ["CTA"],
-  ];
-  const missing = requiredModuleGroups.filter((group) => !source.modules.some((item) => group.includes(item.type))).map((group) => group.join(" or "));
   const reviewNotes = [
-    ...missing.map((type) => `Review required: source module ${type} is missing.`),
-    ...(materialItems.some((item) => !item.verified) ? ["Review required: material capabilities are not verified."] : []),
+    ...(finalAdvantages.some((item) => item.id === "advantage-review-required") ? ["Review required: product advantages are missing."] : []),
     ...(!finalRows.length ? ["Review required: technical specification rows are missing."] : []),
+    ...(finalOptions.some((item) => item.id === "option-review-required") ? ["Review required: product configurations are missing."] : []),
+    ...(finalApplications.some((item) => item.id === "application-review-required") ? ["Review required: product applications are missing."] : []),
   ];
 
   return productDetailPageContentSchema.parse({

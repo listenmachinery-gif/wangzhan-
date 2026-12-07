@@ -97,6 +97,19 @@ describe("product detail production migration", () => {
     const report = await migrateUnifiedProductDetailPages({ database: db, apply: true, publishReady: true });
 
     expect(report.totalProducts).toBeGreaterThan(0);
+    expect(report.readyCount).toBe(report.totalProducts);
+    expect(report.needsReviewCount).toBe(0);
+    expect(report.publishedPageIds).toHaveLength(report.totalProducts);
     expect(report.createdPageIds.length + report.updatedPageIds.length + report.preservedCount).toBe(report.totalProducts);
+
+    const publishedPages = await db.sitePage.count({
+      where: {
+        pageType: "PRODUCT",
+        slug: { startsWith: "product-" },
+        status: "PUBLISHED",
+        publishedContent: { not: Prisma.DbNull },
+      },
+    });
+    expect(publishedPages).toBe(report.totalProducts);
   });
 });

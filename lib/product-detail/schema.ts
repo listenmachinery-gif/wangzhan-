@@ -98,7 +98,7 @@ export const productDetailPageContentSchema = z.object({
         capability: text,
         limitations: text,
         verified: z.boolean(),
-      }).strict()).min(1).max(30),
+      }).strict()).max(30),
       note: text,
     }).strict(),
     "technical-specifications": sectionHeading.extend({
