@@ -3,6 +3,7 @@ import type { CategoryPageCategory, CategoryPageProduct } from "@/lib/category-p
 import { SHEARING_OVERVIEW_DESIGN_CONTENT } from "@/lib/category-page/shearing-overview";
 import { BENDING_OVERVIEW_DIAGRAM_CONTENT } from "@/lib/category-page/bending-overview";
 import { LASER_OVERVIEW_DIAGRAM_CONTENT } from "@/lib/category-page/laser-overview";
+import { createLaserProductRangeContent } from "@/lib/category-page/laser-product-range";
 import { SHEARING_COMPARISON_DESIGN_CONTENT } from "@/lib/category-page/shearing-comparison";
 import { DEFAULT_SHEARING_SELECTOR_CONTENT } from "@/lib/category-page/shearing-selector";
 import { BENDING_TONNAGE_CALCULATOR_CONTENT } from "@/lib/category-page/bending-tonnage-calculator";
@@ -507,6 +508,14 @@ export function createDefaultCategoryPageDocument(
     ["Engineering Support", ...comparisonColumns.map(() => "Available from ZYRON")],
   ];
   const firstAccessory = profile.accessories[0] ?? genericProfile.accessories[0];
+  const productRangeContent = category.slug === "laser-cutting-machines"
+    ? createLaserProductRangeContent(manualItems)
+    : {
+        enabled: true, anchorId: "product-range", navigationLabel: "Product Range", showInNavigation: true,
+        eyebrow: "PRODUCT RANGE", title: `${products.length || "Complete"} Machine Types.`, highlight: `One Complete ${category.name} Range.`,
+        description: `Explore ZYRON ${category.name.toLowerCase()} for different production requirements.`,
+        sourceMode: "MANUAL" as const, manualItems, quoteLabel: "Request a Quote", detailsLabel: "View Machine", layout: "STACKED_GLASS" as const,
+      };
 
   const nodes: PageNode[] = [
     node("CATEGORY_HERO", "category-hero", {
@@ -540,12 +549,9 @@ export function createDefaultCategoryPageDocument(
       ...(category.slug === "bending-machines" ? BENDING_OVERVIEW_DIAGRAM_CONTENT : {}),
       ...(category.slug === "laser-cutting-machines" ? LASER_OVERVIEW_DIAGRAM_CONTENT : {}),
     }, { backgroundColor: "#F3F5F6", paddingY: 104 }),
-    node("CATEGORY_PRODUCT_SERIES", "category-product-series", {
-      enabled: true, anchorId: "product-range", navigationLabel: "Product Range", showInNavigation: true,
-      eyebrow: "PRODUCT RANGE", title: `${products.length || "Complete"} Machine Types.`, highlight: `One Complete ${category.name} Range.`,
-      description: `Explore ZYRON ${category.name.toLowerCase()} for different production requirements.`,
-      sourceMode: "MANUAL", manualItems, quoteLabel: "Request a Quote", detailsLabel: "View Machine", layout: "STACKED_GLASS",
-    }, { backgroundColor: "#20252B", textColor: "#FFFFFF", paddingY: 104 }),
+    node("CATEGORY_PRODUCT_SERIES", "category-product-series", productRangeContent, category.slug === "laser-cutting-machines"
+      ? { backgroundColor: "#FFFFFF", textColor: "#22262B", paddingY: 104 }
+      : { backgroundColor: "#20252B", textColor: "#FFFFFF", paddingY: 104 }),
     node("CATEGORY_COMPARISON", "category-comparison", {
       enabled: true, anchorId: "machine-comparison", navigationLabel: "Machine Comparison", showInNavigation: true,
       eyebrow: "MACHINE COMPARISON", title: `Find the Right ${category.name} for Your Production.`,

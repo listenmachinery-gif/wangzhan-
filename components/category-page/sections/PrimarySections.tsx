@@ -104,17 +104,48 @@ export function CategoryOverviewSection({ node, content }: { node: PageNode; con
 }
 
 export function CategoryProductSeriesSection({ node, content, context }: { node: PageNode; content: CategoryProductSeriesContent; context: CategoryPageRenderContext }) {
-  const items = content.sourceMode === "AUTO" ? context.products.map((product) => ({
+  const items = (content.sourceMode === "AUTO" ? context.products.map((product, index) => ({
     id: product.id, productId: product.id, productSlug: product.slug, name: product.name,
+    enabled: true, order: index + 1,
     model: "",
     subtitle: context.category.name, description: product.summary, image: product.image,
-    imageAlt: `${product.name} by ZYRON`, href: `/products/${product.slug}`,
+    imageAlt: `${product.name} by ZYRON`, imageTitle: product.name, href: `/products/${product.slug}`,
     label: context.category.capability, highlights: [] as string[], videoUrl: "",
-    detailsLabel: "",
+    quoteLabel: "", detailsLabel: "", updatedAt: "",
   })) : content.manualItems.map((item) => ({
     ...item,
     productSlug: item.href.startsWith("/products/") ? item.href.slice("/products/".length).split(/[?#]/)[0] : "",
-  }));
+  }))).filter((item) => item.enabled).sort((left, right) => left.order - right.order);
+  if (content.layout === "LASER_EDITORIAL") {
+    return <CategorySection node={node} anchorId={content.anchorId} productLayout="laser-editorial" className="categoryLaserRange">
+      <div className="categoryLaserRangeShell" data-spacing={content.itemSpacing} data-image-placement={content.imagePlacement}>
+        <header className="categoryLaserRangeHeader">
+          <p data-page-text="eyebrow" className="categoryLaserRangeEyebrow">{content.eyebrow}</p>
+          <h2 data-page-text="title" className="categoryLaserRangeTitle">{content.title}</h2>
+          {content.description ? <p data-page-text="description" className="categoryLaserRangeDescription">{content.description}</p> : null}
+        </header>
+        <div className="categoryLaserRangeList">
+          {items.map((item, index) => <article key={item.id} data-category-product-card className="categoryLaserRangeCard">
+            <figure className={`categoryLaserRangeMedia ${emptyMediaClass(item.image)}`}>
+              {item.image ? <Image src={item.image} alt={item.imageAlt} title={item.imageTitle || undefined} fill sizes="(min-width: 1024px) 48vw, 100vw" className="categoryLaserRangeMachine" /> : null}
+            </figure>
+            <div className="categoryLaserRangeCopy">
+              <p className="categoryLaserRangeNumber">{String(index + 1).padStart(2, "0")}</p>
+              <h3>{item.name}</h3>
+              {item.subtitle ? <p className="categoryLaserRangeSubtitle">{item.subtitle}</p> : null}
+              <p className="categoryLaserRangeText">{item.description}</p>
+              {item.highlights.length ? <ul>{item.highlights.map((highlight) => <li key={highlight}><CheckCircle2 size={18} aria-hidden="true" />{highlight}</li>)}</ul> : null}
+              <div className="categoryLaserRangeActions">
+                <CategoryProductQuoteButton detail={{ categorySlug: context.category.slug, productId: item.productId, productSlug: item.productSlug, productName: item.name }} label={item.quoteLabel || content.quoteLabel} />
+                <Link href={item.href || "#get-a-quote"} className="categoryLaserRangeDetails">{item.detailsLabel || content.detailsLabel}<ArrowRight size={17} aria-hidden="true" /></Link>
+              </div>
+            </div>
+          </article>)}
+        </div>
+        {items.length === 0 ? <p className="categoryLaserRangeEmpty">No published products are available in this category yet.</p> : null}
+      </div>
+    </CategorySection>;
+  }
   if (content.layout === "STACKED_GLASS") {
     return <CategorySection node={node} anchorId={content.anchorId} productLayout="stacked-glass" className="categoryProductRangeGlass">
       <div className="categoryProductRangeGlassShell">

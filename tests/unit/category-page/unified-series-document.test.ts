@@ -82,9 +82,11 @@ describe("unified product category page documents", () => {
       layout: "SHEARING_DIAGRAM",
       image: slug === "bending-machines"
         ? "/products/bending/overview/press-brake-vs-sheet-metal-folding-machine.png"
+        : slug === "laser-cutting-machines"
+          ? "/products/laser/overview/fiber-laser-cutting-principle.png"
         : category.heroImage,
     });
-    expect(byType.get("CATEGORY_PRODUCT_SERIES")).toMatchObject({ layout: "STACKED_GLASS", sourceMode: "MANUAL" });
+    expect(byType.get("CATEGORY_PRODUCT_SERIES")).toMatchObject({ layout: slug === "laser-cutting-machines" ? "LASER_EDITORIAL" : "STACKED_GLASS", sourceMode: "MANUAL" });
     expect((byType.get("CATEGORY_PRODUCT_SERIES")?.manualItems as unknown[]).length).toBe(products.length);
     expect(byType.get("CATEGORY_COMPARISON")).toMatchObject({ layout: "SHEARING_MATRIX", ctaHref: "#machine-selector" });
     expect(byType.get("CATEGORY_SHEARING_SELECTOR")?.navigationLabel).toBe(

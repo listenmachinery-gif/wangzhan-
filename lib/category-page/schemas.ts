@@ -103,6 +103,8 @@ export const categoryOverviewContentSchema = moduleBase.extend({
 export const categoryProductCardSchema = z.object({
   id: requiredShortText,
   productId: shortText,
+  enabled: z.boolean().default(true),
+  order: z.number().int().min(1).max(999).default(1),
   model: shortText.default(""),
   label: shortText,
   name: requiredShortText,
@@ -110,10 +112,13 @@ export const categoryProductCardSchema = z.object({
   description: text,
   image: mediaPath,
   imageAlt: requiredShortText,
+  imageTitle: shortText.default(""),
   videoUrl: safeUrl,
   highlights: z.array(requiredShortText).max(8),
   href: safeUrl,
+  quoteLabel: shortText.default(""),
   detailsLabel: shortText.default(""),
+  updatedAt: shortText.default(""),
 }).strict();
 
 export const categoryProductSeriesContentSchema = moduleBase.extend({
@@ -123,7 +128,9 @@ export const categoryProductSeriesContentSchema = moduleBase.extend({
   manualItems: z.array(categoryProductCardSchema).max(24),
   quoteLabel: requiredShortText,
   detailsLabel: requiredShortText,
-  layout: z.enum(["GRID", "SHOWCASE", "STACKED_GLASS"]).default("GRID"),
+  layout: z.enum(["GRID", "SHOWCASE", "STACKED_GLASS", "LASER_EDITORIAL"]).default("GRID"),
+  itemSpacing: z.enum(["COMPACT", "BALANCED", "RELAXED"]).default("BALANCED"),
+  imagePlacement: z.enum(["LEFT", "ALTERNATING"]).default("LEFT"),
 }).strict();
 
 const comparisonProductSchema = z.object({

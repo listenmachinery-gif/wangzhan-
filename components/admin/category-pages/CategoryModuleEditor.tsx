@@ -2,11 +2,13 @@
 
 import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import { MediaAssetPicker } from "@/components/admin/pages/MediaAssetPicker";
-import { categoryOverviewContentSchema } from "@/lib/category-page/schemas";
+import { LaserProductRangeEditor } from "@/components/admin/category-pages/LaserProductRangeEditor";
+import { categoryOverviewContentSchema, categoryProductSeriesContentSchema } from "@/lib/category-page/schemas";
 import { upgradeShearingOverviewContent } from "@/lib/category-page/shearing-overview";
 import { upgradeLaserOverviewContent } from "@/lib/category-page/laser-overview";
 import { upgradeShearingComparisonContent } from "@/lib/category-page/shearing-comparison";
 import { upgradeShearingProductRangeContent } from "@/lib/category-page/shearing-product-range";
+import { upgradeLaserProductRangeContent } from "@/lib/category-page/laser-product-range";
 import { upgradeCategoryFaqContent } from "@/lib/category-page/shearing-faq";
 import type { PageNode } from "@/lib/page-builder/schema";
 
@@ -58,7 +60,7 @@ function itemTemplate(path: string): unknown {
   if (path === "CATEGORY_FAQ.categories") return { id: `category-${Date.now()}`, order: 1, title: "New FAQ Category", enabled: true, items: [] };
   if (path.startsWith("CATEGORY_FAQ.categories.") && path.endsWith(".items")) return { id: `faq-${Date.now()}`, order: 1, question: "New question", answer: "Add the complete answer.", keywords: [], enabled: true, internalNote: "", relatedLabel: "", relatedHref: "" };
   if (path.includes("CATEGORY_GLOBAL_STORIES") && path.endsWith("manualItems")) return { id: `story-${Date.now()}`, title: "New story", description: "", country: "", equipment: "", date: "", image: "", imageAlt: "New story", videoUrl: "", quote: "", href: "" };
-  if (path.endsWith("manualItems")) return { id: `item-${Date.now()}`, productId: "", model: "", label: "", name: "New item", subtitle: "", description: "", image: "", imageAlt: "New item", videoUrl: "", highlights: [], href: "", detailsLabel: "View Machine" };
+  if (path.endsWith("manualItems")) return { id: `item-${Date.now()}`, productId: "", enabled: true, order: 1, model: "", label: "", name: "New item", subtitle: "", description: "", image: "", imageAlt: "New item", imageTitle: "", videoUrl: "", highlights: [], href: "", quoteLabel: "Request a Quote", detailsLabel: "View Machine", updatedAt: new Date().toISOString() };
   if (path.endsWith("items")) return { id: `item-${Date.now()}`, title: "New item", description: "" };
   if (path.endsWith("stats")) return { id: `stat-${Date.now()}`, value: "", label: "" };
   if (path.endsWith("facts")) return { id: `fact-${Date.now()}`, label: "", value: "" };
@@ -90,7 +92,7 @@ function Field({ fieldKey, value, path, onChange }: { fieldKey: string; value: u
       const productRange = path === "CATEGORY_PRODUCT_SERIES.layout";
       const comparison = path === "CATEGORY_COMPARISON.layout";
       const selector = path === "CATEGORY_SHEARING_SELECTOR.layout";
-      return <label className="block text-xs font-semibold">{label}<select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border bg-white px-2 font-normal">{hero ? <><option value="DEFAULT">标准首屏</option><option value="MACHINE_SHOWCASE">设备展示首屏</option></> : productRange ? <><option value="GRID">网格卡片</option><option value="SHOWCASE">横向展示</option><option value="STACKED_GLASS">透明玻璃纵向展示</option></> : comparison ? <><option value="DEFAULT">标准对比表</option><option value="SHEARING_MATRIX">剪板机系列矩阵</option></> : selector ? <><option value="MACHINE_SELECTOR">智能选型器</option><option value="PRESS_BRAKE_TONNAGE_CALCULATOR">折弯力计算器</option></> : <><option value="DEFAULT">标准概览</option><option value="SHEARING_DIAGRAM">剪切原理图</option></>}</select></label>;
+      return <label className="block text-xs font-semibold">{label}<select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border bg-white px-2 font-normal">{hero ? <><option value="DEFAULT">标准首屏</option><option value="MACHINE_SHOWCASE">设备展示首屏</option></> : productRange ? <><option value="GRID">网格卡片</option><option value="SHOWCASE">横向展示</option><option value="STACKED_GLASS">透明玻璃纵向展示</option><option value="LASER_EDITORIAL">激光产品横向展示</option></> : comparison ? <><option value="DEFAULT">标准对比表</option><option value="SHEARING_MATRIX">剪板机系列矩阵</option></> : selector ? <><option value="MACHINE_SELECTOR">智能选型器</option><option value="PRESS_BRAKE_TONNAGE_CALCULATOR">折弯力计算器</option></> : <><option value="DEFAULT">标准概览</option><option value="SHEARING_DIAGRAM">剪切原理图</option></>}</select></label>;
     }
     if (fieldKey === "kind") return <label className="block text-xs font-semibold">{label}<select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border bg-white px-2 font-normal"><option value="CALLOUT">部件标注</option><option value="CAPTION">底部名称</option></select></label>;
     if (fieldKey === "diagramPosition") return <label className="block text-xs font-semibold">{label}<select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className="mt-1 h-9 w-full rounded border bg-white px-2 font-normal"><option value="TOP">顶部对齐</option><option value="CENTER">垂直居中</option></select></label>;
@@ -127,13 +129,17 @@ export function CategoryModuleEditor({ node, onChange }: { node: PageNode; onCha
   const upgraded = node.type === "CATEGORY_OVERVIEW"
     ? upgradeLaserOverviewContent(upgradeShearingOverviewContent(node.content))
     : node.type === "CATEGORY_PRODUCT_SERIES"
-      ? upgradeShearingProductRangeContent(node.content)
+      ? upgradeLaserProductRangeContent(upgradeShearingProductRangeContent(node.content))
       : node.type === "CATEGORY_COMPARISON"
         ? upgradeShearingComparisonContent(node.content)
       : node.type === "CATEGORY_FAQ"
         ? upgradeCategoryFaqContent(node.content)
       : node.content;
   const parsedOverview = node.type === "CATEGORY_OVERVIEW" ? categoryOverviewContentSchema.safeParse(upgraded) : null;
+  const parsedProductRange = node.type === "CATEGORY_PRODUCT_SERIES" ? categoryProductSeriesContentSchema.safeParse(upgraded) : null;
+  if (parsedProductRange?.success && parsedProductRange.data.layout === "LASER_EDITORIAL") {
+    return <LaserProductRangeEditor content={parsedProductRange.data} onChange={onChange} />;
+  }
   const content = (parsedOverview?.success ? parsedOverview.data : upgraded) as Record<string, unknown>;
   return <div className="space-y-4" data-category-module-editor>{Object.entries(content).map(([key, value]) => <Field key={key} fieldKey={key} value={value} path={`${node.type}.${key}`} onChange={(nextValue) => onChange({ ...content, [key]: nextValue })} />)}</div>;
 }

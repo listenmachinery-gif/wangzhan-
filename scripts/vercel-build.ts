@@ -18,6 +18,7 @@ import { shouldRunBendingTonnageCalculatorPublication } from "@/lib/deployment/b
 import { shouldRunBendingFaqPublication } from "@/lib/deployment/bending-faq-publication-gate";
 import { shouldRunApplicationsStage3Release } from "@/lib/deployment/applications-stage3-release-gate";
 import { shouldRunLaserOverviewPublication } from "@/lib/deployment/laser-overview-publication-gate";
+import { shouldRunLaserProductRangePublication } from "@/lib/deployment/laser-product-range-publication-gate";
 
 function run(command: string, args: string[], environment: Record<string, string> = {}) {
   const result = spawnSync(command, args, {
@@ -144,5 +145,10 @@ if (shouldRunBendingFaqPublication(process.env)) {
 if (shouldRunLaserOverviewPublication(process.env)) {
   console.log("Production Laser overview publication is active.");
   run("npm", ["run", "laser-overview:publish", "--", "--apply"]);
+}
+
+if (shouldRunLaserProductRangePublication(process.env)) {
+  console.log("Production Laser product range publication is active.");
+  run("npm", ["run", "laser-product-range:publish", "--", "--apply"]);
 }
 

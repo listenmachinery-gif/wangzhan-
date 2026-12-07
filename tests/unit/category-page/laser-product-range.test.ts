@@ -1,0 +1,44 @@
+import { describe, expect, it } from "vitest";
+import { applyLaserProductRangeToDocument, createLaserProductRangeContent, LASER_EXCHANGE_TABLE_SLUG, LASER_PRODUCT_RANGE_DEFINITIONS, upgradeLaserProductRangeContent } from "@/lib/category-page/laser-product-range";
+import { categoryProductSeriesContentSchema } from "@/lib/category-page/schemas";
+import type { PageDocument } from "@/lib/page-builder/schema";
+
+const legacyItems = [...LASER_PRODUCT_RANGE_DEFINITIONS.map((item, index) => ({
+  id: `id-${index}`, productId: `product-${index}`, model: "", label: "Legacy", name: item.name, subtitle: "Legacy",
+  description: "Legacy", image: item.image, imageAlt: item.name, videoUrl: "", highlights: [], href: `/products/${item.slug}`, detailsLabel: "View",
+})), {
+  id: "exchange-id", productId: "exchange-product-id", model: "", label: "Legacy", name: "Exchange-Table Fiber Laser Cutting Machine",
+  subtitle: "Legacy", description: "Legacy exchange content", image: "/products/catalog/exchange-table-fiber-laser-cutting-machine.png",
+  imageAlt: "Exchange", videoUrl: "", highlights: [], href: `/products/${LASER_EXCHANGE_TABLE_SLUG}`, detailsLabel: "View",
+}];
+
+describe("laser cutting product range", () => {
+  it("provides the exact three visible product cards while retaining exchange-table data", () => {
+    const parsed = categoryProductSeriesContentSchema.parse(createLaserProductRangeContent(legacyItems));
+    expect(parsed.layout).toBe("LASER_EDITORIAL");
+    expect(parsed.title).toBe("Precision Fiber Laser Cutting Solutions");
+    expect(parsed.manualItems).toHaveLength(4);
+    expect(parsed.manualItems.filter((item) => item.enabled).map((item) => item.name)).toEqual(LASER_PRODUCT_RANGE_DEFINITIONS.map((item) => item.name));
+    expect(parsed.manualItems[3]).toMatchObject({ productId: "exchange-product-id", enabled: false, href: `/products/${LASER_EXCHANGE_TABLE_SLUG}` });
+    expect(parsed.manualItems[0].highlights).toHaveLength(3);
+  });
+
+  it("upgrades only the legacy laser range and never overwrites an edited range", () => {
+    const legacy = { ...createLaserProductRangeContent(legacyItems), layout: "STACKED_GLASS", title: "Legacy title", manualItems: legacyItems };
+    expect((upgradeLaserProductRangeContent(legacy) as Record<string, unknown>).layout).toBe("LASER_EDITORIAL");
+    const edited = { ...createLaserProductRangeContent(legacyItems), title: "Administrator title" };
+    expect(upgradeLaserProductRangeContent(edited)).toBe(edited);
+  });
+
+  it("changes no document node except PRODUCT RANGE", () => {
+    const document = { version: 1, nodes: [
+      { id: "hero", type: "CATEGORY_HERO", content: { title: "Keep hero" }, style: { visible: true } },
+      { id: "range", type: "CATEGORY_PRODUCT_SERIES", content: { ...createLaserProductRangeContent(legacyItems), layout: "STACKED_GLASS", manualItems: legacyItems }, style: { visible: true, backgroundColor: "#20252B" } },
+      { id: "faq", type: "CATEGORY_FAQ", content: { title: "Keep FAQ" }, style: { visible: true } },
+    ] } as unknown as PageDocument;
+    const next = applyLaserProductRangeToDocument(document);
+    expect(next.nodes[0]).toEqual(document.nodes[0]);
+    expect(next.nodes[2]).toEqual(document.nodes[2]);
+    expect(next.nodes[1].content).toMatchObject({ layout: "LASER_EDITORIAL", title: "Precision Fiber Laser Cutting Solutions" });
+  });
+});
