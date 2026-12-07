@@ -35,6 +35,7 @@
     "bending-comparison:publish": "node --conditions=react-server --import tsx scripts/publish-bending-comparison.ts",
     "bending-tonnage-calculator:publish": "node --conditions=react-server --import tsx scripts/publish-bending-tonnage-calculator.ts",
     "bending-faq:publish": "node --conditions=react-server --import tsx scripts/publish-bending-faq.ts",
+    "laser-overview:publish": "node --conditions=react-server --import tsx scripts/publish-laser-overview.ts",
     "import:catalogue": "tsx scripts/import-legacy-catalogue.ts",
     "verify:catalogue": "tsx scripts/verify-catalogue-migration.ts",
     "verify:nc-press-brake": "node scripts/verify-nc-hydraulic-press-brake-page.mjs",

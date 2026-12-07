@@ -7,6 +7,7 @@ import { CategoryShearingSelectorSection } from "@/components/category-page/sect
 import { CATEGORY_PAGE_COMPONENT_TYPES, categoryAccessoriesContentSchema, categoryAdvantagesContentSchema, categoryApplicationsContentSchema, categoryComparisonContentSchema, categoryCoreComponentShowcaseContentSchema, categoryGlobalStoriesContentSchema, categoryHeroContentSchema, categoryInquiryContentSchema, categoryOverviewContentSchema, categoryProductSeriesContentSchema, categoryResourcesContentSchema, categorySelectionGuideContentSchema, categoryShearingSelectorContentSchema, categoryStickyNavContentSchema, type CategoryPageComponentType } from "@/lib/category-page/schemas";
 import type { CategoryPageRenderContext } from "@/lib/category-page/context";
 import { upgradeShearingOverviewContent } from "@/lib/category-page/shearing-overview";
+import { upgradeLaserOverviewContent } from "@/lib/category-page/laser-overview";
 import { upgradeShearingComparisonContent } from "@/lib/category-page/shearing-comparison";
 import { upgradeShearingProductRangeContent } from "@/lib/category-page/shearing-product-range";
 import { parseCategoryFaqContent } from "@/lib/category-page/shearing-faq";
@@ -37,7 +38,7 @@ function renderCategoryNode(node: PageNode, context: CategoryPageRenderContext) 
     case "CATEGORY_STICKY_NAV":
       return null;
     case "CATEGORY_OVERVIEW": {
-      const content = categoryOverviewContentSchema.safeParse(upgradeShearingOverviewContent(node.content));
+      const content = categoryOverviewContentSchema.safeParse(upgradeLaserOverviewContent(upgradeShearingOverviewContent(node.content)));
       return content.success ? <CategoryOverviewSection key={node.id} node={node} content={content.data} /> : null;
     }
     case "CATEGORY_PRODUCT_SERIES": {

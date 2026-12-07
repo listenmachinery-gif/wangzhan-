@@ -86,6 +86,7 @@ export function CategoryOverviewSection({ node, content }: { node: PageNode; con
             {content.image ? <Image src={content.image} alt={content.imageAlt} fill sizes="(min-width: 1024px) 60vw, 100vw" className="categoryOverviewShowcaseDiagramImage" /> : null}
             {content.diagramAnnotations.map((annotation) => <span
               key={annotation.id}
+              data-annotation-id={annotation.id}
               className={`categoryOverviewDiagramAnnotation categoryOverviewDiagramAnnotation${annotation.kind === "CAPTION" ? "Caption" : "Callout"}`}
               data-align={annotation.align}
               data-size={annotation.size}

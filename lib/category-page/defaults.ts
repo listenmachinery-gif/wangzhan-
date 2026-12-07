@@ -2,6 +2,7 @@ import type { PageDocument, PageNode } from "@/lib/page-builder/schema";
 import type { CategoryPageCategory, CategoryPageProduct } from "@/lib/category-page/types";
 import { SHEARING_OVERVIEW_DESIGN_CONTENT } from "@/lib/category-page/shearing-overview";
 import { BENDING_OVERVIEW_DIAGRAM_CONTENT } from "@/lib/category-page/bending-overview";
+import { LASER_OVERVIEW_DIAGRAM_CONTENT } from "@/lib/category-page/laser-overview";
 import { SHEARING_COMPARISON_DESIGN_CONTENT } from "@/lib/category-page/shearing-comparison";
 import { DEFAULT_SHEARING_SELECTOR_CONTENT } from "@/lib/category-page/shearing-selector";
 import { BENDING_TONNAGE_CALCULATOR_CONTENT } from "@/lib/category-page/bending-tonnage-calculator";
@@ -537,6 +538,7 @@ export function createDefaultCategoryPageDocument(
       applicationCards: [], principleImage: "", principleImageAlt: "",
       layout: "SHEARING_DIAGRAM", diagramPosition: "TOP", diagramAnnotations: [],
       ...(category.slug === "bending-machines" ? BENDING_OVERVIEW_DIAGRAM_CONTENT : {}),
+      ...(category.slug === "laser-cutting-machines" ? LASER_OVERVIEW_DIAGRAM_CONTENT : {}),
     }, { backgroundColor: "#F3F5F6", paddingY: 104 }),
     node("CATEGORY_PRODUCT_SERIES", "category-product-series", {
       enabled: true, anchorId: "product-range", navigationLabel: "Product Range", showInNavigation: true,

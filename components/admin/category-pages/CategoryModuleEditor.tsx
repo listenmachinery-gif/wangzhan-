@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import { MediaAssetPicker } from "@/components/admin/pages/MediaAssetPicker";
 import { categoryOverviewContentSchema } from "@/lib/category-page/schemas";
 import { upgradeShearingOverviewContent } from "@/lib/category-page/shearing-overview";
+import { upgradeLaserOverviewContent } from "@/lib/category-page/laser-overview";
 import { upgradeShearingComparisonContent } from "@/lib/category-page/shearing-comparison";
 import { upgradeShearingProductRangeContent } from "@/lib/category-page/shearing-product-range";
 import { upgradeCategoryFaqContent } from "@/lib/category-page/shearing-faq";
@@ -124,7 +125,7 @@ function Field({ fieldKey, value, path, onChange }: { fieldKey: string; value: u
 
 export function CategoryModuleEditor({ node, onChange }: { node: PageNode; onChange(content: Record<string, unknown>): void }) {
   const upgraded = node.type === "CATEGORY_OVERVIEW"
-    ? upgradeShearingOverviewContent(node.content)
+    ? upgradeLaserOverviewContent(upgradeShearingOverviewContent(node.content))
     : node.type === "CATEGORY_PRODUCT_SERIES"
       ? upgradeShearingProductRangeContent(node.content)
       : node.type === "CATEGORY_COMPARISON"

@@ -783,6 +783,28 @@
   white-space: nowrap;
 }
 
+.categoryOverviewDiagramAnnotation[data-annotation-id="laser-generator"],
+.categoryOverviewDiagramAnnotation[data-annotation-id="workpiece"] {
+  color: #fff;
+}
+
+.categoryOverviewDiagramAnnotation[data-annotation-id="beam-bender"],
+.categoryOverviewDiagramAnnotation[data-annotation-id="laser-focusing-head"],
+.categoryOverviewDiagramAnnotation[data-annotation-id="nozzle"],
+.categoryOverviewDiagramAnnotation[data-annotation-id="workpiece"],
+.categoryOverviewDiagramAnnotation[data-annotation-id="laser-generator"],
+.categoryOverviewDiagramAnnotation[data-annotation-id="focusing-lens"],
+.categoryOverviewDiagramAnnotation[data-annotation-id="laser-beam"],
+.categoryOverviewDiagramAnnotation[data-annotation-id="focal-length"],
+.categoryOverviewDiagramAnnotation[data-annotation-id="laser-cutting-caption"] {
+  white-space: pre;
+}
+
+.categoryOverviewDiagramAnnotation[data-annotation-id="focal-length"] {
+  padding: .15em .35em;
+  background: #f3f5f6;
+}
+
 .categoryOverviewDiagramAnnotationCaption[data-align="CENTER"] {
   transform: translate(-50%, -50%);
 }
