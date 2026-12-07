@@ -27,13 +27,14 @@ describe("product detail publication boundary", () => {
     expect(productDetailPublicationIssues(productDetailDocument(content), "product-other-machine")).toContain("Product detail slug does not match its page URL.");
   });
 
-  it("selects only a complete ready unified snapshot and otherwise preserves legacy rendering", () => {
+  it("selects only a complete ready unified snapshot for the matching database product", () => {
     const content = fixture();
-    expect(resolvePublishedProductDetail(productDetailDocument(content), "machine-1")).toEqual(content);
+    expect(resolvePublishedProductDetail(productDetailDocument(content), "machine-1", "machine-1")).toEqual(content);
+    expect(resolvePublishedProductDetail(productDetailDocument(content), "machine-1", "different-product-id")).toBeNull();
 
     content.migrationStatus = "needs-review";
-    expect(resolvePublishedProductDetail(productDetailDocument(content), "machine-1")).toBeNull();
-    expect(resolvePublishedProductDetail(null, "machine-1")).toBeNull();
+    expect(resolvePublishedProductDetail(productDetailDocument(content), "machine-1", "machine-1")).toBeNull();
+    expect(resolvePublishedProductDetail(null, "machine-1", "machine-1")).toBeNull();
   });
 
   it("builds indexable canonical and social metadata from the published builder content", () => {
