@@ -8,7 +8,7 @@ import { upgradeShearingOverviewContent } from "@/lib/category-page/shearing-ove
 import { upgradeLaserOverviewContent } from "@/lib/category-page/laser-overview";
 import { upgradeShearingComparisonContent } from "@/lib/category-page/shearing-comparison";
 import { upgradeShearingProductRangeContent } from "@/lib/category-page/shearing-product-range";
-import { upgradeLaserProductRangeContent } from "@/lib/category-page/laser-product-range";
+import { isLaserProductRangeContent, upgradeLaserProductRangeContent } from "@/lib/category-page/laser-product-range";
 import { upgradeCategoryFaqContent } from "@/lib/category-page/shearing-faq";
 import type { PageNode } from "@/lib/page-builder/schema";
 
@@ -137,7 +137,7 @@ export function CategoryModuleEditor({ node, onChange }: { node: PageNode; onCha
       : node.content;
   const parsedOverview = node.type === "CATEGORY_OVERVIEW" ? categoryOverviewContentSchema.safeParse(upgraded) : null;
   const parsedProductRange = node.type === "CATEGORY_PRODUCT_SERIES" ? categoryProductSeriesContentSchema.safeParse(upgraded) : null;
-  if (parsedProductRange?.success && parsedProductRange.data.layout === "LASER_EDITORIAL") {
+  if (parsedProductRange?.success && isLaserProductRangeContent(parsedProductRange.data)) {
     return <LaserProductRangeEditor content={parsedProductRange.data} onChange={onChange} />;
   }
   const content = (parsedOverview?.success ? parsedOverview.data : upgraded) as Record<string, unknown>;

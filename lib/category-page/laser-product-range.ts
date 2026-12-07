@@ -2,6 +2,7 @@ import type { PageDocument } from "@/lib/page-builder/schema";
 
 export const LASER_PRODUCT_RANGE_DEFINITIONS = [
   {
+    model: "ZYS",
     slug: "single-table-fiber-laser-cutting-machine",
     name: "Single-Table Fiber Laser Cutting Machine",
     subtitle: "Cost-Effective Precision Sheet Metal Cutting",
@@ -11,10 +12,11 @@ export const LASER_PRODUCT_RANGE_DEFINITIONS = [
       "Precise cutting of contours, holes and complex profiles",
       "Flexible processing of different sheet metal materials",
     ],
-    image: "/products/catalog/single-table-fiber-laser-cutting-machine.png",
+    image: "/products/laser/range/single-table-fiber-laser-cutting-machine.png",
     enabled: true,
   },
   {
+    model: "ZYST",
     slug: "sheet-and-tube-fiber-laser-cutting-machine",
     name: "Sheet and Tube Fiber Laser Cutting Machine",
     subtitle: "Integrated Sheet and Tube Cutting Solution",
@@ -24,10 +26,11 @@ export const LASER_PRODUCT_RANGE_DEFINITIONS = [
       "CNC processing of contours, holes, slots and profiles",
       "Flexible configuration for mixed production requirements",
     ],
-    image: "/products/catalog/sheet-and-tube-fiber-laser-cutting-machine.png",
+    image: "/products/laser/range/sheet-and-tube-fiber-laser-cutting-machine.png",
     enabled: true,
   },
   {
+    model: "ZYT",
     slug: "fiber-tube-laser-cutting-machine",
     name: "Fiber Tube Laser Cutting Machine",
     subtitle: "Precision Laser Cutting for Tubes and Profiles",
@@ -37,7 +40,7 @@ export const LASER_PRODUCT_RANGE_DEFINITIONS = [
       "Precise cutting of holes, slots and tube end profiles",
       "Flexible chuck and handling configurations for different tube sizes",
     ],
-    image: "/products/catalog/fiber-tube-laser-cutting-machine.png",
+    image: "/products/laser/range/fiber-laser-tube-cutting-machine.png",
     enabled: true,
   },
 ] as const;
@@ -61,7 +64,7 @@ function productItem(definition: typeof LASER_PRODUCT_RANGE_DEFINITIONS[number],
     productId: typeof current.productId === "string" ? current.productId : "",
     enabled: definition.enabled,
     order,
-    model: typeof current.model === "string" ? current.model : "",
+    model: definition.model,
     label: typeof current.label === "string" ? current.label : "Fiber Laser Cutting",
     name: definition.name,
     subtitle: definition.subtitle,
@@ -117,7 +120,7 @@ export function createLaserProductRangeContent(currentItems: unknown[] = []) {
     manualItems: items,
     quoteLabel: "Request a Quote",
     detailsLabel: "View Details",
-    layout: "LASER_EDITORIAL" as const,
+    layout: "STACKED_GLASS" as const,
     itemSpacing: "BALANCED" as const,
     imagePlacement: "LEFT" as const,
   };
@@ -125,13 +128,38 @@ export function createLaserProductRangeContent(currentItems: unknown[] = []) {
 
 export function upgradeLaserProductRangeContent(raw: unknown): unknown {
   if (!isRecord(raw)) return raw;
-  if (raw.layout === "LASER_EDITORIAL") return raw;
   const records = Array.isArray(raw.manualItems) ? raw.manualItems.filter(isRecord) : [];
   const slugs = new Set(records.map(slugFromItem));
+  if (raw.layout === "LASER_EDITORIAL"
+    && raw.title === "Precision Fiber Laser Cutting Solutions"
+    && LASER_PRODUCT_RANGE_DEFINITIONS.every((item) => slugs.has(item.slug))) {
+    return {
+      ...raw,
+      layout: "STACKED_GLASS",
+      manualItems: records.map((item) => {
+        const definition = LASER_PRODUCT_RANGE_DEFINITIONS.find((candidate) => candidate.slug === slugFromItem(item));
+        return definition ? {
+          ...item,
+          model: definition.model,
+          image: definition.image,
+          imageAlt: `${definition.name} by ZYRON`,
+          imageTitle: definition.name,
+        } : item;
+      }),
+    };
+  }
+  if (raw.layout === "STACKED_GLASS"
+    && LASER_PRODUCT_RANGE_DEFINITIONS.every((item) => slugs.has(item.slug))) return raw;
   const isLegacyLaserRange = raw.eyebrow === "PRODUCT RANGE"
     && LASER_PRODUCT_RANGE_DEFINITIONS.every((item) => slugs.has(item.slug))
     && slugs.has(LASER_EXCHANGE_TABLE_SLUG);
   return isLegacyLaserRange ? createLaserProductRangeContent(records) : raw;
+}
+
+export function isLaserProductRangeContent(raw: unknown) {
+  if (!isRecord(raw) || !Array.isArray(raw.manualItems)) return false;
+  const slugs = new Set(raw.manualItems.filter(isRecord).map(slugFromItem));
+  return LASER_PRODUCT_RANGE_DEFINITIONS.every((item) => slugs.has(item.slug));
 }
 
 export function applyLaserProductRangeToDocument(document: PageDocument): PageDocument {
@@ -140,10 +168,16 @@ export function applyLaserProductRangeToDocument(document: PageDocument): PageDo
     nodes: document.nodes.map((node) => {
       if (node.type !== "CATEGORY_PRODUCT_SERIES") return node;
       const content = upgradeLaserProductRangeContent(node.content);
-      return content === node.content ? node : {
+      if (!isLaserProductRangeContent(content)) return node;
+      const style = { ...node.style, backgroundColor: "#20252B", textColor: "#FFFFFF", paddingY: 104 };
+      if (content === node.content
+        && node.style?.backgroundColor === style.backgroundColor
+        && node.style?.textColor === style.textColor
+        && node.style?.paddingY === style.paddingY) return node;
+      return {
         ...node,
         content: content as typeof node.content,
-        style: { ...node.style, backgroundColor: "#FFFFFF", textColor: "#22262B", paddingY: 104 },
+        style,
       };
     }),
   };

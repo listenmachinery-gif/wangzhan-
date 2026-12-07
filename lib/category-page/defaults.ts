@@ -549,9 +549,11 @@ export function createDefaultCategoryPageDocument(
       ...(category.slug === "bending-machines" ? BENDING_OVERVIEW_DIAGRAM_CONTENT : {}),
       ...(category.slug === "laser-cutting-machines" ? LASER_OVERVIEW_DIAGRAM_CONTENT : {}),
     }, { backgroundColor: "#F3F5F6", paddingY: 104 }),
-    node("CATEGORY_PRODUCT_SERIES", "category-product-series", productRangeContent, category.slug === "laser-cutting-machines"
-      ? { backgroundColor: "#FFFFFF", textColor: "#22262B", paddingY: 104 }
-      : { backgroundColor: "#20252B", textColor: "#FFFFFF", paddingY: 104 }),
+    node("CATEGORY_PRODUCT_SERIES", "category-product-series", productRangeContent, {
+      backgroundColor: "#20252B",
+      textColor: "#FFFFFF",
+      paddingY: 104,
+    }),
     node("CATEGORY_COMPARISON", "category-comparison", {
       enabled: true, anchorId: "machine-comparison", navigationLabel: "Machine Comparison", showInNavigation: true,
       eyebrow: "MACHINE COMPARISON", title: `Find the Right ${category.name} for Your Production.`,

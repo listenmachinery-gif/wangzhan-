@@ -26,8 +26,9 @@ describe("laser product range rendering", () => {
     expect(range.querySelectorAll("[data-category-product-card]")).toHaveLength(3);
     expect(within(range).getAllByRole("heading", { level: 3 })).toHaveLength(3);
     expect(range.textContent).not.toContain("Exchange-Table Fiber Laser Cutting Machine");
-    expect(within(range).getAllByRole("link", { name: "View Details" })[0]).toHaveAttribute("href", "/products/single-table-fiber-laser-cutting-machine");
+    expect(within(range).getByRole("link", { name: "View Single-Table Fiber Laser Cutting Machine details" })).toHaveAttribute("href", "/products/single-table-fiber-laser-cutting-machine");
     expect(within(range).getAllByRole("button", { name: /Request a Quote for/ })).toHaveLength(3);
     expect(range.querySelectorAll("img")).toHaveLength(3);
+    expect([...range.querySelectorAll("[data-category-machine-model]")].map((item) => item.textContent)).toEqual(["ZYS", "ZYST", "ZYT"]);
   });
 });
