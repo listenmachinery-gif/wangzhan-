@@ -1,5 +1,6 @@
 import { ShearingMachineSelector } from "@/components/category-page/ShearingMachineSelector";
 import { PressBrakeBendingForceCalculator } from "@/components/category-page/PressBrakeBendingForceCalculator";
+import { FiberLaserPowerCalculator } from "@/components/category-page/FiberLaserPowerCalculator";
 import { CategorySection } from "@/components/category-page/SectionPrimitives";
 import type { CategoryShearingSelectorContent } from "@/lib/category-page/types";
 import type { PageNode } from "@/lib/page-builder/schema";
@@ -15,7 +16,7 @@ export function CategoryShearingSelectorSection({
     <CategorySection
       node={node}
       anchorId={content.anchorId}
-      className={`categoryShearingSelector${content.layout === "PRESS_BRAKE_TONNAGE_CALCULATOR" ? " categoryPressBrakeForceSection" : ""}`}
+      className={`categoryShearingSelector${content.layout === "PRESS_BRAKE_TONNAGE_CALCULATOR" ? " categoryPressBrakeForceSection" : ""}${content.layout === "LASER_POWER_CALCULATOR" ? " categoryLaserPowerSection" : ""}`}
     >
       <div className="categoryShearingSelectorHeader">
         <div className="categoryShearingSelectorShell">
@@ -28,7 +29,9 @@ export function CategoryShearingSelectorSection({
         <div className="categoryShearingSelectorShell">
           {content.layout === "PRESS_BRAKE_TONNAGE_CALCULATOR" && content.calculator
             ? <PressBrakeBendingForceCalculator content={content} />
-            : <ShearingMachineSelector content={content} />}
+            : content.layout === "LASER_POWER_CALCULATOR" && content.laserCalculator
+              ? <FiberLaserPowerCalculator content={content} />
+              : <ShearingMachineSelector content={content} />}
         </div>
       </div>
     </CategorySection>

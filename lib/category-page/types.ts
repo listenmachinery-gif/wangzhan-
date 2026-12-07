@@ -8,6 +8,7 @@ import {
   categoryGlobalStoriesContentSchema,
   categoryHeroContentSchema,
   categoryInquiryContentSchema,
+  laserPowerCalculatorContentSchema,
   categoryOverviewContentSchema,
   categoryProductSeriesContentSchema,
   categoryComparisonContentSchema,
@@ -53,6 +54,7 @@ export type CategoryStickyNavContent = z.infer<typeof categoryStickyNavContentSc
 export type CategoryOverviewContent = z.infer<typeof categoryOverviewContentSchema>;
 export type CategoryProductSeriesContent = z.infer<typeof categoryProductSeriesContentSchema>;
 export type CategoryComparisonContent = z.infer<typeof categoryComparisonContentSchema>;
+export type LaserPowerCalculatorContent = z.infer<typeof laserPowerCalculatorContentSchema>;
 export type CategoryShearingSelectorContent = z.infer<typeof categoryShearingSelectorContentSchema>;
 export type CategoryCoreComponentShowcaseContent = z.infer<typeof categoryCoreComponentShowcaseContentSchema>;
 export type CategoryAdvantagesContent = z.infer<typeof categoryAdvantagesContentSchema>;

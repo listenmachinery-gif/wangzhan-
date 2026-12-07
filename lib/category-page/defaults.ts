@@ -7,6 +7,7 @@ import { createLaserProductRangeContent } from "@/lib/category-page/laser-produc
 import { createLaserComparisonContent } from "@/lib/category-page/laser-comparison";
 import { SHEARING_COMPARISON_DESIGN_CONTENT } from "@/lib/category-page/shearing-comparison";
 import { DEFAULT_SHEARING_SELECTOR_CONTENT } from "@/lib/category-page/shearing-selector";
+import { DEFAULT_LASER_POWER_SELECTOR_CONTENT } from "@/lib/category-page/laser-power-calculator";
 import { BENDING_TONNAGE_CALCULATOR_CONTENT } from "@/lib/category-page/bending-tonnage-calculator";
 import { createShearingFaqNode } from "@/lib/category-page/shearing-faq-document";
 import { createBendingFaqContent } from "@/lib/category-page/bending-faq-document";
@@ -571,11 +572,17 @@ export function createDefaultCategoryPageDocument(
     }),
     node("CATEGORY_COMPARISON", "category-comparison", comparisonContent, { backgroundColor: "#FFFFFF", paddingY: 104 }),
     node("CATEGORY_SHEARING_SELECTOR", "category-shearing-selector", {
-      ...(category.slug === "bending-machines" ? BENDING_TONNAGE_CALCULATOR_CONTENT : DEFAULT_SHEARING_SELECTOR_CONTENT),
+      ...(category.slug === "bending-machines"
+        ? BENDING_TONNAGE_CALCULATOR_CONTENT
+        : category.slug === "laser-cutting-machines"
+          ? DEFAULT_LASER_POWER_SELECTOR_CONTENT
+          : DEFAULT_SHEARING_SELECTOR_CONTENT),
       navigationLabel: category.slug === "bending-machines"
         ? BENDING_TONNAGE_CALCULATOR_CONTENT.navigationLabel
-        : "Smart Machine Selector",
-      ...(category.slug === "bending-machines" ? {} : {
+        : category.slug === "laser-cutting-machines"
+          ? DEFAULT_LASER_POWER_SELECTOR_CONTENT.navigationLabel
+          : "Smart Machine Selector",
+      ...(category.slug === "bending-machines" || category.slug === "laser-cutting-machines" ? {} : {
         title: `Find the Right ${category.name} for Your Production`,
         description: `Match your production requirements with a suitable ${category.name.toLowerCase()} configuration.`,
       }),

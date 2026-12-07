@@ -51,7 +51,7 @@ describe("bending tonnage calculator document", () => {
     expect(content.calculator).toBeUndefined();
   });
 
-  it("preserves the established sticky-navigation label for other generic category pages", () => {
+  it("uses the dedicated laser power calculator while preserving its sticky-navigation label", () => {
     const document = createDefaultCategoryPageDocument({
       ...bendingCategory,
       id: "category-laser",
@@ -61,8 +61,9 @@ describe("bending tonnage calculator document", () => {
     const selector = document.nodes.find((node) => node.type === "CATEGORY_SHEARING_SELECTOR");
     const content = categoryShearingSelectorContentSchema.parse(selector?.content);
 
-    expect(content.layout).toBe("MACHINE_SELECTOR");
+    expect(content.layout).toBe("LASER_POWER_CALCULATOR");
     expect(content.navigationLabel).toBe("Smart Machine Selector");
+    expect(content.laserCalculator?.referenceTable).toHaveLength(10);
   });
 
   it("updates only the selector node and is idempotent", () => {

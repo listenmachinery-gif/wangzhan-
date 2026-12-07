@@ -242,9 +242,103 @@ const pressBrakeCalculatorContentSchema = z.object({
   }
 });
 
+const laserMaterialSchema = z.object({
+  id: requiredShortText,
+  name: requiredShortText,
+  enabled: z.boolean().default(true),
+  allowedGases: z.array(z.enum(["oxygen", "nitrogen", "air"])).min(1).max(3),
+}).strict();
+
+const laserReferenceRowSchema = z.object({
+  laserPowerKw: z.number().positive().max(200),
+  maxThicknessByMaterial: z.record(requiredShortText, z.number().positive().max(200)),
+}).strict();
+
+const nullableProcessNumber = z.number().positive().max(100_000).nullable();
+
+const laserProcessRecordSchema = z.object({
+  id: requiredShortText,
+  enabled: z.boolean().default(true),
+  material: requiredShortText,
+  materialGrade: shortText.nullable().default(null),
+  thicknessMm: z.number().positive().max(200),
+  assistGas: z.enum(["oxygen", "nitrogen", "air"]),
+  performance: z.enum(["economy", "balanced", "high"]),
+  laserPowerKw: z.number().positive().max(200),
+  speedMin: nullableProcessNumber,
+  speedMax: nullableProcessNumber,
+  pressureMin: nullableProcessNumber,
+  pressureMax: nullableProcessNumber,
+  nozzleDiameter: nullableProcessNumber,
+  nozzleType: z.enum(["single", "double"]).nullable(),
+  focusMin: z.number().min(-100).max(100).nullable(),
+  focusMax: z.number().min(-100).max(100).nullable(),
+  focusReference: shortText.nullable().default(null),
+  cuttingHeightMin: nullableProcessNumber,
+  cuttingHeightMax: nullableProcessNumber,
+  laserSource: shortText.nullable().default(null),
+  cuttingHead: shortText.nullable().default(null),
+  sourceName: requiredShortText,
+  sourceUrl: safeUrl.nullable().default(null),
+  verificationStatus: z.enum(["published", "observed", "verified", "unverified"]),
+  lastVerifiedAt: shortText.nullable().default(null),
+}).strict();
+
+export const laserPowerCalculatorContentSchema = z.object({
+  inputTitle: requiredShortText,
+  inputDescription: text,
+  resultsTitle: requiredShortText,
+  materialLabel: requiredShortText,
+  thicknessLabel: requiredShortText,
+  assistGasLabel: requiredShortText,
+  performanceLabel: requiredShortText,
+  calculateLabel: requiredShortText,
+  resetLabel: requiredShortText,
+  recommendedPowerLabel: requiredShortText,
+  cuttingSpeedLabel: requiredShortText,
+  gasPressureLabel: requiredShortText,
+  nozzleLabel: requiredShortText,
+  focusPositionLabel: requiredShortText,
+  cuttingHeightLabel: requiredShortText,
+  dataUnavailableLabel: requiredShortText,
+  referenceOnlyLabel: text,
+  unsupportedLabel: text,
+  disclaimer: text,
+  availablePowersKw: z.array(z.number().positive().max(200)).min(1).max(30),
+  materials: z.array(laserMaterialSchema).min(1).max(20),
+  referenceTable: z.array(laserReferenceRowSchema).min(1).max(50),
+  processRecords: z.array(laserProcessRecordSchema).max(2_000),
+  defaultMaterial: requiredShortText,
+  defaultThicknessMm: z.number().positive().max(200),
+  defaultAssistGas: z.enum(["oxygen", "nitrogen", "air"]),
+  defaultPerformance: z.enum(["economy", "balanced", "high"]),
+  activeLaserSource: shortText.nullable().default(null),
+  activeCuttingHead: shortText.nullable().default(null),
+  activeNozzleType: z.enum(["single", "double"]).nullable().default(null),
+  referenceSourceName: requiredShortText,
+  referenceSourceUrl: safeUrl,
+  referenceLastReviewedAt: requiredShortText,
+}).strict().superRefine((content, context) => {
+  const materialIds = new Set(content.materials.map((material) => material.id));
+  if (materialIds.size !== content.materials.length) {
+    context.addIssue({ code: "custom", path: ["materials"], message: "Material IDs must be unique." });
+  }
+  if (!materialIds.has(content.defaultMaterial)) {
+    context.addIssue({ code: "custom", path: ["defaultMaterial"], message: "Default material must be enabled in the material list." });
+  }
+  if (new Set(content.processRecords.map((record) => record.id)).size !== content.processRecords.length) {
+    context.addIssue({ code: "custom", path: ["processRecords"], message: "Process record IDs must be unique." });
+  }
+  content.processRecords.forEach((record, index) => {
+    if (!materialIds.has(record.material)) {
+      context.addIssue({ code: "custom", path: ["processRecords", index, "material"], message: "Process material must exist in the material list." });
+    }
+  });
+});
+
 export const categoryShearingSelectorContentSchema = moduleBase.extend({
   ...sectionHeading,
-  layout: z.enum(["MACHINE_SELECTOR", "PRESS_BRAKE_TONNAGE_CALCULATOR"]).default("MACHINE_SELECTOR"),
+  layout: z.enum(["MACHINE_SELECTOR", "PRESS_BRAKE_TONNAGE_CALCULATOR", "LASER_POWER_CALCULATOR"]).default("MACHINE_SELECTOR"),
   formTitle: requiredShortText,
   formDescription: text,
   materialLabel: requiredShortText,
@@ -272,6 +366,7 @@ export const categoryShearingSelectorContentSchema = moduleBase.extend({
   noMatchCtaLabel: requiredShortText,
   noMatchCtaHref: safeUrl,
   calculator: pressBrakeCalculatorContentSchema.optional(),
+  laserCalculator: laserPowerCalculatorContentSchema.optional(),
 }).strict();
 
 const coreComponentPointSchema = z.object({
