@@ -174,6 +174,62 @@ test("shearing comparison table fits every desktop viewport without internal hor
   }
 });
 
+test("laser comparison reuses the shearing table at desktop and mobile breakpoints", async ({ page }) => {
+  const route = "/products/series/laser-cutting-machines";
+  await page.context().addCookies([{ name: "zyron_analytics_consent", value: "rejected", domain: "127.0.0.1", path: "/" }]);
+  const expectedRows = [
+    "Primary Cutting Application",
+    "Cutting Format & Workpiece Geometry",
+    "Machine Structure & Motion System",
+    "Material Compatibility & Capacity",
+    "Laser Power & Cutting Performance",
+    "Cutting Accuracy & Edge Quality",
+    "CNC Control & Automation",
+    "Production Efficiency & Key Advantage",
+  ];
+
+  for (const width of [1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(route, { waitUntil: "domcontentloaded" });
+    const comparison = page.locator("#machine-comparison");
+    await expect(comparison.getByRole("heading", { level: 2, name: "Find the Right Fiber Laser Cutting Solution for Your Production." })).toBeVisible();
+    await expect(comparison.locator("thead th[scope=col]")).toHaveCount(4);
+    await expect(comparison.locator("tbody th[scope=row]")).toHaveText(expectedRows);
+    await expect(comparison.locator("tbody tr")).toHaveCount(8);
+    await expect(comparison.locator("img")).toHaveCount(0);
+    await expect(comparison.getByRole("link", { name: "GET MACHINE RECOMMENDATION" })).toHaveAttribute("href", "#machine-selector");
+
+    const metrics = await comparison.locator(".categoryComparisonMatrixScroller").evaluate((element) => ({
+      clientWidth: element.clientWidth,
+      scrollWidth: element.scrollWidth,
+    }));
+    expect(metrics.scrollWidth, `${width}px laser comparison table`).toBeLessThanOrEqual(metrics.clientWidth + 1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+    if (width === 1440) {
+      await comparison.screenshot({ path: ".playwright/screenshots/category-pages/laser-comparison-desktop.png" });
+    }
+  }
+
+  const serverHtml = await (await page.request.get(route)).text();
+  expect(serverHtml).toContain("Primary Cutting Application");
+  expect(serverHtml).toContain("Specialized tube-processing workflow with reduced manual setup");
+
+  for (const [name, width, height] of [["tablet", 768, 1024], ["mobile", 390, 844]] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto(route, { waitUntil: "domcontentloaded" });
+    const responsiveComparison = page.locator("#machine-comparison");
+    const responsiveScroller = responsiveComparison.locator(".categoryComparisonMatrixScroller");
+    await expect(responsiveScroller).toBeVisible();
+    const responsiveMetrics = await responsiveScroller.evaluate((element) => ({
+      clientWidth: element.clientWidth,
+      scrollWidth: element.scrollWidth,
+    }));
+    expect(responsiveMetrics.scrollWidth, `${name} laser comparison table`).toBeGreaterThan(responsiveMetrics.clientWidth);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+    await responsiveComparison.screenshot({ path: `.playwright/screenshots/category-pages/laser-comparison-${name}.png` });
+  }
+});
+
 test("shearing navigation, comparison and selection links work", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/products/series/shearing-machines", { waitUntil: "domcontentloaded" });

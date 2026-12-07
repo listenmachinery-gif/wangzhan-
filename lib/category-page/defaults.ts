@@ -4,6 +4,7 @@ import { SHEARING_OVERVIEW_DESIGN_CONTENT } from "@/lib/category-page/shearing-o
 import { BENDING_OVERVIEW_DIAGRAM_CONTENT } from "@/lib/category-page/bending-overview";
 import { LASER_OVERVIEW_DIAGRAM_CONTENT } from "@/lib/category-page/laser-overview";
 import { createLaserProductRangeContent } from "@/lib/category-page/laser-product-range";
+import { createLaserComparisonContent } from "@/lib/category-page/laser-comparison";
 import { SHEARING_COMPARISON_DESIGN_CONTENT } from "@/lib/category-page/shearing-comparison";
 import { DEFAULT_SHEARING_SELECTOR_CONTENT } from "@/lib/category-page/shearing-selector";
 import { BENDING_TONNAGE_CALCULATOR_CONTENT } from "@/lib/category-page/bending-tonnage-calculator";
@@ -516,6 +517,20 @@ export function createDefaultCategoryPageDocument(
         description: `Explore ZYRON ${category.name.toLowerCase()} for different production requirements.`,
         sourceMode: "MANUAL" as const, manualItems, quoteLabel: "Request a Quote", detailsLabel: "View Machine", layout: "STACKED_GLASS" as const,
       };
+  const comparisonContent = category.slug === "laser-cutting-machines"
+    ? createLaserComparisonContent(comparisonProducts)
+    : {
+        enabled: true, anchorId: "machine-comparison", navigationLabel: "Machine Comparison", showInNavigation: true,
+        eyebrow: "MACHINE COMPARISON", title: `Find the Right ${category.name} for Your Production.`,
+        description: `Compare the available ${category.name.toLowerCase()} and identify the most suitable equipment for your production requirements.`,
+        layout: "SHEARING_MATRIX" as const, products: comparisonProducts,
+        comparison: { headers: comparisonHeaders, rows: comparisonRows },
+        comparisonTables: [],
+        disclaimer: "Selection depends on material, processing dimensions, accuracy and production demand.", secondaryDisclaimer: "",
+        ctaTitle: "Not sure which machine fits your application?",
+        ctaDescription: "Share your material, dimensions and production requirements with our engineering team.",
+        ctaLabel: "GET MACHINE RECOMMENDATION", ctaHref: "#machine-selector",
+      };
 
   const nodes: PageNode[] = [
     node("CATEGORY_HERO", "category-hero", {
@@ -554,17 +569,7 @@ export function createDefaultCategoryPageDocument(
       textColor: "#FFFFFF",
       paddingY: 104,
     }),
-    node("CATEGORY_COMPARISON", "category-comparison", {
-      enabled: true, anchorId: "machine-comparison", navigationLabel: "Machine Comparison", showInNavigation: true,
-      eyebrow: "MACHINE COMPARISON", title: `Find the Right ${category.name} for Your Production.`,
-      description: `Compare the available ${category.name.toLowerCase()} and identify the most suitable equipment for your production requirements.`,
-      layout: "SHEARING_MATRIX", products: comparisonProducts,
-      comparison: { headers: comparisonHeaders, rows: comparisonRows },
-      disclaimer: "Selection depends on material, processing dimensions, accuracy and production demand.", secondaryDisclaimer: "",
-      ctaTitle: "Not sure which machine fits your application?",
-      ctaDescription: "Share your material, dimensions and production requirements with our engineering team.",
-      ctaLabel: "GET MACHINE RECOMMENDATION", ctaHref: "#machine-selector",
-    }, { backgroundColor: "#FFFFFF", paddingY: 104 }),
+    node("CATEGORY_COMPARISON", "category-comparison", comparisonContent, { backgroundColor: "#FFFFFF", paddingY: 104 }),
     node("CATEGORY_SHEARING_SELECTOR", "category-shearing-selector", {
       ...(category.slug === "bending-machines" ? BENDING_TONNAGE_CALCULATOR_CONTENT : DEFAULT_SHEARING_SELECTOR_CONTENT),
       navigationLabel: category.slug === "bending-machines"

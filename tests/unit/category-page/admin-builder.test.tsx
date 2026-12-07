@@ -105,6 +105,26 @@ describe("category page administration", () => {
     expect(editor.getByText("对比表")).toBeInTheDocument();
   });
 
+  it("exposes every laser comparison field through the existing category-page editor", () => {
+    const document = createDefaultCategoryPageDocument({
+      ...category,
+      id: "category-laser",
+      slug: "laser-cutting-machines",
+      name: "Fiber Laser Cutting Machine Series",
+    }, []);
+    const node = document.nodes.find((item) => item.type === "CATEGORY_COMPARISON")!;
+
+    const { container } = render(<CategoryModuleEditor node={node} onChange={vi.fn()} />);
+    const editor = within(container);
+
+    expect(editor.getByLabelText("模块标题")).toHaveValue("Find the Right Fiber Laser Cutting Solution for Your Production.");
+    expect(editor.getByLabelText("顶部小标题")).toHaveValue("MACHINE COMPARISON");
+    expect(editor.getByLabelText("技术说明")).toHaveValue("Selection depends on material type, sheet dimensions, tube diameter, wall thickness, cutting accuracy and production volume.");
+    expect(editor.getByLabelText("咨询标题")).toHaveValue("Not sure which laser cutting machine fits your application?");
+    expect(editor.getByLabelText("咨询按钮链接")).toHaveValue("#machine-selector");
+    expect(editor.getByText("对比表")).toBeInTheDocument();
+  });
+
   it("edits selector copy inside the existing Shearing category-page editor", () => {
     const document = createDefaultCategoryPageDocument(category, []);
     const node = document.nodes.find((item) => item.type === "CATEGORY_SHEARING_SELECTOR")!;

@@ -9,6 +9,7 @@ import type { CategoryPageRenderContext } from "@/lib/category-page/context";
 import { upgradeShearingOverviewContent } from "@/lib/category-page/shearing-overview";
 import { upgradeLaserOverviewContent } from "@/lib/category-page/laser-overview";
 import { upgradeShearingComparisonContent } from "@/lib/category-page/shearing-comparison";
+import { upgradeLaserComparisonContent } from "@/lib/category-page/laser-comparison";
 import { upgradeShearingProductRangeContent } from "@/lib/category-page/shearing-product-range";
 import { upgradeLaserProductRangeContent } from "@/lib/category-page/laser-product-range";
 import { parseCategoryFaqContent } from "@/lib/category-page/shearing-faq";
@@ -47,7 +48,7 @@ function renderCategoryNode(node: PageNode, context: CategoryPageRenderContext) 
       return content.success ? <CategoryProductSeriesSection key={node.id} node={node} content={content.data} context={context} /> : null;
     }
     case "CATEGORY_COMPARISON": {
-      const content = categoryComparisonContentSchema.safeParse(upgradeShearingComparisonContent(node.content));
+      const content = categoryComparisonContentSchema.safeParse(upgradeLaserComparisonContent(upgradeShearingComparisonContent(node.content)));
       return content.success ? <CategoryComparisonSection key={node.id} node={node} content={content.data} /> : null;
     }
     case "CATEGORY_SHEARING_SELECTOR": {

@@ -7,6 +7,7 @@ import { categoryOverviewContentSchema, categoryProductSeriesContentSchema } fro
 import { upgradeShearingOverviewContent } from "@/lib/category-page/shearing-overview";
 import { upgradeLaserOverviewContent } from "@/lib/category-page/laser-overview";
 import { upgradeShearingComparisonContent } from "@/lib/category-page/shearing-comparison";
+import { upgradeLaserComparisonContent } from "@/lib/category-page/laser-comparison";
 import { upgradeShearingProductRangeContent } from "@/lib/category-page/shearing-product-range";
 import { isLaserProductRangeContent, upgradeLaserProductRangeContent } from "@/lib/category-page/laser-product-range";
 import { upgradeCategoryFaqContent } from "@/lib/category-page/shearing-faq";
@@ -131,7 +132,7 @@ export function CategoryModuleEditor({ node, onChange }: { node: PageNode; onCha
     : node.type === "CATEGORY_PRODUCT_SERIES"
       ? upgradeLaserProductRangeContent(upgradeShearingProductRangeContent(node.content))
       : node.type === "CATEGORY_COMPARISON"
-        ? upgradeShearingComparisonContent(node.content)
+        ? upgradeLaserComparisonContent(upgradeShearingComparisonContent(node.content))
       : node.type === "CATEGORY_FAQ"
         ? upgradeCategoryFaqContent(node.content)
       : node.content;
