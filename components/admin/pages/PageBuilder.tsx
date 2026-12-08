@@ -547,7 +547,9 @@ export function PageBuilder({
   const [selectedId, setSelectedId] = useState(
     page.document.nodes.some((node) => node.id === initialSelectedId)
       ? initialSelectedId ?? ""
-      : page.document.nodes[0]?.id ?? "",
+      : page.document.nodes.find((node) => node.type === "PRODUCT_DETAIL_PAGE")?.id
+        ?? page.document.nodes[0]?.id
+        ?? "",
   );
   const [device, setDevice] = useState<Device>("desktop");
   const [version, setVersion] = useState(page.version);
@@ -577,6 +579,12 @@ export function PageBuilder({
   const selectedDefinition = selected
     ? getComponentDefinition(selected.type)
     : undefined;
+  const isUnifiedProductDetailPage = document.nodes.some(
+    (node) => node.type === "PRODUCT_DETAIL_PAGE",
+  );
+  const selectedProductDetail = selected?.type === "PRODUCT_DETAIL_PAGE"
+    ? productDetailPageContentSchema.safeParse(selected.content)
+    : null;
   const editableTextKeys = selected
     ? Object.entries(selected.content as Record<string, unknown>)
         .filter(([, value]) => typeof value === "string")
@@ -898,7 +906,11 @@ export function PageBuilder({
 
   return (
     <div className="-m-4 min-h-[calc(100vh-4rem)] bg-[#ECEFF1] sm:-m-6 lg:-m-8">
-      {isManagedProductsPage ? (
+      {isUnifiedProductDetailPage ? (
+        <div className="border-b border-neutral-200 bg-lime-50 px-4 py-3 text-sm font-medium text-[#385600]">
+          产品详情页已按固定模块管理。从下方模块标签直接修改文字、图片和参数。
+        </div>
+      ) : isManagedProductsPage ? (
         <div className="border-b border-neutral-200 bg-lime-50 px-4 py-3 text-sm font-medium text-[#385600]">
           产品总页模块已与前台同步，请直接从页面结构选择模块进行编辑。
         </div>
@@ -1035,11 +1047,14 @@ export function PageBuilder({
           ) : null}
         </div>
       </header>
-      <div className="grid min-h-[calc(100vh-8rem)] xl:grid-cols-[290px_minmax(0,1fr)_320px]">
+      <div className={`grid min-h-[calc(100vh-8rem)] ${isUnifiedProductDetailPage
+        ? "lg:grid-cols-[minmax(420px,560px)_minmax(0,1fr)]"
+        : "xl:grid-cols-[290px_minmax(0,1fr)_320px]"
+      }`}>
         <aside
           role="region"
           aria-label="组件库与页面结构"
-          className="border-r border-neutral-200 bg-white p-4"
+          className={isUnifiedProductDetailPage ? "hidden" : "order-1 border-r border-neutral-200 bg-white p-4"}
         >
           <div className="max-h-[45vh] overflow-y-auto border-b border-neutral-200 pb-4">
             <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-500">
@@ -1092,7 +1107,7 @@ export function PageBuilder({
             </ul>
           </div>
         </aside>
-        <section aria-label="页面画布" className="overflow-auto p-4 sm:p-6">
+        <section aria-label="页面画布" className="order-2 overflow-auto p-4 sm:p-6">
           <div className="mb-3 flex items-center justify-between text-xs text-neutral-500">
             <span>
               {device === "desktop"
@@ -1118,7 +1133,10 @@ export function PageBuilder({
         <aside
           role="region"
           aria-label="组件属性"
-          className="border-l border-neutral-200 bg-white p-4"
+          className={isUnifiedProductDetailPage
+            ? "order-1 border-r border-neutral-200 bg-white p-4 sm:p-6 lg:sticky lg:top-32 lg:max-h-[calc(100vh-8rem)] lg:self-start lg:overflow-y-auto"
+            : "order-3 border-l border-neutral-200 bg-white p-4"
+          }
         >
           {selected && selectedDefinition ? (
             <>
@@ -1134,7 +1152,7 @@ export function PageBuilder({
                 </div>
                 <ChevronRight size={18} className="text-neutral-400" />
               </div>
-              <div className={`mt-4 grid gap-2 ${isManagedProductsPage ? "grid-cols-1" : "grid-cols-3"}`}>
+              {!isUnifiedProductDetailPage ? <div className={`mt-4 grid gap-2 ${isManagedProductsPage ? "grid-cols-1" : "grid-cols-3"}`}>
                 {!isManagedProductsPage ? <>
                   <button
                     type="button"
@@ -1164,7 +1182,7 @@ export function PageBuilder({
                   <Trash2 size={14} />
                   删除
                 </button>
-              </div>
+              </div> : null}
               {editableTextKeys.length ? (
                 <div className="mt-6 border-t pt-5">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-500">单独文字样式</h3>
@@ -1305,15 +1323,27 @@ export function PageBuilder({
                       commit({ ...document, nodes });
                     }}
                   />
-                ) : selected.type === "PRODUCT_DETAIL_PAGE" && productDetailPageContentSchema.safeParse(selected.content).success ? (
+                ) : selected.type === "PRODUCT_DETAIL_PAGE" && selectedProductDetail?.success ? (
                   <ProductDetailPageEditor
-                    content={productDetailPageContentSchema.parse(selected.content)}
+                    content={selectedProductDetail.data}
                     onChange={(content) => {
                       const nodes = [...document.nodes];
                       nodes[selectedIndex] = { ...selected, content } as PageNode;
                       commit({ ...document, nodes });
                     }}
                   />
+                ) : selected.type === "PRODUCT_DETAIL_PAGE" && selectedProductDetail && !selectedProductDetail.success ? (
+                  <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-900">
+                    <h3 className="font-semibold">该产品详情页的旧数据与当前编辑结构不匹配</h3>
+                    <p className="mt-2 leading-6">为避免覆盖现有内容，系统已停止进入通用字段编辑器。请先完成该页数据兼容修复。</p>
+                    <ul className="mt-2 list-disc space-y-1 pl-5 text-xs">
+                      {selectedProductDetail.error.issues.slice(0, 6).map((issue) => (
+                        <li key={`${issue.path.join(".")}-${issue.message}`}>
+                          {issue.path.join(".") || "content"}：{issue.message}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ) : (
                   <FieldEditor
                     definition={selectedDefinition}

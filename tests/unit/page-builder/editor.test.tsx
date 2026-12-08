@@ -15,6 +15,7 @@ import { PageBuilder } from "@/components/admin/pages/PageBuilder";
 import { defaultHomepageDocument, homepageRedesignDocument } from "@/lib/page-builder/default-homepage";
 import { aboutZyronDocument } from "@/lib/page-builder/about-zyron-content";
 import { DEFAULT_ENGINEERING_SUPPORT_CONTENT } from "@/lib/engineering-support/config";
+import { createProductDetailDraft, productDetailDocument } from "@/lib/product-detail/migration";
 
 const page = {
   id: "home-page",
@@ -28,6 +29,44 @@ const page = {
 afterEach(cleanup);
 
 describe("PageBuilder", () => {
+  it("puts the unified product module editor before the preview and exposes its section controls immediately", () => {
+    const detailContent = createProductDetailDraft({
+      productId: "product-1",
+      slug: "test-machine",
+      name: "Test Machine",
+      summary: "Verified product summary.",
+      description: "Verified product overview.",
+      categoryName: "Test Machines",
+      image: "/products/test-machine.png",
+      imageAlt: "ZYRON Test Machine",
+      modules: [],
+      legacy: {
+        highlights: ["Rigid frame"],
+        specs: [{ label: "Model", value: "TM-100" }],
+        applications: ["Metal fabrication"],
+        options: ["Safety guard"],
+      },
+    });
+    const detailPage = {
+      ...page,
+      id: "product-test-machine",
+      name: "Test Machine",
+      slug: "product-test-machine",
+      document: productDetailDocument(detailContent),
+    };
+
+    render(<PageBuilder page={detailPage} canPublish onPersist={vi.fn()} />);
+
+    expect(screen.queryByLabelText("前台呈现模式")).not.toBeInTheDocument();
+    expect(screen.getByText(/从下方模块标签直接修改文字、图片和参数/)).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Banner" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "概览" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "技术参数" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "询盘模块" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "组件属性" })).toHaveClass("order-1");
+    expect(screen.getByRole("region", { name: "页面画布" })).toHaveClass("order-2");
+  });
+
   const showcasePage = {
     ...page,
     id: "showcase-page",
