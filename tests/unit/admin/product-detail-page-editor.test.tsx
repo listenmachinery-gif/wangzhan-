@@ -50,10 +50,7 @@ describe("unified product detail page builder", () => {
       hero: expect.objectContaining({ title: "Updated Machine" }),
     }));
 
-    fireEvent.change(screen.getByLabelText("Banner 背景图"), { target: { value: "/api/media/banner-background" } });
-    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({
-      hero: expect.objectContaining({ backgroundImage: "/api/media/banner-background" }),
-    }));
+    expect(screen.queryByLabelText("Banner 背景图")).not.toBeInTheDocument();
   });
 
   it("lets an administrator explicitly complete migration review", () => {
