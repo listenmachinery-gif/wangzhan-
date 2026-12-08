@@ -41,7 +41,9 @@ describe("ProductDetailPageTemplate", () => {
     expect(PRODUCT_DETAIL_ANCHORS.map((anchor) => container.querySelector(`#${anchor}`)?.id)).toEqual(PRODUCT_DETAIL_ANCHORS);
     expect(container.querySelectorAll("main > section")).toHaveLength(8);
     expect(container.querySelector("header")).toHaveClass("bg-white");
-    expect(container.querySelector("header img[data-product-hero-background]")).not.toBeInTheDocument();
+    expect(container.querySelector("header img[data-product-hero-background]")).toHaveAttribute("src", expect.stringContaining("product-detail-hero-background"));
+    expect(container.querySelector("[data-product-hero-tagline]")).toHaveTextContent("Industrial Machines");
+    expect(container.querySelector("[data-product-hero-benefits]")).toBeInTheDocument();
     expect([...container.querySelectorAll("main > section")].every((section) => section.classList.contains("bg-white"))).toBe(true);
   });
 

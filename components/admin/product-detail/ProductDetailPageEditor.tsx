@@ -92,10 +92,11 @@ export function ProductDetailPageEditor({ content, onChange }: { content: Produc
 
   function renderHero() {
     const hero = content.hero;
-    return <Panel title="产品 Banner" description="前台使用英文；设备图保持完整比例。图片选择后仍可单独修改 ALT 和说明。">
+    return <Panel title="产品 Banner" description="前台使用英文；统一使用 ZYRON 白灰工业背景，设备图保持完整比例。">
       <div className="grid gap-3">
         <TextField label="Banner 顶部小标题" value={hero.eyebrow} onChange={(eyebrow) => onChange({ ...content, hero: { ...hero, eyebrow } })} />
         <TextField label="Banner 主标题" value={hero.title} onChange={(title) => onChange({ ...content, hero: { ...hero, title } })} />
+        <TextField label="Banner 核心标语" value={hero.tagline} onChange={(tagline) => onChange({ ...content, hero: { ...hero, tagline } })} />
         {hero.paragraphs.map((paragraph, index) => <TextField key={index} label={`Banner 说明 ${index + 1}`} value={paragraph} multiline onChange={(value) => onChange({ ...content, hero: { ...hero, paragraphs: hero.paragraphs.map((item, itemIndex) => itemIndex === index ? value : item) } })} />)}
         <TextField label="卖点（每行一条，最多 3 条）" value={hero.highlights.join("\n")} multiline onChange={(value) => onChange({ ...content, hero: { ...hero, highlights: value.split("\n").map((item) => item.trim()).filter(Boolean).slice(0, 3) } })} />
         <MediaField label="设备主图" value={hero.image} alt={hero.imageAlt} onChange={(image, imageAlt) => onChange({ ...content, hero: { ...hero, image, imageAlt: imageAlt ?? hero.imageAlt } })} />

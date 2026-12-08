@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   PRODUCT_DETAIL_ANCHORS,
+  PRODUCT_DETAIL_HERO_BACKGROUND,
   productDetailPageContentSchema,
 } from "@/lib/product-detail/schema";
 import { createProductDetailDraft } from "@/lib/product-detail/migration";
@@ -43,7 +44,7 @@ describe("product detail page schema", () => {
     expect(result.productId).toBe("product-1");
     expect(result.slug).toBe("precision-machine");
     expect(Object.keys(result.sections)).toEqual(PRODUCT_DETAIL_ANCHORS);
-    expect(result.hero.backgroundImage).toBe("/products/explorer/industrial-studio-background.webp");
+    expect(result.hero.backgroundImage).toBe(PRODUCT_DETAIL_HERO_BACKGROUND);
   });
 
   it("adds the shared industrial banner background to previously published product content", () => {
@@ -53,7 +54,7 @@ describe("product detail page schema", () => {
 
     const result = productDetailPageContentSchema.parse({ ...legacyContent, hero: legacyHero });
 
-    expect(result.hero.backgroundImage).toBe("/products/explorer/industrial-studio-background.webp");
+    expect(result.hero.backgroundImage).toBe(PRODUCT_DETAIL_HERO_BACKGROUND);
   });
 
   it("rejects missing modules, unsafe HTML and off-site media URLs", () => {

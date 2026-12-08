@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, BadgeCheck, Crosshair, Layers3 } from "lucide-react";
 
 import { ProductDetailInquiry } from "@/components/product-detail/ProductDetailInquiry";
 import { ProductDetailStickyNav } from "@/components/product-detail/ProductDetailStickyNav";
-import type { ProductDetailPageContent } from "@/lib/product-detail/schema";
+import { PRODUCT_DETAIL_HERO_BACKGROUND, type ProductDetailPageContent } from "@/lib/product-detail/schema";
 
 function json(value: object) {
   return JSON.stringify(value).replace(/</g, "\\u003c");
@@ -14,9 +15,11 @@ function Heading({ eyebrow, title, description, light = false }: { eyebrow: stri
 }
 
 const sectionClass = "scroll-mt-36 px-5 py-20 sm:px-8 lg:py-28";
+const heroBenefitIcons = [Layers3, Crosshair, BadgeCheck] as const;
 
 export function ProductDetailPageTemplate({ content }: { content: ProductDetailPageContent }) {
   const sections = content.sections;
+  const heroTagline = content.hero.tagline || content.hero.highlights[0];
   const productUrl = `https://www.zyroncnc.com/products/${content.slug}`;
   const productSchema = { "@context": "https://schema.org", "@type": "Product", name: content.hero.title, description: content.seo.description, image: `https://www.zyroncnc.com${content.hero.image}`, url: productUrl, brand: { "@type": "Brand", name: "ZYRON" } };
   const breadcrumbSchema = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
@@ -30,22 +33,34 @@ export function ProductDetailPageTemplate({ content }: { content: ProductDetailP
       <script data-product-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: json(productSchema) }} />
       <script data-breadcrumb-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: json(breadcrumbSchema) }} />
 
-      <header className="relative isolate overflow-hidden bg-white px-5 py-16 text-[#22262B] sm:px-8 lg:min-h-[700px] lg:py-24">
-        <div className="absolute inset-y-0 right-0 -z-10 hidden w-[48%] bg-[radial-gradient(circle_at_center,rgba(128,201,0,0.16),transparent_64%)] lg:block" />
-        <div className="mx-auto grid max-w-[1440px] gap-10 lg:min-h-[510px] lg:grid-cols-[0.88fr_1.12fr] lg:items-center">
-          <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#5F9500]">{content.hero.eyebrow}</p>
-            <h1 className="mt-5 text-5xl font-semibold leading-[1.03] tracking-[-0.035em] text-[#22262B] sm:text-6xl xl:text-7xl">{content.hero.title}</h1>
-            <div className="mt-6 space-y-3 text-lg leading-8 text-neutral-600">{content.hero.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
-            <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-3">{content.hero.highlights.map((highlight) => <li key={highlight} className="border-l-2 border-[#80C900] pl-3 text-sm font-semibold text-[#595E66]">{highlight}</li>)}</ul>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link href={content.hero.primaryCta.href} className="inline-flex min-h-12 items-center bg-[#80C900] px-6 text-sm font-semibold text-[#15191D] transition hover:bg-[#91DF12]">{content.hero.primaryCta.label}</Link>
-              <Link href={content.hero.secondaryCta.href} className="inline-flex min-h-12 items-center border border-[#595E66] px-6 text-sm font-semibold text-[#22262B] transition hover:border-[#80C900] hover:text-[#5F9500]">{content.hero.secondaryCta.label}</Link>
+      <header className="relative isolate overflow-hidden bg-white px-5 py-14 text-[#22262B] sm:px-8 sm:py-16 lg:min-h-[700px] lg:py-20">
+        <Image data-product-hero-background src={PRODUCT_DETAIL_HERO_BACKGROUND} alt="" fill priority sizes="100vw" className="-z-10 object-cover object-center" />
+        <div className="mx-auto grid max-w-[1440px] gap-10 lg:min-h-[540px] lg:grid-cols-[1.04fr_0.96fr] lg:items-center lg:gap-6">
+          <div className="max-w-[780px]">
+            <div className="flex items-center gap-4">
+              <span aria-hidden="true" className="h-1 w-16 bg-[#80C900]" />
+              <p className="text-sm font-semibold uppercase tracking-[0.11em] text-[#384049] sm:text-base">{content.hero.eyebrow}</p>
+            </div>
+            <h1 className="mt-7 max-w-[760px] text-5xl font-bold leading-[0.98] tracking-[-0.045em] text-[#22262B] sm:text-6xl xl:text-[4.75rem]">{content.hero.title}</h1>
+            {heroTagline ? <p data-product-hero-tagline className="mt-6 text-2xl font-semibold leading-tight tracking-[-0.025em] text-[#67A900] sm:text-3xl">{heroTagline}</p> : null}
+            <div className="mt-6 max-w-[720px] space-y-3 text-base leading-7 text-[#333A42] sm:text-lg sm:leading-8">{content.hero.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+            <ul data-product-hero-benefits className="mt-8 grid max-w-[760px] gap-y-5 border-y border-neutral-300 py-5 sm:grid-cols-3 sm:gap-y-0">
+              {content.hero.highlights.map((highlight, index) => {
+                const Icon = heroBenefitIcons[index] ?? BadgeCheck;
+                return <li key={`${highlight}-${index}`} className="flex min-w-0 items-center gap-3 sm:border-l sm:border-neutral-300 sm:px-5 sm:first:border-l-0 sm:first:pl-0 sm:last:pr-0">
+                  <Icon aria-hidden="true" className="size-9 shrink-0 text-[#6FB500]" strokeWidth={1.8} />
+                  <span className="text-sm font-bold uppercase leading-[1.15] text-[#30363D]">{highlight}</span>
+                </li>;
+              })}
+            </ul>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link href={content.hero.primaryCta.href} className="inline-flex min-h-14 items-center justify-center gap-4 rounded-lg bg-[#80C900] px-7 text-sm font-bold uppercase tracking-[0.025em] text-white transition hover:bg-[#6FB500] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#80C900] focus-visible:ring-offset-2">{content.hero.primaryCta.label}<ArrowRight aria-hidden="true" className="size-5" /></Link>
+              <Link href={content.hero.secondaryCta.href} className="inline-flex min-h-14 items-center justify-center gap-4 rounded-lg border-2 border-[#4E565E] bg-white/70 px-7 text-sm font-bold uppercase tracking-[0.025em] text-[#30363D] transition hover:border-[#80C900] hover:text-[#5F9500] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#80C900] focus-visible:ring-offset-2">{content.hero.secondaryCta.label}<ArrowRight aria-hidden="true" className="size-5" /></Link>
             </div>
           </div>
-          <figure className="relative mx-auto aspect-[4/3] w-full max-w-[760px] overflow-hidden">
-            <Image src={content.hero.image} alt={content.hero.imageAlt} fill priority sizes="(min-width: 1024px) 55vw, 100vw" className="object-contain drop-shadow-[0_28px_38px_rgba(20,30,35,0.2)]" style={{ objectPosition: content.hero.imagePosition, transform: `scale(${content.hero.imageScale})` }} />
-            {content.hero.imageCaption ? <figcaption className="absolute bottom-0 left-0 bg-white/85 px-3 py-2 text-xs text-neutral-600 backdrop-blur">{content.hero.imageCaption}</figcaption> : null}
+          <figure className="relative mx-auto aspect-[1.25/1] w-full max-w-[720px] overflow-visible lg:self-center">
+            <Image src={content.hero.image} alt={content.hero.imageAlt} fill priority sizes="(min-width: 1024px) 48vw, 100vw" className="object-contain drop-shadow-[0_28px_34px_rgba(28,36,42,0.18)]" style={{ objectPosition: content.hero.imagePosition, transform: `scale(${content.hero.imageScale})` }} />
+            {content.hero.imageCaption ? <figcaption className="absolute bottom-0 left-0 bg-white/90 px-3 py-2 text-xs text-neutral-600">{content.hero.imageCaption}</figcaption> : null}
           </figure>
         </div>
       </header>

@@ -45,9 +45,15 @@ describe("unified product detail page builder", () => {
 
     expect(screen.getByRole("tab", { name: "Banner" })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "技术参数" })).toBeInTheDocument();
+    expect(screen.getByLabelText("Banner 核心标语")).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("Banner 主标题"), { target: { value: "Updated Machine" } });
     expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({
       hero: expect.objectContaining({ title: "Updated Machine" }),
+    }));
+
+    fireEvent.change(screen.getByLabelText("Banner 核心标语"), { target: { value: "Precision. Performance." } });
+    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({
+      hero: expect.objectContaining({ tagline: "Precision. Performance." }),
     }));
 
     expect(screen.queryByLabelText("Banner 背景图")).not.toBeInTheDocument();

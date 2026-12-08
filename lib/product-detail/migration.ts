@@ -178,6 +178,7 @@ export function createProductDetailDraft(source: ProductDetailMigrationSource): 
     hero: {
       eyebrow: typeof hero.eyebrow === "string" ? hero.eyebrow : source.categoryName.toUpperCase(),
       title: typeof hero.title === "string" ? hero.title : source.name,
+      tagline: typeof hero.tagline === "string" ? hero.tagline : "",
       paragraphs: [typeof hero.intro === "string" ? hero.intro : source.summary],
       highlights: (strings(hero.valuePoints).length ? strings(hero.valuePoints) : source.legacy.highlights).slice(0, 3).length
         ? (strings(hero.valuePoints).length ? strings(hero.valuePoints) : source.legacy.highlights).slice(0, 3)
