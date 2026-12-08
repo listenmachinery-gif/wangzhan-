@@ -27,13 +27,14 @@ describe("hydraulic guillotine managed detail content", () => {
     const upgraded = upgradeHydraulicGuillotineProductDetailContent(original);
 
     expect(upgraded.hero.eyebrow).toBe("PRECISION SHEET METAL CUTTING");
-    expect(upgraded.sourceFingerprint).toBe("hydraulic-guillotine-reference-2026-12-08-v2");
+    expect(upgraded.sourceFingerprint).toBe("hydraulic-guillotine-reference-2026-12-08-v3");
     expect(upgraded.hero.image).toBe("/products/shearing/hydraulic-guillotine-shearing-machine-white.png");
     expect(upgraded.hero.backgroundImage).toBe(PRODUCT_DETAIL_HERO_BACKGROUND);
     expect(upgraded.hero.highlights).toEqual(["Rigid Construction", "Precision Cutting", "Reliable Hydraulic System"]);
     expect(upgraded.sections.overview.highlights).toHaveLength(3);
     expect(upgraded.sections["core-advantages"].items).toHaveLength(6);
-    expect(upgraded.sections["product-details"].items).toHaveLength(7);
+    expect(upgraded.sections["product-details"].items).toHaveLength(6);
+    expect(new Set(upgraded.sections["product-details"].items.map((item) => item.image)).size).toBeGreaterThan(1);
     expect(upgraded.sections["material-versatility"].items).toHaveLength(6);
     expect(upgraded.sections["optional-configurations"].items).toHaveLength(8);
     expect(upgraded.sections["industry-applications"].items).toHaveLength(6);

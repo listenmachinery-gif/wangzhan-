@@ -4,12 +4,10 @@ import {
   ArrowRight,
   BadgeCheck,
   Boxes,
-  Braces,
   CheckCircle2,
   Crosshair,
   Gauge,
   Layers3,
-  MonitorCog,
   MoveHorizontal,
   MoveVertical,
   Settings,
@@ -22,7 +20,7 @@ import {
 
 import { ProductDetailInquiry } from "@/components/product-detail/ProductDetailInquiry";
 import { ProductDetailStickyNav } from "@/components/product-detail/ProductDetailStickyNav";
-import type { ProductDetailPageContent } from "@/lib/product-detail/schema";
+import type { ProductDetailAnchor, ProductDetailPageContent } from "@/lib/product-detail/schema";
 
 function json(value: object) {
   return JSON.stringify(value).replace(/</g, "\\u003c");
@@ -33,10 +31,19 @@ function isCmsMedia(src: string) {
 }
 
 const sectionClass = "relative isolate scroll-mt-36 overflow-hidden px-5 py-20 sm:px-8 lg:py-28";
-const advantageIcons = [Boxes, Zap, MoveVertical, SlidersHorizontal, MoveHorizontal, Braces] as const;
-const detailIcons = [Zap, Gauge, Layers3, MoveHorizontal, Braces, SlidersHorizontal, MonitorCog] as const;
+const advantageIcons = [Boxes, Zap, MoveVertical, SlidersHorizontal, MoveHorizontal, Settings] as const;
 const heroIcons = [Layers3, Crosshair, ShieldCheck] as const;
 const obsoleteOverviewLabels = new Set(["Working range", "Material", "Drive", "Configuration"]);
+const hydraulicSectionOrder = [
+  "overview",
+  "product-details",
+  "core-advantages",
+  "material-versatility",
+  "technical-specifications",
+  "optional-configurations",
+  "industry-applications",
+  "request-a-quote",
+] satisfies readonly ProductDetailAnchor[];
 
 function Backdrop({ src }: { src: string }) {
   return <Image src={src} alt="" fill sizes="100vw" className="-z-10 object-cover object-center" />;
@@ -95,7 +102,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
       </div>
     </header>
 
-    <ProductDetailStickyNav />
+    <ProductDetailStickyNav anchors={hydraulicSectionOrder} />
 
     <main>
       <section id="overview" className={sectionClass}>
@@ -116,6 +123,8 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
         </div>
       </section>
 
+      <ProductDetailsSection content={content} background={background} />
+
       <section id="core-advantages" className={sectionClass}>
         <Backdrop src={background} />
         <div className="mx-auto max-w-[1440px]">
@@ -124,18 +133,6 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
             const Icon = advantageIcons[index] ?? Settings;
             return <article key={item.id} className="relative min-h-[270px] overflow-hidden rounded-2xl border border-[#D3D9DE] bg-white/85 p-8 shadow-[0_12px_28px_rgba(60,70,78,0.07)]"><span className="absolute left-0 top-0 rounded-br-2xl bg-[#ECF7DC] px-6 py-3 text-2xl font-bold text-[#3E444D]">{String(index + 1).padStart(2, "0")}</span>{item.image ? <div className="relative ml-auto h-20 w-28"><Image unoptimized={isCmsMedia(item.image)} src={item.image} alt={item.imageAlt} fill sizes="112px" className="object-contain" /></div> : <Icon aria-hidden="true" className="ml-auto size-16 text-[#70B500]" strokeWidth={1.6} />}<h3 className="mt-6 text-2xl font-bold">{item.title}</h3><span aria-hidden="true" className="mt-4 block h-1 w-14 bg-[#80C900]" /><p className="mt-4 leading-7 text-[#4C545C]">{item.description}</p></article>;
           })}</div>
-        </div>
-      </section>
-
-      <section id="product-details" className={`${sectionClass} min-h-[920px]`}>
-        <Backdrop src={background} />
-        <div className="mx-auto max-w-[1440px]">
-          <SectionHeading eyebrow={sections["product-details"].eyebrow} title={sections["product-details"].title} highlight="Areas" />
-          <div className="relative mt-12 grid gap-4 lg:min-h-[650px] lg:grid-cols-[0.8fr_1.4fr_0.8fr] lg:items-center">
-            <div className="grid gap-4">{sections["product-details"].items.slice(0, 3).map((item, index) => <DetailCallout key={item.id} item={item} index={index} />)}</div>
-            <figure className="relative order-first mx-auto aspect-[1.25/1] w-full max-w-[760px] lg:order-none"><MachineImage src={sections["product-details"].items[0]?.image || content.hero.image} alt={sections["product-details"].items[0]?.alt || content.hero.imageAlt} /></figure>
-            <div className="grid gap-4">{sections["product-details"].items.slice(3).map((item, index) => <DetailCallout key={item.id} item={item} index={index + 3} />)}</div>
-          </div>
         </div>
       </section>
 
@@ -191,7 +188,38 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
   </div>;
 }
 
-function DetailCallout({ item, index }: { item: ProductDetailPageContent["sections"]["product-details"]["items"][number]; index: number }) {
-  const Icon = detailIcons[index] ?? Wrench;
-  return <article className="rounded-2xl border border-[#D4DADF] bg-white/90 p-5 shadow-[0_10px_24px_rgba(60,70,78,0.08)]"><div className="flex items-start gap-3"><span className="rounded-md bg-[#70B500] px-3 py-2 text-lg font-bold text-white">{String(index + 1).padStart(2, "0")}</span><Icon className="mt-1 size-7 shrink-0 text-[#70B500]" /><h3 className="text-lg font-bold leading-tight">{item.componentName}</h3></div><p className="mt-3 border-t border-[#D7DCE0] pt-3 text-sm leading-6 text-[#4D555D]">{item.technicalDescription}</p></article>;
+function ProductDetailsSection({ content, background }: { content: ProductDetailPageContent; background: string }) {
+  const section = content.sections["product-details"];
+  const items = section.items.slice(0, 6);
+
+  return <section id="product-details" className={sectionClass}>
+    <Backdrop src={background} />
+    <div className="mx-auto max-w-[1440px]">
+      <header className="mx-auto max-w-5xl text-center">
+        <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#68AA00]">{section.eyebrow}</p>
+        <h2 className="mt-5 text-3xl font-bold leading-tight tracking-[-0.035em] text-[#343A43] sm:text-4xl">{section.title}</h2>
+        {section.description ? <p className="mx-auto mt-5 max-w-3xl text-base leading-8 text-[#59616A] sm:text-lg">{section.description}</p> : null}
+      </header>
+
+      <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3 xl:gap-8">
+        {items.map((item) => <article data-product-detail-feature-card key={item.id} className="group overflow-hidden bg-white shadow-[0_12px_30px_rgba(52,58,67,0.08)] focus-within:ring-2 focus-within:ring-[#80C900]">
+          <figure className="relative aspect-video overflow-hidden bg-[#E9EDF0]">
+            <Image
+              unoptimized={isCmsMedia(item.image)}
+              src={item.image || content.hero.image}
+              alt={item.alt || item.componentName}
+              fill
+              sizes="(min-width: 1280px) 430px, (min-width: 768px) 50vw, 100vw"
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none"
+            />
+            <figcaption className="absolute inset-x-0 bottom-0 bg-[rgba(32,37,43,0.84)] px-5 py-3 backdrop-blur-[2px] sm:px-6">
+              <h3 title={item.componentName} className="truncate whitespace-nowrap text-base font-bold leading-7 text-white sm:text-lg">
+                {item.componentName}
+              </h3>
+            </figcaption>
+          </figure>
+        </article>)}
+      </div>
+    </div>
+  </section>;
 }

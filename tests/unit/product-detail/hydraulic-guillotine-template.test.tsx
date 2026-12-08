@@ -24,14 +24,29 @@ const content = upgradeHydraulicGuillotineProductDetailContent(createProductDeta
 afterEach(cleanup);
 
 describe("HydraulicGuillotineProductDetailPage", () => {
-  it("renders the specialized reference layout with the original eight anchors", () => {
+  it("renders Product Details before Core Advantages in the specialized section and navigation order", () => {
     const { container } = render(<ProductDetailPageTemplate content={content} />);
 
     expect(container.querySelector("[data-hydraulic-guillotine-detail]")).toBeTruthy();
-    expect(PRODUCT_DETAIL_ANCHORS.map((anchor) => container.querySelector(`#${anchor}`)?.id)).toEqual(PRODUCT_DETAIL_ANCHORS);
-    expect(within(screen.getByRole("navigation", { name: "Product sections" })).getAllByRole("link")).toHaveLength(8);
+    const expectedOrder = [
+      "overview",
+      "product-details",
+      "core-advantages",
+      ...PRODUCT_DETAIL_ANCHORS.slice(3),
+    ];
+    expect([...container.querySelectorAll("main > section")].map((section) => section.id)).toEqual(expectedOrder);
+    expect(within(screen.getByRole("navigation", { name: "Product sections" })).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual(expectedOrder.map((anchor) => `#${anchor}`));
     expect(screen.getByRole("heading", { level: 1, name: "Hydraulic Guillotine Shearing Machine" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Flexible Machine Upgrades" })).toBeInTheDocument();
+  });
+
+  it("renders the Product Details imagery as two rows of three cards with a single-line image caption", () => {
+    const { container } = render(<ProductDetailPageTemplate content={content} />);
+
+    const cards = container.querySelectorAll("[data-product-detail-feature-card]");
+    expect(cards).toHaveLength(6);
+    expect([...cards].every((card) => card.querySelector("img") && card.querySelector("figcaption") && card.querySelector("h3"))).toBe(true);
+    expect([...cards].every((card) => !card.querySelector("p"))).toBe(true);
   });
 
   it("renders editable media and preserves the real specification values", () => {

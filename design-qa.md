@@ -429,3 +429,26 @@ Six approved Stage 1 mockups were used only as visual references. They remain in
 All six templates returned HTTP 200 with exactly one H1 at 390px, 768px and 1440px. Automated layout measurements reported zero horizontal overflow at all three widths. Desktop and mobile full-page captures were inspected against the approved hierarchy, spacing, industrial palette and content-density targets. The temporary QA captures were kept outside /public and are not part of the deployment.
 
 Final result: PASS
+
+---
+
+# Hydraulic Guillotine Product Details Grid — Design QA
+
+Date: 2026-12-08
+
+## Reference
+
+- XPENG L05 “精致好用的设计” section inspected at 1440 px: centered heading, generous white space, 16:9 image cards, 32 px desktop gutters, and restrained image zoom.
+- ZYRON adaptation uses three columns and two rows as requested, with a single compact caption strip anchored to the bottom edge of each image.
+
+## Verification
+
+- PASS — Product Details appears before Core Advantages in both document and sticky navigation order.
+- PASS — exactly six CMS-backed cards render at desktop and mobile widths.
+- PASS — desktop uses three columns by two rows; tablet uses two columns; mobile uses one column.
+- PASS — all images retain a 16:9 presentation; the only overlay is one narrow caption-height strip at the bottom edge.
+- PASS — each card shows one bold white single-line title with truncation protection; descriptions remain editable in CMS data but are intentionally hidden on the storefront.
+- PASS — measured horizontal overflow is 0 px at 1440 px and 390 px.
+- PASS — all other product-detail modules retain their existing order and content.
+
+final result: passed

@@ -3,7 +3,7 @@ import { PRODUCT_DETAIL_HERO_BACKGROUND, productDetailPageContentSchema, type Pr
 
 const MACHINE_IMAGE = "/products/shearing/hydraulic-guillotine-shearing-machine-white.png";
 const MACHINE_ALT = "ZYRON hydraulic guillotine shearing machine";
-export const HYDRAULIC_GUILLOTINE_RELEASE_FINGERPRINT = "hydraulic-guillotine-reference-2026-12-08-v2";
+export const HYDRAULIC_GUILLOTINE_RELEASE_FINGERPRINT = "hydraulic-guillotine-reference-2026-12-08-v3";
 
 export function upgradeHydraulicGuillotineProductDetailContent(content: ProductDetailPageContent): ProductDetailPageContent {
   if (content.slug !== "hydraulic-guillotine-shear") {
@@ -66,16 +66,15 @@ export function upgradeHydraulicGuillotineProductDetailContent(content: ProductD
       },
       "product-details": {
         eyebrow: "PRODUCT DETAILS",
-        title: "Key Functional Areas",
-        description: "",
+        title: "Precision in Every Functional Detail",
+        description: "Explore the systems that support stable cutting, accurate positioning and dependable daily operation.",
         items: [
           { id: "hydraulic-drive-system", image: MACHINE_IMAGE, alt: MACHINE_ALT, caption: "", componentName: "Hydraulic Drive System", technicalDescription: "Provides controlled cutting force through the guillotine cycle." },
-          { id: "guillotine-cutting-structure", image: MACHINE_IMAGE, alt: MACHINE_ALT, caption: "", componentName: "Guillotine Cutting Structure", technicalDescription: "Uses near-linear guided blade-holder movement for dependable straight shearing." },
-          { id: "hold-down-device", image: MACHINE_IMAGE, alt: MACHINE_ALT, caption: "", componentName: "Hold-down Device", technicalDescription: "Secures the sheet before cutting to reduce material movement." },
-          { id: "back-gauge-positioning", image: MACHINE_IMAGE, alt: MACHINE_ALT, caption: "", componentName: "Back Gauge Positioning", technicalDescription: "Supports repeatable cutting dimensions according to the selected control configuration." },
-          { id: "front-support-arms", image: MACHINE_IMAGE, alt: MACHINE_ALT, caption: "", componentName: "Front Support Arms", technicalDescription: "Carry and guide the sheet during loading, alignment and positioning." },
-          { id: "blade-clearance-adjustment", image: MACHINE_IMAGE, alt: MACHINE_ALT, caption: "", componentName: "Blade Clearance Adjustment", technicalDescription: "Allows setup for different material thicknesses and cutting requirements." },
-          { id: "electrical-control-system", image: MACHINE_IMAGE, alt: MACHINE_ALT, caption: "", componentName: "Electrical Control System", technicalDescription: "Organizes machine operation, back gauge control and production settings by configuration." },
+          { id: "guillotine-cutting-structure", image: "/products/shearing/small-electric/details/high-alloy-tool-steel-blade-clean.png", alt: "Shearing blade assembly", caption: "", componentName: "Guillotine Cutting Structure", technicalDescription: "Uses near-linear guided blade-holder movement for dependable straight shearing." },
+          { id: "hold-down-device", image: "/products/shearing/small-electric/details/polyurethane-hold-down-system-clean.png", alt: "Sheet hold-down device", caption: "", componentName: "Hold-down Device", technicalDescription: "Secures the sheet before cutting to reduce material movement." },
+          { id: "back-gauge-positioning", image: "/products/shearing/small-electric/details/manual-backgauge-clean.png", alt: "Back gauge positioning assembly", caption: "", componentName: "Back Gauge Positioning", technicalDescription: "Supports repeatable cutting dimensions according to the selected control configuration." },
+          { id: "front-support-arms", image: "/products/shearing/small-electric/details/ball-transfer-units-clean.png", alt: "Sheet support and transfer surface", caption: "", componentName: "Front Support Arms", technicalDescription: "Carry and guide the sheet during loading, alignment and positioning." },
+          { id: "blade-clearance-adjustment", image: "/products/shearing/small-electric/details/brake-assembly-clean.png", alt: "Blade clearance adjustment assembly", caption: "", componentName: "Blade Clearance Adjustment", technicalDescription: "Allows setup for different material thicknesses and cutting requirements." },
         ],
       },
       "material-versatility": {

@@ -16,15 +16,15 @@ const labels: Record<ProductDetailAnchor, string> = {
   "request-a-quote": "Request a Quote",
 };
 
-export function ProductDetailStickyNav() {
-  const [active, setActive] = useState<ProductDetailAnchor>("overview");
+export function ProductDetailStickyNav({ anchors = PRODUCT_DETAIL_ANCHORS }: { anchors?: readonly ProductDetailAnchor[] }) {
+  const [active, setActive] = useState<ProductDetailAnchor>(anchors[0] ?? "overview");
 
   useEffect(() => {
-    const sections = PRODUCT_DETAIL_ANCHORS.map((anchor) => document.getElementById(anchor)).filter((item): item is HTMLElement => Boolean(item));
+    const sections = anchors.map((anchor) => document.getElementById(anchor)).filter((item): item is HTMLElement => Boolean(item));
     if (!sections.length || typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver((entries) => {
       const visible = entries.filter((entry) => entry.isIntersecting).sort((left, right) => right.intersectionRatio - left.intersectionRatio)[0];
-      if (visible && PRODUCT_DETAIL_ANCHORS.includes(visible.target.id as ProductDetailAnchor)) {
+      if (visible && anchors.includes(visible.target.id as ProductDetailAnchor)) {
         setActive(visible.target.id as ProductDetailAnchor);
         if (window.location.hash && window.location.hash !== `#${visible.target.id}`) {
           window.history.replaceState(null, "", `#${visible.target.id}`);
@@ -33,13 +33,13 @@ export function ProductDetailStickyNav() {
     }, { rootMargin: "-145px 0px -62% 0px", threshold: [0, 0.1, 0.35] });
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [anchors]);
 
   return (
     <div className="sticky top-16 z-40 border-y border-neutral-200 bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex min-h-16 max-w-[1440px] items-center gap-5 px-5 sm:px-8">
         <nav aria-label="Product sections" className="flex min-w-0 flex-1 gap-6 overflow-x-auto py-4 [scrollbar-width:none]">
-          {PRODUCT_DETAIL_ANCHORS.map((anchor) => (
+          {anchors.map((anchor) => (
             <Link
               key={anchor}
               href={`#${anchor}`}
