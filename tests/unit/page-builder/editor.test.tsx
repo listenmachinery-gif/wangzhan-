@@ -29,6 +29,30 @@ const page = {
 afterEach(cleanup);
 
 describe("PageBuilder", () => {
+  it("re-hydrates a cached editor route from the latest server draft", async () => {
+    const latestDocument = structuredClone(defaultHomepageDocument);
+    latestDocument.nodes[0] = {
+      ...latestDocument.nodes[0],
+      content: {
+        ...(latestDocument.nodes[0].content as Record<string, unknown>),
+        heading: "Latest saved factory heading",
+      },
+    };
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(JSON.stringify({
+      id: page.id,
+      name: page.name,
+      slug: page.slug,
+      status: "DRAFT",
+      version: 2,
+      draftContent: latestDocument,
+    })));
+
+    render(<PageBuilder page={page} canPublish />);
+
+    await waitFor(() => expect(screen.getByRole("textbox", { name: /^标题$/ })).toHaveValue("Latest saved factory heading"));
+    expect(fetchMock).toHaveBeenCalledWith(`/api/admin/pages/${page.id}`, { cache: "no-store" });
+  });
+
   it("puts the unified product module editor before the preview and exposes its section controls immediately", () => {
     const detailContent = createProductDetailDraft({
       productId: "product-1",
@@ -370,6 +394,21 @@ describe("PageBuilder", () => {
     finishSave({ version: 2 });
     await waitFor(() => expect(screen.getByText(/草稿已保存/)).toBeVisible());
     expect(onPersist).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not open a stale preview when saving the current draft fails", async () => {
+    const onPersist = vi.fn().mockRejectedValue(new Error("草稿保存失败"));
+    const open = vi.spyOn(window, "open").mockImplementation(() => null);
+    const user = userEvent.setup();
+    render(<PageBuilder page={page} canPublish onPersist={onPersist} />);
+
+    fireEvent.change(screen.getByRole("textbox", { name: /^标题$/ }), {
+      target: { value: "Unsaved preview heading" },
+    });
+    await user.click(screen.getByRole("button", { name: "独立预览" }));
+
+    await waitFor(() => expect(screen.getByText(/草稿保存失败/)).toBeVisible());
+    expect(open).not.toHaveBeenCalled();
   });
 
   it("does not advertise layout containers before nested editing is supported", () => {

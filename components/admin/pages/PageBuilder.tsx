@@ -49,12 +49,13 @@ import {
   getComponentDefinition,
   type ComponentDefinition,
 } from "@/lib/page-builder/registry";
-import type {
-  PageDocument,
-  PageNode,
-  PageNodePlacement,
-  PageStyle,
-  PageTextStyle,
+import {
+  pageDocumentSchema,
+  type PageDocument,
+  type PageNode,
+  type PageNodePlacement,
+  type PageStyle,
+  type PageTextStyle,
 } from "@/lib/page-builder/schema";
 import { productExplorerContentSchema } from "@/lib/product-explorer/config";
 import { productSearchContentSchema } from "@/lib/product-search/config";
@@ -572,6 +573,61 @@ export function PageBuilder({
   const saveQueueRef = useRef<Promise<void>>(Promise.resolve());
   const operationEpochRef = useRef(0);
 
+  useEffect(() => {
+    if (onPersist) return;
+    let cancelled = false;
+
+    void fetch(`/api/admin/pages/${page.id}`, { cache: "no-store" })
+      .then(async (response) => {
+        if (!response.ok) return null;
+        return response.json() as Promise<{
+          version: number;
+          status: BuilderPage["status"];
+          draftContent: unknown;
+        }>;
+      })
+      .then((latest) => {
+        if (
+          cancelled
+          || !latest
+          || latest.version <= versionRef.current
+          || editRevisionRef.current !== savedRevisionRef.current
+        ) return;
+
+        const parsed = pageDocumentSchema.safeParse(latest.draftContent);
+        if (!parsed.success) return;
+        const latestDocument = clone(
+          isCategoryPage
+            ? parsed.data
+            : ensureSixAboutDeliveryProcesses(parsed.data),
+        );
+
+        operationEpochRef.current += 1;
+        versionRef.current = latest.version;
+        editRevisionRef.current = 0;
+        savedRevisionRef.current = 0;
+        setDocument(latestDocument);
+        setVersion(latest.version);
+        setStatus(latest.status);
+        setDirty(false);
+        setPast([]);
+        setFuture([]);
+        setSelectedId((current) => latestDocument.nodes.some((node) => node.id === current)
+          ? current
+          : latestDocument.nodes.find((node) => node.type === "PRODUCT_DETAIL_PAGE")?.id
+            ?? latestDocument.nodes[0]?.id
+            ?? "");
+        setMessage("已载入最新草稿");
+      })
+      .catch(() => {
+        // Keep the server-rendered draft usable when the freshness check is unavailable.
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isCategoryPage, onPersist, page.id]);
+
   const selectedIndex = document.nodes.findIndex(
     (node) => node.id === selectedId,
   );
@@ -1006,7 +1062,10 @@ export function PageBuilder({
             type="button"
             onClick={() => {
               void (async () => {
-                if (dirty) await persist("manual");
+                if (dirty) {
+                  const savedVersion = await persist("manual");
+                  if (!savedVersion) return;
+                }
                 window.open(`/admin/pages/${page.id}/preview`, "_blank", "noopener,noreferrer");
               })();
             }}

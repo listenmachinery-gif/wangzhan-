@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { ProductDetailPageEditor } from "@/components/admin/product-detail/ProductDetailPageEditor";
@@ -92,5 +93,38 @@ describe("unified product detail page builder", () => {
     }));
     fireEvent.click(within(panel).getByRole("button", { name: "新增参数行" }));
     expect(onChange).toHaveBeenCalled();
+  });
+
+  it("stores a selected overview asset as stable CMS media with its alt text", async () => {
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(JSON.stringify({
+      items: [{
+        id: "overview-media",
+        originalName: "overview-machine.webp",
+        mimeType: "image/webp",
+        altText: "ZYRON machine overview",
+        category: "Products",
+        previewUrl: "/api/media/overview-media",
+      }],
+      nextCursor: null,
+    })));
+    const onChange = vi.fn();
+    const user = userEvent.setup();
+    render(<ProductDetailPageEditor content={content} onChange={onChange} />);
+
+    await user.click(screen.getByRole("tab", { name: "概览" }));
+    await user.click(screen.getByRole("button", { name: "从媒体库选择概览图片" }));
+    await user.click(await screen.findByRole("button", { name: /overview-machine\.webp/ }));
+
+    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({
+      sections: expect.objectContaining({
+        overview: expect.objectContaining({
+          image: expect.objectContaining({
+            src: "/api/media/overview-media",
+            alt: "ZYRON machine overview",
+          }),
+        }),
+      }),
+    }));
+    fetchMock.mockRestore();
   });
 });

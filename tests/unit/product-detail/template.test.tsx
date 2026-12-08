@@ -78,5 +78,39 @@ describe("ProductDetailPageTemplate", () => {
     expect(screen.getByAltText("Cabinet application")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Cabinets/i })).toHaveAttribute("href", "/applications/cabinets");
   });
+
+  it("renders CMS media URLs directly so overview and module images remain available", () => {
+    const withCmsMedia = structuredClone(content);
+    withCmsMedia.hero.image = "/api/media/hero-machine";
+    withCmsMedia.sections.overview.image = {
+      ...withCmsMedia.sections.overview.image,
+      src: "/api/media/overview-machine",
+      alt: "CMS overview machine",
+    };
+    withCmsMedia.sections["product-details"].items[0].image = "/api/media/product-detail";
+
+    render(<ProductDetailPageTemplate content={withCmsMedia} />);
+
+    expect(screen.getByAltText("ZYRON Precision Machine")).toHaveAttribute("src", "/api/media/hero-machine");
+    expect(screen.getByAltText("CMS overview machine")).toHaveAttribute("src", "/api/media/overview-machine");
+    expect(screen.getByAltText("Machine detail")).toHaveAttribute("src", "/api/media/product-detail");
+  });
+
+  it("removes the legacy overview facts only from the hydraulic guillotine page and vertically centers its media", () => {
+    const hydraulicGuillotine = structuredClone(content);
+    hydraulicGuillotine.slug = "hydraulic-guillotine-shear";
+    hydraulicGuillotine.sections.overview.highlights = [
+      { label: "Working range", value: "Selected by material, maximum thickness, and required cutting width" },
+      { label: "Material", value: "Mild steel, stainless steel, aluminum, and galvanized sheet" },
+      { label: "Drive", value: "Foot-operated, electric, energy-saving electric, or hydraulic" },
+      { label: "Configuration", value: "Blade, back gauge, front support, and safety systems matched by model" },
+    ];
+
+    const { container } = render(<ProductDetailPageTemplate content={hydraulicGuillotine} />);
+
+    expect(screen.queryByText("Working range")).not.toBeInTheDocument();
+    expect(screen.queryByText("Mild steel, stainless steel, aluminum, and galvanized sheet")).not.toBeInTheDocument();
+    expect(container.querySelector("#overview figure")).toHaveClass("self-center");
+  });
 });
 

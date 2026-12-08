@@ -162,6 +162,7 @@ export function createProductDetailDraft(source: ProductDetailMigrationSource): 
 
   const overviewParagraphs = strings(overview.paragraphs);
   const reviewNotes = [
+    ...(!source.modules.length ? ["Review required: structured product modules are missing."] : []),
     ...(finalAdvantages.some((item) => item.id === "advantage-review-required") ? ["Review required: product advantages are missing."] : []),
     ...(!finalRows.length ? ["Review required: technical specification rows are missing."] : []),
     ...(finalOptions.some((item) => item.id === "option-review-required") ? ["Review required: product configurations are missing."] : []),

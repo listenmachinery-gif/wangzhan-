@@ -1,3 +1,6 @@
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
+
 import { PrismaPg } from "@prisma/adapter-pg";
 import { Prisma, PrismaClient } from "@prisma/client";
 import { expect, test } from "@playwright/test";
@@ -5,7 +8,8 @@ import { expect, test } from "@playwright/test";
 import { importLegacyCatalogue } from "../../lib/migration/catalogue-importer";
 import { readLegacyCatalogue } from "../../lib/migration/legacy-product-reader";
 import { createProductDetailDraft, productDetailDocument } from "../../lib/product-detail/migration";
-import { migrateUnifiedProductDetailPages } from "../../scripts/migrate-unified-product-detail-pages";
+
+const execFileAsync = promisify(execFile);
 
 let connectionString: string;
 
@@ -13,6 +17,9 @@ test.beforeAll(async () => {
   connectionString = process.env.DATABASE_URL ?? "";
   if (!connectionString) throw new Error("DATABASE_URL is required for E2E tests.");
   const database = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
+  await database.sitePage.deleteMany({
+    where: { pageType: "PRODUCT", slug: { startsWith: "product-" } },
+  });
   await database.mediaReference.deleteMany({ where: { entityType: "Product" } });
   await database.product.deleteMany();
   await database.productCategory.deleteMany();
@@ -29,7 +36,11 @@ test.beforeAll(async () => {
     create: { email: "admin@zyroncnc.com", name: "E2E Publisher", passwordHash: "e2e", isActive: true },
   });
   await database.userRole.createMany({ data: [{ userId: administrator.id, roleId: role.id }], skipDuplicates: true });
-  await migrateUnifiedProductDetailPages({ database, apply: true, publishReady: true });
+  await execFileAsync(
+    process.execPath,
+    ["--conditions=react-server", "--import", "tsx", "scripts/migrate-unified-product-detail-pages.ts", "--apply", "--publish-ready"],
+    { cwd: process.cwd(), env: process.env },
+  );
   const category = await database.productCategory.create({
     data: {
       slug: "cms-only-test-category",
@@ -71,7 +82,15 @@ test.beforeAll(async () => {
     categoryName: category.name,
     image: "/products/product-center-hero.png",
     imageAlt: "CMS only test machine",
-    modules: [],
+    modules: [{
+      type: "HERO",
+      data: {
+        eyebrow: "CMS Product",
+        title: "CMS Only Test Machine",
+        intro: "Created entirely in the CMS.",
+        images: { desktop: "/products/product-center-hero.png", alt: "CMS only test machine" },
+      },
+    }],
     legacy: {
       highlights: ["CMS managed product"],
       specs: [{ label: "Model", value: "CMS-100" }],
@@ -151,13 +170,16 @@ test("keeps representative family slugs and source names unchanged", async ({ pa
 });
 
 test("published listings come from the database and drafts return 404", async ({ page }) => {
+  const database = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
+  const publishedShearingProducts = await database.product.count({
+    where: { category: { slug: "shearing-machines" }, status: "PUBLISHED" },
+  });
   await page.goto("/products");
   await expect(page.getByRole("tablist", { name: "Machine categories" }).getByRole("tab")).toHaveCount(8);
   await expect(page.getByRole("tab", { name: "02 Bending" })).toHaveAttribute("aria-selected", "true");
   await page.goto("/products/series/shearing-machines");
-  await expect(page.getByRole("link", { name: "View Details" })).toHaveCount(6);
+  await expect(page.locator("[data-category-product-card]")).toHaveCount(publishedShearingProducts);
 
-  const database = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
   await database.product.update({ where: { slug: "foot-shear" }, data: { status: "DRAFT", publishedAt: null } });
   await database.$disconnect();
   const response = await page.goto("/products/foot-shear");

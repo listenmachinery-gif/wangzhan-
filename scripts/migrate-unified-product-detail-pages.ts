@@ -1,4 +1,4 @@
-import { pathToFileURL } from "node:url";
+import { basename } from "node:path";
 
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@prisma/client";
@@ -180,4 +180,6 @@ async function main() {
   }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main().catch((error) => { console.error(error); process.exitCode = 1; });
+if (process.argv[1] && basename(process.argv[1]).replace(/\.[^.]+$/, "") === "migrate-unified-product-detail-pages") {
+  main().catch((error) => { console.error(error); process.exitCode = 1; });
+}

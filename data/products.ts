@@ -284,6 +284,7 @@ const productSeeds: Record<string, ProductSeed[]> = {
       detailKey: "hydraulic-guillotine-shearing-machine",
       legacyIds: ["hydraulic-guillotine-shearing-machine"],
       seoTerms: ["Hydraulic Guillotine Shearing Machine"],
+      specs: [],
     },
   ],
   "bending-machines": [
