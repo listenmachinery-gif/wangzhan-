@@ -20,6 +20,7 @@ import { shouldRunApplicationsStage3Release } from "@/lib/deployment/application
 import { shouldRunLaserOverviewPublication } from "@/lib/deployment/laser-overview-publication-gate";
 import { shouldRunLaserProductRangePublication } from "@/lib/deployment/laser-product-range-publication-gate";
 import { shouldRunProductDetailMigration } from "@/lib/deployment/product-detail-migration-gate";
+import { shouldRunDeploymentDataTasks } from "@/lib/deployment/deployment-data-tasks-gate";
 
 function run(command: string, args: string[], environment: Record<string, string> = {}) {
   const result = spawnSync(command, args, {
@@ -30,7 +31,9 @@ function run(command: string, args: string[], environment: Record<string, string
   if (result.status !== 0) process.exit(result.status ?? 1);
 }
 
-if (shouldRunApplicationsStage3Release(process.env)) {
+const deploymentDataTasksEnabled = shouldRunDeploymentDataTasks(process.env);
+
+if (deploymentDataTasksEnabled && shouldRunApplicationsStage3Release(process.env)) {
   console.log("Applications Stage 3 production release is active.");
   const releaseEnvironment = {
     APPLICATIONS_IMPORT_ALLOW_WRITE: "true",
@@ -58,7 +61,7 @@ if (shouldRunApplicationsStage3Release(process.env)) {
   run("node", ["--conditions=react-server", "--import", "tsx", "scripts/migrate-applications-navigation.ts"], releaseEnvironment);
 }
 
-if (shouldRunProductionMigrations(process.env)) {
+if (deploymentDataTasksEnabled && shouldRunProductionMigrations(process.env)) {
   console.log("Approved one-time Production migration gate is active.");
   run("npx", ["prisma", "migrate", "deploy"]);
   run("npx", ["tsx", "prisma/seed-crm.ts"]);
@@ -66,94 +69,94 @@ if (shouldRunProductionMigrations(process.env)) {
   run("npm", ["run", "machine-finder:seed", "--", "--apply"]);
 }
 
-if (shouldRunProductionPasswordReset(process.env)) {
+if (deploymentDataTasksEnabled && shouldRunProductionPasswordReset(process.env)) {
   console.log("Approved one-time Production administrator password reset gate is active.");
   run("npx", ["tsx", "scripts/reset-admin-password.ts"]);
 }
 
 run("npm", ["run", "build"]);
 
-if (shouldRunReelShearRemoval(process.env)) {
+if (deploymentDataTasksEnabled && shouldRunReelShearRemoval(process.env)) {
   console.log("Approved one-time Reel Shear Beading Machine removal gate is active.");
   run("npx", ["tsx", "scripts/remove-reel-shear-product.ts", "--apply"]);
 }
 
-if (shouldRunProductionProductsPublication(process.env)) {
+if (deploymentDataTasksEnabled && shouldRunProductionProductsPublication(process.env)) {
   console.log("Approved one-time Products page publication gate is active.");
   run("npm", ["run", "products:publish", "--", "--apply"]);
 }
 
-if (shouldRunShearingSelectorPublication(process.env)) {
+if (deploymentDataTasksEnabled && shouldRunShearingSelectorPublication(process.env)) {
   console.log("Approved one-time Shearing selector publication gate is active.");
   run("npm", ["run", "shearing-selector:publish", "--", "--apply"]);
 }
 
-if (shouldRunShearingRangeModelsPublication(process.env)) {
+if (deploymentDataTasksEnabled && shouldRunShearingRangeModelsPublication(process.env)) {
   console.log("Approved one-time Shearing range-model publication gate is active.");
   run("npm", ["run", "shearing-range-models:publish", "--", "--apply"]);
 }
 
-if (shouldRunShearingStreamlinePublication(process.env)) {
+if (deploymentDataTasksEnabled && shouldRunShearingStreamlinePublication(process.env)) {
   console.log("Approved one-time Shearing streamline publication gate is active.");
   run("npm", ["run", "shearing-streamline:publish", "--", "--apply"]);
 }
 
-if (shouldRunShearingFaqPublication(process.env)) {
+if (deploymentDataTasksEnabled && shouldRunShearingFaqPublication(process.env)) {
   console.log("Approved one-time Shearing FAQ publication gate is active.");
   run("npm", ["run", "shearing-faq:publish", "--", "--apply"]);
 }
 
-if (shouldRunShearingCoreComponentsPublication(process.env)) {
+if (deploymentDataTasksEnabled && shouldRunShearingCoreComponentsPublication(process.env)) {
   console.log("Approved one-time Shearing Core Components publication gate is active.");
   run("npm", ["run", "shearing-core-components:publish", "--", "--apply"]);
 }
 
-if (shouldRunShearingOverviewPublication(process.env)) {
+if (deploymentDataTasksEnabled && shouldRunShearingOverviewPublication(process.env)) {
   console.log("Approved one-time Shearing overview publication gate is active.");
   run("npm", ["run", "shearing-overview:publish", "--", "--apply"]);
 }
 
-if (shouldRunUnifiedCategoryPagesPublication(process.env)) {
+if (deploymentDataTasksEnabled && shouldRunUnifiedCategoryPagesPublication(process.env)) {
   console.log("Approved one-time unified category-page publication gate is active.");
   run("npm", ["run", "category-pages:publish-unified", "--", "--apply"]);
 }
 
-if (shouldRunBendingOverviewPublication(process.env)) {
+if (deploymentDataTasksEnabled && shouldRunBendingOverviewPublication(process.env)) {
   console.log("Approved one-time Bending overview publication gate is active.");
   run("npm", ["run", "bending-overview:publish", "--", "--apply"]);
 }
 
-if (shouldRunBendingProductRangePublication(process.env)) {
+if (deploymentDataTasksEnabled && shouldRunBendingProductRangePublication(process.env)) {
   console.log("Approved one-time Bending product range publication gate is active.");
   run("npm", ["run", "bending-product-range:publish", "--", "--apply"]);
 }
 
-if (shouldRunBendingComparisonPublication(process.env)) {
+if (deploymentDataTasksEnabled && shouldRunBendingComparisonPublication(process.env)) {
   console.log("Approved one-time Bending comparison publication gate is active.");
   run("npm", ["run", "bending-comparison:publish", "--", "--apply"]);
 }
 
-if (shouldRunBendingTonnageCalculatorPublication(process.env)) {
+if (deploymentDataTasksEnabled && shouldRunBendingTonnageCalculatorPublication(process.env)) {
   console.log("Approved one-time Bending tonnage calculator publication gate is active.");
   run("npm", ["run", "bending-tonnage-calculator:publish", "--", "--apply"]);
 }
 
-if (shouldRunBendingFaqPublication(process.env)) {
+if (deploymentDataTasksEnabled && shouldRunBendingFaqPublication(process.env)) {
   console.log("Approved one-time Bending FAQ publication gate is active.");
   run("npm", ["run", "bending-faq:publish", "--", "--apply"]);
 }
 
-if (shouldRunLaserOverviewPublication(process.env)) {
+if (deploymentDataTasksEnabled && shouldRunLaserOverviewPublication(process.env)) {
   console.log("Production Laser overview publication is active.");
   run("npm", ["run", "laser-overview:publish", "--", "--apply"]);
 }
 
-if (shouldRunLaserProductRangePublication(process.env)) {
+if (deploymentDataTasksEnabled && shouldRunLaserProductRangePublication(process.env)) {
   console.log("Production Laser product range publication is active.");
   run("npm", ["run", "laser-product-range:publish", "--", "--apply"]);
 }
 
-if (shouldRunProductDetailMigration(process.env)) {
+if (deploymentDataTasksEnabled && shouldRunProductDetailMigration(process.env)) {
   console.log("Production unified product detail migration is active.");
   run("npm", ["run", "product-pages:migrate", "--", "--apply", "--publish-ready"]);
 }
