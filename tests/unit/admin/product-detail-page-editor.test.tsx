@@ -140,4 +140,15 @@ describe("unified product detail page builder", () => {
     expect(within(panel).getAllByRole("button", { name: "从媒体库选择材料图片" })).toHaveLength(6);
     expect(within(panel).getAllByLabelText("材料图片 ALT")).toHaveLength(6);
   });
+
+  it("shows the required 1448 × 1086 image size for product detail uploads", async () => {
+    const hydraulicBase = structuredClone(content);
+    hydraulicBase.slug = "hydraulic-guillotine-shear";
+    const hydraulic = upgradeHydraulicGuillotineProductDetailContent(hydraulicBase);
+    render(<ProductDetailPageEditor content={hydraulic} onChange={vi.fn()} />);
+
+    await userEvent.click(screen.getByRole("tab", { name: "产品细节" }));
+    const panel = screen.getByRole("tabpanel", { name: "产品细节" });
+    expect(within(panel).getAllByText("建议尺寸：1448 × 1086 px（4:3）")).toHaveLength(6);
+  });
 });

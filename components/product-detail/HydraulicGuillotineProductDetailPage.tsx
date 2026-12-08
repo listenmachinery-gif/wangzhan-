@@ -203,7 +203,7 @@ function ProductDetailsSection({ content, background }: { content: ProductDetail
 
       <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3 xl:gap-8">
         {items.map((item) => <article data-product-detail-feature-card key={item.id} className="group overflow-hidden bg-white shadow-[0_12px_30px_rgba(52,58,67,0.08)] focus-within:ring-2 focus-within:ring-[#80C900]">
-          <figure className="relative aspect-video overflow-hidden bg-[#E9EDF0]">
+          <figure data-product-detail-image className="relative aspect-[4/3] overflow-hidden bg-[#E9EDF0]">
             <Image
               unoptimized={isCmsMedia(item.image)}
               src={item.image || content.hero.image}

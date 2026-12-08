@@ -47,6 +47,7 @@ describe("HydraulicGuillotineProductDetailPage", () => {
     expect(cards).toHaveLength(6);
     expect([...cards].every((card) => card.querySelector("img") && card.querySelector("figcaption") && card.querySelector("h3"))).toBe(true);
     expect([...cards].every((card) => !card.querySelector("p"))).toBe(true);
+    expect([...cards].every((card) => card.querySelector("[data-product-detail-image]")?.className.includes("aspect-[4/3]"))).toBe(true);
   });
 
   it("renders editable media and preserves the real specification values", () => {
