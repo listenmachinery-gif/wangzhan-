@@ -1,9 +1,9 @@
 import type { PageDocument } from "@/lib/page-builder/schema";
-import { productDetailPageContentSchema, type ProductDetailPageContent } from "@/lib/product-detail/schema";
+import { PRODUCT_DETAIL_HERO_BACKGROUND, productDetailPageContentSchema, type ProductDetailPageContent } from "@/lib/product-detail/schema";
 
 const MACHINE_IMAGE = "/products/shearing/hydraulic-guillotine-shearing-machine-white.png";
 const MACHINE_ALT = "ZYRON hydraulic guillotine shearing machine";
-export const HYDRAULIC_GUILLOTINE_RELEASE_FINGERPRINT = "hydraulic-guillotine-reference-2026-12-08";
+export const HYDRAULIC_GUILLOTINE_RELEASE_FINGERPRINT = "hydraulic-guillotine-reference-2026-12-08-v2";
 
 export function upgradeHydraulicGuillotineProductDetailContent(content: ProductDetailPageContent): ProductDetailPageContent {
   if (content.slug !== "hydraulic-guillotine-shear") {
@@ -28,6 +28,7 @@ export function upgradeHydraulicGuillotineProductDetailContent(content: ProductD
       highlights: ["Rigid Construction", "Precision Cutting", "Reliable Hydraulic System"],
       image: MACHINE_IMAGE,
       imageAlt: MACHINE_ALT,
+      backgroundImage: PRODUCT_DETAIL_HERO_BACKGROUND,
       imagePosition: "center",
       imageScale: 1.08,
       primaryCta: { label: "Request a Quote", href: "#request-a-quote" },

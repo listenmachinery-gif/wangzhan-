@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { upgradeHydraulicGuillotineProductDetailContent, upgradeHydraulicGuillotineProductDetailDocument } from "@/lib/product-detail/hydraulic-guillotine-content";
 import { createProductDetailDraft, productDetailDocument } from "@/lib/product-detail/migration";
+import { PRODUCT_DETAIL_HERO_BACKGROUND } from "@/lib/product-detail/schema";
 
 function baseContent() {
   return createProductDetailDraft({
@@ -26,8 +27,9 @@ describe("hydraulic guillotine managed detail content", () => {
     const upgraded = upgradeHydraulicGuillotineProductDetailContent(original);
 
     expect(upgraded.hero.eyebrow).toBe("PRECISION SHEET METAL CUTTING");
-    expect(upgraded.sourceFingerprint).toBe("hydraulic-guillotine-reference-2026-12-08");
+    expect(upgraded.sourceFingerprint).toBe("hydraulic-guillotine-reference-2026-12-08-v2");
     expect(upgraded.hero.image).toBe("/products/shearing/hydraulic-guillotine-shearing-machine-white.png");
+    expect(upgraded.hero.backgroundImage).toBe(PRODUCT_DETAIL_HERO_BACKGROUND);
     expect(upgraded.hero.highlights).toEqual(["Rigid Construction", "Precision Cutting", "Reliable Hydraulic System"]);
     expect(upgraded.sections.overview.highlights).toHaveLength(3);
     expect(upgraded.sections["core-advantages"].items).toHaveLength(6);
