@@ -43,6 +43,17 @@ describe("product detail page schema", () => {
     expect(result.productId).toBe("product-1");
     expect(result.slug).toBe("precision-machine");
     expect(Object.keys(result.sections)).toEqual(PRODUCT_DETAIL_ANCHORS);
+    expect(result.hero.backgroundImage).toBe("/products/explorer/industrial-studio-background.webp");
+  });
+
+  it("adds the shared industrial banner background to previously published product content", () => {
+    const legacyContent = createProductDetailDraft(source);
+    const legacyHero = { ...legacyContent.hero } as Partial<typeof legacyContent.hero>;
+    delete legacyHero.backgroundImage;
+
+    const result = productDetailPageContentSchema.parse({ ...legacyContent, hero: legacyHero });
+
+    expect(result.hero.backgroundImage).toBe("/products/explorer/industrial-studio-background.webp");
   });
 
   it("rejects missing modules, unsafe HTML and off-site media URLs", () => {

@@ -13,6 +13,8 @@ export const PRODUCT_DETAIL_ANCHORS = [
 
 export type ProductDetailAnchor = (typeof PRODUCT_DETAIL_ANCHORS)[number];
 
+export const PRODUCT_DETAIL_HERO_BACKGROUND = "/products/explorer/industrial-studio-background.webp";
+
 const text = z.string().trim().min(1).max(20_000).refine(
   (value) => !/<\/?script\b/i.test(value),
   "Script markup is not allowed.",
@@ -58,6 +60,7 @@ export const productDetailPageContentSchema = z.object({
     title: shortText,
     paragraphs: z.array(text).min(1).max(2),
     highlights: z.array(shortText).min(1).max(3),
+    backgroundImage: mediaUrl.default(PRODUCT_DETAIL_HERO_BACKGROUND),
     image: mediaUrl,
     imageAlt: shortText,
     imageCaption: optionalShortText,

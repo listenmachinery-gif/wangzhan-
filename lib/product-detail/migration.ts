@@ -1,5 +1,9 @@
 import type { PageDocument, PageNode } from "@/lib/page-builder/schema";
-import { productDetailPageContentSchema, type ProductDetailPageContent } from "@/lib/product-detail/schema";
+import {
+  PRODUCT_DETAIL_HERO_BACKGROUND,
+  productDetailPageContentSchema,
+  type ProductDetailPageContent,
+} from "@/lib/product-detail/schema";
 
 type LegacySpec = { label: string; value: string };
 type SourceModule = { type: string; data: unknown };
@@ -178,6 +182,7 @@ export function createProductDetailDraft(source: ProductDetailMigrationSource): 
       highlights: (strings(hero.valuePoints).length ? strings(hero.valuePoints) : source.legacy.highlights).slice(0, 3).length
         ? (strings(hero.valuePoints).length ? strings(hero.valuePoints) : source.legacy.highlights).slice(0, 3)
         : [source.categoryName],
+      backgroundImage: PRODUCT_DETAIL_HERO_BACKGROUND,
       image: imageSrc,
       imageAlt,
       imageCaption: "",

@@ -30,17 +30,19 @@ export function ProductDetailPageTemplate({ content }: { content: ProductDetailP
       <script data-product-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: json(productSchema) }} />
       <script data-breadcrumb-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: json(breadcrumbSchema) }} />
 
-      <header className="relative isolate overflow-hidden bg-[#F5F6F7] px-5 py-16 sm:px-8 lg:min-h-[700px] lg:py-24">
+      <header className="relative isolate overflow-hidden bg-[#202328] px-5 py-16 text-white sm:px-8 lg:min-h-[700px] lg:py-24">
+        <Image data-product-hero-background src={content.hero.backgroundImage} alt="" fill priority sizes="100vw" className="-z-30 object-cover" />
+        <div className="absolute inset-0 -z-20 bg-[linear-gradient(90deg,rgba(11,14,17,.96)_0%,rgba(16,20,24,.86)_43%,rgba(16,20,24,.28)_100%)]" />
         <div className="absolute inset-y-0 right-0 -z-10 hidden w-[48%] bg-[radial-gradient(circle_at_center,rgba(128,201,0,0.16),transparent_64%)] lg:block" />
         <div className="mx-auto grid max-w-[1440px] gap-10 lg:min-h-[510px] lg:grid-cols-[0.88fr_1.12fr] lg:items-center">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#5F9500]">{content.hero.eyebrow}</p>
-            <h1 className="mt-5 text-5xl font-semibold leading-[1.03] tracking-[-0.035em] text-[#22262B] sm:text-6xl xl:text-7xl">{content.hero.title}</h1>
-            <div className="mt-6 space-y-3 text-lg leading-8 text-neutral-600">{content.hero.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
-            <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-3">{content.hero.highlights.map((highlight) => <li key={highlight} className="border-l-2 border-[#80C900] pl-3 text-sm font-semibold text-[#595E66]">{highlight}</li>)}</ul>
+            <h1 className="mt-5 text-5xl font-semibold leading-[1.03] tracking-[-0.035em] text-white sm:text-6xl xl:text-7xl">{content.hero.title}</h1>
+            <div className="mt-6 space-y-3 text-lg leading-8 text-white/70">{content.hero.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+            <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-3">{content.hero.highlights.map((highlight) => <li key={highlight} className="border-l-2 border-[#80C900] pl-3 text-sm font-semibold text-white/80">{highlight}</li>)}</ul>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href={content.hero.primaryCta.href} className="inline-flex min-h-12 items-center bg-[#80C900] px-6 text-sm font-semibold text-[#15191D] transition hover:bg-[#91DF12]">{content.hero.primaryCta.label}</Link>
-              <Link href={content.hero.secondaryCta.href} className="inline-flex min-h-12 items-center border border-[#595E66] px-6 text-sm font-semibold text-[#22262B] transition hover:border-[#80C900]">{content.hero.secondaryCta.label}</Link>
+              <Link href={content.hero.secondaryCta.href} className="inline-flex min-h-12 items-center border border-white/45 px-6 text-sm font-semibold text-white transition hover:border-[#80C900] hover:text-[#80C900]">{content.hero.secondaryCta.label}</Link>
             </div>
           </div>
           <figure className="relative mx-auto aspect-[4/3] w-full max-w-[760px] overflow-hidden">

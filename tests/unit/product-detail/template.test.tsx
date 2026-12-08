@@ -40,6 +40,10 @@ describe("ProductDetailPageTemplate", () => {
     expect(within(navigation).getAllByRole("link")).toHaveLength(8);
     expect(PRODUCT_DETAIL_ANCHORS.map((anchor) => container.querySelector(`#${anchor}`)?.id)).toEqual(PRODUCT_DETAIL_ANCHORS);
     expect(container.querySelectorAll("main > section")).toHaveLength(8);
+    expect(container.querySelector('header img[data-product-hero-background]')).toHaveAttribute(
+      "src",
+      expect.stringContaining("industrial-studio-background.webp"),
+    );
   });
 
   it("renders an accessible specification table without changing source values or units", () => {
