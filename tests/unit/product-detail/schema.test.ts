@@ -57,6 +57,34 @@ describe("product detail page schema", () => {
     expect(result.hero.backgroundImage).toBe(PRODUCT_DETAIL_HERO_BACKGROUND);
   });
 
+  it("keeps material media optional for old pages and accepts editable material media", () => {
+    const legacyContent = createProductDetailDraft(source);
+    legacyContent.sections["material-versatility"].items = [{
+      id: "mild-steel",
+      material: "Mild steel",
+      capability: "Verified mild steel capability.",
+      limitations: "Confirm the selected model.",
+      verified: true,
+      image: "",
+      imageAlt: "",
+    }];
+    delete (legacyContent.sections["material-versatility"].items[0] as Partial<(typeof legacyContent.sections["material-versatility"]["items"])[number]>).image;
+    delete (legacyContent.sections["material-versatility"].items[0] as Partial<(typeof legacyContent.sections["material-versatility"]["items"])[number]>).imageAlt;
+    const legacy = productDetailPageContentSchema.parse(legacyContent);
+    expect(legacy.sections["material-versatility"].items[0]).toMatchObject({ image: "", imageAlt: "" });
+
+    const withMedia = structuredClone(legacyContent);
+    Object.assign(withMedia.sections["material-versatility"].items[0], {
+      image: "/products/materials/mild-steel.webp",
+      imageAlt: "Mild steel sheets",
+    });
+    const parsed = productDetailPageContentSchema.parse(withMedia);
+    expect(parsed.sections["material-versatility"].items[0]).toMatchObject({
+      image: "/products/materials/mild-steel.webp",
+      imageAlt: "Mild steel sheets",
+    });
+  });
+
   it("rejects missing modules, unsafe HTML and off-site media URLs", () => {
     const complete = createProductDetailDraft(source);
     const missingOverview = Object.fromEntries(

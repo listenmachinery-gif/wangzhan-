@@ -1,0 +1,60 @@
+import { describe, expect, it } from "vitest";
+
+import { upgradeHydraulicGuillotineProductDetailContent, upgradeHydraulicGuillotineProductDetailDocument } from "@/lib/product-detail/hydraulic-guillotine-content";
+import { createProductDetailDraft, productDetailDocument } from "@/lib/product-detail/migration";
+
+function baseContent() {
+  return createProductDetailDraft({
+    productId: "hydraulic-guillotine",
+    slug: "hydraulic-guillotine-shear",
+    name: "Hydraulic Guillotine Shearing Machine",
+    summary: "A verified hydraulic guillotine shear.",
+    description: "Verified product description.",
+    categoryName: "Shearing Machines",
+    image: "/products/shearing/hydraulic-guillotine-shearing-machine-transparent.png",
+    imageAlt: "ZYRON hydraulic guillotine shearing machine",
+    modules: [
+      { type: "TECHNICAL", data: { title: "Specifications", columns: [{ key: "model", label: "Model" }, { key: "length", label: "Cutting length", unit: "mm" }], rows: [{ model: "QC11Y-6×3200", length: "3200" }] } },
+    ],
+    legacy: { highlights: [], specs: [], applications: [], options: [] },
+  });
+}
+
+describe("hydraulic guillotine managed detail content", () => {
+  it("seeds every reference module while preserving verified specification data", () => {
+    const original = baseContent();
+    const upgraded = upgradeHydraulicGuillotineProductDetailContent(original);
+
+    expect(upgraded.hero.eyebrow).toBe("PRECISION SHEET METAL CUTTING");
+    expect(upgraded.sourceFingerprint).toBe("hydraulic-guillotine-reference-2026-12-08");
+    expect(upgraded.hero.image).toBe("/products/shearing/hydraulic-guillotine-shearing-machine-white.png");
+    expect(upgraded.hero.highlights).toEqual(["Rigid Construction", "Precision Cutting", "Reliable Hydraulic System"]);
+    expect(upgraded.sections.overview.highlights).toHaveLength(3);
+    expect(upgraded.sections["core-advantages"].items).toHaveLength(6);
+    expect(upgraded.sections["product-details"].items).toHaveLength(7);
+    expect(upgraded.sections["material-versatility"].items).toHaveLength(6);
+    expect(upgraded.sections["optional-configurations"].items).toHaveLength(8);
+    expect(upgraded.sections["industry-applications"].items).toHaveLength(6);
+    expect(upgraded.sections["technical-specifications"].columns).toEqual(original.sections["technical-specifications"].columns);
+    expect(upgraded.sections["technical-specifications"].rows).toEqual(original.sections["technical-specifications"].rows);
+    expect(upgraded.sections["material-versatility"].items.every((item) => item.image.startsWith("/products/"))).toBe(true);
+  });
+
+  it("rejects accidental use for any other product", () => {
+    const original = baseContent();
+    original.slug = "another-product";
+    expect(() => upgradeHydraulicGuillotineProductDetailContent(original)).toThrow(/hydraulic-guillotine-shear/);
+  });
+
+  it("upgrades the managed page node without changing document settings", () => {
+    const document = productDetailDocument(baseContent());
+    const upgraded = upgradeHydraulicGuillotineProductDetailDocument(document);
+    expect(upgraded).not.toBe(document);
+    expect(upgraded.renderMode).toBe(document.renderMode);
+    expect(upgraded.nodes).toHaveLength(1);
+    expect(upgraded.nodes[0].content).toMatchObject({
+      slug: "hydraulic-guillotine-shear",
+      migrationStatus: "ready",
+    });
+  });
+});

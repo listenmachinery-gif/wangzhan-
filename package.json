@@ -62,6 +62,7 @@
     "machine-finder:seed": "tsx scripts/seed-machine-finder-drafts.ts",
     "category-pages:seed": "dotenv run -f .env.local -- node --conditions=react-server --import tsx scripts/seed-category-page-drafts.ts",
     "product-pages:migrate": "node --conditions=react-server --import tsx scripts/migrate-unified-product-detail-pages.ts",
+    "hydraulic-guillotine-detail:publish": "node --conditions=react-server --import tsx scripts/publish-hydraulic-guillotine-product-detail.ts",
     "machine-finder:excel:preflight": "tsx scripts/preflight-machine-finder-excel.ts",
     "applications:import": "tsx scripts/import-applications-database.ts",
     "applications:verify": "tsx scripts/verify-applications-dataset.ts",

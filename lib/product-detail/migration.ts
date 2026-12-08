@@ -123,6 +123,8 @@ export function createProductDetailDraft(source: ProductDetailMigrationSource): 
     capability: `Capability for ${material} must follow the selected model specification.`,
     limitations: typeof materialGuidance.note === "string" ? materialGuidance.note : "Confirm grade, thickness and process requirements before production.",
     verified: true,
+    image: "",
+    imageAlt: "",
   }));
 
   const technicalColumns = Array.isArray(technical.columns) ? (technical.columns as unknown[]).flatMap((raw, index) => {

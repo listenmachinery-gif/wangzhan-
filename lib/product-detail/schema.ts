@@ -102,6 +102,8 @@ export const productDetailPageContentSchema = z.object({
         capability: text,
         limitations: text,
         verified: z.boolean(),
+        image: optionalMediaUrl.default(""),
+        imageAlt: optionalShortText.default(""),
       }).strict()).max(30),
       note: text,
     }).strict(),

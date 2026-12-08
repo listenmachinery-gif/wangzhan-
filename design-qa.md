@@ -335,6 +335,30 @@ Result: PASS
 - Deployment-size audit: passed; no exact duplicate public assets found.
 
 Final result: PASS
+
+---
+
+# Hydraulic Guillotine Product Detail — Design QA
+
+Date: 2026-12-08
+
+## Reference and viewport review
+
+- The nine supplied hydraulic-guillotine reference screens were used for the module hierarchy, industrial background, typography, cards, table, and inquiry composition.
+- Desktop viewport reviewed at 1440 × 1000.
+- Mobile viewport reviewed at 390 × 844.
+
+## Verification
+
+- PASS — the eight modules follow the sticky-navigation order.
+- PASS — Core Advantages, Material Versatility, and Technical Specifications do not include a decorative machine image in the section heading.
+- PASS — the page has no horizontal overflow at either reviewed viewport.
+- PASS — machine, material, option, and application media load correctly.
+- PASS — section copy and configurable media, including material images and alt text, are editable through the page editor.
+- PASS — the existing technical specification rows remain sourced from the product record.
+- PASS — temporary option and application imagery is isolated as editable CMS content for later replacement.
+
+final result: passed
 ---
 
 # Products Final Modules — Design QA

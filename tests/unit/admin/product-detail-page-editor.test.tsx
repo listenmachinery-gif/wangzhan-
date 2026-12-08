@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { ProductDetailPageEditor } from "@/components/admin/product-detail/ProductDetailPageEditor";
 import { PageRenderer } from "@/components/page-builder/PageRenderer";
+import { upgradeHydraulicGuillotineProductDetailContent } from "@/lib/product-detail/hydraulic-guillotine-content";
 import { createProductDetailDraft, productDetailDocument } from "@/lib/product-detail/migration";
 import { getComponentDefinition } from "@/lib/page-builder/registry";
 
@@ -126,5 +127,17 @@ describe("unified product detail page builder", () => {
       }),
     }));
     fetchMock.mockRestore();
+  });
+
+  it("exposes editable material images for the hydraulic guillotine modules", async () => {
+    const hydraulicBase = structuredClone(content);
+    hydraulicBase.slug = "hydraulic-guillotine-shear";
+    const hydraulic = upgradeHydraulicGuillotineProductDetailContent(hydraulicBase);
+    render(<ProductDetailPageEditor content={hydraulic} onChange={vi.fn()} />);
+
+    await userEvent.click(screen.getByRole("tab", { name: "材料适用" }));
+    const panel = screen.getByRole("tabpanel", { name: "材料适用" });
+    expect(within(panel).getAllByRole("button", { name: "从媒体库选择材料图片" })).toHaveLength(6);
+    expect(within(panel).getAllByLabelText("材料图片 ALT")).toHaveLength(6);
   });
 });

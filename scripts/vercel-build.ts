@@ -21,6 +21,7 @@ import { shouldRunLaserOverviewPublication } from "@/lib/deployment/laser-overvi
 import { shouldRunLaserProductRangePublication } from "@/lib/deployment/laser-product-range-publication-gate";
 import { shouldRunProductDetailMigration } from "@/lib/deployment/product-detail-migration-gate";
 import { shouldRunDeploymentDataTasks } from "@/lib/deployment/deployment-data-tasks-gate";
+import { shouldRunHydraulicGuillotineDetailRelease } from "@/lib/deployment/hydraulic-guillotine-detail-release-gate";
 
 function run(command: string, args: string[], environment: Record<string, string> = {}) {
   const result = spawnSync(command, args, {
@@ -75,6 +76,11 @@ if (deploymentDataTasksEnabled && shouldRunProductionPasswordReset(process.env))
 }
 
 run("npm", ["run", "build"]);
+
+if (shouldRunHydraulicGuillotineDetailRelease(process.env)) {
+  console.log("Hydraulic guillotine product detail release is active.");
+  run("npm", ["run", "hydraulic-guillotine-detail:publish", "--", "--apply"]);
+}
 
 if (deploymentDataTasksEnabled && shouldRunReelShearRemoval(process.env)) {
   console.log("Approved one-time Reel Shear Beading Machine removal gate is active.");

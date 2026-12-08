@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, BadgeCheck, Crosshair, Layers3 } from "lucide-react";
 
 import { ProductDetailInquiry } from "@/components/product-detail/ProductDetailInquiry";
+import { HydraulicGuillotineProductDetailPage } from "@/components/product-detail/HydraulicGuillotineProductDetailPage";
 import { ProductDetailStickyNav } from "@/components/product-detail/ProductDetailStickyNav";
 import { PRODUCT_DETAIL_HERO_BACKGROUND, type ProductDetailPageContent } from "@/lib/product-detail/schema";
 
@@ -28,6 +29,9 @@ const removedHydraulicGuillotineOverviewLabels = new Set([
 ]);
 
 export function ProductDetailPageTemplate({ content }: { content: ProductDetailPageContent }) {
+  if (content.slug === "hydraulic-guillotine-shear") {
+    return <HydraulicGuillotineProductDetailPage content={content} />;
+  }
   const sections = content.sections;
   const overviewHighlights = content.slug === "hydraulic-guillotine-shear"
     ? sections.overview.highlights.filter((item) => !removedHydraulicGuillotineOverviewLabels.has(item.label))

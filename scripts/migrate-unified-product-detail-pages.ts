@@ -5,6 +5,7 @@ import { PrismaClient } from "@prisma/client";
 
 import { products as legacyProducts } from "../data/products";
 import { can, ROLES, type Principal, type RoleKey } from "../lib/auth/permissions";
+import { upgradeHydraulicGuillotineProductDetailContent } from "../lib/product-detail/hydraulic-guillotine-content";
 import { createProductDetailDraft, productDetailDocument, type ProductDetailMigrationSource } from "../lib/product-detail/migration";
 import { planProductDetailDrafts } from "../lib/product-detail/migration-plan";
 import { parsePageDocument, PageService } from "../lib/services/page-service";
@@ -116,7 +117,10 @@ export async function migrateUnifiedProductDetailPages({
     { refreshNeedsReview: true },
   );
   const sources = new Map(products.map((product) => [product.id, productSource(product)]));
-  const drafts = new Map([...sources].map(([id, source]) => [id, createProductDetailDraft(source)]));
+  const drafts = new Map([...sources].map(([id, source]) => {
+    const draft = createProductDetailDraft(source);
+    return [id, source.slug === "hydraulic-guillotine-shear" ? upgradeHydraulicGuillotineProductDetailContent(draft) : draft];
+  }));
   const completeness = products.map((product) => {
     const draft = drafts.get(product.id)!;
     return { productId: product.id, slug: product.slug, category: product.category.slug, status: draft.migrationStatus, reviewNotes: draft.reviewNotes };
