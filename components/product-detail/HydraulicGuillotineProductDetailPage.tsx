@@ -212,7 +212,7 @@ function ProductDetailsSection({ content, background }: { content: ProductDetail
               sizes="(min-width: 1280px) 430px, (min-width: 768px) 50vw, 100vw"
               className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none"
             />
-            <figcaption className="absolute inset-x-0 bottom-0 bg-[rgba(32,37,43,0.55)] px-5 py-3 backdrop-blur-[1px] sm:px-6">
+            <figcaption className="absolute inset-x-0 bottom-0 bg-[linear-gradient(to_bottom,rgba(32,37,43,0)_0%,rgba(32,37,43,0.4)_34%,rgba(32,37,43,0.68)_100%)] px-5 pb-3 pt-7 sm:px-6">
               <h3 title={item.componentName} className="truncate whitespace-nowrap text-base font-bold leading-7 text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.55)] sm:text-lg">
                 {item.componentName}
               </h3>
