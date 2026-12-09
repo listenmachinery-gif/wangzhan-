@@ -56,11 +56,24 @@ describe("HydraulicGuillotineProductDetailPage", () => {
   it("renders the Product Details imagery as two rows of three cards with a single-line image caption", () => {
     const { container } = render(<ProductDetailPageTemplate content={content} />);
 
+    const productDetails = container.querySelector("#product-details");
     const cards = container.querySelectorAll("[data-product-detail-feature-card]");
+    expect(productDetails?.querySelector("header")?.className).not.toContain("text-center");
+    expect(within(productDetails as HTMLElement).getByText("///")).toBeInTheDocument();
     expect(cards).toHaveLength(6);
     expect([...cards].every((card) => card.querySelector("img") && card.querySelector("figcaption") && card.querySelector("h3"))).toBe(true);
     expect([...cards].every((card) => !card.querySelector("p"))).toBe(true);
     expect([...cards].every((card) => card.querySelector("[data-product-detail-image]")?.className.includes("aspect-[4/3]"))).toBe(true);
+  });
+
+  it("removes the overview helper copy and limits optional configurations to a two-by-three desktop grid", () => {
+    const { container } = render(<ProductDetailPageTemplate content={content} />);
+    const optionalConfigurations = container.querySelector("#optional-configurations");
+    const grid = optionalConfigurations?.querySelector("[data-optional-configurations-grid]");
+
+    expect(screen.queryByText(/Designed for dependable straight-line sheet cutting/i)).not.toBeInTheDocument();
+    expect(grid?.className).toContain("lg:grid-cols-3");
+    expect(grid?.children).toHaveLength(6);
   });
 
   it("renders editable media and preserves the real specification values", () => {
@@ -80,7 +93,7 @@ describe("HydraulicGuillotineProductDetailPage", () => {
     const descriptions = container.querySelectorAll("[data-hydraulic-section-description]");
 
     expect(headings).toHaveLength(8);
-    expect(descriptions).toHaveLength(8);
+    expect(descriptions).toHaveLength(7);
     expect([...headings].every((heading) => heading.className.includes("text-[clamp(38px,11vw,50px)]"))).toBe(true);
     expect([...headings].every((heading) => heading.className.includes("xl:text-[clamp(45px,3.15vw,54px)]"))).toBe(true);
     expect([...descriptions].every((description) => description.className.includes("text-base"))).toBe(true);
@@ -112,7 +125,7 @@ describe("HydraulicGuillotineProductDetailPage", () => {
 
     render(<ProductDetailPageTemplate content={legacyPublishedContent} />);
 
-    expect(screen.getByText(/dependable straight-line sheet cutting/i)).toBeInTheDocument();
+    expect(screen.queryByText(/dependable straight-line sheet cutting/i)).not.toBeInTheDocument();
     expect(screen.getByText(/six coordinated systems support structural rigidity/i)).toBeInTheDocument();
     expect(screen.getByText(/review common sheet materials for preliminary machine selection/i)).toBeInTheDocument();
     expect(screen.getByText(/from general sheet-metal workshops to HVAC/i)).toBeInTheDocument();

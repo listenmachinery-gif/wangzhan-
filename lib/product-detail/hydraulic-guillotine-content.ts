@@ -5,8 +5,9 @@ const MACHINE_IMAGE = "/_optimized/products/shearing/hydraulic-guillotine-sheari
 const MACHINE_ALT = "ZYRON hydraulic guillotine shearing machine";
 export const HYDRAULIC_GUILLOTINE_OVERWRITING_RELEASE_FINGERPRINT = "hydraulic-guillotine-reference-2026-12-09-v4";
 export const HYDRAULIC_GUILLOTINE_RELEASE_FINGERPRINT = "hydraulic-guillotine-reference-2026-12-09-v5-preserve-cms";
+export const HYDRAULIC_GUILLOTINE_OBSOLETE_OVERVIEW_DESCRIPTION = "Designed for dependable straight-line sheet cutting, this hydraulic guillotine platform combines a rigid frame, guided blade motion and configurable controls for consistent workshop production.";
 export const HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS = {
-  overview: "Designed for dependable straight-line sheet cutting, this hydraulic guillotine platform combines a rigid frame, guided blade motion and configurable controls for consistent workshop production.",
+  overview: "",
   "core-advantages": "Six coordinated systems support structural rigidity, controlled cutting force, stable material positioning and repeatable daily production.",
   "material-versatility": "Review common sheet materials for preliminary machine selection, then confirm grade, tensile strength, thickness and the required cutting length with the selected model.",
   "industry-applications": "From general sheet-metal workshops to HVAC, enclosures and fabricated components, the machine supports repeatable blank preparation across varied production environments.",
@@ -46,7 +47,7 @@ export function upgradeHydraulicGuillotineProductDetailContent(content: ProductD
       overview: {
         eyebrow: "01 / PRODUCT OVERVIEW",
         title: "Hydraulic Guillotine Shearing Machine",
-        description: HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS.overview,
+        description: "",
         paragraphs: [
           "ZYRON hydraulic guillotine shearing machines are engineered for precise and reliable cutting of metal sheets and plates. Featuring a rigid welded frame and a hydraulically driven, vertically guided blade beam, the machines deliver stable cutting performance, clean edges, and consistent results across a wide range of material thicknesses.",
           "Adjustable blade clearance, configurable rake angle control, and precise backgauge positioning help optimize cutting quality and efficiency. With optional NC/CNC control systems and flexible configurations, ZYRON provides dependable shearing solutions designed for long-term reliability, operational efficiency, and demanding production requirements.",
@@ -184,7 +185,7 @@ export function restoreHydraulicGuillotineProductDetailContent(content: ProductD
       ...content.sections,
       overview: {
         ...content.sections.overview,
-        description: content.sections.overview.description.trim() || HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS.overview,
+        description: content.sections.overview.description.trim() === HYDRAULIC_GUILLOTINE_OBSOLETE_OVERVIEW_DESCRIPTION ? "" : content.sections.overview.description,
       },
       "core-advantages": {
         ...content.sections["core-advantages"],

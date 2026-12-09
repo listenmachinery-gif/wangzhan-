@@ -50,10 +50,11 @@ describe("hydraulic guillotine managed detail content", () => {
     expect(upgraded.sections["material-versatility"].items.every((item) => item.image.startsWith("/products/"))).toBe(true);
   });
 
-  it("provides an editable body description for every managed content module", () => {
+  it("removes the overview helper copy while retaining editable descriptions for the remaining modules", () => {
     const upgraded = upgradeHydraulicGuillotineProductDetailContent(baseContent());
+    expect(upgraded.sections.overview.description).toBe("");
+
     const sectionKeys = [
-      "overview",
       "core-advantages",
       "product-details",
       "material-versatility",
@@ -109,7 +110,7 @@ describe("hydraulic guillotine managed detail content", () => {
     expect(restored.hero.title).toBe("Administrator-edited hydraulic guillotine title");
     expect(restored.hero.image).toBe("/api/media/custom-hydraulic-hero");
     expect(restored.sections.overview.image.src).toBe("/api/media/custom-overview-image");
-    expect(restored.sections.overview.description).toMatch(/dependable straight-line sheet cutting/i);
+    expect(restored.sections.overview.description).toBe("");
     expect(restored.sections["core-advantages"].description).toBe("Administrator-edited advantages description.");
     expect(restored.sections["product-details"].items[0].componentName).toBe("Administrator-edited component name");
 

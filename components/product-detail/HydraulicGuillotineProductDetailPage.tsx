@@ -22,7 +22,7 @@ import {
 
 import { ProductDetailInquiry } from "@/components/product-detail/ProductDetailInquiry";
 import { ProductDetailStickyNav } from "@/components/product-detail/ProductDetailStickyNav";
-import { HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS } from "@/lib/product-detail/hydraulic-guillotine-content";
+import { HYDRAULIC_GUILLOTINE_OBSOLETE_OVERVIEW_DESCRIPTION, HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS } from "@/lib/product-detail/hydraulic-guillotine-content";
 import type { ProductDetailAnchor, ProductDetailPageContent } from "@/lib/product-detail/schema";
 
 function json(value: object) {
@@ -73,6 +73,7 @@ function MachineImage({ src, alt, priority = false, className = "" }: { src: str
 export function HydraulicGuillotineProductDetailPage({ content }: { content: ProductDetailPageContent }) {
   const sections = content.sections;
   const background = content.hero.backgroundImage;
+  const overviewDescription = sections.overview.description.trim() === HYDRAULIC_GUILLOTINE_OBSOLETE_OVERVIEW_DESCRIPTION ? "" : sections.overview.description;
   const overviewHighlights = sections.overview.highlights.filter((item) => !obsoleteOverviewLabels.has(item.label));
   const productUrl = `https://www.zyroncnc.com/products/${content.slug}`;
   const productSchema = { "@context": "https://schema.org", "@type": "Product", name: content.hero.title, description: content.seo.description, image: `https://www.zyroncnc.com${content.hero.image}`, url: productUrl, brand: { "@type": "Brand", name: "ZYRON" } };
@@ -118,7 +119,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
         <Backdrop src={background} />
         <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-[0.84fr_1.16fr] lg:items-center">
           <div>
-            <SectionHeading eyebrow={sections.overview.eyebrow} title={sections.overview.title} highlight="Shearing Machine" description={sections.overview.description || HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS.overview} />
+            <SectionHeading eyebrow={sections.overview.eyebrow} title={sections.overview.title} highlight="Shearing Machine" description={overviewDescription} />
             <div className="mt-8 space-y-5 text-base leading-[1.55] text-[#3E444D] md:text-[17px] xl:text-lg">{sections.overview.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
             <Link href={content.hero.secondaryCta.href} className="mt-8 inline-flex min-h-14 items-center gap-4 rounded-lg bg-[#80C900] px-8 font-bold text-white transition hover:bg-[#6FB500]">{content.hero.secondaryCta.label}<ArrowRight className="size-5" /></Link>
           </div>
@@ -167,7 +168,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
         <Backdrop src={background} />
         <div className="mx-auto max-w-[1440px]">
           <SectionHeading eyebrow={sections["optional-configurations"].eyebrow} title={sections["optional-configurations"].title} highlight="Machine Upgrades" description={sections["optional-configurations"].description} />
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{sections["optional-configurations"].items.map((item) => <article key={item.id} className="overflow-hidden rounded-2xl border border-[#D5DADE] bg-white/90 shadow-sm">{item.image ? <div className="relative aspect-[1.45/1] bg-[#F4F6F7]"><Image unoptimized={isCmsMedia(item.image)} src={item.image} alt={item.imageAlt} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-contain p-3" /><span className="absolute right-3 top-3 rounded-full border border-[#80C900] bg-white/90 px-3 py-1 text-[10px] font-bold uppercase text-[#5F9500]">{item.availability}</span></div> : null}<div className="p-6"><h3 className="text-xl font-bold leading-tight">{item.title}</h3><p className="mt-3 text-sm leading-6 text-[#4D555D]">{item.description}</p><span aria-hidden="true" className="mt-5 block h-1 w-12 bg-[#80C900]" /></div></article>)}</div>
+          <div data-optional-configurations-grid className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{sections["optional-configurations"].items.slice(0, 6).map((item) => <article key={item.id} className="overflow-hidden rounded-2xl border border-[#D5DADE] bg-white/90 shadow-sm">{item.image ? <div className="relative aspect-[1.45/1] bg-[#F4F6F7]"><Image unoptimized={isCmsMedia(item.image)} src={item.image} alt={item.imageAlt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-contain p-3" /><span className="absolute right-3 top-3 rounded-full border border-[#80C900] bg-white/90 px-3 py-1 text-[10px] font-bold uppercase text-[#5F9500]">{item.availability}</span></div> : null}<div className="p-6"><h3 className="text-xl font-bold leading-tight">{item.title}</h3><p className="mt-3 text-sm leading-6 text-[#4D555D]">{item.description}</p><span aria-hidden="true" className="mt-5 block h-1 w-12 bg-[#80C900]" /></div></article>)}</div>
         </div>
       </section>
 
@@ -204,11 +205,7 @@ function ProductDetailsSection({ content, background }: { content: ProductDetail
   return <section id="product-details" className={sectionClass}>
     <Backdrop src={background} />
     <div className="mx-auto max-w-[1440px]">
-      <header className="mx-auto max-w-5xl text-center">
-        <p className="text-xs font-bold uppercase tracking-[0.05em] text-[#68AA00] md:text-[15px] md:tracking-[-0.01em]">{section.eyebrow}</p>
-        <h2 data-hydraulic-section-heading className={sectionTitleClass}>{section.title}</h2>
-        {section.description ? <p data-hydraulic-section-description className={`${sectionDescriptionClass} mx-auto max-w-3xl text-[#59616A]`}>{section.description}</p> : null}
-      </header>
+      <SectionHeading eyebrow={section.eyebrow} title={section.title} description={section.description} />
 
       <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3 xl:gap-8">
         {items.map((item) => <article data-product-detail-feature-card key={item.id} className="group overflow-hidden bg-white shadow-[0_12px_30px_rgba(52,58,67,0.08)] focus-within:ring-2 focus-within:ring-[#80C900]">
