@@ -1,8 +1,15 @@
 import { describe, expect, it } from "vitest";
 
-import { upgradeHydraulicGuillotineProductDetailContent, upgradeHydraulicGuillotineProductDetailDocument } from "@/lib/product-detail/hydraulic-guillotine-content";
+import {
+  HYDRAULIC_GUILLOTINE_OVERWRITING_RELEASE_FINGERPRINT,
+  HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS,
+  restoreHydraulicGuillotineProductDetailDocument,
+  selectHydraulicGuillotineRecoveryDocument,
+  upgradeHydraulicGuillotineProductDetailContent,
+  upgradeHydraulicGuillotineProductDetailDocument,
+} from "@/lib/product-detail/hydraulic-guillotine-content";
 import { createProductDetailDraft, productDetailDocument } from "@/lib/product-detail/migration";
-import { PRODUCT_DETAIL_HERO_BACKGROUND } from "@/lib/product-detail/schema";
+import { PRODUCT_DETAIL_HERO_BACKGROUND, productDetailPageContentSchema } from "@/lib/product-detail/schema";
 
 function baseContent() {
   return createProductDetailDraft({
@@ -27,7 +34,7 @@ describe("hydraulic guillotine managed detail content", () => {
     const upgraded = upgradeHydraulicGuillotineProductDetailContent(original);
 
     expect(upgraded.hero.eyebrow).toBe("PRECISION SHEET METAL CUTTING");
-    expect(upgraded.sourceFingerprint).toBe("hydraulic-guillotine-reference-2026-12-09-v4");
+    expect(upgraded.sourceFingerprint).toBe("hydraulic-guillotine-reference-2026-12-09-v5-preserve-cms");
     expect(upgraded.hero.image).toBe("/_optimized/products/shearing/hydraulic-guillotine-shearing-machine-white.webp");
     expect(upgraded.hero.backgroundImage).toBe(PRODUCT_DETAIL_HERO_BACKGROUND);
     expect(upgraded.hero.highlights).toEqual(["Rigid Construction", "Precision Cutting", "Reliable Hydraulic System"]);
@@ -77,5 +84,38 @@ describe("hydraulic guillotine managed detail content", () => {
       slug: "hydraulic-guillotine-shear",
       migrationStatus: "ready",
     });
+  });
+
+  it("restores the previous published content while retaining only the latest additive changes", () => {
+    const previousContent = upgradeHydraulicGuillotineProductDetailContent(baseContent());
+    previousContent.sourceFingerprint = "administrator-customized-v3";
+    previousContent.hero.title = "Administrator-edited hydraulic guillotine title";
+    previousContent.hero.image = "/api/media/custom-hydraulic-hero";
+    previousContent.sections.overview.image.src = "/api/media/custom-overview-image";
+    previousContent.sections.overview.description = "";
+    previousContent.sections["core-advantages"].description = "Administrator-edited advantages description.";
+    previousContent.sections["product-details"].items[0].componentName = "Administrator-edited component name";
+    const previousDocument = productDetailDocument(previousContent);
+
+    const overwrittenContent = upgradeHydraulicGuillotineProductDetailContent(baseContent());
+    overwrittenContent.sourceFingerprint = HYDRAULIC_GUILLOTINE_OVERWRITING_RELEASE_FINGERPRINT;
+    const overwrittenDocument = productDetailDocument(overwrittenContent);
+
+    const recoverySource = selectHydraulicGuillotineRecoveryDocument(overwrittenDocument, [overwrittenDocument, previousDocument]);
+    const restoredDocument = restoreHydraulicGuillotineProductDetailDocument(recoverySource);
+    const restored = productDetailPageContentSchema.parse(restoredDocument.nodes[0].content);
+
+    expect(restored.sourceFingerprint).toBe("hydraulic-guillotine-reference-2026-12-09-v5-preserve-cms");
+    expect(restored.hero.title).toBe("Administrator-edited hydraulic guillotine title");
+    expect(restored.hero.image).toBe("/api/media/custom-hydraulic-hero");
+    expect(restored.sections.overview.image.src).toBe("/api/media/custom-overview-image");
+    expect(restored.sections.overview.description).toMatch(/dependable straight-line sheet cutting/i);
+    expect(restored.sections["core-advantages"].description).toBe("Administrator-edited advantages description.");
+    expect(restored.sections["product-details"].items[0].componentName).toBe("Administrator-edited component name");
+
+    const expected = structuredClone(previousContent);
+    expected.sourceFingerprint = "hydraulic-guillotine-reference-2026-12-09-v5-preserve-cms";
+    expected.sections.overview.description = HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS.overview;
+    expect(restored).toEqual(expected);
   });
 });

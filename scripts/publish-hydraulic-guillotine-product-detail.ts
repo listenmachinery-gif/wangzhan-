@@ -4,7 +4,11 @@ import type { PrismaClient } from "@prisma/client";
 
 import { can, ROLES, type Principal, type RoleKey } from "@/lib/auth/permissions";
 import { db } from "@/lib/db/client";
-import { HYDRAULIC_GUILLOTINE_RELEASE_FINGERPRINT, upgradeHydraulicGuillotineProductDetailDocument } from "@/lib/product-detail/hydraulic-guillotine-content";
+import {
+  HYDRAULIC_GUILLOTINE_RELEASE_FINGERPRINT,
+  restoreHydraulicGuillotineProductDetailDocument,
+  selectHydraulicGuillotineRecoveryDocument,
+} from "@/lib/product-detail/hydraulic-guillotine-content";
 import { productDetailPageContentSchema } from "@/lib/product-detail/schema";
 import { parsePageDocument, PageService } from "@/lib/services/page-service";
 
@@ -53,8 +57,21 @@ export async function publishHydraulicGuillotineProductDetail({
   const page = await database.sitePage.findUnique({ where: { slug: PAGE_SLUG } });
   if (!page) throw new Error(`Managed product page not found: ${PAGE_SLUG}`);
   const draft = parsePageDocument(page.draftContent);
-  const next = upgradeHydraulicGuillotineProductDetailDocument(draft);
   const published = page.publishedContent ? parsePageDocument(page.publishedContent) : null;
+  const publishedVersions = await database.pageVersion.findMany({
+    where: { pageId: page.id, action: "PUBLISH" },
+    select: { snapshot: true },
+    orderBy: { version: "desc" },
+  });
+  const publishedHistory = publishedVersions.flatMap(({ snapshot }) => {
+    try {
+      return [parsePageDocument(snapshot)];
+    } catch {
+      return [];
+    }
+  });
+  const recoverySource = published ? selectHydraulicGuillotineRecoveryDocument(published, publishedHistory) : draft;
+  const next = restoreHydraulicGuillotineProductDetailDocument(recoverySource);
   const alreadyReleased = Boolean(published && hasReleaseFingerprint(published));
   const alreadyCurrent = alreadyReleased || (sameValue(draft, next) && published && sameValue(published, next));
 

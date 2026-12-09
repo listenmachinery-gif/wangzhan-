@@ -3,7 +3,8 @@ import { PRODUCT_DETAIL_HERO_BACKGROUND, productDetailPageContentSchema, type Pr
 
 const MACHINE_IMAGE = "/_optimized/products/shearing/hydraulic-guillotine-shearing-machine-white.webp";
 const MACHINE_ALT = "ZYRON hydraulic guillotine shearing machine";
-export const HYDRAULIC_GUILLOTINE_RELEASE_FINGERPRINT = "hydraulic-guillotine-reference-2026-12-09-v4";
+export const HYDRAULIC_GUILLOTINE_OVERWRITING_RELEASE_FINGERPRINT = "hydraulic-guillotine-reference-2026-12-09-v4";
+export const HYDRAULIC_GUILLOTINE_RELEASE_FINGERPRINT = "hydraulic-guillotine-reference-2026-12-09-v5-preserve-cms";
 export const HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS = {
   overview: "Designed for dependable straight-line sheet cutting, this hydraulic guillotine platform combines a rigid frame, guided blade motion and configurable controls for consistent workshop production.",
   "core-advantages": "Six coordinated systems support structural rigidity, controlled cutting force, stable material positioning and repeatable daily production.",
@@ -169,4 +170,61 @@ export function upgradeHydraulicGuillotineProductDetailDocument(document: PageDo
   });
   if (!upgraded) throw new Error("Managed hydraulic guillotine product detail node was not found.");
   return { ...document, nodes };
+}
+
+export function restoreHydraulicGuillotineProductDetailContent(content: ProductDetailPageContent): ProductDetailPageContent {
+  if (content.slug !== "hydraulic-guillotine-shear") {
+    throw new Error("Hydraulic guillotine restoration only supports hydraulic-guillotine-shear.");
+  }
+
+  return productDetailPageContentSchema.parse({
+    ...content,
+    sourceFingerprint: HYDRAULIC_GUILLOTINE_RELEASE_FINGERPRINT,
+    sections: {
+      ...content.sections,
+      overview: {
+        ...content.sections.overview,
+        description: content.sections.overview.description.trim() || HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS.overview,
+      },
+      "core-advantages": {
+        ...content.sections["core-advantages"],
+        description: content.sections["core-advantages"].description.trim() || HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS["core-advantages"],
+      },
+      "material-versatility": {
+        ...content.sections["material-versatility"],
+        description: content.sections["material-versatility"].description.trim() || HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS["material-versatility"],
+      },
+      "industry-applications": {
+        ...content.sections["industry-applications"],
+        description: content.sections["industry-applications"].description.trim() || HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS["industry-applications"],
+      },
+    },
+  });
+}
+
+export function restoreHydraulicGuillotineProductDetailDocument(document: PageDocument): PageDocument {
+  let restored = false;
+  const nodes = document.nodes.map((node) => {
+    if (node.type !== "PRODUCT_DETAIL_PAGE") return node;
+    const content = productDetailPageContentSchema.parse(node.content);
+    if (content.slug !== "hydraulic-guillotine-shear") return node;
+    restored = true;
+    return { ...node, content: restoreHydraulicGuillotineProductDetailContent(content) };
+  });
+  if (!restored) throw new Error("Managed hydraulic guillotine product detail node was not found.");
+  return { ...document, nodes };
+}
+
+function hasHydraulicGuillotineFingerprint(document: PageDocument, fingerprint: string) {
+  return document.nodes.some((node) => node.type === "PRODUCT_DETAIL_PAGE"
+    && productDetailPageContentSchema.safeParse(node.content).data?.slug === "hydraulic-guillotine-shear"
+    && productDetailPageContentSchema.safeParse(node.content).data?.sourceFingerprint === fingerprint);
+}
+
+export function selectHydraulicGuillotineRecoveryDocument(currentPublished: PageDocument, publishedHistory: PageDocument[]) {
+  if (!hasHydraulicGuillotineFingerprint(currentPublished, HYDRAULIC_GUILLOTINE_OVERWRITING_RELEASE_FINGERPRINT)) {
+    return currentPublished;
+  }
+  return publishedHistory.find((document) => !hasHydraulicGuillotineFingerprint(document, HYDRAULIC_GUILLOTINE_OVERWRITING_RELEASE_FINGERPRINT))
+    ?? currentPublished;
 }
