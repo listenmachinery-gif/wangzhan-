@@ -1,0 +1,2639 @@
+{
+  "generatedAt": "2026-12-09T02:21:14.801Z",
+  "publicDir": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public",
+  "thresholdBytes": 204800,
+  "totalFiles": 345,
+  "totalBytes": 265288248,
+  "assets": [
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/detail-body.jpg",
+      "publicPath": "/products/detail-body.jpg",
+      "format": "jpeg",
+      "width": 4032,
+      "height": 3024,
+      "hasAlpha": false,
+      "byteSize": 5533562,
+      "role": "detail",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/detail-front.jpg",
+      "publicPath": "/products/detail-front.jpg",
+      "format": "jpeg",
+      "width": 4032,
+      "height": 3024,
+      "hasAlpha": false,
+      "byteSize": 5252065,
+      "role": "detail",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/app/(site)/cases/page.tsx",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/components/company/CompanySupportSections.tsx"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/detail-back-system.jpg",
+      "publicPath": "/products/detail-back-system.jpg",
+      "format": "jpeg",
+      "width": 4032,
+      "height": 3024,
+      "hasAlpha": false,
+      "byteSize": 4841608,
+      "role": "detail",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/detail-side-body.jpg",
+      "publicPath": "/products/detail-side-body.jpg",
+      "format": "jpeg",
+      "width": 4032,
+      "height": 3024,
+      "hasAlpha": false,
+      "byteSize": 4747500,
+      "role": "detail",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/detail-welded-body.jpg",
+      "publicPath": "/products/detail-welded-body.jpg",
+      "format": "jpeg",
+      "width": 4032,
+      "height": 3024,
+      "hasAlpha": false,
+      "byteSize": 4688627,
+      "role": "detail",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/app/(site)/cases/page.tsx"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/product-main.jpg",
+      "publicPath": "/products/product-main.jpg",
+      "format": "jpeg",
+      "width": 4032,
+      "height": 3024,
+      "hasAlpha": false,
+      "byteSize": 4679072,
+      "role": "other",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/detail-back-gauge.jpg",
+      "publicPath": "/products/detail-back-gauge.jpg",
+      "format": "jpeg",
+      "width": 4032,
+      "height": 3024,
+      "hasAlpha": false,
+      "byteSize": 4674459,
+      "role": "detail",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/detail-rear-power.jpg",
+      "publicPath": "/products/detail-rear-power.jpg",
+      "format": "jpeg",
+      "width": 4032,
+      "height": 3024,
+      "hasAlpha": false,
+      "byteSize": 4532774,
+      "role": "detail",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/detail-positioning.jpg",
+      "publicPath": "/products/detail-positioning.jpg",
+      "format": "jpeg",
+      "width": 4032,
+      "height": 3024,
+      "hasAlpha": false,
+      "byteSize": 4460469,
+      "role": "detail",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/detail-rear-body.jpg",
+      "publicPath": "/products/detail-rear-body.jpg",
+      "format": "jpeg",
+      "width": 4032,
+      "height": 3024,
+      "hasAlpha": false,
+      "byteSize": 4291625,
+      "role": "detail",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/detail-adjustment.jpg",
+      "publicPath": "/products/detail-adjustment.jpg",
+      "format": "jpeg",
+      "width": 4032,
+      "height": 3024,
+      "hasAlpha": false,
+      "byteSize": 3995383,
+      "role": "detail",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/detail-feeding-balls.jpg",
+      "publicPath": "/products/detail-feeding-balls.jpg",
+      "format": "jpeg",
+      "width": 4032,
+      "height": 3024,
+      "hasAlpha": false,
+      "byteSize": 3420321,
+      "role": "detail",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/app/(site)/cases/page.tsx"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/detail-control-inside.jpg",
+      "publicPath": "/products/detail-control-inside.jpg",
+      "format": "jpeg",
+      "width": 4032,
+      "height": 3024,
+      "hasAlpha": false,
+      "byteSize": 3283445,
+      "role": "detail",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/detail-control-box.jpg",
+      "publicPath": "/products/detail-control-box.jpg",
+      "format": "jpeg",
+      "width": 4032,
+      "height": 3024,
+      "hasAlpha": false,
+      "byteSize": 3090494,
+      "role": "detail",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/product-detail/hydraulic-guillotine-content.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/detail-foot-switch.jpg",
+      "publicPath": "/products/detail-foot-switch.jpg",
+      "format": "jpeg",
+      "width": 4032,
+      "height": 3024,
+      "hasAlpha": false,
+      "byteSize": 3002543,
+      "role": "detail",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/detail-electric-inside.jpg",
+      "publicPath": "/products/detail-electric-inside.jpg",
+      "format": "jpeg",
+      "width": 4032,
+      "height": 3024,
+      "hasAlpha": false,
+      "byteSize": 2613721,
+      "role": "detail",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/detail-pressing.jpg",
+      "publicPath": "/products/detail-pressing.jpg",
+      "format": "jpeg",
+      "width": 4032,
+      "height": 3024,
+      "hasAlpha": false,
+      "byteSize": 2591638,
+      "role": "detail",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/brand/exhibition/exhibition-booth-03.png",
+      "publicPath": "/brand/exhibition/exhibition-booth-03.png",
+      "format": "png",
+      "width": 1536,
+      "height": 1024,
+      "hasAlpha": false,
+      "byteSize": 2506179,
+      "role": "other",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/components/ExhibitionCarousel.tsx"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/brand/exhibition/exhibition-booth-02.png",
+      "publicPath": "/brand/exhibition/exhibition-booth-02.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": false,
+      "byteSize": 2434351,
+      "role": "other",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/components/ExhibitionCarousel.tsx"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/brand/exhibition/exhibition-booth-04.png",
+      "publicPath": "/brand/exhibition/exhibition-booth-04.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": false,
+      "byteSize": 2309174,
+      "role": "other",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/components/ExhibitionCarousel.tsx"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/brand/exhibition/exhibition-booth-05.png",
+      "publicPath": "/brand/exhibition/exhibition-booth-05.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": false,
+      "byteSize": 2275858,
+      "role": "other",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/components/ExhibitionCarousel.tsx"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/foot-operated-shearing-machine-transparent.png",
+      "publicPath": "/products/shearing/foot-operated-shearing-machine-transparent.png",
+      "format": "png",
+      "width": 1536,
+      "height": 1024,
+      "hasAlpha": true,
+      "byteSize": 2271213,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/defaults.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/shearing-product-range.test.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/shearing-series-document.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/brand/exhibition/exhibition-booth-06.png",
+      "publicPath": "/brand/exhibition/exhibition-booth-06.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": false,
+      "byteSize": 2247519,
+      "role": "other",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/components/ExhibitionCarousel.tsx"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/product-center-hero.png",
+      "publicPath": "/products/product-center-hero.png",
+      "format": "png",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": true,
+      "byteSize": 2207373,
+      "role": "hero",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/app/admin/pages/[id]/edit/page.tsx",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/server-context.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/page-builder/harsle-layout-templates.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/page-builder/industrial-templates.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/page-builder/registry.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/repositories/public-catalogue-view.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/scripts/migrate-unified-product-detail-pages.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/scripts/publish-unified-category-pages.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/scripts/seed-category-page-drafts.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/e2e/admin-products.spec.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/e2e/admin-seo.spec.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/e2e/harsle-cms-public.spec.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/e2e/public-analytics-consent.spec.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/e2e/public-product-parity.spec.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/admin-builder.test.tsx",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/bending-faq-document.test.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/bending-faq-rendering.test.tsx",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/category-module-editor.test.tsx",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/laser-faq-document.test.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/laser-faq-rendering.test.tsx",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/rendering.test.tsx",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/seo.test.tsx",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/shearing-faq-rendering.test.tsx"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/brand/factory-showcase.png",
+      "publicPath": "/brand/factory-showcase.png",
+      "format": "png",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "byteSize": 2201393,
+      "role": "other",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/app/(site)/page.tsx",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/components/company/CompanyHero.tsx",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/components/company/CompanySupportSections.tsx",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/page-builder/default-homepage.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/page-builder/harsle-layout-templates.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/page-builder/industrial-templates.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/page-builder/registry.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/brand/zyron-header-logo-2026.png",
+      "publicPath": "/brand/zyron-header-logo-2026.png",
+      "format": "png",
+      "width": 1536,
+      "height": 1024,
+      "hasAlpha": true,
+      "byteSize": 2193463,
+      "role": "icon-logo",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/components/SiteHeader.tsx",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/company.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/small-electric/details/direct-coupled-motor-gear-reducer-clean.png",
+      "publicPath": "/products/shearing/small-electric/details/direct-coupled-motor-gear-reducer-clean.png",
+      "format": "png",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "byteSize": 2183264,
+      "role": "detail",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/small-electric-shear-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/scripts/verify-small-electric-shear-media.mjs"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/small-electric/details/electrical-control-box-clean.png",
+      "publicPath": "/products/shearing/small-electric/details/electrical-control-box-clean.png",
+      "format": "png",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "byteSize": 2131465,
+      "role": "detail",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/small-electric-shear-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/product-detail/hydraulic-guillotine-content.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/scripts/verify-small-electric-shear-media.mjs"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/brand/exhibition/exhibition-booth-01.png",
+      "publicPath": "/brand/exhibition/exhibition-booth-01.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": false,
+      "byteSize": 2120743,
+      "role": "other",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/components/ExhibitionCarousel.tsx"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/small-electric/details/high-alloy-tool-steel-blade-clean.png",
+      "publicPath": "/products/shearing/small-electric/details/high-alloy-tool-steel-blade-clean.png",
+      "format": "png",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "byteSize": 2054709,
+      "role": "detail",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/small-electric-shear-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/defaults.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/product-detail/hydraulic-guillotine-content.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/scripts/verify-small-electric-shear-media.mjs",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/shearing-overview.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/series-heroes/shredder-series.png",
+      "publicPath": "/products/series-heroes/shredder-series.png",
+      "format": "png",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "byteSize": 1989265,
+      "role": "hero",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/products.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/series-heroes/round-duct-production-machine-series.png",
+      "publicPath": "/products/series-heroes/round-duct-production-machine-series.png",
+      "format": "png",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "byteSize": 1963443,
+      "role": "hero",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/products.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/applications/content-defaults.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/small-electric/details/welded-steel-plate-construction-clean.png",
+      "publicPath": "/products/shearing/small-electric/details/welded-steel-plate-construction-clean.png",
+      "format": "png",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "byteSize": 1949021,
+      "role": "detail",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/small-electric-shear-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/defaults.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/scripts/verify-small-electric-shear-media.mjs"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/small-electric/details/manual-backgauge-clean.png",
+      "publicPath": "/products/shearing/small-electric/details/manual-backgauge-clean.png",
+      "format": "png",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "byteSize": 1936818,
+      "role": "detail",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/small-electric-shear-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/defaults.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/product-detail/hydraulic-guillotine-content.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/scripts/verify-small-electric-shear-media.mjs"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/series-heroes/bending-machine-series.png",
+      "publicPath": "/products/series-heroes/bending-machine-series.png",
+      "format": "png",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "byteSize": 1910106,
+      "role": "hero",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/products.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/applications/content-defaults.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/schemas.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/small-electric/details/polyurethane-hold-down-system-clean.png",
+      "publicPath": "/products/shearing/small-electric/details/polyurethane-hold-down-system-clean.png",
+      "format": "png",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "byteSize": 1907382,
+      "role": "detail",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/small-electric-shear-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/defaults.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/product-detail/hydraulic-guillotine-content.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/scripts/verify-small-electric-shear-media.mjs"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/small-electric/details/ball-transfer-units-clean.png",
+      "publicPath": "/products/shearing/small-electric/details/ball-transfer-units-clean.png",
+      "format": "png",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "byteSize": 1904030,
+      "role": "detail",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/small-electric-shear-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/product-detail/hydraulic-guillotine-content.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/scripts/verify-small-electric-shear-media.mjs"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/hydraulic-guillotine-shearing-machine-white.png",
+      "publicPath": "/products/shearing/hydraulic-guillotine-shearing-machine-white.png",
+      "format": "png",
+      "width": 1536,
+      "height": 1024,
+      "hasAlpha": true,
+      "byteSize": 1895071,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/product-detail/hydraulic-guillotine-content.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/product-detail/hydraulic-guillotine-content.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/small-electric/details/brake-assembly-clean.png",
+      "publicPath": "/products/shearing/small-electric/details/brake-assembly-clean.png",
+      "format": "png",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "byteSize": 1865397,
+      "role": "detail",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/small-electric-shear-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/product-detail/hydraulic-guillotine-content.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/scripts/verify-small-electric-shear-media.mjs"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/product-range/small-electric-sheet-metal-shearing-machine.png",
+      "publicPath": "/products/shearing/product-range/small-electric-sheet-metal-shearing-machine.png",
+      "format": "png",
+      "width": 1536,
+      "height": 1024,
+      "hasAlpha": true,
+      "byteSize": 1853565,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/defaults.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/shearing-product-range.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/shearing-series-document.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/product-range/foot-operated-sheet-metal-shear.png",
+      "publicPath": "/products/shearing/product-range/foot-operated-sheet-metal-shear.png",
+      "format": "png",
+      "width": 1536,
+      "height": 1024,
+      "hasAlpha": true,
+      "byteSize": 1845536,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/defaults.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/shearing-product-range.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/shearing-product-range.test.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/shearing-series-document.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/series-heroes/press-machine-series.png",
+      "publicPath": "/products/series-heroes/press-machine-series.png",
+      "format": "png",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "byteSize": 1830933,
+      "role": "hero",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/products.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/applications/content-defaults.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/small-electric-shearing-machine-hero.png",
+      "publicPath": "/products/shearing/small-electric-shearing-machine-hero.png",
+      "format": "png",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "byteSize": 1812917,
+      "role": "hero",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/brand/certificates-showcase.png",
+      "publicPath": "/brand/certificates-showcase.png",
+      "format": "png",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "byteSize": 1804146,
+      "role": "other",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/series-heroes/plate-rolling-machine-series.png",
+      "publicPath": "/products/series-heroes/plate-rolling-machine-series.png",
+      "format": "png",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "byteSize": 1789665,
+      "role": "hero",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/products.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/applications/content-defaults.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/series-heroes/shearing-machine-series.png",
+      "publicPath": "/products/series-heroes/shearing-machine-series.png",
+      "format": "png",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "byteSize": 1769581,
+      "role": "hero",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/products.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/applications/content-defaults.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/page-builder/harsle-layout-templates.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/page-builder/industrial-templates.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/schemas.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/product-range/energy-saving-electric-shearing-machine.png",
+      "publicPath": "/products/shearing/product-range/energy-saving-electric-shearing-machine.png",
+      "format": "png",
+      "width": 1536,
+      "height": 1024,
+      "hasAlpha": true,
+      "byteSize": 1751312,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/defaults.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/shearing-product-range.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/shearing-series-document.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/series-heroes/rectangular-duct-production-machine-series.png",
+      "publicPath": "/products/series-heroes/rectangular-duct-production-machine-series.png",
+      "format": "png",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "byteSize": 1740365,
+      "role": "hero",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/products.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/applications/content-defaults.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/series-heroes/fiber-laser-cutting-machine-series.png",
+      "publicPath": "/products/series-heroes/fiber-laser-cutting-machine-series.png",
+      "format": "png",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": false,
+      "byteSize": 1727444,
+      "role": "hero",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/products.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/applications/content-defaults.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/laser-overview.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/integration/category-page/laser-overview-publication.test.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/laser-comparison-rendering.test.tsx",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/laser-overview.test.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/laser-product-range-rendering.test.tsx"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/hydraulic-guillotine-shearing-machine-hero.png",
+      "publicPath": "/products/shearing/hydraulic-guillotine-shearing-machine-hero.png",
+      "format": "png",
+      "width": 1536,
+      "height": 1024,
+      "hasAlpha": true,
+      "byteSize": 1705562,
+      "role": "hero",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/components/category-page/sections/PrimarySections.tsx",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/defaults.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/shearing-product-range.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/shearing-product-range.test.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/shearing-series-document.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/product-range/hydraulic-swing-beam-shearing-machine.png",
+      "publicPath": "/products/shearing/product-range/hydraulic-swing-beam-shearing-machine.png",
+      "format": "png",
+      "width": 1536,
+      "height": 1024,
+      "hasAlpha": true,
+      "byteSize": 1682389,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/defaults.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/shearing-product-range.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/shearing-series-document.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/hydraulic-swing-beam-shearing-machine.png",
+      "publicPath": "/products/shearing/hydraulic-swing-beam-shearing-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": false,
+      "byteSize": 1645281,
+      "role": "other",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/overview/shearing-principle-diagram.png",
+      "publicPath": "/products/shearing/overview/shearing-principle-diagram.png",
+      "format": "png",
+      "width": 1774,
+      "height": 887,
+      "hasAlpha": true,
+      "byteSize": 1604789,
+      "role": "icon-logo",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/hydraulic-press-brake-hero.png",
+      "publicPath": "/products/hydraulic-press-brake-hero.png",
+      "format": "png",
+      "width": 1983,
+      "height": 793,
+      "hasAlpha": false,
+      "byteSize": 1596607,
+      "role": "hero",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/app/(site)/page.tsx",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/app/layout.tsx",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/page-builder/harsle-layout-templates.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/page-builder/industrial-templates.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/page-builder/registry.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/page-builder/harsle-layouts.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/hydraulic-guillotine-shear.png",
+      "publicPath": "/products/catalog/hydraulic-guillotine-shear.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 1557489,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/products.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/product-explorer/ProductExplorer.test.tsx"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/hydraulic-guillotine-shearing-machine-transparent.png",
+      "publicPath": "/products/shearing/hydraulic-guillotine-shearing-machine-transparent.png",
+      "format": "png",
+      "width": 1371,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 1547341,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/components/category-page/sections/PrimarySections.tsx",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/defaults.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/rendering.test.tsx",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/shearing-product-range.test.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/shearing-selector-document.test.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/shearing-series-document.test.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/product-detail/hydraulic-guillotine-content.test.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/product-detail/hydraulic-guillotine-template.test.tsx"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/energy-saving-electric-shearing-machine.png",
+      "publicPath": "/products/shearing/energy-saving-electric-shearing-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": false,
+      "byteSize": 1525527,
+      "role": "other",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/hydraulic-guillotine-shearing-machine.png",
+      "publicPath": "/products/shearing/hydraulic-guillotine-shearing-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": false,
+      "byteSize": 1511387,
+      "role": "other",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/core-components/precision-shearing-blades.png",
+      "publicPath": "/products/shearing/core-components/precision-shearing-blades.png",
+      "format": "png",
+      "width": 1774,
+      "height": 887,
+      "hasAlpha": true,
+      "byteSize": 1498136,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/shearing-core-components-document.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/product-detail/hydraulic-guillotine-content.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/shearing-core-components-document.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/small-electric-shearing-machine.png",
+      "publicPath": "/products/shearing/small-electric-shearing-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": false,
+      "byteSize": 1482778,
+      "role": "other",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/rendering.test.tsx"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/explorer/industrial-studio-background.webp",
+      "publicPath": "/products/explorer/industrial-studio-background.webp",
+      "format": "webp",
+      "width": 1920,
+      "height": 900,
+      "hasAlpha": false,
+      "byteSize": 1462984,
+      "role": "hero",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/components/category-page/sections/PrimarySections.tsx",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/product-explorer/config.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/product-explorer/ProductExplorer.test.tsx",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/product-explorer/ProductExplorerEditor.test.tsx",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/product-explorer/config.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/fully-automatic-three-roll-plate-rolling-machine.png",
+      "publicPath": "/products/catalog/fully-automatic-three-roll-plate-rolling-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 1392769,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/mechanical-punch-press.png",
+      "publicPath": "/products/catalog/mechanical-punch-press.png",
+      "format": "png",
+      "width": 1086,
+      "height": 1448,
+      "hasAlpha": true,
+      "byteSize": 1370606,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/applications/content-defaults.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/hydraulic-swing-beam-shearing-machine-transparent.png",
+      "publicPath": "/products/shearing/hydraulic-swing-beam-shearing-machine-transparent.png",
+      "format": "png",
+      "width": 1330,
+      "height": 1084,
+      "hasAlpha": true,
+      "byteSize": 1353037,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/defaults.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/shearing-product-range.test.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/shearing-series-document.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/featured-machines/press-brake.png",
+      "publicPath": "/products/featured-machines/press-brake.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 1349643,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/featured-machines/config.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/featured-machines/resolution.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/hydraulic-swing-beam-shear.png",
+      "publicPath": "/products/catalog/hydraulic-swing-beam-shear.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 1343706,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/auto-duct-production-line-2.png",
+      "publicPath": "/products/catalog/auto-duct-production-line-2.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 1311761,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/bending/electro-hydraulic-servo-cnc-press-brake.png",
+      "publicPath": "/products/bending/electro-hydraulic-servo-cnc-press-brake.png",
+      "format": "png",
+      "width": 1241,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 1310581,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/electro-hydraulic-servo-cnc-press-brake.png",
+      "publicPath": "/products/catalog/electro-hydraulic-servo-cnc-press-brake.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 1305639,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/products.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/product-explorer/ProductExplorer.test.tsx"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/laser/range/sheet-and-tube-fiber-laser-cutting-machine.png",
+      "publicPath": "/products/laser/range/sheet-and-tube-fiber-laser-cutting-machine.png",
+      "format": "png",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": true,
+      "byteSize": 1280632,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/laser-product-range.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/laser-product-range.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/electric-two-roll-plate-rolling-machine.png",
+      "publicPath": "/products/catalog/electric-two-roll-plate-rolling-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 1268849,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/foot-operated-shearing-machine.png",
+      "publicPath": "/products/shearing/foot-operated-shearing-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": false,
+      "byteSize": 1267231,
+      "role": "other",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/single-shaft-shredder.png",
+      "publicPath": "/products/catalog/single-shaft-shredder.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 1250617,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/laser/range/single-table-fiber-laser-cutting-machine.png",
+      "publicPath": "/products/laser/range/single-table-fiber-laser-cutting-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 1187639,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/laser-product-range.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/laser-product-range.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/featured-machines/four-roll-plate-rolling-machine.png",
+      "publicPath": "/products/featured-machines/four-roll-plate-rolling-machine.png",
+      "format": "png",
+      "width": 1446,
+      "height": 1087,
+      "hasAlpha": true,
+      "byteSize": 1170106,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/featured-machines/config.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/home-categories/dual-shaft-shredder.png",
+      "publicPath": "/products/home-categories/dual-shaft-shredder.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 1166215,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/pneumatic-sheet-metal-folding-machine.png",
+      "publicPath": "/products/catalog/pneumatic-sheet-metal-folding-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 1165016,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/dual-shaft-shredder.png",
+      "publicPath": "/products/catalog/dual-shaft-shredder.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 1164643,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/products.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/fixtures/legacy-catalogue/products.json"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/nc-hydraulic-press-brake.png",
+      "publicPath": "/products/catalog/nc-hydraulic-press-brake.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 1154995,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/fixtures/legacy-catalogue/products.json"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/bending/pneumatic-folding-machine.png",
+      "publicPath": "/products/bending/pneumatic-folding-machine.png",
+      "format": "png",
+      "width": 1186,
+      "height": 1067,
+      "hasAlpha": true,
+      "byteSize": 1154124,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/bending/overview/press-brake-folding-principles.png",
+      "publicPath": "/products/bending/overview/press-brake-folding-principles.png",
+      "format": "png",
+      "width": 1774,
+      "height": 887,
+      "hasAlpha": false,
+      "byteSize": 1151279,
+      "role": "other",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/bending/simple-nc-press-brake.png",
+      "publicPath": "/products/bending/simple-nc-press-brake.png",
+      "format": "png",
+      "width": 892,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 1116964,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/electric-sheet-metal-folding-machine.png",
+      "publicPath": "/products/catalog/electric-sheet-metal-folding-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 1108117,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/applications/content-defaults.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/scripts/verify-electric-folding-machine-page.mjs"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/small-electric-shearing-machine-transparent.png",
+      "publicPath": "/products/shearing/small-electric-shearing-machine-transparent.png",
+      "format": "png",
+      "width": 1267,
+      "height": 1053,
+      "hasAlpha": true,
+      "byteSize": 1085491,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/defaults.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/shearing-product-range.test.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/shearing-series-document.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/compact-electric-shearing-machine.png",
+      "publicPath": "/products/catalog/compact-electric-shearing-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 1085072,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/featured-machines/fiber-laser-cutting-machine.png",
+      "publicPath": "/products/featured-machines/fiber-laser-cutting-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 1076269,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/featured-machines/config.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/bending/electric-folding-machine.png",
+      "publicPath": "/products/bending/electric-folding-machine.png",
+      "format": "png",
+      "width": 869,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 1063113,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/fiber-tube-laser-cutting-machine.png",
+      "publicPath": "/products/catalog/fiber-tube-laser-cutting-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 1062486,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/scripts/verify-fiber-tube-laser-cutting-machine-page.mjs"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/u-shaped-auto-duct-production-line-5.png",
+      "publicPath": "/products/catalog/u-shaped-auto-duct-production-line-5.png",
+      "format": "png",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": true,
+      "byteSize": 1055630,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/products.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/fixtures/legacy-catalogue/products.json"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/hydraulic-sheet-metal-folding-machine.png",
+      "publicPath": "/products/catalog/hydraulic-sheet-metal-folding-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 1052206,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/tdf-flange-forming-machine.png",
+      "publicPath": "/products/catalog/tdf-flange-forming-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 1051163,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/bending/hydraulic-folding-machine.png",
+      "publicPath": "/products/bending/hydraulic-folding-machine.png",
+      "format": "png",
+      "width": 1182,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 1036973,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/steel-strip-spiral-duct-production-line.png",
+      "publicPath": "/products/catalog/steel-strip-spiral-duct-production-line.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 1016713,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/products.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/static-asset-redirects.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/torsion-bar-cnc-press-brake.png",
+      "publicPath": "/products/catalog/torsion-bar-cnc-press-brake.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 1009179,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/product-search/ProductSearch.test.tsx",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/product-search/config.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/hydraulic-round-duct-elbow-making-machine.png",
+      "publicPath": "/products/catalog/hydraulic-round-duct-elbow-making-machine.png",
+      "format": "png",
+      "width": 1538,
+      "height": 1023,
+      "hasAlpha": true,
+      "byteSize": 998457,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/exchange-table-fiber-laser-cutting-machine.png",
+      "publicPath": "/products/catalog/exchange-table-fiber-laser-cutting-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 993995,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/products.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/laser-product-range.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/fixtures/legacy-catalogue/products.json",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/laser-product-range.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/angle-steel-flange-production-line.png",
+      "publicPath": "/products/catalog/angle-steel-flange-production-line.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 993714,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/bending/torsion-bar-nc-press-brake.png",
+      "publicPath": "/products/bending/torsion-bar-nc-press-brake.png",
+      "format": "png",
+      "width": 941,
+      "height": 1013,
+      "hasAlpha": true,
+      "byteSize": 992726,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/pneumatic-punch-press.png",
+      "publicPath": "/products/catalog/pneumatic-punch-press.png",
+      "format": "png",
+      "width": 1254,
+      "height": 1254,
+      "hasAlpha": true,
+      "byteSize": 982278,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/horizontal-hydraulic-angle-iron-flange-rolling-machine.png",
+      "publicPath": "/products/catalog/horizontal-hydraulic-angle-iron-flange-rolling-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 976188,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/energy-saving-electric-shearing-machine.png",
+      "publicPath": "/products/catalog/energy-saving-electric-shearing-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 972420,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/product-search/config.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/electro-hydraulic-servo-cnc-press-brake-applications/machinery-manufacturing.jpg",
+      "publicPath": "/products/electro-hydraulic-servo-cnc-press-brake-applications/machinery-manufacturing.jpg",
+      "format": "jpeg",
+      "width": 1800,
+      "height": 2700,
+      "hasAlpha": false,
+      "byteSize": 962906,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/electro-hydraulic-servo-cnc-press-brake-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/exchange-table-fiber-laser-cutting-machine-page.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/electric-round-duct-elbow-making-machine.png",
+      "publicPath": "/products/catalog/electric-round-duct-elbow-making-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 961593,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/energy-saving-electric-shearing-machine-transparent.png",
+      "publicPath": "/products/shearing/energy-saving-electric-shearing-machine-transparent.png",
+      "format": "png",
+      "width": 1098,
+      "height": 1076,
+      "hasAlpha": true,
+      "byteSize": 953045,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/defaults.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/shearing-product-range.test.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/shearing-series-document.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/hydraulic-four-roll-plate-rolling-machine.png",
+      "publicPath": "/products/catalog/hydraulic-four-roll-plate-rolling-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 939691,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/products.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/static-asset-redirects.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/fixtures/legacy-catalogue/products.json"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/laser/range/fiber-laser-tube-cutting-machine.png",
+      "publicPath": "/products/laser/range/fiber-laser-tube-cutting-machine.png",
+      "format": "png",
+      "width": 1358,
+      "height": 1159,
+      "hasAlpha": true,
+      "byteSize": 931874,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/laser-product-range.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/laser-product-range.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/five-line-beading-machine.png",
+      "publicPath": "/products/catalog/five-line-beading-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 930619,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/vertical-hydraulic-angle-iron-flange-rolling-machine.png",
+      "publicPath": "/products/catalog/vertical-hydraulic-angle-iron-flange-rolling-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 923534,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/hydraulic-riveting-machine.png",
+      "publicPath": "/products/catalog/hydraulic-riveting-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 910086,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/mold-type-spiral-duct-production-line.png",
+      "publicPath": "/products/catalog/mold-type-spiral-duct-production-line.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 909853,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/semi-automatic-three-roll-plate-rolling-machine.png",
+      "publicPath": "/products/catalog/semi-automatic-three-roll-plate-rolling-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 908104,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/electric-duct-seam-closing-machine.png",
+      "publicPath": "/products/catalog/electric-duct-seam-closing-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 901210,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/auto-duct-production-line-3.png",
+      "publicPath": "/products/catalog/auto-duct-production-line-3.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 887441,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/static-asset-redirects.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/asymmetric-three-roll-plate-rolling-machine.png",
+      "publicPath": "/products/catalog/asymmetric-three-roll-plate-rolling-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 886064,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/fiber-tube-laser-cutting-machine-applications/construction-machinery.jpg",
+      "publicPath": "/products/fiber-tube-laser-cutting-machine-applications/construction-machinery.jpg",
+      "format": "jpeg",
+      "width": 1800,
+      "height": 1200,
+      "hasAlpha": false,
+      "byteSize": 883743,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/fiber-tube-laser-cutting-machine-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/applications/industry-visuals.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/electro-hydraulic-servo-cnc-press-brake-applications/metal-furniture-and-panels.jpg",
+      "publicPath": "/products/electro-hydraulic-servo-cnc-press-brake-applications/metal-furniture-and-panels.jpg",
+      "format": "jpeg",
+      "width": 1800,
+      "height": 2700,
+      "hasAlpha": false,
+      "byteSize": 879262,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/electro-hydraulic-servo-cnc-press-brake-page.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/foot-operated-shearing-machine-main.png",
+      "publicPath": "/products/shearing/foot-operated-shearing-machine-main.png",
+      "format": "png",
+      "width": 1311,
+      "height": 904,
+      "hasAlpha": true,
+      "byteSize": 864677,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/components/FootShearSolutionPage.tsx"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/explorer/press-brakes.webp",
+      "publicPath": "/products/explorer/press-brakes.webp",
+      "format": "webp",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 860454,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/product-explorer/config.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/product-explorer/ProductExplorer.test.tsx",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/product-explorer/config.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/foot-shear.png",
+      "publicPath": "/products/catalog/foot-shear.png",
+      "format": "png",
+      "width": 1536,
+      "height": 1024,
+      "hasAlpha": true,
+      "byteSize": 848066,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/single-table-fiber-laser-cutting-machine.png",
+      "publicPath": "/products/catalog/single-table-fiber-laser-cutting-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 837374,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/static-asset-redirects.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/explorer/shearing-machines.webp",
+      "publicPath": "/products/explorer/shearing-machines.webp",
+      "format": "webp",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 836724,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/product-explorer/config.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/product-explorer/ProductExplorer.test.tsx",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/product-explorer/config.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/industrial-granulator.png",
+      "publicPath": "/products/catalog/industrial-granulator.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 832844,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/four-column-hydraulic-press.png",
+      "publicPath": "/products/catalog/four-column-hydraulic-press.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 824480,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/products.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/static-asset-redirects.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/fixtures/legacy-catalogue/products.json"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/sheet-and-tube-fiber-laser-cutting-machine.png",
+      "publicPath": "/products/catalog/sheet-and-tube-fiber-laser-cutting-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 820939,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/multi-function-lock-forming-machine.png",
+      "publicPath": "/products/catalog/multi-function-lock-forming-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 818204,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/electric-angle-iron-flange-rolling-machine.png",
+      "publicPath": "/products/catalog/electric-angle-iron-flange-rolling-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 799042,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/laser/overview/fiber-laser-cutting-principle.png",
+      "publicPath": "/products/laser/overview/fiber-laser-cutting-principle.png",
+      "format": "png",
+      "width": 1447,
+      "height": 1087,
+      "hasAlpha": true,
+      "byteSize": 797613,
+      "role": "icon-logo",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/laser-overview.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/integration/category-page/laser-overview-publication.test.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/unified-series-document.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/explorer/shredding-machines.webp",
+      "publicPath": "/products/explorer/shredding-machines.webp",
+      "format": "webp",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 797378,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/product-explorer/config.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/product-explorer/config.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/cnc-plasma-cutting-machine.png",
+      "publicPath": "/products/catalog/cnc-plasma-cutting-machine.png",
+      "format": "png",
+      "width": 1254,
+      "height": 1254,
+      "hasAlpha": true,
+      "byteSize": 764304,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/fiber-tube-laser-cutting-machine-applications/machinery-frame.jpg",
+      "publicPath": "/products/fiber-tube-laser-cutting-machine-applications/machinery-frame.jpg",
+      "format": "jpeg",
+      "width": 1200,
+      "height": 1800,
+      "hasAlpha": false,
+      "byteSize": 746379,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/fiber-tube-laser-cutting-machine-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/applications/industry-visuals.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/electric-duct-beading-machine.png",
+      "publicPath": "/products/catalog/electric-duct-beading-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 721809,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/explorer/plate-rolling-machines.webp",
+      "publicPath": "/products/explorer/plate-rolling-machines.webp",
+      "format": "webp",
+      "width": 1446,
+      "height": 1087,
+      "hasAlpha": true,
+      "byteSize": 718382,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/product-explorer/config.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/product-explorer/config.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/foot-operated-notching-machine.png",
+      "publicPath": "/products/catalog/foot-operated-notching-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 714366,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/explorer/rectangular-duct-machines.webp",
+      "publicPath": "/products/explorer/rectangular-duct-machines.webp",
+      "format": "webp",
+      "width": 1671,
+      "height": 941,
+      "hasAlpha": true,
+      "byteSize": 710852,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/product-explorer/config.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/product-explorer/config.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/manual-sheet-metal-folding-machine.png",
+      "publicPath": "/products/catalog/manual-sheet-metal-folding-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 708768,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/fiber-tube-laser-cutting-machine-applications/shelf-rack-manufacturing.jpg",
+      "publicPath": "/products/fiber-tube-laser-cutting-machine-applications/shelf-rack-manufacturing.jpg",
+      "format": "jpeg",
+      "width": 1800,
+      "height": 1200,
+      "hasAlpha": false,
+      "byteSize": 707864,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/fiber-tube-laser-cutting-machine-page.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/pneumatic-duct-seam-closing-machine.png",
+      "publicPath": "/products/catalog/pneumatic-duct-seam-closing-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 705550,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/sheet-and-tube-fiber-laser-cutting-machine-applications/machinery-frame-structure.jpg",
+      "publicPath": "/products/sheet-and-tube-fiber-laser-cutting-machine-applications/machinery-frame-structure.jpg",
+      "format": "jpeg",
+      "width": 1200,
+      "height": 1800,
+      "hasAlpha": false,
+      "byteSize": 696559,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/sheet-and-tube-fiber-laser-cutting-machine-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/single-table-fiber-laser-cutting-machine-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/static-asset-redirects.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/bending/manual-folding-machine.png",
+      "publicPath": "/products/bending/manual-folding-machine.png",
+      "format": "png",
+      "width": 1079,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 695209,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/manual-duct-beading-machine.png",
+      "publicPath": "/products/catalog/manual-duct-beading-machine.png",
+      "format": "png",
+      "width": 1086,
+      "height": 1448,
+      "hasAlpha": true,
+      "byteSize": 687824,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/explorer/round-duct-machines.webp",
+      "publicPath": "/products/explorer/round-duct-machines.webp",
+      "format": "webp",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 679564,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/product-explorer/config.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/product-explorer/config.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/fiber-tube-laser-cutting-machine-applications/fitness-equipment.jpg",
+      "publicPath": "/products/fiber-tube-laser-cutting-machine-applications/fitness-equipment.jpg",
+      "format": "jpeg",
+      "width": 1800,
+      "height": 1200,
+      "hasAlpha": false,
+      "byteSize": 662239,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/fiber-tube-laser-cutting-machine-page.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/fiber-tube-laser-cutting-machine-applications/automotive-motorcycle-parts.jpg",
+      "publicPath": "/products/fiber-tube-laser-cutting-machine-applications/automotive-motorcycle-parts.jpg",
+      "format": "jpeg",
+      "width": 1800,
+      "height": 1200,
+      "hasAlpha": false,
+      "byteSize": 661436,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/fiber-tube-laser-cutting-machine-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/applications/industry-visuals.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/sheet-and-tube-fiber-laser-cutting-machine-applications/fitness-equipment.jpg",
+      "publicPath": "/products/sheet-and-tube-fiber-laser-cutting-machine-applications/fitness-equipment.jpg",
+      "format": "jpeg",
+      "width": 1600,
+      "height": 2400,
+      "hasAlpha": false,
+      "byteSize": 651097,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/sheet-and-tube-fiber-laser-cutting-machine-page.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/tdf-corner-inserting-machine.png",
+      "publicPath": "/products/catalog/tdf-corner-inserting-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 625186,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/hydraulic-notching-machine.png",
+      "publicPath": "/products/catalog/hydraulic-notching-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 623191,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/explorer/hydraulic-presses.webp",
+      "publicPath": "/products/explorer/hydraulic-presses.webp",
+      "format": "webp",
+      "width": 1446,
+      "height": 1087,
+      "hasAlpha": true,
+      "byteSize": 615292,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/product-explorer/config.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/product-explorer/config.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/pneumatic-notching-machine.png",
+      "publicPath": "/products/catalog/pneumatic-notching-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 610786,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/explorer/laser-cutting-machines.webp",
+      "publicPath": "/products/explorer/laser-cutting-machines.webp",
+      "format": "webp",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 603812,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/product-explorer/config.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/product-explorer/config.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/electro-hydraulic-servo-cnc-press-brake-applications/general-metalworking-workshop.jpg",
+      "publicPath": "/products/electro-hydraulic-servo-cnc-press-brake-applications/general-metalworking-workshop.jpg",
+      "format": "jpeg",
+      "width": 1800,
+      "height": 3201,
+      "hasAlpha": false,
+      "byteSize": 596182,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/electro-hydraulic-servo-cnc-press-brake-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/exchange-table-fiber-laser-cutting-machine-page.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/electro-hydraulic-servo-cnc-press-brake-applications/steel-structure-components.jpg",
+      "publicPath": "/products/electro-hydraulic-servo-cnc-press-brake-applications/steel-structure-components.jpg",
+      "format": "jpeg",
+      "width": 1800,
+      "height": 2700,
+      "hasAlpha": false,
+      "byteSize": 523414,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/electro-hydraulic-servo-cnc-press-brake-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/exchange-table-fiber-laser-cutting-machine-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/product-detail/hydraulic-guillotine-content.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/fiber-tube-laser-cutting-machine-applications/door-window-frame.jpg",
+      "publicPath": "/products/fiber-tube-laser-cutting-machine-applications/door-window-frame.jpg",
+      "format": "jpeg",
+      "width": 1204,
+      "height": 1800,
+      "hasAlpha": false,
+      "byteSize": 504707,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/fiber-tube-laser-cutting-machine-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/applications/industry-visuals.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/sheet-and-tube-fiber-laser-cutting-machine-applications/metal-door-window-parts.jpg",
+      "publicPath": "/products/sheet-and-tube-fiber-laser-cutting-machine-applications/metal-door-window-parts.jpg",
+      "format": "jpeg",
+      "width": 1204,
+      "height": 1800,
+      "hasAlpha": false,
+      "byteSize": 501034,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/sheet-and-tube-fiber-laser-cutting-machine-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/single-table-fiber-laser-cutting-machine-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/static-asset-redirects.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/product-detail/hydraulic-guillotine-content.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/fiber-tube-laser-cutting-machine-applications/metal-furniture.jpg",
+      "publicPath": "/products/fiber-tube-laser-cutting-machine-applications/metal-furniture.jpg",
+      "format": "jpeg",
+      "width": 1200,
+      "height": 1800,
+      "hasAlpha": false,
+      "byteSize": 489031,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/fiber-tube-laser-cutting-machine-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/applications/industry-visuals.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/sheet-and-tube-fiber-laser-cutting-machine-applications/metal-furniture.jpg",
+      "publicPath": "/products/sheet-and-tube-fiber-laser-cutting-machine-applications/metal-furniture.jpg",
+      "format": "jpeg",
+      "width": 1600,
+      "height": 2400,
+      "hasAlpha": false,
+      "byteSize": 469102,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/sheet-and-tube-fiber-laser-cutting-machine-page.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/electric-two-roll-plate-rolling-machine-applications/ventilation-sleeves.jpg",
+      "publicPath": "/products/electric-two-roll-plate-rolling-machine-applications/ventilation-sleeves.jpg",
+      "format": "jpeg",
+      "width": 1400,
+      "height": 2489,
+      "hasAlpha": false,
+      "byteSize": 466108,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/electric-two-roll-plate-rolling-machine-page.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/catalog/hydraulic-duct-seam-closing-machine.png",
+      "publicPath": "/products/catalog/hydraulic-duct-seam-closing-machine.png",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": true,
+      "byteSize": 465626,
+      "role": "transparent-product",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/fiber-tube-laser-cutting-machine-applications/steel-structure-tube-parts.jpg",
+      "publicPath": "/products/fiber-tube-laser-cutting-machine-applications/steel-structure-tube-parts.jpg",
+      "format": "jpeg",
+      "width": 1200,
+      "height": 1800,
+      "hasAlpha": false,
+      "byteSize": 463030,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/fiber-tube-laser-cutting-machine-page.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/bending/overview/press-brake-vs-sheet-metal-folding-machine.png",
+      "publicPath": "/products/bending/overview/press-brake-vs-sheet-metal-folding-machine.png",
+      "format": "png",
+      "width": 1774,
+      "height": 887,
+      "hasAlpha": true,
+      "byteSize": 451819,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/bending-overview.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/integration/category-page/bending-overview-publication.test.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/bending-overview.test.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/unified-series-document.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/electro-hydraulic-servo-cnc-press-brake-applications/automotive-equipment-parts.jpg",
+      "publicPath": "/products/electro-hydraulic-servo-cnc-press-brake-applications/automotive-equipment-parts.jpg",
+      "format": "jpeg",
+      "width": 1800,
+      "height": 1200,
+      "hasAlpha": false,
+      "byteSize": 449589,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/electro-hydraulic-servo-cnc-press-brake-page.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/small-electric/hero/mobile.jpg",
+      "publicPath": "/products/shearing/small-electric/hero/mobile.jpg",
+      "format": "jpeg",
+      "width": 900,
+      "height": 1600,
+      "hasAlpha": false,
+      "byteSize": 421931,
+      "role": "hero",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/small-electric/hero/mobile-v2.jpg",
+      "publicPath": "/products/shearing/small-electric/hero/mobile-v2.jpg",
+      "format": "jpeg",
+      "width": 900,
+      "height": 1600,
+      "hasAlpha": false,
+      "byteSize": 404656,
+      "role": "hero",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/small-electric-shear-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/scripts/verify-small-electric-shear-page.mjs"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/overview/guillotine-vs-swing-beam-shear-cutting-mechanism.png",
+      "publicPath": "/products/shearing/overview/guillotine-vs-swing-beam-shear-cutting-mechanism.png",
+      "format": "png",
+      "width": 1672,
+      "height": 941,
+      "hasAlpha": true,
+      "byteSize": 404002,
+      "role": "transparent-product",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/category-page/shearing-overview.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/category-module-editor.test.tsx",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/category-page/shearing-overview.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/electro-hydraulic-servo-cnc-press-brake-applications/precision-sheet-metal-fabrication.jpg",
+      "publicPath": "/products/electro-hydraulic-servo-cnc-press-brake-applications/precision-sheet-metal-fabrication.jpg",
+      "format": "jpeg",
+      "width": 1800,
+      "height": 1192,
+      "hasAlpha": false,
+      "byteSize": 385125,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/electro-hydraulic-servo-cnc-press-brake-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/exchange-table-fiber-laser-cutting-machine-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/applications/content-defaults.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/applications/industry-visuals.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/fiber-tube-laser-cutting-machine-applications/agricultural-machinery.jpg",
+      "publicPath": "/products/fiber-tube-laser-cutting-machine-applications/agricultural-machinery.jpg",
+      "format": "jpeg",
+      "width": 1800,
+      "height": 1200,
+      "hasAlpha": false,
+      "byteSize": 384188,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/fiber-tube-laser-cutting-machine-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/applications/industry-visuals.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/small-electric/hero/desktop-v2.jpg",
+      "publicPath": "/products/shearing/small-electric/hero/desktop-v2.jpg",
+      "format": "jpeg",
+      "width": 1600,
+      "height": 800,
+      "hasAlpha": false,
+      "byteSize": 383805,
+      "role": "hero",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/small-electric-shear-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/scripts/verify-small-electric-shear-page.mjs"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/sheet-and-tube-fiber-laser-cutting-machine-applications/sheet-metal-fabrication.jpg",
+      "publicPath": "/products/sheet-and-tube-fiber-laser-cutting-machine-applications/sheet-metal-fabrication.jpg",
+      "format": "jpeg",
+      "width": 1200,
+      "height": 1800,
+      "hasAlpha": false,
+      "byteSize": 383507,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/sheet-and-tube-fiber-laser-cutting-machine-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/single-table-fiber-laser-cutting-machine-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/static-asset-redirects.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/fiber-tube-laser-cutting-machine-applications/general-tube-fabrication-workshop.jpg",
+      "publicPath": "/products/fiber-tube-laser-cutting-machine-applications/general-tube-fabrication-workshop.jpg",
+      "format": "jpeg",
+      "width": 1012,
+      "height": 1800,
+      "hasAlpha": false,
+      "byteSize": 376841,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/fiber-tube-laser-cutting-machine-page.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/images/about/zyron-global-delivery-map.png",
+      "publicPath": "/images/about/zyron-global-delivery-map.png",
+      "format": "png",
+      "width": 758,
+      "height": 385,
+      "hasAlpha": false,
+      "byteSize": 362421,
+      "role": "icon-logo",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/page-builder/about-zyron-content.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/page-builder/registry.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/page-builder/about-zyron-content.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/electric-two-roll-plate-rolling-machine-applications/filter-shells-and-components.jpg",
+      "publicPath": "/products/electric-two-roll-plate-rolling-machine-applications/filter-shells-and-components.jpg",
+      "format": "jpeg",
+      "width": 1400,
+      "height": 2100,
+      "hasAlpha": false,
+      "byteSize": 361626,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/electric-two-roll-plate-rolling-machine-page.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/hydraulic-four-roll-plate-rolling-machine-applications/construction-machinery-shells.jpg",
+      "publicPath": "/products/hydraulic-four-roll-plate-rolling-machine-applications/construction-machinery-shells.jpg",
+      "format": "jpeg",
+      "width": 1600,
+      "height": 1000,
+      "hasAlpha": false,
+      "byteSize": 354680,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/hydraulic-four-roll-plate-rolling-machine-page.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/electric-two-roll-plate-rolling-machine-applications/general-sheet-metal-workshop.jpg",
+      "publicPath": "/products/electric-two-roll-plate-rolling-machine-applications/general-sheet-metal-workshop.jpg",
+      "format": "jpeg",
+      "width": 1012,
+      "height": 1800,
+      "hasAlpha": false,
+      "byteSize": 348597,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/electric-two-roll-plate-rolling-machine-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/sheet-and-tube-fiber-laser-cutting-machine-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/single-table-fiber-laser-cutting-machine-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/static-asset-redirects.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/images/about/power-press-workshop.webp",
+      "publicPath": "/images/about/power-press-workshop.webp",
+      "format": "webp",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": false,
+      "byteSize": 342350,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/page-builder/about-delivery-processes.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/page-builder/about-zyron-content.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/images/about/zyron-factory-exterior.webp",
+      "publicPath": "/images/about/zyron-factory-exterior.webp",
+      "format": "webp",
+      "width": 1942,
+      "height": 809,
+      "hasAlpha": false,
+      "byteSize": 338610,
+      "role": "other",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/app/(site)/factory/page.tsx",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/homepage/homepage-content.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/page-builder/about-delivery-processes.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/page-builder/about-zyron-content.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/page-builder/about-zyron-content.test.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/page-builder/homepage-redesign-schema.test.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/site/about-zyron-route.test.tsx"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/small-electric/hero/desktop.jpg",
+      "publicPath": "/products/shearing/small-electric/hero/desktop.jpg",
+      "format": "jpeg",
+      "width": 1600,
+      "height": 800,
+      "hasAlpha": false,
+      "byteSize": 333919,
+      "role": "hero",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/brand/zyron-logo.png",
+      "publicPath": "/brand/zyron-logo.png",
+      "format": "png",
+      "width": 960,
+      "height": 260,
+      "hasAlpha": true,
+      "byteSize": 311983,
+      "role": "icon-logo",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/components/FootShearSolutionPage.tsx"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/single-table-fiber-laser-cutting-machine-applications/kitchen-equipment.jpg",
+      "publicPath": "/products/single-table-fiber-laser-cutting-machine-applications/kitchen-equipment.jpg",
+      "format": "jpeg",
+      "width": 1800,
+      "height": 1012,
+      "hasAlpha": false,
+      "byteSize": 311699,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/single-table-fiber-laser-cutting-machine-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/product-detail/hydraulic-guillotine-content.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/electro-hydraulic-servo-cnc-press-brake-applications/electrical-cabinet-manufacturing.jpg",
+      "publicPath": "/products/electro-hydraulic-servo-cnc-press-brake-applications/electrical-cabinet-manufacturing.jpg",
+      "format": "jpeg",
+      "width": 1800,
+      "height": 1200,
+      "hasAlpha": false,
+      "byteSize": 309465,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/electro-hydraulic-servo-cnc-press-brake-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/exchange-table-fiber-laser-cutting-machine-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/sheet-and-tube-fiber-laser-cutting-machine-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/single-table-fiber-laser-cutting-machine-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/static-asset-redirects.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/applications/industry-visuals.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/hydraulic-four-roll-plate-rolling-machine-applications/steel-structure-components.jpg",
+      "publicPath": "/products/hydraulic-four-roll-plate-rolling-machine-applications/steel-structure-components.jpg",
+      "format": "jpeg",
+      "width": 1600,
+      "height": 1000,
+      "hasAlpha": false,
+      "byteSize": 309373,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/hydraulic-four-roll-plate-rolling-machine-page.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/fiber-tube-laser-cutting-machine-applications/stainless-steel-products.jpg",
+      "publicPath": "/products/fiber-tube-laser-cutting-machine-applications/stainless-steel-products.jpg",
+      "format": "jpeg",
+      "width": 1800,
+      "height": 1198,
+      "hasAlpha": false,
+      "byteSize": 304222,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/fiber-tube-laser-cutting-machine-page.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/hydraulic-four-roll-plate-rolling-machine-applications/cone-parts.jpg",
+      "publicPath": "/products/hydraulic-four-roll-plate-rolling-machine-applications/cone-parts.jpg",
+      "format": "jpeg",
+      "width": 1200,
+      "height": 750,
+      "hasAlpha": false,
+      "byteSize": 296526,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/hydraulic-four-roll-plate-rolling-machine-page.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/small-electric/hero/tablet.jpg",
+      "publicPath": "/products/shearing/small-electric/hero/tablet.jpg",
+      "format": "jpeg",
+      "width": 1200,
+      "height": 750,
+      "hasAlpha": false,
+      "byteSize": 283334,
+      "role": "hero",
+      "references": []
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/fiber-tube-laser-cutting-machine-applications/guardrail-fence.jpg",
+      "publicPath": "/products/fiber-tube-laser-cutting-machine-applications/guardrail-fence.jpg",
+      "format": "jpeg",
+      "width": 1800,
+      "height": 1200,
+      "hasAlpha": false,
+      "byteSize": 276360,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/fiber-tube-laser-cutting-machine-page.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/shearing/small-electric/hero/tablet-v2.jpg",
+      "publicPath": "/products/shearing/small-electric/hero/tablet-v2.jpg",
+      "format": "jpeg",
+      "width": 1200,
+      "height": 750,
+      "hasAlpha": false,
+      "byteSize": 274757,
+      "role": "hero",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/small-electric-shear-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/scripts/verify-small-electric-shear-page.mjs"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/images/about/shearing-machine-workshop.webp",
+      "publicPath": "/images/about/shearing-machine-workshop.webp",
+      "format": "webp",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": false,
+      "byteSize": 269440,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/page-builder/about-zyron-content.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/images/about/laser-cutting-workshop.webp",
+      "publicPath": "/images/about/laser-cutting-workshop.webp",
+      "format": "webp",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": false,
+      "byteSize": 260408,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/page-builder/about-delivery-processes.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/page-builder/about-zyron-content.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/electric-two-roll-plate-rolling-machine-applications/thin-sheet-metal-shells.jpg",
+      "publicPath": "/products/electric-two-roll-plate-rolling-machine-applications/thin-sheet-metal-shells.jpg",
+      "format": "jpeg",
+      "width": 1400,
+      "height": 2100,
+      "hasAlpha": false,
+      "byteSize": 253878,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/electric-two-roll-plate-rolling-machine-page.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/images/home/zyron-cnc-press-brake-robotic-bending-system.webp",
+      "publicPath": "/images/home/zyron-cnc-press-brake-robotic-bending-system.webp",
+      "format": "webp",
+      "width": 1920,
+      "height": 1440,
+      "hasAlpha": false,
+      "byteSize": 251954,
+      "role": "other",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/components/site/home/HomeHeroSection.tsx",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/homepage/homepage-content.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/e2e/homepage-redesign.spec.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/homepage/home-hero-section.test.tsx",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/page-builder/homepage-redesign-schema.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/hydraulic-four-roll-plate-rolling-machine-applications/pipe-sections.jpg",
+      "publicPath": "/products/hydraulic-four-roll-plate-rolling-machine-applications/pipe-sections.jpg",
+      "format": "jpeg",
+      "width": 1200,
+      "height": 750,
+      "hasAlpha": false,
+      "byteSize": 239761,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/hydraulic-four-roll-plate-rolling-machine-page.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/semi-automatic-three-roll-plate-rolling-machine-applications/cone-parts.webp",
+      "publicPath": "/products/semi-automatic-three-roll-plate-rolling-machine-applications/cone-parts.webp",
+      "format": "webp",
+      "width": 1200,
+      "height": 675,
+      "hasAlpha": false,
+      "byteSize": 234194,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/semi-automatic-three-roll-plate-rolling-machine-page.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/hydraulic-four-roll-plate-rolling-machine-applications/heavy-fabrication-workshop.jpg",
+      "publicPath": "/products/hydraulic-four-roll-plate-rolling-machine-applications/heavy-fabrication-workshop.jpg",
+      "format": "jpeg",
+      "width": 1600,
+      "height": 1000,
+      "hasAlpha": false,
+      "byteSize": 233336,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/hydraulic-four-roll-plate-rolling-machine-page.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/hydraulic-four-roll-plate-rolling-machine-applications/boiler-shells.jpg",
+      "publicPath": "/products/hydraulic-four-roll-plate-rolling-machine-applications/boiler-shells.jpg",
+      "format": "jpeg",
+      "width": 1200,
+      "height": 750,
+      "hasAlpha": false,
+      "byteSize": 227216,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/hydraulic-four-roll-plate-rolling-machine-page.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/electric-two-roll-plate-rolling-machine-applications/small-tank-shells.jpg",
+      "publicPath": "/products/electric-two-roll-plate-rolling-machine-applications/small-tank-shells.jpg",
+      "format": "jpeg",
+      "width": 1400,
+      "height": 933,
+      "hasAlpha": false,
+      "byteSize": 223196,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/electric-two-roll-plate-rolling-machine-page.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/sheet-and-tube-fiber-laser-cutting-machine-applications/agricultural-construction-machinery.jpg",
+      "publicPath": "/products/sheet-and-tube-fiber-laser-cutting-machine-applications/agricultural-construction-machinery.jpg",
+      "format": "jpeg",
+      "width": 1600,
+      "height": 1067,
+      "hasAlpha": false,
+      "byteSize": 220182,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/sheet-and-tube-fiber-laser-cutting-machine-page.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/images/about/zyron-why-choose-us.webp",
+      "publicPath": "/images/about/zyron-why-choose-us.webp",
+      "format": "webp",
+      "width": 1448,
+      "height": 1086,
+      "hasAlpha": false,
+      "byteSize": 217104,
+      "role": "other",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/homepage/homepage-content.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/tests/unit/page-builder/homepage-redesign-schema.test.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/hydraulic-four-roll-plate-rolling-machine-applications/heavy-cylinders.jpg",
+      "publicPath": "/products/hydraulic-four-roll-plate-rolling-machine-applications/heavy-cylinders.jpg",
+      "format": "jpeg",
+      "width": 1200,
+      "height": 750,
+      "hasAlpha": false,
+      "byteSize": 214095,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/hydraulic-four-roll-plate-rolling-machine-page.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/hydraulic-four-roll-plate-rolling-machine-applications/pressure-vessel-shells.jpg",
+      "publicPath": "/products/hydraulic-four-roll-plate-rolling-machine-applications/pressure-vessel-shells.jpg",
+      "format": "jpeg",
+      "width": 1200,
+      "height": 750,
+      "hasAlpha": false,
+      "byteSize": 207987,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/hydraulic-four-roll-plate-rolling-machine-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/lib/applications/industry-visuals.ts"
+      ]
+    },
+    {
+      "filePath": "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/public/products/electro-hydraulic-servo-cnc-press-brake-applications/stainless-steel-products.jpg",
+      "publicPath": "/products/electro-hydraulic-servo-cnc-press-brake-applications/stainless-steel-products.jpg",
+      "format": "jpeg",
+      "width": 1800,
+      "height": 1198,
+      "hasAlpha": false,
+      "byteSize": 207249,
+      "role": "material",
+      "references": [
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/electro-hydraulic-servo-cnc-press-brake-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/exchange-table-fiber-laser-cutting-machine-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/sheet-and-tube-fiber-laser-cutting-machine-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/single-table-fiber-laser-cutting-machine-page.ts",
+        "/Users/zhangmingwei/.codex/worktrees/harsle-page-sections/电动剪板机/data/static-asset-redirects.ts"
+      ]
+    }
+  ]
+}
