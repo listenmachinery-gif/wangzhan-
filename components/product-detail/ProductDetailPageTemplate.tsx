@@ -32,6 +32,9 @@ export function ProductDetailPageTemplate({ content }: { content: ProductDetailP
   if (content.slug === "hydraulic-guillotine-shear") {
     return <HydraulicGuillotineProductDetailPage content={content} />;
   }
+  if (content.slug === "hydraulic-swing-beam-shear") {
+    return <HydraulicGuillotineProductDetailPage content={content} preserveMaterialVersatility />;
+  }
   const sections = content.sections;
   const overviewHighlights = content.slug === "hydraulic-guillotine-shear"
     ? sections.overview.highlights.filter((item) => !removedHydraulicGuillotineOverviewLabels.has(item.label))

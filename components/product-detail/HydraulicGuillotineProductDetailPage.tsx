@@ -70,11 +70,28 @@ function MachineImage({ src, alt, priority = false, className = "" }: { src: str
   return <Image unoptimized={isCmsMedia(src)} src={src} alt={alt} fill priority={priority} sizes="(min-width: 1024px) 55vw, 100vw" className={`object-contain drop-shadow-[0_26px_34px_rgba(48,57,65,0.18)] ${className}`} />;
 }
 
-export function HydraulicGuillotineProductDetailPage({ content }: { content: ProductDetailPageContent }) {
+function ExistingMaterialVersatilitySection({ content }: { content: ProductDetailPageContent }) {
+  const section = content.sections["material-versatility"];
+
+  return <section id="material-versatility" className="scroll-mt-36 bg-white px-5 py-20 sm:px-8 lg:py-28">
+    <div className="mx-auto max-w-[1440px]">
+      <header className="max-w-3xl">
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#5F9500]">{section.eyebrow}</p>
+        <h2 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-tight text-[#22262B] sm:text-5xl">{section.title}</h2>
+        {section.description ? <p className="mt-5 text-base leading-8 text-neutral-600">{section.description}</p> : null}
+      </header>
+      <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{section.items.map((item) => <article key={item.id} className="border border-neutral-200 border-t-2 border-t-[#80C900] bg-white p-6"><div className="flex items-start justify-between gap-4"><h3 className="text-xl font-semibold">{item.material}</h3>{item.verified ? <span className="text-xs font-semibold uppercase tracking-[.12em] text-[#5F9500]">Verified</span> : null}</div><p className="mt-4 leading-7 text-neutral-700">{item.capability}</p><p className="mt-3 text-sm leading-6 text-neutral-500">{item.limitations}</p></article>)}</div>
+      <p className="mt-7 border-l-2 border-[#80C900] pl-4 text-sm leading-7 text-neutral-600">{section.note}</p>
+    </div>
+  </section>;
+}
+
+export function HydraulicGuillotineProductDetailPage({ content, preserveMaterialVersatility = false }: { content: ProductDetailPageContent; preserveMaterialVersatility?: boolean }) {
   const sections = content.sections;
   const background = content.hero.backgroundImage;
-  const overviewDescription = sections.overview.description.trim() === HYDRAULIC_GUILLOTINE_OBSOLETE_OVERVIEW_DESCRIPTION ? "" : sections.overview.description;
-  const overviewHighlights = sections.overview.highlights.filter((item) => !obsoleteOverviewLabels.has(item.label));
+  const isGuillotine = content.slug === "hydraulic-guillotine-shear";
+  const overviewDescription = isGuillotine && sections.overview.description.trim() === HYDRAULIC_GUILLOTINE_OBSOLETE_OVERVIEW_DESCRIPTION ? "" : sections.overview.description;
+  const overviewHighlights = isGuillotine ? sections.overview.highlights.filter((item) => !obsoleteOverviewLabels.has(item.label)) : sections.overview.highlights;
   const productUrl = `https://www.zyroncnc.com/products/${content.slug}`;
   const productSchema = { "@context": "https://schema.org", "@type": "Product", name: content.hero.title, description: content.seo.description, image: `https://www.zyroncnc.com${content.hero.image}`, url: productUrl, brand: { "@type": "Brand", name: "ZYRON" } };
   const breadcrumbSchema = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
@@ -86,7 +103,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
   const heroTitleLead = heroTitleParts?.[0].trim();
   const heroTitleTail = heroTitleParts?.slice(1).join("Shearing Machine").trim();
 
-  return <div data-hydraulic-guillotine-detail data-product-detail-page={content.slug} className="overflow-x-clip bg-white text-[#343A43]">
+  return <div data-hydraulic-shear-detail data-hydraulic-guillotine-detail={isGuillotine ? "true" : undefined} data-product-detail-page={content.slug} className="overflow-x-clip bg-white text-[#343A43]">
     <script data-product-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: json(productSchema) }} />
     <script data-breadcrumb-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: json(breadcrumbSchema) }} />
 
@@ -138,7 +155,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
       <section id="core-advantages" className={sectionClass}>
         <Backdrop src={background} />
         <div className="mx-auto max-w-[1440px]">
-          <SectionHeading eyebrow={sections["core-advantages"].eyebrow} title={sections["core-advantages"].title} highlight="Hydraulic Guillotine Shear?" description={sections["core-advantages"].description || HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS["core-advantages"]} />
+          <SectionHeading eyebrow={sections["core-advantages"].eyebrow} title={sections["core-advantages"].title} highlight={isGuillotine ? "Hydraulic Guillotine Shear?" : "Hydraulic Swing Beam Shear?"} description={sections["core-advantages"].description || (isGuillotine ? HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS["core-advantages"] : "")} />
           <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{sections["core-advantages"].items.map((item, index) => {
             const Icon = advantageIcons[index] ?? Settings;
             return <article key={item.id} className="relative min-h-[270px] overflow-hidden rounded-2xl border border-[#D3D9DE] bg-white/85 p-8 shadow-[0_12px_28px_rgba(60,70,78,0.07)]"><span className="absolute left-0 top-0 rounded-br-2xl bg-[#ECF7DC] px-6 py-3 text-2xl font-bold text-[#3E444D]">{String(index + 1).padStart(2, "0")}</span>{item.image ? <div className="relative ml-auto h-20 w-28"><Image unoptimized={isCmsMedia(item.image)} src={item.image} alt={item.imageAlt} fill sizes="112px" className="object-contain" /></div> : <Icon aria-hidden="true" className="ml-auto size-16 text-[#70B500]" strokeWidth={1.6} />}<h3 className="mt-6 text-2xl font-bold">{item.title}</h3><span aria-hidden="true" className="mt-4 block h-1 w-14 bg-[#80C900]" /><p className="mt-4 leading-7 text-[#4C545C]">{item.description}</p></article>;
@@ -146,14 +163,14 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
         </div>
       </section>
 
-      <section id="material-versatility" className={sectionClass}>
+      {preserveMaterialVersatility ? <ExistingMaterialVersatilitySection content={content} /> : <section id="material-versatility" className={sectionClass}>
         <Backdrop src={background} />
         <div className="mx-auto max-w-[1440px]">
           <SectionHeading eyebrow={sections["material-versatility"].eyebrow} title={sections["material-versatility"].title} description={sections["material-versatility"].description || HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS["material-versatility"]} />
           <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{sections["material-versatility"].items.map((item) => <article key={item.id} className="grid min-h-[190px] overflow-hidden rounded-2xl border border-[#D4D9DE] bg-white/90 shadow-sm sm:grid-cols-[42%_58%]">{item.image ? <div className="relative min-h-44 bg-[#F4F6F7]"><Image unoptimized={isCmsMedia(item.image)} src={item.image} alt={item.imageAlt} fill sizes="(min-width: 1280px) 14vw, (min-width: 640px) 21vw, 100vw" className="object-cover" /></div> : null}<div className="p-6"><div className="flex items-start justify-between gap-3"><h3 className="text-xl font-bold">{item.material}</h3>{item.verified ? <span className="inline-flex items-center gap-1 rounded-full bg-[#EFF8E2] px-2 py-1 text-xs font-bold text-[#5F9500]"><CheckCircle2 className="size-4" />Verified</span> : null}</div><span aria-hidden="true" className="mt-4 block h-1 w-10 bg-[#80C900]" /><p className="mt-4 text-sm leading-6 text-[#4D555D]">{item.capability}</p></div></article>)}</div>
           <p className="mt-8 rounded-xl border border-[#A7D566] bg-white/80 px-6 py-5 text-sm font-semibold leading-6 text-[#454C54]">{sections["material-versatility"].note}</p>
         </div>
-      </section>
+      </section>}
 
       <section id="technical-specifications" className={sectionClass}>
         <Backdrop src={background} />
@@ -200,7 +217,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
       <section id="industry-applications" className={sectionClass}>
         <Backdrop src={background} />
         <div className="mx-auto max-w-[1440px]">
-          <SectionHeading eyebrow={sections["industry-applications"].eyebrow} title={sections["industry-applications"].title} highlight="Add Value" description={sections["industry-applications"].description || HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS["industry-applications"]} />
+          <SectionHeading eyebrow={sections["industry-applications"].eyebrow} title={sections["industry-applications"].title} highlight="Add Value" description={sections["industry-applications"].description || (isGuillotine ? HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS["industry-applications"] : "")} />
           <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{sections["industry-applications"].items.map((item, index) => <Link key={item.id} href={item.href} className="group overflow-hidden rounded-2xl border border-[#D6DBDF] bg-white/90 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#80C900]">{item.image ? <div className="relative aspect-[1.9/1] bg-[#F4F6F7]"><Image unoptimized={isCmsMedia(item.image)} src={item.image} alt={item.imageAlt} fill sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover transition duration-300 group-hover:scale-[1.03]" /></div> : null}<article className="p-6"><div className="flex items-start gap-4"><span className="rounded-md bg-[#70B500] px-4 py-2 font-bold text-white">{String(index + 1).padStart(2, "0")}</span><h3 className="text-xl font-bold leading-tight">{item.title}</h3></div><p className="mt-4 text-sm leading-6 text-[#4D555D]">{item.description}</p></article></Link>)}</div>
           <div className="mt-10 grid overflow-hidden rounded-xl border border-[#CCD3D8] bg-white/85 sm:grid-cols-3">{sections["industry-applications"].items.slice(0, 3).map((item, index) => {
             const Icon = heroIcons[index] ?? Sparkles;
