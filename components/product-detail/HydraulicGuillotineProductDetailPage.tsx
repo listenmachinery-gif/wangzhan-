@@ -1,9 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  AlignHorizontalDistributeCenter,
   ArrowRight,
-  ArrowDownToLine,
   BadgeCheck,
   CheckCircle2,
   Construction,
@@ -39,7 +37,7 @@ const sectionClass = "relative isolate scroll-mt-36 overflow-hidden px-5 py-20 s
 const sectionEyebrowClass = "flex items-center gap-3 text-xs font-bold uppercase tracking-[0.05em] text-[#3B424B] md:gap-[18px] md:text-[15px] md:tracking-[-0.01em]";
 const sectionTitleClass = "mt-6 text-[clamp(38px,11vw,50px)] font-bold leading-[1.02] tracking-[-0.045em] text-[#3E444D] sm:text-[clamp(42px,4.25vw,50px)] xl:text-[clamp(45px,3.15vw,54px)]";
 const sectionDescriptionClass = "mt-6 max-w-4xl text-base leading-[1.55] text-[#3E444D] md:text-[17px] xl:text-lg";
-const advantageIcons = [Construction, Droplets, ArrowDownToLine, SlidersHorizontal, Ruler, AlignHorizontalDistributeCenter] as const;
+const advantageIcons = [Construction, Crosshair, SlidersHorizontal, Ruler, Layers3, Droplets] as const;
 const overviewIcons = [PanelsTopLeft, MoveVertical, MonitorCog] as const;
 const heroIcons = [Layers3, Crosshair, ShieldCheck] as const;
 const obsoleteOverviewLabels = new Set(["Working range", "Material", "Drive", "Configuration"]);
@@ -96,7 +94,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
       <div className="mx-auto grid max-w-[1440px] gap-10 lg:min-h-[560px] lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
         <div className="relative z-10 max-w-[680px]">
           <div className="flex items-center gap-4 text-sm font-bold uppercase tracking-[0.16em] text-[#3B424B]"><span className="text-xl tracking-[-0.35em] text-[#80C900]">{"///"}</span><span>{content.hero.eyebrow}</span><span aria-hidden="true" className="h-px w-28 bg-[#80C900]" /></div>
-          <h1 className="mt-8 text-5xl font-bold leading-[0.98] tracking-[-0.05em] text-[#3E444D] sm:text-6xl xl:text-[4.6rem]">{heroTitleParts ? <><span data-hydraulic-hero-title-line className="block">{heroTitleLead}</span>{" "}<span data-hydraulic-hero-title-line className="block text-[#68AA00]">Shearing Machine{heroTitleTail ? ` ${heroTitleTail}` : ""}</span></> : content.hero.title}</h1>
+          <h1 className="mt-8 text-[clamp(1.8rem,9vw,3rem)] font-bold leading-[0.98] tracking-[-0.05em] text-[#3E444D] sm:text-[clamp(2.75rem,6vw,4rem)] lg:text-[clamp(2.75rem,4.25vw,4.1rem)]">{heroTitleParts ? <><span data-hydraulic-hero-title-line className="block whitespace-nowrap">{heroTitleLead}</span>{" "}<span data-hydraulic-hero-title-line className="block whitespace-nowrap text-[#68AA00]">Shearing Machine{heroTitleTail ? ` ${heroTitleTail}` : ""}</span></> : content.hero.title}</h1>
           {content.hero.tagline ? <p className="mt-6 text-2xl font-bold leading-tight text-[#3E444D] sm:text-3xl">{content.hero.tagline}</p> : null}
           <span aria-hidden="true" className="mt-7 block h-1 w-16 bg-[#80C900]" />
           <div className="mt-7 space-y-4 text-base leading-7 text-[#3E444D] sm:text-lg sm:leading-8">{content.hero.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>

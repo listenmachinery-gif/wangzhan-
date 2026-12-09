@@ -49,6 +49,7 @@ describe("HydraulicGuillotineProductDetailPage", () => {
     expect(lines[0]).toHaveTextContent("Hydraulic Guillotine");
     expect(lines[1]).toHaveTextContent("Shearing Machine");
     expect([...lines].every((line) => line.className.includes("block"))).toBe(true);
+    expect([...lines].every((line) => line.className.includes("whitespace-nowrap"))).toBe(true);
     expect(container.querySelectorAll("#core-advantages svg[class*='lucide-']")).toHaveLength(6);
   });
 
@@ -95,11 +96,11 @@ describe("HydraulicGuillotineProductDetailPage", () => {
     expect(overview?.querySelector("svg.lucide-move-vertical")).toBeTruthy();
     expect(overview?.querySelector("svg.lucide-monitor-cog")).toBeTruthy();
     expect(advantages?.querySelector("svg.lucide-construction")).toBeTruthy();
-    expect(advantages?.querySelector("svg.lucide-droplets")).toBeTruthy();
-    expect(advantages?.querySelector("svg.lucide-arrow-down-to-line")).toBeTruthy();
+    expect(advantages?.querySelector("svg.lucide-crosshair")).toBeTruthy();
     expect(advantages?.querySelector("svg.lucide-sliders-horizontal")).toBeTruthy();
     expect(advantages?.querySelector("svg.lucide-ruler")).toBeTruthy();
-    expect(advantages?.querySelector("svg.lucide-align-horizontal-distribute-center")).toBeTruthy();
+    expect(advantages?.querySelector("svg.lucide-layers")).toBeTruthy();
+    expect(advantages?.querySelector("svg.lucide-droplets")).toBeTruthy();
   });
 
   it("shows the new module descriptions when an older published record still has empty description fields", () => {
