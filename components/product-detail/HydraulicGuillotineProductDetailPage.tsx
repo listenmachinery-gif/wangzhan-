@@ -84,6 +84,8 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
     { "@type": "ListItem", position: 3, name: content.hero.title, item: productUrl },
   ] };
   const heroTitleParts = content.hero.title.includes("Shearing Machine") ? content.hero.title.split("Shearing Machine") : null;
+  const heroTitleLead = heroTitleParts?.[0].trim();
+  const heroTitleTail = heroTitleParts?.slice(1).join("Shearing Machine").trim();
 
   return <div data-hydraulic-guillotine-detail data-product-detail-page={content.slug} className="overflow-x-clip bg-white text-[#343A43]">
     <script data-product-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: json(productSchema) }} />
@@ -94,7 +96,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
       <div className="mx-auto grid max-w-[1440px] gap-10 lg:min-h-[560px] lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
         <div className="relative z-10 max-w-[680px]">
           <div className="flex items-center gap-4 text-sm font-bold uppercase tracking-[0.16em] text-[#3B424B]"><span className="text-xl tracking-[-0.35em] text-[#80C900]">{"///"}</span><span>{content.hero.eyebrow}</span><span aria-hidden="true" className="h-px w-28 bg-[#80C900]" /></div>
-          <h1 className="mt-8 text-5xl font-bold leading-[0.98] tracking-[-0.05em] text-[#3E444D] sm:text-6xl xl:text-[4.6rem]">{heroTitleParts ? <>{heroTitleParts[0]}<span className="text-[#68AA00]">Shearing Machine</span>{heroTitleParts.slice(1).join("Shearing Machine")}</> : content.hero.title}</h1>
+          <h1 className="mt-8 text-5xl font-bold leading-[0.98] tracking-[-0.05em] text-[#3E444D] sm:text-6xl xl:text-[4.6rem]">{heroTitleParts ? <><span data-hydraulic-hero-title-line className="block">{heroTitleLead}</span>{" "}<span data-hydraulic-hero-title-line className="block text-[#68AA00]">Shearing Machine{heroTitleTail ? ` ${heroTitleTail}` : ""}</span></> : content.hero.title}</h1>
           {content.hero.tagline ? <p className="mt-6 text-2xl font-bold leading-tight text-[#3E444D] sm:text-3xl">{content.hero.tagline}</p> : null}
           <span aria-hidden="true" className="mt-7 block h-1 w-16 bg-[#80C900]" />
           <div className="mt-7 space-y-4 text-base leading-7 text-[#3E444D] sm:text-lg sm:leading-8">{content.hero.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>

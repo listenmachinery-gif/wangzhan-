@@ -40,6 +40,18 @@ describe("HydraulicGuillotineProductDetailPage", () => {
     expect(screen.getByRole("heading", { name: "Flexible Machine Upgrades" })).toBeInTheDocument();
   });
 
+  it("renders the hero product name as two deliberate lines without changing its text", () => {
+    const { container } = render(<ProductDetailPageTemplate content={content} />);
+    const heading = screen.getByRole("heading", { level: 1, name: "Hydraulic Guillotine Shearing Machine" });
+    const lines = heading.querySelectorAll("[data-hydraulic-hero-title-line]");
+
+    expect(lines).toHaveLength(2);
+    expect(lines[0]).toHaveTextContent("Hydraulic Guillotine");
+    expect(lines[1]).toHaveTextContent("Shearing Machine");
+    expect([...lines].every((line) => line.className.includes("block"))).toBe(true);
+    expect(container.querySelectorAll("#core-advantages svg[class*='lucide-']")).toHaveLength(6);
+  });
+
   it("renders the Product Details imagery as two rows of three cards with a single-line image caption", () => {
     const { container } = render(<ProductDetailPageTemplate content={content} />);
 
