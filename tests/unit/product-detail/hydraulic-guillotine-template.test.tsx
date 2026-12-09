@@ -60,6 +60,51 @@ describe("HydraulicGuillotineProductDetailPage", () => {
     expect(within(table).getByRole("cell", { name: "3200" })).toBeInTheDocument();
   });
 
+  it("uses the shearing category banner typography scale for every module heading and description", () => {
+    const { container } = render(<ProductDetailPageTemplate content={content} />);
+
+    const headings = container.querySelectorAll("[data-hydraulic-section-heading]");
+    const descriptions = container.querySelectorAll("[data-hydraulic-section-description]");
+
+    expect(headings).toHaveLength(8);
+    expect(descriptions).toHaveLength(8);
+    expect([...headings].every((heading) => heading.className.includes("text-[clamp(38px,11vw,50px)]"))).toBe(true);
+    expect([...headings].every((heading) => heading.className.includes("xl:text-[clamp(45px,3.15vw,54px)]"))).toBe(true);
+    expect([...descriptions].every((description) => description.className.includes("text-base"))).toBe(true);
+    expect([...descriptions].every((description) => description.className.includes("xl:text-lg"))).toBe(true);
+  });
+
+  it("matches the overview and core advantage icons to their engineering content", () => {
+    const { container } = render(<ProductDetailPageTemplate content={content} />);
+    const overview = container.querySelector("#overview");
+    const advantages = container.querySelector("#core-advantages");
+
+    expect(overview?.querySelector("svg.lucide-panels-top-left")).toBeTruthy();
+    expect(overview?.querySelector("svg.lucide-move-vertical")).toBeTruthy();
+    expect(overview?.querySelector("svg.lucide-monitor-cog")).toBeTruthy();
+    expect(advantages?.querySelector("svg.lucide-construction")).toBeTruthy();
+    expect(advantages?.querySelector("svg.lucide-droplets")).toBeTruthy();
+    expect(advantages?.querySelector("svg.lucide-arrow-down-to-line")).toBeTruthy();
+    expect(advantages?.querySelector("svg.lucide-sliders-horizontal")).toBeTruthy();
+    expect(advantages?.querySelector("svg.lucide-ruler")).toBeTruthy();
+    expect(advantages?.querySelector("svg.lucide-align-horizontal-distribute-center")).toBeTruthy();
+  });
+
+  it("shows the new module descriptions when an older published record still has empty description fields", () => {
+    const legacyPublishedContent = structuredClone(content);
+    legacyPublishedContent.sections.overview.description = "";
+    legacyPublishedContent.sections["core-advantages"].description = "";
+    legacyPublishedContent.sections["material-versatility"].description = "";
+    legacyPublishedContent.sections["industry-applications"].description = "";
+
+    render(<ProductDetailPageTemplate content={legacyPublishedContent} />);
+
+    expect(screen.getByText(/dependable straight-line sheet cutting/i)).toBeInTheDocument();
+    expect(screen.getByText(/six coordinated systems support structural rigidity/i)).toBeInTheDocument();
+    expect(screen.getByText(/review common sheet materials for preliminary machine selection/i)).toBeInTheDocument();
+    expect(screen.getByText(/from general sheet-metal workshops to HVAC/i)).toBeInTheDocument();
+  });
+
   it("uses the working quote form and CMS media paths", () => {
     const cms = structuredClone(content);
     cms.hero.image = "/api/media/hydraulic-hero";

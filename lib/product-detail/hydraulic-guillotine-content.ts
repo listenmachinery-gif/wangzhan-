@@ -3,7 +3,13 @@ import { PRODUCT_DETAIL_HERO_BACKGROUND, productDetailPageContentSchema, type Pr
 
 const MACHINE_IMAGE = "/_optimized/products/shearing/hydraulic-guillotine-shearing-machine-white.webp";
 const MACHINE_ALT = "ZYRON hydraulic guillotine shearing machine";
-export const HYDRAULIC_GUILLOTINE_RELEASE_FINGERPRINT = "hydraulic-guillotine-reference-2026-12-08-v3";
+export const HYDRAULIC_GUILLOTINE_RELEASE_FINGERPRINT = "hydraulic-guillotine-reference-2026-12-09-v4";
+export const HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS = {
+  overview: "Designed for dependable straight-line sheet cutting, this hydraulic guillotine platform combines a rigid frame, guided blade motion and configurable controls for consistent workshop production.",
+  "core-advantages": "Six coordinated systems support structural rigidity, controlled cutting force, stable material positioning and repeatable daily production.",
+  "material-versatility": "Review common sheet materials for preliminary machine selection, then confirm grade, tensile strength, thickness and the required cutting length with the selected model.",
+  "industry-applications": "From general sheet-metal workshops to HVAC, enclosures and fabricated components, the machine supports repeatable blank preparation across varied production environments.",
+} as const;
 
 export function upgradeHydraulicGuillotineProductDetailContent(content: ProductDetailPageContent): ProductDetailPageContent {
   if (content.slug !== "hydraulic-guillotine-shear") {
@@ -39,7 +45,7 @@ export function upgradeHydraulicGuillotineProductDetailContent(content: ProductD
       overview: {
         eyebrow: "01 / PRODUCT OVERVIEW",
         title: "Hydraulic Guillotine Shearing Machine",
-        description: "",
+        description: HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS.overview,
         paragraphs: [
           "ZYRON hydraulic guillotine shearing machines are engineered for precise and reliable cutting of metal sheets and plates. Featuring a rigid welded frame and a hydraulically driven, vertically guided blade beam, the machines deliver stable cutting performance, clean edges, and consistent results across a wide range of material thicknesses.",
           "Adjustable blade clearance, configurable rake angle control, and precise backgauge positioning help optimize cutting quality and efficiency. With optional NC/CNC control systems and flexible configurations, ZYRON provides dependable shearing solutions designed for long-term reliability, operational efficiency, and demanding production requirements.",
@@ -54,7 +60,7 @@ export function upgradeHydraulicGuillotineProductDetailContent(content: ProductD
       "core-advantages": {
         eyebrow: "CORE ADVANTAGES",
         title: "Why Choose a Hydraulic Guillotine Shear?",
-        description: "",
+        description: HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS["core-advantages"],
         items: [
           { id: "welded-steel-frame", title: "Welded Steel Frame", description: "The all-steel welded structure provides the rigidity required for stable shearing and long-term workshop use.", image: "", imageAlt: "" },
           { id: "hydraulic-transmission", title: "Hydraulic Transmission", description: "The hydraulic system provides smooth, reliable cutting force for suitable sheet materials and model capacities.", image: "", imageAlt: "" },
@@ -80,7 +86,7 @@ export function upgradeHydraulicGuillotineProductDetailContent(content: ProductD
       "material-versatility": {
         eyebrow: "MATERIAL VERSATILITY",
         title: "Materials",
-        description: "",
+        description: HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS["material-versatility"],
         items: [
           { id: "mild-steel", material: "Mild Steel", capability: "Capability for Mild Steel must follow the selected model specification.", limitations: "Confirm material grade and selected machine capacity before production.", verified: true, image: "/products/foot-shear-content/material-mild-steel.webp", imageAlt: "Mild steel sheets" },
           { id: "stainless-steel", material: "Stainless Steel", capability: "Maximum cutting thickness varies with tensile strength and machine configuration.", limitations: "Confirm tensile strength and selected machine capacity before production.", verified: true, image: "/products/foot-shear-content/material-stainless-steel.webp", imageAlt: "Stainless steel sheets" },
@@ -116,7 +122,7 @@ export function upgradeHydraulicGuillotineProductDetailContent(content: ProductD
       "industry-applications": {
         eyebrow: "INDUSTRY APPLICATIONS",
         title: "Where Hydraulic Guillotine Shears Add Value",
-        description: "",
+        description: HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS["industry-applications"],
         items: [
           { id: "sheet-metal-workshops", title: "Sheet Metal Fabrication Workshops", description: "Prepare straight blanks efficiently for bending, welding and general fabricated components.", productOrPart: "Batch Production", image: "/products/foot-shear-content/material-mild-steel.webp", imageAlt: "Sheet metal blanks in a fabrication workshop", href: "/products/hydraulic-guillotine-shear" },
           { id: "hvac-duct", title: "HVAC Duct Production", description: "Cut galvanized sheet before beading, lock forming, folding and rectangular duct assembly.", productOrPart: "Dimensional Consistency", image: "/_optimized/products/applications/hvac-ductwork.webp", imageAlt: "HVAC duct production", href: "/products/hydraulic-guillotine-shear" },

@@ -1,25 +1,30 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
+  AlignHorizontalDistributeCenter,
   ArrowRight,
+  ArrowDownToLine,
   BadgeCheck,
-  Boxes,
   CheckCircle2,
+  Construction,
   Crosshair,
+  Droplets,
   Gauge,
   Layers3,
-  MoveHorizontal,
   MoveVertical,
+  MonitorCog,
+  PanelsTopLeft,
+  Ruler,
   Settings,
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
   Wrench,
-  Zap,
 } from "lucide-react";
 
 import { ProductDetailInquiry } from "@/components/product-detail/ProductDetailInquiry";
 import { ProductDetailStickyNav } from "@/components/product-detail/ProductDetailStickyNav";
+import { HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS } from "@/lib/product-detail/hydraulic-guillotine-content";
 import type { ProductDetailAnchor, ProductDetailPageContent } from "@/lib/product-detail/schema";
 
 function json(value: object) {
@@ -31,7 +36,11 @@ function isCmsMedia(src: string) {
 }
 
 const sectionClass = "relative isolate scroll-mt-36 overflow-hidden px-5 py-20 sm:px-8 lg:py-28";
-const advantageIcons = [Boxes, Zap, MoveVertical, SlidersHorizontal, MoveHorizontal, Settings] as const;
+const sectionEyebrowClass = "flex items-center gap-3 text-xs font-bold uppercase tracking-[0.05em] text-[#3B424B] md:gap-[18px] md:text-[15px] md:tracking-[-0.01em]";
+const sectionTitleClass = "mt-6 text-[clamp(38px,11vw,50px)] font-bold leading-[1.02] tracking-[-0.045em] text-[#3E444D] sm:text-[clamp(42px,4.25vw,50px)] xl:text-[clamp(45px,3.15vw,54px)]";
+const sectionDescriptionClass = "mt-6 max-w-4xl text-base leading-[1.55] text-[#3E444D] md:text-[17px] xl:text-lg";
+const advantageIcons = [Construction, Droplets, ArrowDownToLine, SlidersHorizontal, Ruler, AlignHorizontalDistributeCenter] as const;
+const overviewIcons = [PanelsTopLeft, MoveVertical, MonitorCog] as const;
 const heroIcons = [Layers3, Crosshair, ShieldCheck] as const;
 const obsoleteOverviewLabels = new Set(["Working range", "Material", "Drive", "Configuration"]);
 const hydraulicSectionOrder = [
@@ -52,9 +61,9 @@ function Backdrop({ src }: { src: string }) {
 function SectionHeading({ eyebrow, title, description, highlight }: { eyebrow: string; title: string; description?: string; highlight?: string }) {
   const parts = highlight && title.includes(highlight) ? title.split(highlight) : null;
   return <header className="max-w-5xl">
-    <div className="flex items-center gap-4 text-sm font-bold uppercase tracking-[0.16em] text-[#3B424B]"><span className="text-xl tracking-[-0.35em] text-[#80C900]">{"///"}</span><span>{eyebrow}</span><span aria-hidden="true" className="h-px w-32 bg-[#80C900]" /></div>
-    <h2 className="mt-7 text-4xl font-bold leading-[1.02] tracking-[-0.04em] text-[#3E444D] sm:text-5xl lg:text-6xl">{parts ? <>{parts[0]}<span className="text-[#68AA00]">{highlight}</span>{parts.slice(1).join(highlight)}</> : title}</h2>
-    {description ? <p className="mt-5 max-w-4xl text-lg leading-8 text-[#3E444D]">{description}</p> : null}
+    <div className={sectionEyebrowClass}><span className="text-xl tracking-[-0.35em] text-[#80C900]">{"///"}</span><span>{eyebrow}</span><span aria-hidden="true" className="h-0.5 w-11 bg-[#80C900] md:h-[3px] md:w-[86px]" /></div>
+    <h2 data-hydraulic-section-heading className={sectionTitleClass}>{parts ? <>{parts[0]}<span className="text-[#68AA00]">{highlight}</span>{parts.slice(1).join(highlight)}</> : title}</h2>
+    {description ? <p data-hydraulic-section-description className={sectionDescriptionClass}>{description}</p> : null}
     <span aria-hidden="true" className="mt-7 block h-1 w-16 bg-[#80C900]" />
   </header>;
 }
@@ -109,14 +118,14 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
         <Backdrop src={background} />
         <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-[0.84fr_1.16fr] lg:items-center">
           <div>
-            <SectionHeading eyebrow={sections.overview.eyebrow} title={sections.overview.title} highlight="Shearing Machine" />
-            <div className="mt-8 space-y-5 text-base leading-8 text-[#3E444D]">{sections.overview.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+            <SectionHeading eyebrow={sections.overview.eyebrow} title={sections.overview.title} highlight="Shearing Machine" description={sections.overview.description || HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS.overview} />
+            <div className="mt-8 space-y-5 text-base leading-[1.55] text-[#3E444D] md:text-[17px] xl:text-lg">{sections.overview.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
             <Link href={content.hero.secondaryCta.href} className="mt-8 inline-flex min-h-14 items-center gap-4 rounded-lg bg-[#80C900] px-8 font-bold text-white transition hover:bg-[#6FB500]">{content.hero.secondaryCta.label}<ArrowRight className="size-5" /></Link>
           </div>
           <div className="self-center">
             <figure className="relative mx-auto aspect-[1.55/1] w-full self-center"><MachineImage src={sections.overview.image.src} alt={sections.overview.image.alt} /></figure>
             <div className="grid gap-4 sm:grid-cols-3">{overviewHighlights.map((item, index) => {
-              const Icon = heroIcons[index] ?? BadgeCheck;
+              const Icon = overviewIcons[index] ?? BadgeCheck;
               return <article key={item.label} className="rounded-xl border border-[#D9DEE3] bg-white/85 p-5 shadow-sm"><div className="flex items-center gap-3"><Icon className="size-8 shrink-0 text-[#70B500]" /><h3 className="font-bold leading-tight">{item.label}</h3></div><p className="mt-3 text-sm leading-6 text-[#555D65]">{item.value}</p></article>;
             })}</div>
           </div>
@@ -128,7 +137,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
       <section id="core-advantages" className={sectionClass}>
         <Backdrop src={background} />
         <div className="mx-auto max-w-[1440px]">
-          <SectionHeading eyebrow={sections["core-advantages"].eyebrow} title={sections["core-advantages"].title} highlight="Hydraulic Guillotine Shear?" />
+          <SectionHeading eyebrow={sections["core-advantages"].eyebrow} title={sections["core-advantages"].title} highlight="Hydraulic Guillotine Shear?" description={sections["core-advantages"].description || HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS["core-advantages"]} />
           <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{sections["core-advantages"].items.map((item, index) => {
             const Icon = advantageIcons[index] ?? Settings;
             return <article key={item.id} className="relative min-h-[270px] overflow-hidden rounded-2xl border border-[#D3D9DE] bg-white/85 p-8 shadow-[0_12px_28px_rgba(60,70,78,0.07)]"><span className="absolute left-0 top-0 rounded-br-2xl bg-[#ECF7DC] px-6 py-3 text-2xl font-bold text-[#3E444D]">{String(index + 1).padStart(2, "0")}</span>{item.image ? <div className="relative ml-auto h-20 w-28"><Image unoptimized={isCmsMedia(item.image)} src={item.image} alt={item.imageAlt} fill sizes="112px" className="object-contain" /></div> : <Icon aria-hidden="true" className="ml-auto size-16 text-[#70B500]" strokeWidth={1.6} />}<h3 className="mt-6 text-2xl font-bold">{item.title}</h3><span aria-hidden="true" className="mt-4 block h-1 w-14 bg-[#80C900]" /><p className="mt-4 leading-7 text-[#4C545C]">{item.description}</p></article>;
@@ -139,7 +148,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
       <section id="material-versatility" className={sectionClass}>
         <Backdrop src={background} />
         <div className="mx-auto max-w-[1440px]">
-          <SectionHeading eyebrow={sections["material-versatility"].eyebrow} title={sections["material-versatility"].title} />
+          <SectionHeading eyebrow={sections["material-versatility"].eyebrow} title={sections["material-versatility"].title} description={sections["material-versatility"].description || HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS["material-versatility"]} />
           <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{sections["material-versatility"].items.map((item) => <article key={item.id} className="grid min-h-[190px] overflow-hidden rounded-2xl border border-[#D4D9DE] bg-white/90 shadow-sm sm:grid-cols-[42%_58%]">{item.image ? <div className="relative min-h-44 bg-[#F4F6F7]"><Image unoptimized={isCmsMedia(item.image)} src={item.image} alt={item.imageAlt} fill sizes="(min-width: 1280px) 14vw, (min-width: 640px) 21vw, 100vw" className="object-cover" /></div> : null}<div className="p-6"><div className="flex items-start justify-between gap-3"><h3 className="text-xl font-bold">{item.material}</h3>{item.verified ? <span className="inline-flex items-center gap-1 rounded-full bg-[#EFF8E2] px-2 py-1 text-xs font-bold text-[#5F9500]"><CheckCircle2 className="size-4" />Verified</span> : null}</div><span aria-hidden="true" className="mt-4 block h-1 w-10 bg-[#80C900]" /><p className="mt-4 text-sm leading-6 text-[#4D555D]">{item.capability}</p></div></article>)}</div>
           <p className="mt-8 rounded-xl border border-[#A7D566] bg-white/80 px-6 py-5 text-sm font-semibold leading-6 text-[#454C54]">{sections["material-versatility"].note}</p>
         </div>
@@ -165,7 +174,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
       <section id="industry-applications" className={sectionClass}>
         <Backdrop src={background} />
         <div className="mx-auto max-w-[1440px]">
-          <SectionHeading eyebrow={sections["industry-applications"].eyebrow} title={sections["industry-applications"].title} highlight="Add Value" />
+          <SectionHeading eyebrow={sections["industry-applications"].eyebrow} title={sections["industry-applications"].title} highlight="Add Value" description={sections["industry-applications"].description || HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS["industry-applications"]} />
           <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{sections["industry-applications"].items.map((item, index) => <Link key={item.id} href={item.href} className="group overflow-hidden rounded-2xl border border-[#D6DBDF] bg-white/90 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#80C900]">{item.image ? <div className="relative aspect-[1.9/1] bg-[#F4F6F7]"><Image unoptimized={isCmsMedia(item.image)} src={item.image} alt={item.imageAlt} fill sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover transition duration-300 group-hover:scale-[1.03]" /></div> : null}<article className="p-6"><div className="flex items-start gap-4"><span className="rounded-md bg-[#70B500] px-4 py-2 font-bold text-white">{String(index + 1).padStart(2, "0")}</span><h3 className="text-xl font-bold leading-tight">{item.title}</h3></div><p className="mt-4 text-sm leading-6 text-[#4D555D]">{item.description}</p></article></Link>)}</div>
           <div className="mt-10 grid overflow-hidden rounded-xl border border-[#CCD3D8] bg-white/85 sm:grid-cols-3">{sections["industry-applications"].items.slice(0, 3).map((item, index) => {
             const Icon = heroIcons[index] ?? Sparkles;
@@ -196,9 +205,9 @@ function ProductDetailsSection({ content, background }: { content: ProductDetail
     <Backdrop src={background} />
     <div className="mx-auto max-w-[1440px]">
       <header className="mx-auto max-w-5xl text-center">
-        <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#68AA00]">{section.eyebrow}</p>
-        <h2 className="mt-5 text-3xl font-bold leading-tight tracking-[-0.035em] text-[#343A43] sm:text-4xl">{section.title}</h2>
-        {section.description ? <p className="mx-auto mt-5 max-w-3xl text-base leading-8 text-[#59616A] sm:text-lg">{section.description}</p> : null}
+        <p className="text-xs font-bold uppercase tracking-[0.05em] text-[#68AA00] md:text-[15px] md:tracking-[-0.01em]">{section.eyebrow}</p>
+        <h2 data-hydraulic-section-heading className={sectionTitleClass}>{section.title}</h2>
+        {section.description ? <p data-hydraulic-section-description className={`${sectionDescriptionClass} mx-auto max-w-3xl text-[#59616A]`}>{section.description}</p> : null}
       </header>
 
       <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3 xl:gap-8">

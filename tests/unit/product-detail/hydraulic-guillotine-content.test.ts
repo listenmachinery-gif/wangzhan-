@@ -27,7 +27,7 @@ describe("hydraulic guillotine managed detail content", () => {
     const upgraded = upgradeHydraulicGuillotineProductDetailContent(original);
 
     expect(upgraded.hero.eyebrow).toBe("PRECISION SHEET METAL CUTTING");
-    expect(upgraded.sourceFingerprint).toBe("hydraulic-guillotine-reference-2026-12-08-v3");
+    expect(upgraded.sourceFingerprint).toBe("hydraulic-guillotine-reference-2026-12-09-v4");
     expect(upgraded.hero.image).toBe("/_optimized/products/shearing/hydraulic-guillotine-shearing-machine-white.webp");
     expect(upgraded.hero.backgroundImage).toBe(PRODUCT_DETAIL_HERO_BACKGROUND);
     expect(upgraded.hero.highlights).toEqual(["Rigid Construction", "Precision Cutting", "Reliable Hydraulic System"]);
@@ -41,6 +41,24 @@ describe("hydraulic guillotine managed detail content", () => {
     expect(upgraded.sections["technical-specifications"].columns).toEqual(original.sections["technical-specifications"].columns);
     expect(upgraded.sections["technical-specifications"].rows).toEqual(original.sections["technical-specifications"].rows);
     expect(upgraded.sections["material-versatility"].items.every((item) => item.image.startsWith("/products/"))).toBe(true);
+  });
+
+  it("provides an editable body description for every managed content module", () => {
+    const upgraded = upgradeHydraulicGuillotineProductDetailContent(baseContent());
+    const sectionKeys = [
+      "overview",
+      "core-advantages",
+      "product-details",
+      "material-versatility",
+      "technical-specifications",
+      "optional-configurations",
+      "industry-applications",
+      "request-a-quote",
+    ] as const;
+
+    for (const sectionKey of sectionKeys) {
+      expect(upgraded.sections[sectionKey].description.trim(), `${sectionKey} description`).not.toBe("");
+    }
   });
 
   it("rejects accidental use for any other product", () => {
