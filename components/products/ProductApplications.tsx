@@ -123,7 +123,7 @@ export function ProductApplications({ content }: { content: ProductApplicationsC
 
         <div className={styles.grid}>
           {cards.map((card, index) => (
-            <ApplicationCard key={card.id} card={card} priority={index < 3} />
+            <ApplicationCard key={card.id} card={card} priority={index === 0} />
           ))}
         </div>
 

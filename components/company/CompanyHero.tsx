@@ -67,7 +67,7 @@ export function CompanyHero() {
           </div>
           <div className="relative min-h-[380px] overflow-hidden border-l border-white/10 lg:min-h-full">
             <Image
-              src="/brand/factory-showcase.png"
+              src="/_optimized/brand/factory-showcase.webp"
               alt="ZYRON industrial machinery factory exterior in Ma’anshan China"
               fill
               priority

@@ -37,7 +37,7 @@ describe("HARSLE-inspired editable layout presets", () => {
   it("keeps previously published layout versions compatible", () => {
     const existing = { schemaVersion: 1, nodes: [{ id: "old-hero", type: "HERO", content: {
       eyebrow: "ZYRON", title: "Machines", description: "Production equipment",
-      primaryLabel: "Browse", primaryHref: "/products", image: "/products/hydraulic-press-brake-hero.png", alt: "Machine",
+      primaryLabel: "Browse", primaryHref: "/products", image: "/_optimized/products/hydraulic-press-brake-hero.webp", alt: "Machine",
     } }] };
     expect(pageDocumentSchema.safeParse(existing).success).toBe(true);
   });

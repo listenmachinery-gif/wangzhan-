@@ -14,9 +14,9 @@ const categories: ProductExplorerViewCategory[] = DEFAULT_PRODUCT_EXPLORER_CONTE
   categoryName: `${slot.navLabel} Machines`,
   categoryHref: slot.seriesHref,
   products: slot.key === "bending"
-    ? [{ id: "p-1", slug: "servo-press-brake", name: "Servo Press Brake", summary: "Precision bending", image: "/products/catalog/electro-hydraulic-servo-cnc-press-brake.png", imageAlt: "Custom servo press brake card image" }]
+    ? [{ id: "p-1", slug: "servo-press-brake", name: "Servo Press Brake", summary: "Precision bending", image: "/_optimized/products/catalog/electro-hydraulic-servo-cnc-press-brake.webp", imageAlt: "Custom servo press brake card image" }]
     : slot.key === "shearing"
-      ? [{ id: "p-2", slug: "hydraulic-shear", name: "Hydraulic Shear", summary: "Clean cutting", image: "/products/catalog/hydraulic-guillotine-shear.png", imageAlt: "Hydraulic shear card image" }]
+      ? [{ id: "p-2", slug: "hydraulic-shear", name: "Hydraulic Shear", summary: "Clean cutting", image: "/_optimized/products/catalog/hydraulic-guillotine-shear.webp", imageAlt: "Hydraulic shear card image" }]
       : [],
 }));
 
@@ -68,16 +68,16 @@ describe("ProductExplorer", () => {
     const background = container.querySelector<HTMLImageElement>("[data-explorer-background] img");
     const initialMachine = container.querySelector<HTMLImageElement>("[data-explorer-machine] img");
 
-    expect(renderedImagePath(background)).toBe("/products/explorer/industrial-studio-background.webp");
-    expect(renderedImagePath(initialMachine)).toBe("/products/explorer/press-brakes.webp");
+    expect(renderedImagePath(background)).toBe("/_optimized/products/explorer/industrial-studio-background.webp");
+    expect(renderedImagePath(initialMachine)).toBe("/_optimized/products/explorer/press-brakes.webp");
 
     fireEvent.click(screen.getByRole("tab", { name: /01 Shearing/i }));
 
     expect(renderedImagePath(container.querySelector<HTMLImageElement>("[data-explorer-background] img"))).toBe(
-      "/products/explorer/industrial-studio-background.webp",
+      "/_optimized/products/explorer/industrial-studio-background.webp",
     );
     expect(renderedImagePath(container.querySelector<HTMLImageElement>("[data-explorer-machine] img"))).toBe(
-      "/products/explorer/shearing-machines.webp",
+      "/_optimized/products/explorer/shearing-machines.webp",
     );
   });
 

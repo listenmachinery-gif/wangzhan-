@@ -40,7 +40,7 @@ test.beforeAll(async () => {
           eyebrow: "Responsive Layout Test",
           title: longTitle,
           subtitle: "A long verified title must wrap without expanding the page beyond the mobile viewport.",
-          images: { desktop: "/products/product-center-hero.png", alt: "Sheet metal machinery" },
+          images: { desktop: "/_optimized/products/product-center-hero.webp", alt: "Sheet metal machinery" },
           primaryCta: { label: "Request a Quote", href: "/contact" },
         } as Prisma.InputJsonValue,
       } },

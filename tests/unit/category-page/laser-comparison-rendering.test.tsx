@@ -13,7 +13,7 @@ const category: CategoryPageCategory = {
   name: "Fiber Laser Cutting Machine Series",
   summary: "Laser systems",
   description: "Laser systems",
-  heroImage: "/products/series-heroes/fiber-laser-cutting-machine-series.png",
+  heroImage: "/_optimized/products/series-heroes/fiber-laser-cutting-machine-series.webp",
   capability: "Precision Fiber Laser Cutting",
 };
 

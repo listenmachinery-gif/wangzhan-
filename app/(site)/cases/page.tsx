@@ -24,21 +24,21 @@ const cases = [
     machine: "Hydraulic Guillotine Shearing Machine + CNC Press Brake",
     challenge: "The buyer needed cleaner cutting edges and more consistent bending for cabinet panels.",
     result: "Matched cutting and bending capacity reduced rework and improved batch consistency.",
-    image: "/products/detail-front.jpg",
+    image: "/_optimized/products/detail-front.webp",
   },
   {
     industry: "HVAC Duct Manufacturing",
     machine: "TDF Flange Forming Machine + Spiral Duct Production Line",
     challenge: "The workshop wanted to expand from manual duct forming to repeatable production.",
     result: "A combined duct equipment plan improved forming speed and reduced manual operations.",
-    image: "/products/detail-feeding-balls.jpg",
+    image: "/_optimized/products/detail-feeding-balls.webp",
   },
   {
     industry: "Metal Recycling",
     machine: "Double Shaft Shredder",
     challenge: "The plant needed stable size reduction for mixed production waste.",
     result: "High-torque shredding prepared material for downstream sorting and recovery.",
-    image: "/products/detail-welded-body.jpg",
+    image: "/_optimized/products/detail-welded-body.webp",
   },
 ];
 

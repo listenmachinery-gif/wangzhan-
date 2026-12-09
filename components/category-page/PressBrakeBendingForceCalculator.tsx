@@ -86,7 +86,7 @@ function AirBendingDiagram() {
   return (
     <div className="pressBrakeForceDiagram">
       <Image
-        src="/products/bending/press-brake-bending-force-diagram.webp"
+        src="/_optimized/products/bending/press-brake-bending-force-diagram.webp"
         alt="Air bending force diagram"
         width={1293}
         height={1217}

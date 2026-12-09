@@ -917,8 +917,26 @@ model MediaAsset {
   shippingCovers           ShippingHighlight[]          @relation("ShippingHighlightCover")
   shippingMedia            ShippingMedia[]
   applicationContentCovers ApplicationContentDocument[] @relation("ApplicationContentCover")
+  derivatives              MediaDerivative[]
 
   @@index([lifecycleStatus, createdAt])
+}
+
+model MediaDerivative {
+  id           String     @id @default(cuid())
+  mediaAssetId String
+  variant      String     @default("WEB_OPTIMIZED")
+  objectKey    String     @unique
+  mimeType     String
+  byteSize     Int
+  checksum     String
+  width        Int?
+  height       Int?
+  createdAt    DateTime   @default(now())
+  mediaAsset   MediaAsset @relation(fields: [mediaAssetId], references: [id], onDelete: Cascade)
+
+  @@unique([mediaAssetId, variant])
+  @@index([mediaAssetId])
 }
 
 model MediaReference {

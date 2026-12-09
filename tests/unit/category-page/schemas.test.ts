@@ -15,7 +15,7 @@ const category = {
   name: "Shearing Machine Series",
   summary: "Sheet cutting machinery.",
   description: "ZYRON shearing machines for controlled straight cutting.",
-  heroImage: "/products/series-heroes/shearing-machine-series.png",
+  heroImage: "/_optimized/products/series-heroes/shearing-machine-series.webp",
   capability: "Sheet cutting and blanking",
 };
 
@@ -78,7 +78,7 @@ describe("category page contracts", () => {
         slug: "bending-machines",
         name: "Bending Machine Series",
         description: "ZYRON bending systems for controlled forming.",
-        heroImage: "/products/series-heroes/bending-machine-series.png",
+        heroImage: "/_optimized/products/series-heroes/bending-machine-series.webp",
         capability: "Sheet forming and bending",
       },
       [],

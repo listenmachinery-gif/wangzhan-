@@ -8,7 +8,7 @@ import type { CategoryPageCategory, CategoryPageProduct } from "@/lib/category-p
 
 const category: CategoryPageCategory = {
   id: "laser-category", slug: "laser-cutting-machines", name: "Fiber Laser Cutting Machine Series",
-  summary: "Laser systems", description: "Laser systems", heroImage: "/products/series-heroes/fiber-laser-cutting-machine-series.png",
+  summary: "Laser systems", description: "Laser systems", heroImage: "/_optimized/products/series-heroes/fiber-laser-cutting-machine-series.webp",
   capability: "Precision Fiber Laser Cutting",
 };
 const slugs = [

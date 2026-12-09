@@ -1,4 +1,5 @@
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
+import sharp from "sharp";
 
 import type { Principal } from "@/lib/auth/permissions";
 import { db } from "@/lib/db/client";
@@ -28,6 +29,12 @@ class TestStorage implements StorageAdapter {
   async getSignedUrl(key: string) {
     if (!this.objects.has(key)) throw new Error("missing object");
     return `https://storage.test/${encodeURIComponent(key)}`;
+  }
+
+  async get(key: string) {
+    const object = this.objects.get(key);
+    if (!object) throw new Error("missing object");
+    return { body: object.body, contentType: object.contentType };
   }
 
   async delete(key: string) {
@@ -109,6 +116,30 @@ describe("MediaService", () => {
     ).resolves.toMatchObject({ actorId: administrator.id, entityType: "MediaAsset" });
   });
 
+  it("keeps the original upload and stores a smaller transparent WebP derivative", async () => {
+    const largeTransparentPng = await sharp({
+      create: { width: 900, height: 700, channels: 4, background: { r: 90, g: 95, b: 100, alpha: 0.45 } },
+    }).png().toBuffer();
+    const asset = await service.createUpload(administrator, {
+      filename: "transparent-machine.png",
+      declaredMime: "image/png",
+      bytes: largeTransparentPng,
+      altText: "Transparent industrial machine",
+      category: "products",
+      usage: "EDITORIAL_IMAGE",
+    });
+
+    const derivative = await db.mediaDerivative.findUniqueOrThrow({
+      where: { mediaAssetId_variant: { mediaAssetId: asset.id, variant: "WEB_OPTIMIZED" } },
+    });
+    expect(storage.objects.get(asset.objectKey)?.body).toEqual(largeTransparentPng);
+    expect(derivative.mimeType).toBe("image/webp");
+    expect(derivative.byteSize).toBeLessThan(largeTransparentPng.byteLength);
+    const derivativeBytes = storage.objects.get(derivative.objectKey)?.body;
+    expect(derivativeBytes).toBeDefined();
+    await expect(sharp(derivativeBytes).metadata()).resolves.toMatchObject({ hasAlpha: true });
+  });
+
   it("does not leave database metadata behind when object storage fails", async () => {
     storage.failNextPut = true;
 
@@ -143,7 +174,8 @@ describe("MediaService", () => {
     expect(results.filter((result) => result.status === "fulfilled")).toHaveLength(1);
     expect(results.filter((result) => result.status === "rejected")).toHaveLength(1);
     await expect(db.mediaAsset.count()).resolves.toBe(1);
-    expect(storage.objects.size).toBe(1);
+    const derivativeCount = await db.mediaDerivative.count();
+    expect(storage.objects.size).toBe(1 + derivativeCount);
   });
 
   it("creates an immutable object and replacement asset instead of overwriting the old key", async () => {

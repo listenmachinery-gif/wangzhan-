@@ -1,7 +1,7 @@
 import type { PageDocument } from "@/lib/page-builder/schema";
 
 export const BENDING_OVERVIEW_DIAGRAM_CONTENT = {
-  image: "/products/bending/overview/press-brake-vs-sheet-metal-folding-machine.png",
+  image: "/_optimized/products/bending/overview/press-brake-vs-sheet-metal-folding-machine.webp",
   imageAlt: "Press brake bending and sheet metal folding principles",
   layout: "SHEARING_DIAGRAM" as const,
   diagramPosition: "CENTER" as const,

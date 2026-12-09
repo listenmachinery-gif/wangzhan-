@@ -47,7 +47,7 @@ export default async function PageEditorPage({
         name: product.name,
         slug: product.slug,
         summary: product.summary,
-        image: publicProduct?.image ?? "/products/product-center-hero.png",
+        image: publicProduct?.image ?? "/_optimized/products/product-center-hero.webp",
         imageAlt: product.name,
       };
     }));

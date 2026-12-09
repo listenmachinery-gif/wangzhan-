@@ -1,7 +1,7 @@
 import type { PageDocument } from "@/lib/page-builder/schema";
 import { ADDITIONAL_ABOUT_DELIVERY_PROCESSES } from "@/lib/page-builder/about-delivery-processes";
 
-const heroImage = "/images/about/zyron-factory-exterior.webp";
+const heroImage = "/_optimized/images/about/zyron-factory-exterior.webp";
 
 export const aboutZyronDocument: PageDocument = {
   schemaVersion: 1,
@@ -59,10 +59,10 @@ export const aboutZyronDocument: PageDocument = {
         showGeometry: true,
         showMetalDecoration: true,
         images: [
-          { src: "/images/about/press-brake-workshop.webp", alt: "Rows of press brake machines in an industrial manufacturing workshop", focus: "center" },
-          { src: "/images/about/shearing-machine-workshop.webp", alt: "Sheet metal shearing machines arranged in a manufacturing workshop", focus: "center" },
-          { src: "/images/about/laser-cutting-workshop.webp", alt: "Laser cutting machines in a sheet metal machinery workshop", focus: "center" },
-          { src: "/images/about/power-press-workshop.webp", alt: "Mechanical power press machines with protective wrapping", focus: "center" },
+          { src: "/_optimized/images/about/press-brake-workshop.webp", alt: "Rows of press brake machines in an industrial manufacturing workshop", focus: "center" },
+          { src: "/_optimized/images/about/shearing-machine-workshop.webp", alt: "Sheet metal shearing machines arranged in a manufacturing workshop", focus: "center" },
+          { src: "/_optimized/images/about/laser-cutting-workshop.webp", alt: "Laser cutting machines in a sheet metal machinery workshop", focus: "center" },
+          { src: "/_optimized/images/about/power-press-workshop.webp", alt: "Mechanical power press machines with protective wrapping", focus: "center" },
         ],
       },
     },
@@ -76,10 +76,10 @@ export const aboutZyronDocument: PageDocument = {
         highlight: "Performance.",
         description: "From structural fabrication and precision machining to assembly and final testing, ZYRON coordinates each key process to support stable quality and long service life.",
         processes: [
-          { number: "01", title: "Precision Machining", body: "High-accuracy processing for key components", src: "/images/about/press-brake-workshop.webp", alt: "Press brake machines arranged for production in an industrial workshop" },
-          { number: "02", title: "Structural Fabrication", body: "Rigid and durable machine frames", src: "/images/about/shearing-machine-workshop.webp", alt: "Sheet metal shearing machinery inside a production workshop" },
-          { number: "03", title: "Machine Assembly", body: "Professional assembly with controlled procedures", src: "/images/about/laser-cutting-workshop.webp", alt: "Laser cutting machines during workshop assembly and preparation" },
-          { number: "04", title: "Testing & Inspection", body: "Operational checks before delivery preparation", src: "/images/about/power-press-workshop.webp", alt: "Mechanical press machines prepared for inspection and delivery" },
+          { number: "01", title: "Precision Machining", body: "High-accuracy processing for key components", src: "/_optimized/images/about/press-brake-workshop.webp", alt: "Press brake machines arranged for production in an industrial workshop" },
+          { number: "02", title: "Structural Fabrication", body: "Rigid and durable machine frames", src: "/_optimized/images/about/shearing-machine-workshop.webp", alt: "Sheet metal shearing machinery inside a production workshop" },
+          { number: "03", title: "Machine Assembly", body: "Professional assembly with controlled procedures", src: "/_optimized/images/about/laser-cutting-workshop.webp", alt: "Laser cutting machines during workshop assembly and preparation" },
+          { number: "04", title: "Testing & Inspection", body: "Operational checks before delivery preparation", src: "/_optimized/images/about/power-press-workshop.webp", alt: "Mechanical press machines prepared for inspection and delivery" },
         ],
         ctaLabel: "Explore Our Manufacturing",
         ctaHref: "/products",
@@ -105,7 +105,7 @@ export const aboutZyronDocument: PageDocument = {
           { value: "3,500 m²", label: "Manufacturing Area" },
           { value: "500", label: "Machines per Year" },
         ],
-        image: "/images/about/press-brake-workshop.webp",
+        image: "/_optimized/images/about/press-brake-workshop.webp",
         imageAlt: "Wide view of sheet metal machinery inside a manufacturing workshop",
         imageFocus: "center",
         showMetalDecoration: true,
@@ -126,7 +126,7 @@ export const aboutZyronDocument: PageDocument = {
           { title: "Functional Testing", body: "Operate relevant movements, controls, adjustments and safety functions." },
           { title: "Final Order Check", body: "Confirm accessories, documentation and delivery preparation details." },
         ],
-        image: "/images/about/shearing-machine-workshop.webp",
+        image: "/_optimized/images/about/shearing-machine-workshop.webp",
         imageAlt: "Sheet metal shearing machines arranged for workshop inspection",
         imageFocus: "center",
         certifications: [],
@@ -148,14 +148,14 @@ export const aboutZyronDocument: PageDocument = {
           "ZYRON coordinates structural design, machining, controls and drive systems around the confirmed model and application.",
         ],
         statement: "Precision in Every Detail. Performance in Every Process.",
-        featureImage: "/images/about/press-brake-workshop.webp",
+        featureImage: "/_optimized/images/about/press-brake-workshop.webp",
         featureImageAlt: "ZYRON press brake machinery in a modern production workshop",
         featureImageFocus: "center",
         cards: [
-          { number: "01", title: "Structural Engineering", body: "Machine structures are selected around the load and working requirements of the confirmed model.", src: "/images/about/power-press-workshop.webp", alt: "Mechanical press structures inside a machinery workshop", focus: "center" },
-          { number: "02", title: "Precision Manufacturing", body: "Machining and assembly processes support consistent component fit and machine operation.", src: "/images/about/laser-cutting-workshop.webp", alt: "Precision laser cutting systems in a manufacturing workshop", focus: "center" },
-          { number: "03", title: "Control Configuration", body: "Controls and interfaces are configured according to machine type, functions and selected options.", src: "/images/about/press-brake-workshop.webp", alt: "Press brake control systems prepared in the production workshop", focus: "center" },
-          { number: "04", title: "Drive Systems", body: "Hydraulic, electrical or mechanical drive systems are matched to the relevant machine design.", src: "/images/about/shearing-machine-workshop.webp", alt: "Sheet metal machinery drive systems inside the workshop", focus: "center" },
+          { number: "01", title: "Structural Engineering", body: "Machine structures are selected around the load and working requirements of the confirmed model.", src: "/_optimized/images/about/power-press-workshop.webp", alt: "Mechanical press structures inside a machinery workshop", focus: "center" },
+          { number: "02", title: "Precision Manufacturing", body: "Machining and assembly processes support consistent component fit and machine operation.", src: "/_optimized/images/about/laser-cutting-workshop.webp", alt: "Precision laser cutting systems in a manufacturing workshop", focus: "center" },
+          { number: "03", title: "Control Configuration", body: "Controls and interfaces are configured according to machine type, functions and selected options.", src: "/_optimized/images/about/press-brake-workshop.webp", alt: "Press brake control systems prepared in the production workshop", focus: "center" },
+          { number: "04", title: "Drive Systems", body: "Hydraulic, electrical or mechanical drive systems are matched to the relevant machine design.", src: "/_optimized/images/about/shearing-machine-workshop.webp", alt: "Sheet metal machinery drive systems inside the workshop", focus: "center" },
         ],
       },
     },
@@ -174,7 +174,7 @@ export const aboutZyronDocument: PageDocument = {
         ctaLabel: "Discuss Delivery Requirements",
         ctaHref: "/contact",
         showCta: true,
-        mapImage: "/images/about/zyron-global-delivery-map.png",
+        mapImage: "/_optimized/images/about/zyron-global-delivery-map.webp",
         mapImageAlt: "ZYRON global machinery project support and delivery network",
         mapImageFocus: "center",
         proofPoints: [
@@ -187,9 +187,9 @@ export const aboutZyronDocument: PageDocument = {
         deliveryDescription: "A clear workflow connects configuration confirmation, delivery preparation and after-sales communication.",
         itemLabel: "PROCESS",
         items: [
-          { number: "01", title: "Configuration Confirmation", description: "Review the selected model, options, voltage and destination requirements.", src: "/images/about/press-brake-workshop.webp", alt: "Press brake machinery prepared in a production workshop", href: "/products", focus: "center" },
-          { number: "02", title: "Delivery Preparation", description: "Coordinate functional checks, accessories, packing details and order documents.", src: "/images/about/power-press-workshop.webp", alt: "Mechanical press machines protected during delivery preparation", href: "/contact", focus: "center" },
-          { number: "03", title: "Technical Follow-Up", description: "Maintain clear communication for installation, operation and support questions.", src: "/images/about/shearing-machine-workshop.webp", alt: "Shearing machinery arranged inside an industrial workshop", href: "/contact", focus: "center" },
+          { number: "01", title: "Configuration Confirmation", description: "Review the selected model, options, voltage and destination requirements.", src: "/_optimized/images/about/press-brake-workshop.webp", alt: "Press brake machinery prepared in a production workshop", href: "/products", focus: "center" },
+          { number: "02", title: "Delivery Preparation", description: "Coordinate functional checks, accessories, packing details and order documents.", src: "/_optimized/images/about/power-press-workshop.webp", alt: "Mechanical press machines protected during delivery preparation", href: "/contact", focus: "center" },
+          { number: "03", title: "Technical Follow-Up", description: "Maintain clear communication for installation, operation and support questions.", src: "/_optimized/images/about/shearing-machine-workshop.webp", alt: "Shearing machinery arranged inside an industrial workshop", href: "/contact", focus: "center" },
           ...ADDITIONAL_ABOUT_DELIVERY_PROCESSES,
         ],
         viewAllLabel: "Explore All Machines",
@@ -209,7 +209,7 @@ export const aboutZyronDocument: PageDocument = {
           "From individual machines to complete metalworking solutions, ZYRON is ready to help.",
         ],
         services: ["Technical Consultation", "Tailored Machinery Solutions", "Detailed Quotations"],
-        image: "/images/about/laser-cutting-workshop.webp",
+        image: "/_optimized/images/about/laser-cutting-workshop.webp",
         imageAlt: "Sheet metal laser cutting equipment in a ZYRON machinery workshop",
         imageFocus: "center",
         formEyebrow: "GET IN TOUCH",

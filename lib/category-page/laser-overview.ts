@@ -1,10 +1,13 @@
 import type { PageDocument } from "@/lib/page-builder/schema";
 
 const LASER_OVERVIEW_EYEBROW = "FIBER LASER CUTTING MACHINE SERIES OVERVIEW";
-const LEGACY_LASER_OVERVIEW_IMAGE = "/products/series-heroes/fiber-laser-cutting-machine-series.png";
+const LEGACY_LASER_OVERVIEW_IMAGES = new Set([
+  "/_optimized/products/series-heroes/fiber-laser-cutting-machine-series.webp",
+  "/_optimized/products/series-heroes/fiber-laser-cutting-machine-series.webp",
+]);
 
 export const LASER_OVERVIEW_DIAGRAM_CONTENT = {
-  image: "/products/laser/overview/fiber-laser-cutting-principle.png",
+  image: "/_optimized/products/laser/overview/fiber-laser-cutting-principle.webp",
   imageAlt: "Fiber laser cutting principle showing the beam path, focusing lens, nozzle and workpiece",
   layout: "SHEARING_DIAGRAM" as const,
   diagramPosition: "CENTER" as const,
@@ -32,7 +35,8 @@ function hasNoAnnotations(value: unknown) {
 
 function isLegacyLaserOverview(content: Record<string, unknown>) {
   return content.eyebrow === LASER_OVERVIEW_EYEBROW
-    && content.image === LEGACY_LASER_OVERVIEW_IMAGE
+    && typeof content.image === "string"
+    && LEGACY_LASER_OVERVIEW_IMAGES.has(content.image)
     && hasNoAnnotations(content.diagramAnnotations);
 }
 

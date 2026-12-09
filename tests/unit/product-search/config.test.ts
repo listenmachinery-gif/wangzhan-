@@ -18,7 +18,7 @@ const items: ProductSearchIndexItem[] = [
     summary: "Compact sheet cutting equipment",
     categoryName: "Shearing Machines",
     categorySlug: "shearing-machines",
-    image: "/products/catalog/energy-saving-electric-shearing-machine.png",
+    image: "/_optimized/products/catalog/energy-saving-electric-shearing-machine.webp",
     imageAlt: "Energy-Saving Electric Shearing Machine",
     models: ["Q11G-2×3000"],
     aliases: ["Electric Shear"],
@@ -30,7 +30,7 @@ const items: ProductSearchIndexItem[] = [
     summary: "Precision bending system",
     categoryName: "Bending Machines",
     categorySlug: "bending-machines",
-    image: "/products/catalog/torsion-bar-cnc-press-brake.png",
+    image: "/_optimized/products/catalog/torsion-bar-cnc-press-brake.webp",
     imageAlt: "CNC Press Brake",
     models: ["WE67K-160T3200"],
     aliases: ["Bending Machine"],
@@ -92,10 +92,10 @@ describe("Product Search configuration and ranking", () => {
     }], [{
       id: "energy-saving-electric-shearing-machine",
       categoryId: "shearing-machines",
-      image: "/products/catalog/energy-saving-electric-shearing-machine.png",
+      image: "/_optimized/products/catalog/energy-saving-electric-shearing-machine.webp",
     }], content)).toEqual([expect.objectContaining({
       id: "db-product-1",
-      image: "/products/catalog/energy-saving-electric-shearing-machine.png",
+      image: "/_optimized/products/catalog/energy-saving-electric-shearing-machine.webp",
       models: ["Q11G-2x3000", "Q11G"],
       aliases: ["Electric Shear"],
     })]);

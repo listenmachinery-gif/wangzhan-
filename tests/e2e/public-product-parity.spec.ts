@@ -66,7 +66,7 @@ test.beforeAll(async () => {
             eyebrow: "CMS Product",
             title: "CMS Only Test Machine",
             subtitle: "Created entirely in the CMS.",
-            images: { desktop: "/products/product-center-hero.png", alt: "CMS only test machine" },
+            images: { desktop: "/_optimized/products/product-center-hero.webp", alt: "CMS only test machine" },
             primaryCta: { label: "Request a Quote", href: "/contact" },
           } as Prisma.InputJsonValue,
         },
@@ -80,7 +80,7 @@ test.beforeAll(async () => {
     summary: cmsProduct.summary,
     description: cmsProduct.description,
     categoryName: category.name,
-    image: "/products/product-center-hero.png",
+    image: "/_optimized/products/product-center-hero.webp",
     imageAlt: "CMS only test machine",
     modules: [{
       type: "HERO",
@@ -88,7 +88,7 @@ test.beforeAll(async () => {
         eyebrow: "CMS Product",
         title: "CMS Only Test Machine",
         intro: "Created entirely in the CMS.",
-        images: { desktop: "/products/product-center-hero.png", alt: "CMS only test machine" },
+        images: { desktop: "/_optimized/products/product-center-hero.webp", alt: "CMS only test machine" },
       },
     }],
     legacy: {

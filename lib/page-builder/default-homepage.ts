@@ -17,7 +17,7 @@ export const defaultHomepageDocument: PageDocument = {
         eyebrow: "Company Strength",
         heading: "Manufacturing capacity behind every solution.",
         description: "Explore ZYRON machinery capabilities across sheet cutting, bending, rolling, and HVAC duct production.",
-        image: "/brand/factory-showcase.png",
+        image: "/_optimized/brand/factory-showcase.webp",
         imageAlt: "ZYRON Heavy Industry factory exterior",
         ctaLabel: "Explore Company",
         ctaHref: "/factory",

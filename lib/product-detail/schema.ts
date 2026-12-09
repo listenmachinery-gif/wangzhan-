@@ -13,7 +13,7 @@ export const PRODUCT_DETAIL_ANCHORS = [
 
 export type ProductDetailAnchor = (typeof PRODUCT_DETAIL_ANCHORS)[number];
 
-export const PRODUCT_DETAIL_HERO_BACKGROUND = "/products/product-detail-hero-background.webp";
+export const PRODUCT_DETAIL_HERO_BACKGROUND = "/_optimized/products/product-detail-hero-background.webp";
 
 const text = z.string().trim().min(1).max(20_000).refine(
   (value) => !/<\/?script\b/i.test(value),

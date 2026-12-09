@@ -42,8 +42,8 @@ describe("About ZYRON public route", () => {
         type: "ABOUT_HERO",
         content: {
           enabled: true,
-          desktopImage: "/images/about/zyron-factory-exterior.webp",
-          mobileImage: "/images/about/zyron-factory-exterior.webp",
+          desktopImage: "/_optimized/images/about/zyron-factory-exterior.webp",
+          mobileImage: "/_optimized/images/about/zyron-factory-exterior.webp",
           imageAlt: "Published ZYRON factory",
           eyebrow: "ABOUT ZYRON",
           titleLineOne: "Published About Heading",

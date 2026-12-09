@@ -12,7 +12,7 @@ function baseContent() {
     summary: "A verified hydraulic guillotine shear.",
     description: "Verified product description.",
     categoryName: "Shearing Machines",
-    image: "/products/shearing/hydraulic-guillotine-shearing-machine-transparent.png",
+    image: "/_optimized/products/shearing/hydraulic-guillotine-shearing-machine-transparent.webp",
     imageAlt: "ZYRON hydraulic guillotine shearing machine",
     modules: [
       { type: "TECHNICAL", data: { title: "Specifications", columns: [{ key: "model", label: "Model" }, { key: "length", label: "Cutting length", unit: "mm" }], rows: [{ model: "QC11Y-6×3200", length: "3200" }] } },
@@ -28,7 +28,7 @@ describe("hydraulic guillotine managed detail content", () => {
 
     expect(upgraded.hero.eyebrow).toBe("PRECISION SHEET METAL CUTTING");
     expect(upgraded.sourceFingerprint).toBe("hydraulic-guillotine-reference-2026-12-08-v3");
-    expect(upgraded.hero.image).toBe("/products/shearing/hydraulic-guillotine-shearing-machine-white.png");
+    expect(upgraded.hero.image).toBe("/_optimized/products/shearing/hydraulic-guillotine-shearing-machine-white.webp");
     expect(upgraded.hero.backgroundImage).toBe(PRODUCT_DETAIL_HERO_BACKGROUND);
     expect(upgraded.hero.highlights).toEqual(["Rigid Construction", "Precision Cutting", "Reliable Hydraulic System"]);
     expect(upgraded.sections.overview.highlights).toHaveLength(3);

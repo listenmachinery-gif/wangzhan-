@@ -7,7 +7,7 @@ import type { PageDocument, PageNode, ProductPageSlotPlacement } from "@/lib/pag
  */
 const make = (id: string, type: PageNode["type"], content: PageNode["content"]): PageNode => ({ id, type, content });
 const placed = (node: PageNode, placement: PageNode["placement"] | ProductPageSlotPlacement): PageNode => ({ ...node, placement });
-const hero = (id: string, title: string, description: string, layout: "full" | "split" = "full", image = "/products/hydraulic-press-brake-hero.png"): PageNode =>
+const hero = (id: string, title: string, description: string, layout: "full" | "split" = "full", image = "/_optimized/products/hydraulic-press-brake-hero.webp"): PageNode =>
   make(id, "MEDIA_HERO", {
     eyebrow: "ZYRON HEAVY INDUSTRY", title, description,
     image, videoSrc: "", poster: image, alt: title,
@@ -16,7 +16,7 @@ const hero = (id: string, title: string, description: string, layout: "full" | "
     secondaryLabel: "Request a Quote", secondaryHref: "/contact",
   });
 const feature = (id: string, eyebrow: string, title: string, body: string, reverse = false): PageNode => make(id, "SPLIT_FEATURE", {
-  eyebrow, title, body, reverse, image: "/brand/factory-showcase.png", imageAlt: title, ctaLabel: "Learn More", ctaHref: "/contact",
+  eyebrow, title, body, reverse, image: "/_optimized/brand/factory-showcase.webp", imageAlt: title, ctaLabel: "Learn More", ctaHref: "/contact",
 });
 const faq = (id: string) => make(id, "FAQ", { heading: "Frequently Asked Questions", items: [
   { title: "Which machine configuration is suitable for my work?", body: "Please provide the material, thickness, working length, output target and any required controls." },
@@ -27,22 +27,22 @@ const showcase = (id: string, title: string) => make(id, "MEDIA_SHOWCASE", {
   eyebrow: "Applications and Media", heading: title,
   description: "Replace these placeholders with your approved equipment and project photography or video.",
   items: [
-    { title: "Equipment Overview", description: "Upload an approved equipment image.", mediaKind: "image", src: "/products/hydraulic-press-brake-hero.png", alt: "Equipment overview" },
-    { title: "Factory and Production", description: "Add a factory image or a real manufacturing video.", mediaKind: "image", src: "/brand/factory-showcase.png", alt: "Factory" },
+    { title: "Equipment Overview", description: "Upload an approved equipment image.", mediaKind: "image", src: "/_optimized/products/hydraulic-press-brake-hero.webp", alt: "Equipment overview" },
+    { title: "Factory and Production", description: "Add a factory image or a real manufacturing video.", mediaKind: "image", src: "/_optimized/brand/factory-showcase.webp", alt: "Factory" },
   ],
 });
 const category = (id: string) => make(id, "CATEGORY_CARDS", {
   heading: "Explore Our Machinery Series",
   items: [
-    { title: "Shearing Machines", description: "Cutting equipment for sheet metal production.", image: "/products/series-heroes/shearing-machine-series.png", href: "/products" },
-    { title: "Bending Machines", description: "Press brakes and folding solutions.", image: "/products/hydraulic-press-brake-hero.png", href: "/products" },
-    { title: "Laser Cutting Machines", description: "Fiber laser solutions for metalworking.", image: "/products/product-center-hero.png", href: "/products" },
+    { title: "Shearing Machines", description: "Cutting equipment for sheet metal production.", image: "/_optimized/products/series-heroes/shearing-machine-series.webp", href: "/products" },
+    { title: "Bending Machines", description: "Press brakes and folding solutions.", image: "/_optimized/products/hydraulic-press-brake-hero.webp", href: "/products" },
+    { title: "Laser Cutting Machines", description: "Fiber laser solutions for metalworking.", image: "/_optimized/products/product-center-hero.webp", href: "/products" },
   ],
 });
 const strength = (id: string) => make(id, "FACTORY_STATS", {
   eyebrow: "About ZYRON", heading: "A Manufacturing Partner for Industrial Production",
   description: "Introduce your actual factory, manufacturing processes, equipment, and customer service. Verify all figures before publication.",
-  image: "/brand/factory-showcase.png", imageAlt: "ZYRON factory",
+  image: "/_optimized/brand/factory-showcase.webp", imageAlt: "ZYRON factory",
   ctaLabel: "About Us", ctaHref: "/factory",
   stats: [{ value: "—", label: "Verified Years of Experience" }, { value: "—", label: "Verified Factory Capacity" }],
 });
@@ -87,7 +87,7 @@ export const HARSLE_LAYOUT_TEMPLATES: Record<string, { label: string; document: 
   },
   "reference-company": {
     label: "HARSLE 排版参考 · 公司",
-    document: basic([hero("ref-company-hero", "About ZYRON", "Explore our approach to industrial machinery production and service.", "split", "/brand/factory-showcase.png"),
+    document: basic([hero("ref-company-hero", "About ZYRON", "Explore our approach to industrial machinery production and service.", "split", "/_optimized/brand/factory-showcase.webp"),
       strength("ref-company-stats"), feature("ref-company-about", "WHO WE ARE", "Focused on Your Manufacturing Process", "Replace with verified company history and capabilities."),
       feature("ref-company-engineering", "MANUFACTURING", "Equipment. People. Processes.", "Share authentic workshop photographs and quality procedures.", true),
       step("ref-company-history"), showcase("ref-company-gallery", "Factory and Team"), cta("ref-company-cta")]),

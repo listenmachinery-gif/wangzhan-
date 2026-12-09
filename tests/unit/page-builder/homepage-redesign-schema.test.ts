@@ -28,14 +28,14 @@ const expectedProductRoutes = [
 ];
 
 const expectedProductImages = [
-  "/images/products/shearing-machine.webp",
-  "/images/products/press-brake.webp",
-  "/images/products/laser-cutting-machine.webp",
-  "/images/products/plate-rolling-machine.webp",
-  "/images/products/hydraulic-press.webp",
-  "/images/products/rectangular-duct-machine.webp",
-  "/images/products/round-duct-machine.webp",
-  "/images/products/shredding-machine.webp",
+  "/_optimized/images/products/shearing-machine.webp",
+  "/_optimized/images/products/press-brake.webp",
+  "/_optimized/images/products/laser-cutting-machine.webp",
+  "/_optimized/images/products/plate-rolling-machine.webp",
+  "/_optimized/images/products/hydraulic-press.webp",
+  "/_optimized/images/products/rectangular-duct-machine.webp",
+  "/_optimized/images/products/round-duct-machine.webp",
+  "/_optimized/images/products/shredding-machine.webp",
 ];
 
 describe("homepage redesign content contract", () => {
@@ -57,13 +57,13 @@ describe("homepage redesign content contract", () => {
 
     expect(hero).toMatchObject({
       title: "Precision in Every Bend.",
-      image: "/images/home/zyron-cnc-press-brake-robotic-bending-system.webp",
+      image: "/_optimized/images/home/zyron-cnc-press-brake-robotic-bending-system.webp",
     });
     expect(about).toMatchObject({
       title: "Precision Engineering. Lasting Performance.",
-      image: "/images/about/zyron-factory-exterior.webp",
+      image: "/_optimized/images/about/zyron-factory-exterior.webp",
     });
-    expect(why.image).toBe("/images/about/zyron-why-choose-us.webp");
+    expect(why.image).toBe("/_optimized/images/about/zyron-why-choose-us.webp");
   });
 
   it("defines the eight product categories with exact routes and supplied images", () => {

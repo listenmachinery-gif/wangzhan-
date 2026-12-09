@@ -48,6 +48,23 @@ export class LocalTestStorageAdapter implements StorageAdapter {
     return `data:${mime};base64,${body.toString("base64")}`;
   }
 
+  async get(key: string) {
+    const body = await readFile(this.resolve(key));
+    const extension = path.extname(key).toLowerCase();
+    const contentType =
+      ({
+        ".jpg": "image/jpeg",
+        ".jpeg": "image/jpeg",
+        ".png": "image/png",
+        ".webp": "image/webp",
+        ".svg": "image/svg+xml",
+        ".pdf": "application/pdf",
+        ".mp4": "video/mp4",
+        ".webm": "video/webm",
+      } as Record<string, string>)[extension] ?? "application/octet-stream";
+    return { body: new Uint8Array(body), contentType };
+  }
+
   async delete(key: string) {
     await rm(this.resolve(key), { force: true });
   }

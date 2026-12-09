@@ -106,7 +106,7 @@ export const productSearchContentSchema = z.object({
 
 export type ProductSearchContent = z.infer<typeof productSearchContentSchema>;
 
-const backgroundImage = "/products/search/precision-metal-background.webp";
+const backgroundImage = "/_optimized/products/search/precision-metal-background.webp";
 
 export const DEFAULT_PRODUCT_SEARCH_CONTENT: ProductSearchContent = {
   enabled: true,

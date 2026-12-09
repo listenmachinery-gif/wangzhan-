@@ -72,8 +72,8 @@ export const productCategories: ProductCategory[] = [
     summary: "Foot, compact electric, energy-saving electric, swing beam, and guillotine shears.",
     description:
       "A complete sheet metal cutting range for trimming, light workshop production, and heavy-duty plate processing.",
-    image: "/products/catalog/hydraulic-guillotine-shear.png",
-    heroImage: "/products/series-heroes/shearing-machine-series.png",
+    image: "/_optimized/products/catalog/hydraulic-guillotine-shear.webp",
+    heroImage: "/_optimized/products/series-heroes/shearing-machine-series.webp",
     capability: "Sheet cutting and blanking",
   },
   {
@@ -83,8 +83,8 @@ export const productCategories: ProductCategory[] = [
     summary: "Manual, pneumatic, electric, hydraulic, NC, torsion bar CNC, and servo CNC bending machines.",
     description:
       "Folding machines and press brakes for HVAC panels, cabinets, enclosures, structural parts, and precision sheet metal forming.",
-    image: "/products/catalog/electro-hydraulic-servo-cnc-press-brake.png",
-    heroImage: "/products/series-heroes/bending-machine-series.png",
+    image: "/_optimized/products/catalog/electro-hydraulic-servo-cnc-press-brake.webp",
+    heroImage: "/_optimized/products/series-heroes/bending-machine-series.webp",
     capability: "Sheet forming and bending",
   },
   {
@@ -94,8 +94,8 @@ export const productCategories: ProductCategory[] = [
     summary: "Single-table, exchange-table, sheet-and-tube, and dedicated tube fiber laser systems.",
     description:
       "Fiber laser cutting platforms for high-speed plate processing, integrated sheet-and-tube work, and dedicated tube production.",
-    image: "/products/catalog/exchange-table-fiber-laser-cutting-machine.png",
-    heroImage: "/products/series-heroes/fiber-laser-cutting-machine-series.png",
+    image: "/_optimized/products/catalog/exchange-table-fiber-laser-cutting-machine.webp",
+    heroImage: "/_optimized/products/series-heroes/fiber-laser-cutting-machine-series.webp",
     capability: "Precision fiber laser cutting",
   },
   {
@@ -105,8 +105,8 @@ export const productCategories: ProductCategory[] = [
     summary: "Electric two-roll, semi-automatic three-roll, automatic three-roll, and hydraulic four-roll machines.",
     description:
       "Plate rolling equipment for cylinders, arcs, cones, tanks, pressure-vessel parts, and general curved sheet production.",
-    image: "/products/catalog/hydraulic-four-roll-plate-rolling-machine.png",
-    heroImage: "/products/series-heroes/plate-rolling-machine-series.png",
+    image: "/_optimized/products/catalog/hydraulic-four-roll-plate-rolling-machine.webp",
+    heroImage: "/_optimized/products/series-heroes/plate-rolling-machine-series.webp",
     capability: "Plate rolling and curved forming",
   },
   {
@@ -116,8 +116,8 @@ export const productCategories: ProductCategory[] = [
     summary: "Mechanical punch presses, pneumatic punch presses, and four-column hydraulic presses.",
     description:
       "Press equipment for punching, stamping, forming, correction, assembly, and repeatable production operations.",
-    image: "/products/catalog/four-column-hydraulic-press.png",
-    heroImage: "/products/series-heroes/press-machine-series.png",
+    image: "/_optimized/products/catalog/four-column-hydraulic-press.webp",
+    heroImage: "/_optimized/products/series-heroes/press-machine-series.webp",
     capability: "Punching, stamping, and pressing",
   },
   {
@@ -127,8 +127,8 @@ export const productCategories: ProductCategory[] = [
     summary: "Beading, lock forming, flange, seam closing, riveting, notching, plasma cutting, and auto duct lines.",
     description:
       "A complete equipment directory for rectangular HVAC duct preparation, forming, closing, corner assembly, and automated production.",
-    image: "/products/catalog/u-shaped-auto-duct-production-line-5.png",
-    heroImage: "/products/series-heroes/rectangular-duct-production-machine-series.png",
+    image: "/_optimized/products/catalog/u-shaped-auto-duct-production-line-5.webp",
+    heroImage: "/_optimized/products/series-heroes/rectangular-duct-production-machine-series.webp",
     capability: "Rectangular HVAC duct production",
   },
   {
@@ -138,8 +138,8 @@ export const productCategories: ProductCategory[] = [
     summary: "Rolling, elbow forming, beading, angle-iron flange rolling, and spiral duct production equipment.",
     description:
       "Round duct machinery for circular forming, elbow production, beading, flange-ring rolling, and continuous spiral duct manufacturing.",
-    image: "/products/catalog/steel-strip-spiral-duct-production-line.png",
-    heroImage: "/products/series-heroes/round-duct-production-machine-series.png",
+    image: "/_optimized/products/catalog/steel-strip-spiral-duct-production-line.webp",
+    heroImage: "/_optimized/products/series-heroes/round-duct-production-machine-series.webp",
     capability: "Round and spiral duct production",
   },
   {
@@ -149,8 +149,8 @@ export const productCategories: ProductCategory[] = [
     summary: "Industrial granulators, single-shaft shredders, and dual-shaft shredders.",
     description:
       "Material size-reduction systems for recycling, scrap recovery, production waste, and downstream separation lines.",
-    image: "/products/catalog/dual-shaft-shredder.png",
-    heroImage: "/products/series-heroes/shredder-series.png",
+    image: "/_optimized/products/catalog/dual-shaft-shredder.webp",
+    heroImage: "/_optimized/products/series-heroes/shredder-series.webp",
     capability: "Recycling and size reduction",
   },
 ];

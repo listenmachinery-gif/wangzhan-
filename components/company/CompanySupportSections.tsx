@@ -51,7 +51,7 @@ export function CompanySupportSections() {
               </p>
               <div className="relative mt-8 aspect-[4/3] overflow-hidden bg-white">
                 <Image
-                  src="/products/detail-front.jpg"
+                  src="/_optimized/products/detail-front.webp"
                   alt="Completed sheet metal machine before packing preparation"
                   fill
                   loading="lazy"
@@ -229,7 +229,7 @@ export function CompanySupportSections() {
               </p>
               <div className="relative mt-8 aspect-[16/10] overflow-hidden bg-[#111417]">
                 <Image
-                  src="/brand/factory-showcase.png"
+                  src="/_optimized/brand/factory-showcase.webp"
                   alt="ZYRON industrial machinery factory exterior for visitor planning"
                   fill
                   loading="lazy"

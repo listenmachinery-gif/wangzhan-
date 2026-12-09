@@ -17,7 +17,7 @@ export const companyIdentity = {
   name: "ZYRON Heavy Industry",
   alternateName: "ZYRON",
   url: "https://www.zyroncnc.com",
-  logo: "https://www.zyroncnc.com/brand/zyron-header-logo-2026.png",
+  logo: "https://www.zyroncnc.com/_optimized/brand/zyron-header-logo-2026.webp",
   email: "info@zyroncnc.com",
   telephone: "+8615655537083",
   displayTelephone: "+86 156 5553 7083",

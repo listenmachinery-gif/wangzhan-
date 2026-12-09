@@ -145,7 +145,7 @@ describe("public managed site navigation", () => {
     expect(within(menu).queryByText(/catalogue 01/i)).not.toBeInTheDocument();
     const productDirectory = screen.getByRole("region", { name: "SHEARING MACHINES products" });
     expect(within(productDirectory).getAllByRole("link").length).toBeGreaterThan(1);
-    expect(within(productDirectory).getAllByRole("img")[0]).toHaveAttribute("loading", "eager");
+    expect(within(productDirectory).getAllByRole("img")[0]).toHaveAttribute("loading", "lazy");
     expect(screen.getByRole("link", { name: "View all SHEARING MACHINES" })).toHaveAttribute("href", "/products/series/shearing-machines");
     expect(within(menu).queryByText(/Technical Support/i)).not.toBeInTheDocument();
   });

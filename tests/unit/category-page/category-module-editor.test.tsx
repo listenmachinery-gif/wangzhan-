@@ -13,7 +13,7 @@ const category: CategoryPageCategory = {
   name: "Shearing Machines",
   summary: "Cutting equipment",
   description: "Cutting equipment",
-  heroImage: "/products/product-center-hero.png",
+  heroImage: "/_optimized/products/product-center-hero.webp",
   capability: "Precision Cutting",
 };
 
@@ -35,7 +35,7 @@ describe("category overview module editor", () => {
       paragraphs: [
         "A shearing machine is an essential piece of equipment in modern sheet metal fabrication. As a sheet metal cutting machine, it uses opposing cutting blades to separate metal sheets and plates along a straight line, preparing accurate blanks for subsequent manufacturing processes.",
       ],
-      image: "/products/shearing/small-electric/showcase/front-left.webp",
+      image: "/_optimized/products/shearing/small-electric/showcase/front-left.webp",
     };
     delete legacyContent.layout;
     delete legacyContent.diagramAnnotations;
@@ -45,7 +45,7 @@ describe("category overview module editor", () => {
 
     expect(screen.getByLabelText("展示布局")).toHaveValue("SHEARING_DIAGRAM");
     expect(screen.getByLabelText("图示位置")).toHaveValue("CENTER");
-    expect(screen.getByLabelText("图片")).toHaveValue("/products/shearing/overview/guillotine-vs-swing-beam-shear-cutting-mechanism.png");
+    expect(screen.getByLabelText("图片")).toHaveValue("/_optimized/products/shearing/overview/guillotine-vs-swing-beam-shear-cutting-mechanism.webp");
     expect(screen.getAllByLabelText("标注文字")).toHaveLength(10);
     expect(screen.queryByLabelText("加粗关键词")).not.toBeInTheDocument();
     expect(screen.getAllByLabelText("横向位置（%）")[0]).toHaveValue(24.2);

@@ -12,7 +12,7 @@ afterEach(async () => {
 });
 
 describe("StorageAdapter immutable object contract", () => {
-  it("creates a new object, returns a readable URL, and refuses key overwrite", async () => {
+  it("creates a new object, returns readable bytes and a URL, and refuses key overwrite", async () => {
     const root = await mkdtemp(path.join(tmpdir(), "zyron-media-contract-"));
     roots.push(root);
     const storage = new LocalTestStorageAdapter(root);
@@ -23,6 +23,9 @@ describe("StorageAdapter immutable object contract", () => {
     };
 
     await storage.put(input);
+    const stored = await storage.get(input.key);
+    expect(Buffer.from(stored.body)).toEqual(input.body);
+    expect(stored.contentType).toBe("image/png");
     await expect(storage.getSignedUrl(input.key)).resolves.toMatch(/^data:image\/png;base64,/);
     await expect(storage.put(input)).rejects.toThrow();
 

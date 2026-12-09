@@ -18,7 +18,7 @@ const shearingCategory: CategoryPageCategory = {
   name: "Shearing Machines",
   summary: "Straight cutting solutions for sheet metal production.",
   description: null,
-  heroImage: "/images/products/shearing-machine.webp",
+  heroImage: "/_optimized/images/products/shearing-machine.webp",
   capability: "SHEARING",
 };
 

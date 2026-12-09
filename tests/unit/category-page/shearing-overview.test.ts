@@ -25,10 +25,10 @@ const legacyShearingOverview = {
     "A shearing machine is an essential piece of equipment in modern sheet metal fabrication. As a sheet metal cutting machine, it uses opposing cutting blades to separate metal sheets and plates along a straight line, preparing accurate blanks for subsequent manufacturing processes.",
   ],
   applicationCards: [],
-  image: "/products/shearing/small-electric/showcase/front-left.webp",
+  image: "/_optimized/products/shearing/small-electric/showcase/front-left.webp",
   imageAlt: "ZYRON shearing machine for straight sheet metal cutting",
   imageCaption: "Cutting Applications",
-  principleImage: "/products/shearing/small-electric/details/high-alloy-tool-steel-blade-clean.png",
+  principleImage: "/_optimized/products/shearing/small-electric/details/high-alloy-tool-steel-blade-clean.webp",
   principleImageAlt: "Close-up of ZYRON shearing machine cutting blade",
 };
 
@@ -41,7 +41,7 @@ describe("shearing overview content", () => {
     expect(upgraded.layout).toBe("SHEARING_DIAGRAM");
     expect(upgraded.eyebrow).toBe("SHEARING MACHINE OVERVIEW");
     expect(upgraded.title).toBe("What Is a Shearing Machine?");
-    expect(upgraded.image).toBe("/products/shearing/overview/guillotine-vs-swing-beam-shear-cutting-mechanism.png");
+    expect(upgraded.image).toBe("/_optimized/products/shearing/overview/guillotine-vs-swing-beam-shear-cutting-mechanism.webp");
     expect(upgraded.diagramPosition).toBe("CENTER");
     expect(upgraded.diagramAspectRatio).toBe("1672 / 941");
     expect(upgraded.paragraphs).toHaveLength(2);

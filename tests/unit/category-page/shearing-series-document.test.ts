@@ -10,16 +10,16 @@ const category: CategoryPageCategory = {
   name: "Shearing Machines",
   summary: "Sheet metal cutting machines",
   description: "Industrial sheet metal cutting solutions.",
-  heroImage: "/products/shearing/hydraulic-guillotine-shearing-machine-transparent.png",
+  heroImage: "/_optimized/products/shearing/hydraulic-guillotine-shearing-machine-transparent.webp",
   capability: "Sheet Metal Cutting",
 };
 
 const products: CategoryPageProduct[] = [
-  ["foot-shear", "Foot Shearing Machine", "/products/shearing/foot-operated-shearing-machine-transparent.png"],
-  ["compact-electric-shearing-machine", "Small Electric Shearing Machine", "/products/shearing/small-electric-shearing-machine-transparent.png"],
-  ["energy-saving-electric-shearing-machine", "Energy-Saving Electric Shearing Machine", "/products/shearing/energy-saving-electric-shearing-machine-transparent.png"],
-  ["hydraulic-swing-beam-shear", "Hydraulic Swing Beam Shearing Machine", "/products/shearing/hydraulic-swing-beam-shearing-machine-transparent.png"],
-  ["hydraulic-guillotine-shear", "Hydraulic Guillotine Shearing Machine", "/products/shearing/hydraulic-guillotine-shearing-machine-transparent.png"],
+  ["foot-shear", "Foot Shearing Machine", "/_optimized/products/shearing/foot-operated-shearing-machine-transparent.webp"],
+  ["compact-electric-shearing-machine", "Small Electric Shearing Machine", "/_optimized/products/shearing/small-electric-shearing-machine-transparent.webp"],
+  ["energy-saving-electric-shearing-machine", "Energy-Saving Electric Shearing Machine", "/_optimized/products/shearing/energy-saving-electric-shearing-machine-transparent.webp"],
+  ["hydraulic-swing-beam-shear", "Hydraulic Swing Beam Shearing Machine", "/_optimized/products/shearing/hydraulic-swing-beam-shearing-machine-transparent.webp"],
+  ["hydraulic-guillotine-shear", "Hydraulic Guillotine Shearing Machine", "/_optimized/products/shearing/hydraulic-guillotine-shearing-machine-transparent.webp"],
 ].map(([slug, name, image]) => ({ id: `product-${slug}`, slug, name, image, summary: `${name} by ZYRON.` }));
 
 describe("shearing series page document", () => {
@@ -107,11 +107,11 @@ describe("shearing series page document", () => {
       detailsLabel: item.detailsLabel,
       model: item.model,
     }))).toEqual([
-      { image: "/products/shearing/hydraulic-guillotine-shearing-machine-hero.png", detailsLabel: "View Guillotine Shear", model: "QC11K" },
-      { image: "/products/shearing/product-range/hydraulic-swing-beam-shearing-machine.png", detailsLabel: "View Swing Beam Shear", model: "QC12Y" },
-      { image: "/products/shearing/product-range/energy-saving-electric-shearing-machine.png", detailsLabel: "View Energy-Saving Shear", model: "Q11G" },
-      { image: "/products/shearing/product-range/small-electric-sheet-metal-shearing-machine.png", detailsLabel: "View Small Electric Shear", model: "Q11G" },
-      { image: "/products/shearing/product-range/foot-operated-sheet-metal-shear.png", detailsLabel: "View Foot Shear", model: "Q11" },
+      { image: "/_optimized/products/shearing/hydraulic-guillotine-shearing-machine-hero.webp", detailsLabel: "View Guillotine Shear", model: "QC11K" },
+      { image: "/_optimized/products/shearing/product-range/hydraulic-swing-beam-shearing-machine.webp", detailsLabel: "View Swing Beam Shear", model: "QC12Y" },
+      { image: "/_optimized/products/shearing/product-range/energy-saving-electric-shearing-machine.webp", detailsLabel: "View Energy-Saving Shear", model: "Q11G" },
+      { image: "/_optimized/products/shearing/product-range/small-electric-sheet-metal-shearing-machine.webp", detailsLabel: "View Small Electric Shear", model: "Q11G" },
+      { image: "/_optimized/products/shearing/product-range/foot-operated-sheet-metal-shear.webp", detailsLabel: "View Foot Shear", model: "Q11" },
     ]);
   });
 

@@ -143,7 +143,7 @@ export const DEFAULT_PRODUCTION_SOLUTIONS_CONTENT: ProductionSolutionsContent = 
       navLabel: "Automated Shearing",
       description: "From coil handling to finished sheets, a synchronized line for accurate, efficient shearing.",
       descriptionZh: "从卷料处理到成品板材，实现精准高效剪切的同步化生产线。",
-      image: "/products/production-solutions/automated-shearing-line.webp",
+      image: "/_optimized/products/production-solutions/automated-shearing-line.webp",
       imageAlt: "ZYRON automated shearing line with decoiler, leveling, feeding, CNC shearing, conveying and stacking systems.",
       annotations: [
         { id: "decoiler", enabled: true, order: 0, label: "Decoiler / Uncoiler", labelZh: "开卷机", labelX: 7.5, labelY: 21, lineStartX: 7.5, lineStartY: 28, anchorX: 7.5, anchorY: 43 },
@@ -165,7 +165,7 @@ export const DEFAULT_PRODUCTION_SOLUTIONS_CONTENT: ProductionSolutionsContent = 
       navLabel: "Automated Bending",
       description: "An integrated bending cell combining automatic loading, precise positioning, CNC hydraulic bending, robotic handling and finished-part stacking.",
       descriptionZh: "集自动上料、精准定位、数控液压折弯、机器人搬运及成品码垛于一体的折弯单元。",
-      image: "/products/production-solutions/automated-bending.webp",
+      image: "/_optimized/products/production-solutions/automated-bending.webp",
       imageAlt: "ZYRON automated bending cell with sheet loading, positioning, CNC press brake, robotic handling, flipping and stacking.",
       annotations: [
         { id: "sheet-loading", enabled: true, order: 0, label: "Automatic Sheet Loading", labelZh: "自动上料", labelX: 10, labelY: 12, lineStartX: 10, lineStartY: 20, anchorX: 10, anchorY: 43 },
@@ -187,7 +187,7 @@ export const DEFAULT_PRODUCTION_SOLUTIONS_CONTENT: ProductionSolutionsContent = 
       navLabel: "Automated Laser Cutting",
       description: "A flexible manufacturing system integrating automatic storage, laser cutting, unloading, intelligent sorting and automatic palletizing.",
       descriptionZh: "集自动存储、激光切割、下料、智能分拣及自动码垛于一体的柔性制造系统。",
-      image: "/products/production-solutions/automated-laser-cutting.webp",
+      image: "/_optimized/products/production-solutions/automated-laser-cutting.webp",
       imageAlt: "ZYRON automated laser cutting flexible manufacturing system with storage, loading, cutting, sorting and palletizing equipment.",
       annotations: [
         { id: "storage-tower", enabled: true, order: 0, label: "Storage Tower", labelZh: "自动储料塔", labelX: 6, labelY: 9, lineStartX: 6, lineStartY: 18, anchorX: 7.5, anchorY: 33 },
@@ -212,7 +212,7 @@ export const DEFAULT_PRODUCTION_SOLUTIONS_CONTENT: ProductionSolutionsContent = 
       navLabel: "Automated Plate Rolling",
       description: "An integrated production line connecting material storage, automatic alignment, CNC four-roll forming, cylinder transfer and longitudinal seam welding.",
       descriptionZh: "连接板材存储、自动对中、数控四辊成形、圆筒转运及纵缝焊接的一体化生产线。",
-      image: "/products/production-solutions/automated-plate-rolling-welding.webp",
+      image: "/_optimized/products/production-solutions/automated-plate-rolling-welding.webp",
       imageAlt: "ZYRON automated plate rolling and welding line with storage, loading, four-roll forming, transfer and seam welding systems.",
       annotations: [
         { id: "material-storage", enabled: true, order: 0, label: "Automatic Material Storage", labelZh: "自动储料系统", labelX: 7, labelY: 24, lineStartX: 7, lineStartY: 32, anchorX: 7, anchorY: 42 },
@@ -236,7 +236,7 @@ export const DEFAULT_PRODUCTION_SOLUTIONS_CONTENT: ProductionSolutionsContent = 
       navLabel: "Automated Stamping",
       description: "A continuous coil-fed stamping process integrating uncoiling, leveling, servo feeding, stamping, scrap collection and automatic stacking.",
       descriptionZh: "集开卷、校平、伺服送料、连续冲压、废料收集及自动码垛于一体的卷料冲压流程。",
-      image: "/products/production-solutions/automated-stamping.webp",
+      image: "/_optimized/products/production-solutions/automated-stamping.webp",
       imageAlt: "ZYRON automated stamping line with uncoiling, leveling, servo feeding, continuous stamping, separation and stacking systems.",
       annotations: [
         { id: "uncoiling", enabled: true, order: 0, label: "Uncoiling", labelZh: "开卷", labelX: 8, labelY: 21, lineStartX: 8, lineStartY: 29, anchorX: 8, anchorY: 49 },
@@ -259,7 +259,7 @@ export const DEFAULT_PRODUCTION_SOLUTIONS_CONTENT: ProductionSolutionsContent = 
       navLabel: "Automated Shredding",
       description: "A complete plastic shredding and recycling process from raw material feeding and conveying to shredding, screening, metal separation and downstream processing.",
       descriptionZh: "从原料上料、输送到破碎、筛分、金属分离及后续处理的完整塑料回收流程。",
-      image: "/products/production-solutions/automated-shredding.webp",
+      image: "/_optimized/products/production-solutions/automated-shredding.webp",
       imageAlt: "ZYRON automated shredding and recycling line with feeding, conveying, shredding, screening, separation, collection and pelletizing equipment.",
       annotations: [
         { id: "raw-material-feeding", enabled: true, order: 0, label: "Raw Material Feeding", labelZh: "塑料原料上料", labelX: 7.5, labelY: 21, lineStartX: 7.5, lineStartY: 29, anchorX: 7.5, anchorY: 45 },

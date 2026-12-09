@@ -15,7 +15,7 @@ const category: CategoryPageCategory = {
   name: "Shearing Machines",
   summary: "Straight cutting equipment.",
   description: "Industrial sheet metal cutting solutions.",
-  heroImage: "/products/product-center-hero.png",
+  heroImage: "/_optimized/products/product-center-hero.webp",
   capability: "Precision Cutting",
 };
 

@@ -12,7 +12,7 @@ const title =
   "About ZYRON | Sheet Metal Machinery Manufacturer";
 const description =
   "Learn how ZYRON develops sheet metal machinery through engineering review, manufacturing coordination, inspection, delivery preparation, and support.";
-const image = "/images/about/zyron-factory-exterior.webp";
+const image = "/_optimized/images/about/zyron-factory-exterior.webp";
 
 const fallbackMetadata: Metadata = {
   title,

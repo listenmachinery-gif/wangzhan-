@@ -19,7 +19,7 @@ describe("shearing core components document", () => {
       titleLineOne: "Precision",
       titleLineTwo: "Shearing Blades",
       subtitle: "Engineered for Precision. Built to Last.",
-      image: "/products/shearing/core-components/precision-shearing-blades.png",
+      image: "/_optimized/products/shearing/core-components/precision-shearing-blades.webp",
       imageAlt: "ZYRON precision shearing machine blades made from high-alloy tool steel with four cutting edges.",
       backgroundColor: "#F2F3F5",
       titleColor: "#22262B",

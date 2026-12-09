@@ -15,12 +15,15 @@ export function CategoryHeroSection({ node, content }: { node: PageNode; content
       && Boolean(content.secondaryDescription && content.tags.length && content.emphasis));
   const isFiberLaserShowcase = content.categoryLabel === "PRECISION FIBER LASER CUTTING SOLUTIONS";
   const heroImage = content.image || content.backgroundImage;
-  const shearingHeroImage = content.image === "/products/shearing/hydraulic-guillotine-shearing-machine-transparent.png"
-    ? "/products/shearing/hydraulic-guillotine-shearing-machine-hero.png"
+  const shearingHeroImage = [
+    "/_optimized/products/shearing/hydraulic-guillotine-shearing-machine-transparent.webp",
+    "/_optimized/products/shearing/hydraulic-guillotine-shearing-machine-transparent.webp",
+  ].includes(content.image)
+    ? "/_optimized/products/shearing/hydraulic-guillotine-shearing-machine-hero.webp"
     : heroImage;
   if (isShearingShowcase) {
     return <CategorySection node={node} anchorId={content.anchorId} heroVariant="shearing-showcase" className={`categoryHeroShowcase${isFiberLaserShowcase ? " categoryHeroShowcaseFiberLaser" : ""}`}>
-      <Image src="/products/explorer/industrial-studio-background.webp" alt="" fill priority sizes="100vw" className="categoryHeroShowcaseBackground" />
+      <Image src="/_optimized/products/explorer/industrial-studio-background.webp" alt="" fill priority sizes="100vw" className="categoryHeroShowcaseBackground" />
       <div className="categoryHeroShowcaseShade" aria-hidden="true" />
       <div className="categoryHeroShowcaseInner">
         <div className="categoryHeroShowcaseCopy">

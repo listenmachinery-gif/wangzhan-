@@ -18,7 +18,7 @@ type PublishedCategoryRow = {
   products: PublishedProductRow[];
 };
 
-const fallbackCatalogueImage = "/products/product-center-hero.png";
+const fallbackCatalogueImage = "/_optimized/products/product-center-hero.webp";
 
 export function toPublicCategory(category: PublishedCategoryRow): ProductCategory {
   const legacy = productCategories.find((item) => item.id === category.slug);

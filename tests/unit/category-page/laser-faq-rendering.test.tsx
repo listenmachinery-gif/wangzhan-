@@ -15,7 +15,7 @@ const category: CategoryPageCategory = {
   name: "Laser Cutting Machines",
   summary: "Fiber laser cutting equipment.",
   description: "Industrial sheet and tube laser cutting solutions.",
-  heroImage: "/products/product-center-hero.png",
+  heroImage: "/_optimized/products/product-center-hero.webp",
   capability: "Precision Laser Cutting",
 };
 

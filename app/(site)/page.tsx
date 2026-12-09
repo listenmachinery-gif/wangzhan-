@@ -68,7 +68,7 @@ export default async function Home() {
         <video
           className="absolute inset-0 z-0 h-full w-full object-cover object-center brightness-[0.48] contrast-[1.06]"
           src="/brand/zyron-hero-video.mp4"
-          poster="/products/hydraulic-press-brake-hero.png"
+          poster="/_optimized/products/hydraulic-press-brake-hero.webp"
           autoPlay
           muted
           loop
@@ -184,7 +184,7 @@ export default async function Home() {
 
           <div className="relative min-h-[48vh] overflow-hidden rounded-sm border border-white/10 bg-black shadow-[0_28px_90px_rgba(0,0,0,0.42)] lg:min-h-[68vh]">
             <Image
-              src="/brand/factory-showcase.png"
+              src="/_optimized/brand/factory-showcase.webp"
               alt="ZYRON machinery production environment"
               fill
               sizes="(min-width: 1024px) 58vw, 100vw"

@@ -13,7 +13,7 @@ const category: CategoryPageCategory = {
   name: "Shearing Machines",
   summary: "Sheet metal cutting machines",
   description: "Industrial sheet metal cutting solutions.",
-  heroImage: "/products/shearing/hydraulic-guillotine-shearing-machine-transparent.png",
+  heroImage: "/_optimized/products/shearing/hydraulic-guillotine-shearing-machine-transparent.webp",
   capability: "Sheet Metal Cutting",
 };
 

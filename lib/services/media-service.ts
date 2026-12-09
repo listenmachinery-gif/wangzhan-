@@ -1,10 +1,11 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import path from "node:path";
 
 import { Prisma, type MediaAsset, type PrismaClient } from "@prisma/client";
 
 import { can, type Permission, type Principal } from "@/lib/auth/permissions";
 import { db } from "@/lib/db/client";
+import { createOptimizedImageDerivative } from "@/lib/media/image-optimization";
 import {
   DuplicateMediaError,
   inspectMediaUpload,
@@ -63,6 +64,11 @@ function releasedDeletedChecksum(checksum: string, mediaId: string) {
   return `${checksum}:deleted:${mediaId}`;
 }
 
+function optimizedObjectKey(objectKey: string) {
+  const extension = path.extname(objectKey);
+  return `${objectKey.slice(0, -extension.length)}.optimized.webp`;
+}
+
 export class MediaService {
   constructor(
     private readonly storage: StorageAdapter,
@@ -80,6 +86,14 @@ export class MediaService {
       throw new DuplicateMediaError(inspection.checksum);
     }
     const objectKey = objectKeyFor(input.filename);
+    const optimized = inspection.detectedMime.startsWith("image/")
+      ? await createOptimizedImageDerivative({
+          bytes: input.bytes,
+          mimeType: inspection.detectedMime,
+          role: inspection.detectedMime === "image/png" ? "transparent-product" : "product-detail",
+        })
+      : null;
+    const derivativeKey = optimized ? optimizedObjectKey(objectKey) : null;
 
     await this.storage.put({
       key: objectKey,
@@ -87,6 +101,19 @@ export class MediaService {
       contentType: inspection.detectedMime,
       cacheControl: "public, max-age=31536000, immutable",
     });
+    if (optimized && derivativeKey) {
+      try {
+        await this.storage.put({
+          key: derivativeKey,
+          body: optimized.bytes,
+          contentType: optimized.mimeType,
+          cacheControl: "public, max-age=31536000, immutable",
+        });
+      } catch (error) {
+        await this.storage.delete(objectKey).catch(() => undefined);
+        throw error;
+      }
+    }
 
     try {
       return await this.database.$transaction(async (transaction) => {
@@ -115,6 +142,20 @@ export class MediaService {
             uploadedById: principal.id,
           },
         });
+        if (optimized && derivativeKey) {
+          await transaction.mediaDerivative.create({
+            data: {
+              mediaAssetId: asset.id,
+              variant: "WEB_OPTIMIZED",
+              objectKey: derivativeKey,
+              mimeType: optimized.mimeType,
+              byteSize: optimized.optimizedBytes,
+              checksum: createHash("sha256").update(optimized.bytes).digest("hex"),
+              width: optimized.width,
+              height: optimized.height,
+            },
+          });
+        }
         await transaction.auditLog.create({
           data: {
             actorId: principal.id,
@@ -126,6 +167,7 @@ export class MediaService {
               originalName: asset.originalName,
               mimeType: asset.mimeType,
               byteSize: asset.byteSize,
+              optimizedByteSize: optimized?.optimizedBytes ?? null,
             },
           },
         });
@@ -133,6 +175,7 @@ export class MediaService {
       });
     } catch (error) {
       await this.storage.delete(objectKey).catch(() => undefined);
+      if (derivativeKey) await this.storage.delete(derivativeKey).catch(() => undefined);
       if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
         throw new DuplicateMediaError(inspection.checksum);
       }
@@ -248,6 +291,7 @@ export class MediaService {
     const asset = await this.database.mediaAsset.findUnique({
       where: { id: mediaId },
       include: {
+        derivatives: { select: { objectKey: true } },
         references: { select: { entityType: true, entityId: true, field: true } },
         desktopBanners: { select: { id: true } },
         tabletBanners: { select: { id: true } },
@@ -267,7 +311,10 @@ export class MediaService {
     ];
     if (references.length > 0) throw new MediaInUseError(references);
 
-    await this.storage.delete(asset.objectKey);
+    await Promise.all([
+      this.storage.delete(asset.objectKey),
+      ...asset.derivatives.map((derivative) => this.storage.delete(derivative.objectKey)),
+    ]);
     return this.database.$transaction(async (transaction) => {
       const result = await transaction.mediaAsset.updateMany({
         where: { id: asset.id, lifecycleStatus: "TOMBSTONED" },

@@ -11,7 +11,7 @@ const content: HomeHeroContent = {
   description: "Engineered for exceptional accuracy, stability, and repeatability.",
   primaryLabel: "Explore Our Press Brakes →",
   primaryHref: "/products/series/bending-machines",
-  image: "/images/products/press-brake.webp",
+  image: "/_optimized/images/products/press-brake.webp",
   alt: "ZYRON high-precision hydraulic press brake",
 };
 
@@ -49,16 +49,16 @@ describe("HomeHeroSection", () => {
 
   it("migrates the previously published default hero image without overriding later CMS choices", () => {
     const { rerender } = render(
-      <HomeHeroSection content={{ ...content, image: "/images/products/press-brake.webp" }} />,
+      <HomeHeroSection content={{ ...content, image: "/_optimized/images/products/press-brake.webp" }} />,
     );
     const renderedSource = () => new URL(
       screen.getByAltText(content.alt).getAttribute("src") ?? "",
       "http://localhost",
     ).searchParams.get("url");
-    expect(renderedSource()).toBe("/images/home/zyron-cnc-press-brake-robotic-bending-system.webp");
+    expect(renderedSource()).toBe("/_optimized/images/home/zyron-cnc-press-brake-robotic-bending-system.webp");
 
     rerender(<HomeHeroSection content={{ ...content, image: "/api/media/cmx7ca0bi000008jtp644v4mn" }} />);
-    expect(renderedSource()).toBe("/images/home/zyron-cnc-press-brake-robotic-bending-system.webp");
+    expect(renderedSource()).toBe("/_optimized/images/home/zyron-cnc-press-brake-robotic-bending-system.webp");
 
     rerender(<HomeHeroSection content={{ ...content, image: "/api/media/custom-homepage-image" }} />);
     expect(renderedSource()).toBe("/api/media/custom-homepage-image");

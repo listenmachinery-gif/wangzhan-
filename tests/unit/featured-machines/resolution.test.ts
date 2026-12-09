@@ -49,7 +49,7 @@ describe("resolveFeaturedMachines", () => {
       productId: "press-id",
       name: "Electro-Hydraulic Servo CNC Press Brake",
       href: "/products/electro-hydraulic-servo-cnc-press-brake",
-      image: "/products/featured-machines/press-brake.png",
+      image: "/_optimized/products/featured-machines/press-brake.webp",
     });
   });
 

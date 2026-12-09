@@ -8,7 +8,7 @@ const legacyItems = [...LASER_PRODUCT_RANGE_DEFINITIONS.map((item, index) => ({
   description: "Legacy", image: item.image, imageAlt: item.name, videoUrl: "", highlights: [], href: `/products/${item.slug}`, detailsLabel: "View",
 })), {
   id: "exchange-id", productId: "exchange-product-id", model: "", label: "Legacy", name: "Exchange-Table Fiber Laser Cutting Machine",
-  subtitle: "Legacy", description: "Legacy exchange content", image: "/products/catalog/exchange-table-fiber-laser-cutting-machine.png",
+  subtitle: "Legacy", description: "Legacy exchange content", image: "/_optimized/products/catalog/exchange-table-fiber-laser-cutting-machine.webp",
   imageAlt: "Exchange", videoUrl: "", highlights: [], href: `/products/${LASER_EXCHANGE_TABLE_SLUG}`, detailsLabel: "View",
 }];
 
@@ -28,9 +28,9 @@ describe("laser cutting product range", () => {
       "View Tube Laser Cutter",
     ]);
     expect(parsed.manualItems.filter((item) => item.enabled).map((item) => item.image)).toEqual([
-      "/products/laser/range/single-table-fiber-laser-cutting-machine.png",
-      "/products/laser/range/sheet-and-tube-fiber-laser-cutting-machine.png",
-      "/products/laser/range/fiber-laser-tube-cutting-machine.png",
+      "/_optimized/products/laser/range/single-table-fiber-laser-cutting-machine.webp",
+      "/_optimized/products/laser/range/sheet-and-tube-fiber-laser-cutting-machine.webp",
+      "/_optimized/products/laser/range/fiber-laser-tube-cutting-machine.webp",
     ]);
   });
 

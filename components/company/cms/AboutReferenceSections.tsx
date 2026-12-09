@@ -111,7 +111,7 @@ export function AboutEngineeringSection({ content }: { content: AboutEngineering
         </div>
       </div>
       <div className={styles.engineeringCards}>
-        {content.cards.map((card) => <article key={`${card.number}-${card.title}`}><span>{card.number}</span><div className={styles.engineeringCardImage}><Image src={card.src} alt={card.alt} fill loading="eager" sizes="(min-width: 1280px) 24vw, (min-width: 640px) 50vw, 100vw" style={{ objectPosition: card.focus || "center" }} /></div><h3>{card.title}</h3><p>{card.body}</p></article>)}
+        {content.cards.map((card) => <article key={`${card.number}-${card.title}`}><span>{card.number}</span><div className={styles.engineeringCardImage}><Image src={card.src} alt={card.alt} fill loading="lazy" sizes="(min-width: 1280px) 24vw, (min-width: 640px) 50vw, 100vw" style={{ objectPosition: card.focus || "center" }} /></div><h3>{card.title}</h3><p>{card.body}</p></article>)}
       </div>
     </section>
   );
@@ -151,7 +151,7 @@ export function AboutQuoteSection({ content }: { content: AboutQuoteContent }) {
         <h2 data-page-text="title">{content.title}</h2>
         <div className={styles.bodyStack}>{content.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
         <ol>{content.services.map((service, index) => <li key={service}><span>{String(index + 1).padStart(2, "0")}</span>{service}</li>)}</ol>
-        <div className={styles.quoteImage}><Image src={content.image} alt={content.imageAlt} fill loading="eager" sizes="(min-width: 1024px) 46vw, 100vw" style={{ objectPosition: content.imageFocus || "center" }} /></div>
+        <div className={styles.quoteImage}><Image src={content.image} alt={content.imageAlt} fill loading="lazy" sizes="(min-width: 1024px) 46vw, 100vw" style={{ objectPosition: content.imageFocus || "center" }} /></div>
       </div>
       <div className={styles.quoteForm}>
         <InquiryForm productCategories={productCategories} eyebrow={content.formEyebrow} heading={content.formTitle} description={content.formDescription} privacyText={content.privacyText} headingLevel="h3" submitLabel={content.submitLabel} textKeys={{ eyebrow: "formEyebrow", heading: "formTitle", description: "formDescription", privacy: "privacyText", submit: "submitLabel" }} />

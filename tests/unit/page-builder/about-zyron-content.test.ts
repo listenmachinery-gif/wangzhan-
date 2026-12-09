@@ -37,7 +37,7 @@ describe("About ZYRON CMS document", () => {
       aboutZyronDocument.nodes.length,
     );
     expect(JSON.stringify(aboutZyronDocument)).toContain(
-      "/images/about/zyron-factory-exterior.webp",
+      "/_optimized/images/about/zyron-factory-exterior.webp",
     );
   });
 
@@ -91,7 +91,7 @@ describe("About ZYRON CMS document", () => {
     expect(parsed.success).toBe(true);
     if (parsed.success) {
       expect(parsed.data).toMatchObject({
-        mapImage: "/images/about/zyron-global-delivery-map.png",
+        mapImage: "/_optimized/images/about/zyron-global-delivery-map.webp",
         mapImageFocus: "center",
       });
     }

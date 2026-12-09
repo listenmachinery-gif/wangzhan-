@@ -21,7 +21,7 @@ describe("fiber laser overview publication", () => {
       name: "Fiber Laser Cutting Machine Series",
       summary: "Laser systems",
       description: "Laser systems",
-      heroImage: "/products/series-heroes/fiber-laser-cutting-machine-series.png",
+      heroImage: "/_optimized/products/series-heroes/fiber-laser-cutting-machine-series.webp",
       capability: "Precision Fiber Laser Cutting",
     }, []);
     const currentDocument = {
@@ -35,7 +35,7 @@ describe("fiber laser overview publication", () => {
               ...(node.content as Record<string, unknown>),
               title: "Keep this overview copy",
               paragraphs: ["Keep this paragraph"],
-              image: "/products/series-heroes/fiber-laser-cutting-machine-series.png",
+              image: "/_optimized/products/series-heroes/fiber-laser-cutting-machine-series.webp",
               diagramPosition: "TOP",
               diagramAnnotations: [],
             },
@@ -75,7 +75,7 @@ describe("fiber laser overview publication", () => {
     expect(published.nodes.find((node) => node.type === "CATEGORY_OVERVIEW")?.content).toMatchObject({
       title: "Keep this overview copy",
       paragraphs: ["Keep this paragraph"],
-      image: "/products/laser/overview/fiber-laser-cutting-principle.png",
+      image: "/_optimized/products/laser/overview/fiber-laser-cutting-principle.webp",
       diagramPosition: "CENTER",
     });
     expect(await db.pageVersion.count()).toBe(1);

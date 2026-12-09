@@ -4,11 +4,11 @@ import { categoryProductSeriesContentSchema } from "@/lib/category-page/schemas"
 import { upgradeShearingProductRangeContent } from "@/lib/category-page/shearing-product-range";
 
 const legacyItems = [
-  ["hydraulic-guillotine-shear", "Hydraulic Guillotine Shearing Machine", "/products/shearing/hydraulic-guillotine-shearing-machine-transparent.png"],
-  ["hydraulic-swing-beam-shear", "Hydraulic Swing Beam Shearing Machine", "/products/shearing/hydraulic-swing-beam-shearing-machine-transparent.png"],
-  ["energy-saving-electric-shear", "Energy-Saving Electric Shearing Machine", "/products/shearing/energy-saving-electric-shearing-machine-transparent.png"],
-  ["compact-electric-shearing-machine", "Small Electric Shearing Machine", "/products/shearing/small-electric-shearing-machine-transparent.png"],
-  ["foot-shear", "Foot Shearing Machine", "/products/shearing/foot-operated-shearing-machine-transparent.png"],
+  ["hydraulic-guillotine-shear", "Hydraulic Guillotine Shearing Machine", "/_optimized/products/shearing/hydraulic-guillotine-shearing-machine-transparent.webp"],
+  ["hydraulic-swing-beam-shear", "Hydraulic Swing Beam Shearing Machine", "/_optimized/products/shearing/hydraulic-swing-beam-shearing-machine-transparent.webp"],
+  ["energy-saving-electric-shear", "Energy-Saving Electric Shearing Machine", "/_optimized/products/shearing/energy-saving-electric-shearing-machine-transparent.webp"],
+  ["compact-electric-shearing-machine", "Small Electric Shearing Machine", "/_optimized/products/shearing/small-electric-shearing-machine-transparent.webp"],
+  ["foot-shear", "Foot Shearing Machine", "/_optimized/products/shearing/foot-operated-shearing-machine-transparent.webp"],
 ].map(([slug, name, image]) => ({
   id: `shearing-${slug}`,
   productId: "",
@@ -49,12 +49,12 @@ describe("shearing product range content", () => {
     expect(upgraded.highlight).toBe("One Complete Shearing Range.");
     expect(upgraded.manualItems).toHaveLength(5);
     expect(upgraded.manualItems[0]).toMatchObject({
-      image: "/products/shearing/hydraulic-guillotine-shearing-machine-hero.png",
+      image: "/_optimized/products/shearing/hydraulic-guillotine-shearing-machine-hero.webp",
       detailsLabel: "View Guillotine Shear",
       model: "QC11K",
     });
     expect(upgraded.manualItems[4]).toMatchObject({
-      image: "/products/shearing/product-range/foot-operated-sheet-metal-shear.png",
+      image: "/_optimized/products/shearing/product-range/foot-operated-sheet-metal-shear.webp",
       detailsLabel: "View Foot Shear",
       model: "Q11",
     });

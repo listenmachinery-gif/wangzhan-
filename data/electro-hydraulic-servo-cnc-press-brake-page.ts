@@ -43,42 +43,42 @@ export const applicationPhotos: readonly ApplicationPhoto[] = [
     title: "Precision sheet metal fabrication",
     text: "Supports multi-step parts, frequent job changes and repeat production where controlled ram movement and flexible positioning are important.",
     image:
-      "/products/electro-hydraulic-servo-cnc-press-brake-applications/precision-sheet-metal-fabrication.jpg",
+      "/_optimized/products/electro-hydraulic-servo-cnc-press-brake-applications/precision-sheet-metal-fabrication.webp",
     alt: "Real precision sheet metal fabrication workshop",
   },
   {
     title: "Electrical cabinet and enclosure",
     text: "Well suited to cabinet doors, side panels, mounting plates, housings and reinforcement parts with recurring bend sequences.",
     image:
-      "/products/electro-hydraulic-servo-cnc-press-brake-applications/electrical-cabinet-manufacturing.jpg",
+      "/_optimized/products/electro-hydraulic-servo-cnc-press-brake-applications/electrical-cabinet-manufacturing.webp",
     alt: "Real electrical cabinet manufacturing workshop",
   },
   {
     title: "Stainless steel products",
     text: "Provides a configurable platform for stainless-steel panels and products when tonnage, tooling and crowning are matched to the part.",
     image:
-      "/products/electro-hydraulic-servo-cnc-press-brake-applications/stainless-steel-products.jpg",
+      "/_optimized/products/electro-hydraulic-servo-cnc-press-brake-applications/stainless-steel-products.webp",
     alt: "Real stainless steel sheet product manufacturing environment",
   },
   {
     title: "HVAC duct and ventilation parts",
     text: "Handles suitable duct panels, transitions, flanges and ventilation components that require programmed press-brake forming.",
     image:
-      "/products/electric-two-roll-plate-rolling-machine-applications/hvac-round-duct-parts.jpg",
+      "/_optimized/products/electric-two-roll-plate-rolling-machine-applications/hvac-round-duct-parts.webp",
     alt: "Real HVAC duct and ventilation installation",
   },
   {
     title: "Machinery manufacturing",
     text: "Forms guards, covers, brackets and machine components for workshops coordinating cutting, bending, welding and assembly.",
     image:
-      "/products/electro-hydraulic-servo-cnc-press-brake-applications/machinery-manufacturing.jpg",
+      "/_optimized/products/electro-hydraulic-servo-cnc-press-brake-applications/machinery-manufacturing.webp",
     alt: "Real machinery manufacturing workshop",
   },
   {
     title: "Steel structure components",
     text: "Suitable for prepared gussets, plates, covers and secondary structural components within the selected machine capacity.",
     image:
-      "/products/electro-hydraulic-servo-cnc-press-brake-applications/steel-structure-components.jpg",
+      "/_optimized/products/electro-hydraulic-servo-cnc-press-brake-applications/steel-structure-components.webp",
     alt: "Real steel structure component fabrication workshop",
   },
   {
@@ -92,14 +92,14 @@ export const applicationPhotos: readonly ApplicationPhoto[] = [
     title: "Metal furniture and panels",
     text: "Produces suitable doors, panels, frames and profiles for metal furniture, architectural products and equipment housings.",
     image:
-      "/products/electro-hydraulic-servo-cnc-press-brake-applications/metal-furniture-and-panels.jpg",
+      "/_optimized/products/electro-hydraulic-servo-cnc-press-brake-applications/metal-furniture-and-panels.webp",
     alt: "Real formed metal panel application",
   },
   {
     title: "General metalworking workshop",
     text: "Adds higher-level CNC control to mixed workshop production where parts, materials and bend sequences change frequently.",
     image:
-      "/products/electro-hydraulic-servo-cnc-press-brake-applications/general-metalworking-workshop.jpg",
+      "/_optimized/products/electro-hydraulic-servo-cnc-press-brake-applications/general-metalworking-workshop.webp",
     alt: "Real general metalworking workshop",
   },
 ] as const;

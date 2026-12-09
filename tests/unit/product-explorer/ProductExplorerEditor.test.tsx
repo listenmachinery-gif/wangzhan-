@@ -83,7 +83,7 @@ describe("ProductExplorerEditor", () => {
     );
 
     const backgroundInput = screen.getByLabelText("全幅背景图片地址");
-    expect(backgroundInput).toHaveValue("/products/explorer/industrial-studio-background.webp");
+    expect(backgroundInput).toHaveValue("/_optimized/products/explorer/industrial-studio-background.webp");
     expect(screen.getByRole("button", { name: "从媒体资源库替换全幅背景图" })).toBeInTheDocument();
     expect(screen.getAllByRole("button", { name: /从媒体资源库替换设备图/ })).toHaveLength(8);
 

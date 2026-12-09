@@ -16,7 +16,7 @@ export const metadata: Metadata = {
       "ZYRON Heavy Industry manufactures shearing machines, bending machines, laser cutting machines, rolling machines, press machines, duct production equipment, and shredders for global B2B buyers.",
     images: [
       {
-        url: "/products/hydraulic-press-brake-hero.png",
+        url: "/_optimized/products/hydraulic-press-brake-hero.webp",
         width: 1600,
         height: 900,
         alt: "ZYRON hydraulic press brake",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     title: "ZYRON Heavy Industry | Industrial Sheet Metal & Duct Machinery Manufacturer",
     description:
       "ZYRON Heavy Industry manufactures shearing machines, bending machines, laser cutting machines, rolling machines, press machines, duct production equipment, and shredders for global B2B buyers.",
-    images: ["/products/hydraulic-press-brake-hero.png"],
+    images: ["/_optimized/products/hydraulic-press-brake-hero.webp"],
   },
 };
 

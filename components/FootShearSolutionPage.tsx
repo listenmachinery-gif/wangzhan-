@@ -66,7 +66,7 @@ export default function FootShearSolutionPage({ product }: FootShearSolutionPage
     "@id": organizationId,
     name: "ZYRON Heavy Industry",
     url: siteUrl,
-    logo: `${siteUrl}/brand/zyron-logo.png`,
+    logo: `${siteUrl}/_optimized/brand/zyron-logo.webp`,
   };
   const faqSchema = {
     "@context": "https://schema.org",
@@ -183,7 +183,7 @@ export default function FootShearSolutionPage({ product }: FootShearSolutionPage
       </section>
 
       <section data-section="mechanism" className="bg-[#0B0D10] px-5 py-20 text-white sm:px-8 lg:py-28">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center"><div><p className={sectionLabel}>{content.mechanism.eyebrow}</p><h2 className="mt-4 text-3xl font-semibold leading-tight sm:text-5xl">{content.mechanism.title}</h2><div className="relative mt-9 aspect-[1.48] border border-white/10 bg-[#111519] p-6"><Image src="/products/shearing/foot-operated-shearing-machine-main.png" alt={content.mechanism.imageAlt} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-contain p-5"/></div></div><div><div className="space-y-5 text-base leading-8 text-zinc-300">{content.mechanism.paragraphs.map(p=><p key={p}>{p}</p>)}</div><div className="mt-8 grid gap-px bg-white/10 sm:grid-cols-2">{content.mechanism.labels.map((label,index)=><div key={label} className="flex items-center gap-3 bg-[#0B0D10] px-4 py-4 text-sm font-semibold"><span className="font-mono text-[#76B900]">0{index+1}</span>{label}</div>)}</div></div></div>
+        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center"><div><p className={sectionLabel}>{content.mechanism.eyebrow}</p><h2 className="mt-4 text-3xl font-semibold leading-tight sm:text-5xl">{content.mechanism.title}</h2><div className="relative mt-9 aspect-[1.48] border border-white/10 bg-[#111519] p-6"><Image src="/_optimized/products/shearing/foot-operated-shearing-machine-main.webp" alt={content.mechanism.imageAlt} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-contain p-5"/></div></div><div><div className="space-y-5 text-base leading-8 text-zinc-300">{content.mechanism.paragraphs.map(p=><p key={p}>{p}</p>)}</div><div className="mt-8 grid gap-px bg-white/10 sm:grid-cols-2">{content.mechanism.labels.map((label,index)=><div key={label} className="flex items-center gap-3 bg-[#0B0D10] px-4 py-4 text-sm font-semibold"><span className="font-mono text-[#76B900]">0{index+1}</span>{label}</div>)}</div></div></div>
       </section>
 
       <section data-section="technical" className="px-5 py-20 sm:px-8 lg:py-28">

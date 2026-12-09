@@ -51,7 +51,7 @@ export async function GET(request: NextRequest) {
       items: await Promise.all(
         result.items.map(async (item) => ({
           ...item,
-          previewUrl: await storage.getSignedUrl(item.objectKey).catch(() => null),
+          previewUrl: `/api/media/${item.id}`,
         })),
       ),
     });
@@ -83,7 +83,7 @@ export async function POST(request: NextRequest) {
       ...metadata,
     });
     return NextResponse.json(
-      { ...asset, _count: { references: 0 }, previewUrl: await storage.getSignedUrl(asset.objectKey) },
+      { ...asset, _count: { references: 0 }, previewUrl: `/api/media/${asset.id}` },
       { status: 201 },
     );
   } catch (error) {

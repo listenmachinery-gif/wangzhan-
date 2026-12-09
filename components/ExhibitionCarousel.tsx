@@ -6,32 +6,32 @@ import { useEffect, useState } from "react";
 
 const exhibitionSlides = [
   {
-    src: "/brand/exhibition/exhibition-booth-01.png",
+    src: "/_optimized/brand/exhibition/exhibition-booth-01.webp",
     title: "Precision on the show floor.",
     caption: "Full-scale press brake demonstrations with a bold ZYRON booth identity.",
   },
   {
-    src: "/brand/exhibition/exhibition-booth-02.png",
+    src: "/_optimized/brand/exhibition/exhibition-booth-02.webp",
     title: "Built to bend. Built to last.",
     caption: "Live machine presentations for visitors, distributors, and production teams.",
   },
   {
-    src: "/brand/exhibition/exhibition-booth-03.png",
+    src: "/_optimized/brand/exhibition/exhibition-booth-03.webp",
     title: "Closer to global customers.",
     caption: "Product consultation, technical discussion, and application matching at international exhibitions.",
   },
   {
-    src: "/brand/exhibition/exhibition-booth-04.png",
+    src: "/_optimized/brand/exhibition/exhibition-booth-04.webp",
     title: "A stronger industrial presence.",
     caption: "Integrated booth design with press brake solutions for sheet metal fabrication.",
   },
   {
-    src: "/brand/exhibition/exhibition-booth-05.png",
+    src: "/_optimized/brand/exhibition/exhibition-booth-05.webp",
     title: "Machines customers can inspect.",
     caption: "Hands-on conversations around control systems, tooling, accuracy, and production performance.",
   },
   {
-    src: "/brand/exhibition/exhibition-booth-06.png",
+    src: "/_optimized/brand/exhibition/exhibition-booth-06.webp",
     title: "Engineering in conversation.",
     caption: "On-site teams connect machine capability with real manufacturing requirements.",
   },

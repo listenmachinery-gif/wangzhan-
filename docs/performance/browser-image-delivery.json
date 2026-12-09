@@ -1,0 +1,3898 @@
+{
+  "generatedAt": "2026-12-09T04:08:59.854Z",
+  "baseUrl": "http://localhost:3100",
+  "summary": {
+    "pages": 10,
+    "imageRequests": 167,
+    "optimizedImageRequests": 140,
+    "webpOrAvifResponses": 167,
+    "failedImageRequests": 0,
+    "brokenImageElements": 0,
+    "desktopTransferBytes": 1503300,
+    "mobileTransferBytes": 563073
+  },
+  "requests": [
+    {
+      "pagePath": "/",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_optimized/products/hydraulic-press-brake-hero.webp",
+      "status": 200,
+      "contentType": "image/webp",
+      "cacheControl": "public, max-age=0",
+      "transferBytes": 71618,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fzyron-header-logo-2026.webp&w=256&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 4324,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-01.webp&w=1440&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 59977,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Felectro-hydraulic-servo-cnc-press-brake.webp&w=360&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 7382,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Fexchange-table-fiber-laser-cutting-machine.webp&w=360&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 4741,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Fhydraulic-four-roll-plate-rolling-machine.webp&w=360&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 5296,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Fhydraulic-guillotine-shear.webp&w=360&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 7301,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Ffour-column-hydraulic-press.webp&w=360&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 6445,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Fu-shaped-auto-duct-production-line-5.webp&w=360&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 6769,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Fdual-shaft-shredder.webp&w=360&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 7064,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Fsteel-strip-spiral-duct-production-line.webp&w=360&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 9738,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Ffactory-showcase.webp&w=1440&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 53554,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Ffactory-showcase.webp&w=1024&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 30836,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-02.webp&w=1440&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 73252,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-05.webp&w=1440&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 68489,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-04.webp&w=1440&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 67333,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-03.webp&w=1440&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 64022,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-06.webp&w=1440&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 68537,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-02.webp&w=256&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 4655,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-05.webp&w=256&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 5085,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-03.webp&w=256&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 4942,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-04.webp&w=256&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 4865,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-06.webp&w=256&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 5023,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fzyron-header-logo-2026.webp&w=256&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 4324,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fexplorer%2Findustrial-studio-background.webp&w=1440&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 15989,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fhydraulic-guillotine-shearing-machine-hero.webp&w=1024&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 25582,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Foverview%2Fguillotine-vs-swing-beam-shear-cutting-mechanism.webp&w=1024&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 16410,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fhydraulic-guillotine-shearing-machine-hero.webp&w=768&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 18819,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fproduct-range%2Fenergy-saving-electric-shearing-machine.webp&w=768&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 18575,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fproduct-range%2Fhydraulic-swing-beam-shearing-machine.webp&w=768&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 16708,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fproduct-range%2Fsmall-electric-sheet-metal-shearing-machine.webp&w=768&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 17971,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fproduct-range%2Ffoot-operated-sheet-metal-shear.webp&w=768&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 18231,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fcore-components%2Fprecision-shearing-blades.webp&w=1024&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 29184,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Findustries%2Fhvac-and-ventilation-systems.webp&w=640&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 14675,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Findustries%2Fsheet-metal-fabrication-and-machinery-manufacturing.webp&w=640&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 13775,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Findustries%2Felectrical-and-power-distribution-equipment-manufacturing.webp&w=640&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 11802,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Findustries%2Fmetal-building-envelopes-and-architectural-finishes.webp&w=640&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 20450,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Findustries%2Fcommercial-kitchen-and-foodservice-equipment-manufacturing.webp&w=640&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 14386,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Findustries%2Findustrial-equipment-repair-and-retrofitting.webp&w=640&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 15970,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fzyron-header-logo-2026.webp&w=256&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 4324,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fhydraulic-guillotine-shearing-machine-white.webp&w=1024&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 24459,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fhigh-alloy-tool-steel-blade-clean.webp&w=640&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 10395,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fproduct-detail-hero-background.webp&w=1440&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 2176,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fpolyurethane-hold-down-system-clean.webp&w=640&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 7549,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fhydraulic-guillotine-shearing-machine-white.webp&w=640&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 14171,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fmanual-backgauge-clean.webp&w=640&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 9096,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fball-transfer-units-clean.webp&w=640&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 11088,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fbrake-assembly-clean.webp&w=640&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 11462,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2Fproducts%2Ffoot-shear-content%2Fmaterial-galvanized-steel.webp&w=256&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 3973,
+      "optimizedSource": false
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2Fproducts%2Ffoot-shear-content%2Fmaterial-aluminum.webp&w=256&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 2464,
+      "optimizedSource": false
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2Fproducts%2Ffoot-shear-content%2Fmaterial-mild-steel.webp&w=256&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 3101,
+      "optimizedSource": false
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2Fproducts%2Ffoot-shear-content%2Fmaterial-stainless-steel.webp&w=256&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 3920,
+      "optimizedSource": false
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2Fproducts%2Ffoot-shear-content%2Fmaterial-copper.webp&w=256&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 3086,
+      "optimizedSource": false
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2Fproducts%2Ffoot-shear-content%2Fmaterial-brass.webp&w=256&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 1579,
+      "optimizedSource": false
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fpolyurethane-hold-down-system-clean.webp&w=360&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 3671,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fdetail-control-box.webp&w=360&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 6271,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fhigh-alloy-tool-steel-blade-clean.webp&w=360&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 4640,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fmanual-backgauge-clean.webp&w=360&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 4233,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fball-transfer-units-clean.webp&w=360&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 5350,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Felectrical-control-box-clean.webp&w=360&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 3828,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fcore-components%2Fprecision-shearing-blades.webp&w=360&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 8569,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fapplications%2Fenclosures-cabinets.webp&w=640&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 5379,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fapplications%2Fhvac-ductwork.webp&w=640&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 10375,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2Fproducts%2Ffoot-shear-content%2Fmaterial-mild-steel.webp&w=640&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 11203,
+      "optimizedSource": false
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fsingle-table-fiber-laser-cutting-machine-applications%2Fkitchen-equipment.webp&w=640&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 12049,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fsheet-and-tube-fiber-laser-cutting-machine-applications%2Fmetal-door-window-parts.webp&w=640&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 29160,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Felectro-hydraulic-servo-cnc-press-brake-applications%2Fsteel-structure-components.webp&w=640&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 28662,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/bending-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fzyron-header-logo-2026.webp&w=256&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 4324,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/bending-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fexplorer%2Findustrial-studio-background.webp&w=1440&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 15989,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/bending-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Fbending-machine-series.webp&w=1024&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 10879,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/bending-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fbending%2Foverview%2Fpress-brake-vs-sheet-metal-folding-machine.webp&w=1024&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 13941,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/bending-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2Fproducts%2Fcatalog%2Felectric-sheet-metal-folding-machine.png&w=768&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 27514,
+      "optimizedSource": false
+    },
+    {
+      "pagePath": "/products/series/bending-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2Fproducts%2Fcatalog%2Felectro-hydraulic-servo-cnc-press-brake.png&w=768&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 23431,
+      "optimizedSource": false
+    },
+    {
+      "pagePath": "/products/series/bending-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2Fproducts%2Fcatalog%2Fhydraulic-sheet-metal-folding-machine.png&w=768&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 21639,
+      "optimizedSource": false
+    },
+    {
+      "pagePath": "/products/series/bending-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2Fproducts%2Fcatalog%2Fmanual-sheet-metal-folding-machine.png&w=768&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 18445,
+      "optimizedSource": false
+    },
+    {
+      "pagePath": "/products/series/bending-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2Fproducts%2Fcatalog%2Fnc-hydraulic-press-brake.png&w=768&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 20931,
+      "optimizedSource": false
+    },
+    {
+      "pagePath": "/products/series/bending-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2Fproducts%2Fcatalog%2Fpneumatic-sheet-metal-folding-machine.png&w=768&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 28232,
+      "optimizedSource": false
+    },
+    {
+      "pagePath": "/products/series/bending-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2Fproducts%2Fcatalog%2Ftorsion-bar-cnc-press-brake.png&w=768&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 17471,
+      "optimizedSource": false
+    },
+    {
+      "pagePath": "/products/series/bending-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fbending%2Fpress-brake-bending-force-diagram.webp&w=640&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 5640,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/bending-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Fbending-machine-series.webp&w=640&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 5689,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/laser-cutting-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fzyron-header-logo-2026.webp&w=256&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 4324,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/laser-cutting-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fexplorer%2Findustrial-studio-background.webp&w=1440&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 15989,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/laser-cutting-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Ffiber-laser-cutting-machine-series.webp&w=1024&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 23648,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/laser-cutting-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Flaser%2Frange%2Fsingle-table-fiber-laser-cutting-machine.webp&w=768&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 18158,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/laser-cutting-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Flaser%2Foverview%2Ffiber-laser-cutting-principle.webp&w=1024&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 18648,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/laser-cutting-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Flaser%2Frange%2Fsheet-and-tube-fiber-laser-cutting-machine.webp&w=768&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 16314,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/laser-cutting-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Flaser%2Frange%2Ffiber-laser-tube-cutting-machine.webp&w=768&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 19611,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/laser-cutting-machines",
+      "viewport": "desktop",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Ffiber-laser-cutting-machine-series.webp&w=640&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 12151,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fzyron-header-logo-2026.webp&w=256&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 4324,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_optimized/products/hydraulic-press-brake-hero.webp",
+      "status": 200,
+      "contentType": "image/webp",
+      "cacheControl": "public, max-age=0",
+      "transferBytes": 71618,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-01.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 8862,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Fhydraulic-guillotine-shear.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 8093,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Felectro-hydraulic-servo-cnc-press-brake.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 8009,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Fexchange-table-fiber-laser-cutting-machine.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 5092,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Fhydraulic-four-roll-plate-rolling-machine.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 5518,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Ffour-column-hydraulic-press.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 7131,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Fu-shaped-auto-duct-production-line-5.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 7084,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Fsteel-strip-spiral-duct-production-line.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 10713,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Fdual-shaft-shredder.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 7988,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Ffactory-showcase.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 6690,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-03.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 8915,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-04.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 9604,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-06.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 10044,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-05.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 9908,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-02.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 9110,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-04.webp&w=96&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 1139,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-01.webp&w=96&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 1208,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-03.webp&w=96&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 1168,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-02.webp&w=96&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 1172,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-05.webp&w=96&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 1244,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-06.webp&w=96&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 1211,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fzyron-header-logo-2026.webp&w=256&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 4324,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fexplorer%2Findustrial-studio-background.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 1802,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fhydraulic-guillotine-shearing-machine-hero.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 8091,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fproduct-range%2Fhydraulic-swing-beam-shearing-machine.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 7454,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Foverview%2Fguillotine-vs-swing-beam-shear-cutting-mechanism.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 5622,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fproduct-range%2Fenergy-saving-electric-shearing-machine.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 8062,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fproduct-range%2Fsmall-electric-sheet-metal-shearing-machine.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 7252,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fproduct-range%2Ffoot-operated-sheet-metal-shear.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 8143,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fcore-components%2Fprecision-shearing-blades.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 9119,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Findustries%2Fsheet-metal-fabrication-and-machinery-manufacturing.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 6651,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Findustries%2Felectrical-and-power-distribution-equipment-manufacturing.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 5579,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Findustries%2Fhvac-and-ventilation-systems.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 6554,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Findustries%2Fcommercial-kitchen-and-foodservice-equipment-manufacturing.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 6352,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Findustries%2Fmetal-building-envelopes-and-architectural-finishes.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 9201,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Findustries%2Findustrial-equipment-repair-and-retrofitting.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 7181,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fzyron-header-logo-2026.webp&w=256&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 4324,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fhydraulic-guillotine-shearing-machine-white.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 7240,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fproduct-detail-hero-background.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 799,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fhigh-alloy-tool-steel-blade-clean.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 5297,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fmanual-backgauge-clean.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 4659,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fpolyurethane-hold-down-system-clean.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 4057,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fball-transfer-units-clean.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 5712,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fbrake-assembly-clean.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 5844,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2Fproducts%2Ffoot-shear-content%2Fmaterial-mild-steel.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 5566,
+      "optimizedSource": false
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2Fproducts%2Ffoot-shear-content%2Fmaterial-stainless-steel.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 6765,
+      "optimizedSource": false
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2Fproducts%2Ffoot-shear-content%2Fmaterial-galvanized-steel.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 8257,
+      "optimizedSource": false
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2Fproducts%2Ffoot-shear-content%2Fmaterial-aluminum.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 4642,
+      "optimizedSource": false
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2Fproducts%2Ffoot-shear-content%2Fmaterial-copper.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 5790,
+      "optimizedSource": false
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2Fproducts%2Ffoot-shear-content%2Fmaterial-brass.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 2486,
+      "optimizedSource": false
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fdetail-control-box.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 7202,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fcore-components%2Fprecision-shearing-blades.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 9119,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Felectrical-control-box-clean.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 4434,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fapplications%2Fhvac-ductwork.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 4729,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fapplications%2Fenclosures-cabinets.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 2830,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fsingle-table-fiber-laser-cutting-machine-applications%2Fkitchen-equipment.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 5908,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fsheet-and-tube-fiber-laser-cutting-machine-applications%2Fmetal-door-window-parts.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 14027,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Felectro-hydraulic-servo-cnc-press-brake-applications%2Fsteel-structure-components.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 13715,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/bending-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fzyron-header-logo-2026.webp&w=256&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 4324,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/bending-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fexplorer%2Findustrial-studio-background.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 1802,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/bending-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Fbending-machine-series.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 3150,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/bending-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fbending%2Foverview%2Fpress-brake-vs-sheet-metal-folding-machine.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 4415,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/bending-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2Fproducts%2Fcatalog%2Felectric-sheet-metal-folding-machine.png&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 11032,
+      "optimizedSource": false
+    },
+    {
+      "pagePath": "/products/series/bending-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2Fproducts%2Fcatalog%2Felectro-hydraulic-servo-cnc-press-brake.png&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 9788,
+      "optimizedSource": false
+    },
+    {
+      "pagePath": "/products/series/bending-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2Fproducts%2Fcatalog%2Fhydraulic-sheet-metal-folding-machine.png&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 9059,
+      "optimizedSource": false
+    },
+    {
+      "pagePath": "/products/series/bending-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2Fproducts%2Fcatalog%2Fmanual-sheet-metal-folding-machine.png&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 7621,
+      "optimizedSource": false
+    },
+    {
+      "pagePath": "/products/series/bending-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2Fproducts%2Fcatalog%2Fnc-hydraulic-press-brake.png&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 8745,
+      "optimizedSource": false
+    },
+    {
+      "pagePath": "/products/series/bending-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2Fproducts%2Fcatalog%2Fpneumatic-sheet-metal-folding-machine.png&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 11808,
+      "optimizedSource": false
+    },
+    {
+      "pagePath": "/products/series/bending-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2Fproducts%2Fcatalog%2Ftorsion-bar-cnc-press-brake.png&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 7770,
+      "optimizedSource": false
+    },
+    {
+      "pagePath": "/products/series/bending-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fbending%2Fpress-brake-bending-force-diagram.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 3339,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/laser-cutting-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fzyron-header-logo-2026.webp&w=256&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 4324,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/laser-cutting-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fexplorer%2Findustrial-studio-background.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 1802,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/laser-cutting-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Ffiber-laser-cutting-machine-series.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 5876,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/laser-cutting-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Flaser%2Foverview%2Ffiber-laser-cutting-principle.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 5446,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/laser-cutting-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Flaser%2Frange%2Fsheet-and-tube-fiber-laser-cutting-machine.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 6591,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/laser-cutting-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Flaser%2Frange%2Fsingle-table-fiber-laser-cutting-machine.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 7009,
+      "optimizedSource": true
+    },
+    {
+      "pagePath": "/products/series/laser-cutting-machines",
+      "viewport": "mobile",
+      "requestUrl": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Flaser%2Frange%2Ffiber-laser-tube-cutting-machine.webp&w=390&q=75",
+      "status": 200,
+      "contentType": "image/avif",
+      "cacheControl": "public, max-age=31536000, must-revalidate",
+      "transferBytes": 8538,
+      "optimizedSource": true
+    }
+  ],
+  "pages": [
+    {
+      "pagePath": "/",
+      "viewport": "desktop",
+      "status": 200,
+      "imageElements": 23,
+      "brokenImages": [],
+      "images": [
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fzyron-header-logo-2026.webp&w=256&q=75",
+          "alt": "",
+          "naturalWidth": 189,
+          "naturalHeight": 126,
+          "displayWidth": 190,
+          "displayHeight": 48,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Fhydraulic-guillotine-shear.webp&w=360&q=75",
+          "alt": "Shearing Machine Series",
+          "naturalWidth": 360,
+          "naturalHeight": 270,
+          "displayWidth": 330,
+          "displayHeight": 319,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Felectro-hydraulic-servo-cnc-press-brake.webp&w=360&q=75",
+          "alt": "Bending Machine Series",
+          "naturalWidth": 360,
+          "naturalHeight": 270,
+          "displayWidth": 330,
+          "displayHeight": 319,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Fexchange-table-fiber-laser-cutting-machine.webp&w=360&q=75",
+          "alt": "Fiber Laser Cutting Machine Series",
+          "naturalWidth": 360,
+          "naturalHeight": 270,
+          "displayWidth": 330,
+          "displayHeight": 319,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Fhydraulic-four-roll-plate-rolling-machine.webp&w=360&q=75",
+          "alt": "Plate Rolling Machine Series",
+          "naturalWidth": 360,
+          "naturalHeight": 270,
+          "displayWidth": 330,
+          "displayHeight": 319,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Ffour-column-hydraulic-press.webp&w=360&q=75",
+          "alt": "Press Machine Series",
+          "naturalWidth": 360,
+          "naturalHeight": 270,
+          "displayWidth": 330,
+          "displayHeight": 319,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Fu-shaped-auto-duct-production-line-5.webp&w=360&q=75",
+          "alt": "Rectangular Duct Production Machine Series",
+          "naturalWidth": 360,
+          "naturalHeight": 203,
+          "displayWidth": 330,
+          "displayHeight": 319,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Fsteel-strip-spiral-duct-production-line.webp&w=360&q=75",
+          "alt": "Round Duct Production Machine Series",
+          "naturalWidth": 360,
+          "naturalHeight": 270,
+          "displayWidth": 330,
+          "displayHeight": 319,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Fdual-shaft-shredder.webp&w=360&q=75",
+          "alt": "Shredder Series",
+          "naturalWidth": 360,
+          "naturalHeight": 270,
+          "displayWidth": 330,
+          "displayHeight": 319,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Ffactory-showcase.webp&w=1440&q=75",
+          "alt": "ZYRON Heavy Industry factory exterior",
+          "naturalWidth": 1440,
+          "naturalHeight": 810,
+          "displayWidth": 1440,
+          "displayHeight": 1000,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Ffactory-showcase.webp&w=1024&q=75",
+          "alt": "ZYRON machinery production environment",
+          "naturalWidth": 835,
+          "naturalHeight": 469,
+          "displayWidth": 866,
+          "displayHeight": 678,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-01.webp&w=1440&q=75",
+          "alt": "Precision on the show floor.",
+          "naturalWidth": 1324,
+          "naturalHeight": 993,
+          "displayWidth": 1374,
+          "displayHeight": 916,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-02.webp&w=1440&q=75",
+          "alt": "Built to bend. Built to last.",
+          "naturalWidth": 1324,
+          "naturalHeight": 993,
+          "displayWidth": 1374,
+          "displayHeight": 916,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-03.webp&w=1440&q=75",
+          "alt": "Closer to global customers.",
+          "naturalWidth": 1324,
+          "naturalHeight": 883,
+          "displayWidth": 1374,
+          "displayHeight": 916,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-04.webp&w=1440&q=75",
+          "alt": "A stronger industrial presence.",
+          "naturalWidth": 1324,
+          "naturalHeight": 993,
+          "displayWidth": 1374,
+          "displayHeight": 916,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-05.webp&w=1440&q=75",
+          "alt": "Machines customers can inspect.",
+          "naturalWidth": 1324,
+          "naturalHeight": 993,
+          "displayWidth": 1374,
+          "displayHeight": 916,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-06.webp&w=1440&q=75",
+          "alt": "Engineering in conversation.",
+          "naturalWidth": 1324,
+          "naturalHeight": 993,
+          "displayWidth": 1374,
+          "displayHeight": 916,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-01.webp&w=1440&q=75",
+          "alt": "",
+          "naturalWidth": 216,
+          "naturalHeight": 162,
+          "displayWidth": 228,
+          "displayHeight": 153,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-02.webp&w=256&q=75",
+          "alt": "",
+          "naturalWidth": 216,
+          "naturalHeight": 162,
+          "displayWidth": 228,
+          "displayHeight": 153,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-03.webp&w=256&q=75",
+          "alt": "",
+          "naturalWidth": 216,
+          "naturalHeight": 144,
+          "displayWidth": 228,
+          "displayHeight": 153,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-04.webp&w=256&q=75",
+          "alt": "",
+          "naturalWidth": 216,
+          "naturalHeight": 162,
+          "displayWidth": 228,
+          "displayHeight": 153,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-05.webp&w=256&q=75",
+          "alt": "",
+          "naturalWidth": 216,
+          "naturalHeight": 162,
+          "displayWidth": 228,
+          "displayHeight": 153,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-06.webp&w=256&q=75",
+          "alt": "",
+          "naturalWidth": 216,
+          "naturalHeight": 162,
+          "displayWidth": 229,
+          "displayHeight": 153,
+          "loading": "lazy",
+          "complete": true
+        }
+      ]
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "desktop",
+      "status": 200,
+      "imageElements": 16,
+      "brokenImages": [],
+      "images": [
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fzyron-header-logo-2026.webp&w=256&q=75",
+          "alt": "",
+          "naturalWidth": 189,
+          "naturalHeight": 126,
+          "displayWidth": 190,
+          "displayHeight": 48,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fexplorer%2Findustrial-studio-background.webp&w=1440&q=75",
+          "alt": "",
+          "naturalWidth": 1440,
+          "naturalHeight": 675,
+          "displayWidth": 1440,
+          "displayHeight": 840,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fhydraulic-guillotine-shearing-machine-hero.webp&w=1024&q=75",
+          "alt": "ZYRON hydraulic guillotine shearing machine for accurate sheet metal cutting",
+          "naturalWidth": 864,
+          "naturalHeight": 576,
+          "displayWidth": 748,
+          "displayHeight": 907,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Foverview%2Fguillotine-vs-swing-beam-shear-cutting-mechanism.webp&w=1024&q=75",
+          "alt": "Comparison of guillotine and swing beam shear cutting principles",
+          "naturalWidth": 864,
+          "naturalHeight": 486,
+          "displayWidth": 791,
+          "displayHeight": 445,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fhydraulic-guillotine-shearing-machine-hero.webp&w=768&q=75",
+          "alt": "ZYRON hydraulic guillotine shearing machine for precision sheet metal cutting",
+          "naturalWidth": 662,
+          "naturalHeight": 441,
+          "displayWidth": 684,
+          "displayHeight": 631,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fproduct-range%2Fhydraulic-swing-beam-shearing-machine.webp&w=768&q=75",
+          "alt": "ZYRON hydraulic swing beam shearing machine for sheet metal fabrication",
+          "naturalWidth": 662,
+          "naturalHeight": 441,
+          "displayWidth": 684,
+          "displayHeight": 604,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fproduct-range%2Fenergy-saving-electric-shearing-machine.webp&w=768&q=75",
+          "alt": "ZYRON energy-saving electric shearing machine for daily sheet metal cutting",
+          "naturalWidth": 662,
+          "naturalHeight": 441,
+          "displayWidth": 684,
+          "displayHeight": 604,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fproduct-range%2Fsmall-electric-sheet-metal-shearing-machine.webp&w=768&q=75",
+          "alt": "ZYRON small electric sheet metal shearing machine for compact workshops",
+          "naturalWidth": 662,
+          "naturalHeight": 441,
+          "displayWidth": 684,
+          "displayHeight": 604,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fproduct-range%2Ffoot-operated-sheet-metal-shear.webp&w=768&q=75",
+          "alt": "ZYRON foot-operated sheet metal shear for manual cutting",
+          "naturalWidth": 662,
+          "naturalHeight": 441,
+          "displayWidth": 684,
+          "displayHeight": 537,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fcore-components%2Fprecision-shearing-blades.webp&w=1024&q=75",
+          "alt": "ZYRON precision shearing machine blades made from high-alloy tool steel with four cutting edges.",
+          "naturalWidth": 907,
+          "naturalHeight": 453,
+          "displayWidth": 863,
+          "displayHeight": 531,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Findustries%2Fsheet-metal-fabrication-and-machinery-manufacturing.webp&w=640&q=75",
+          "alt": "Sheet metal blanks prepared for industrial fabrication and further processing",
+          "naturalWidth": 460,
+          "naturalHeight": 346,
+          "displayWidth": 453,
+          "displayHeight": 283,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Findustries%2Fhvac-and-ventilation-systems.webp&w=640&q=75",
+          "alt": "Galvanized sheet metal components used in HVAC duct manufacturing",
+          "naturalWidth": 460,
+          "naturalHeight": 346,
+          "displayWidth": 453,
+          "displayHeight": 283,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Findustries%2Felectrical-and-power-distribution-equipment-manufacturing.webp&w=640&q=75",
+          "alt": "Sheet metal electrical enclosures and control cabinet housings",
+          "naturalWidth": 460,
+          "naturalHeight": 346,
+          "displayWidth": 453,
+          "displayHeight": 283,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Findustries%2Fcommercial-kitchen-and-foodservice-equipment-manufacturing.webp&w=640&q=75",
+          "alt": "Stainless steel sheets and fabricated components for commercial kitchen equipment",
+          "naturalWidth": 460,
+          "naturalHeight": 346,
+          "displayWidth": 453,
+          "displayHeight": 283,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Findustries%2Fmetal-building-envelopes-and-architectural-finishes.webp&w=640&q=75",
+          "alt": "Metal roofing sheets and architectural sheet metal components",
+          "naturalWidth": 460,
+          "naturalHeight": 346,
+          "displayWidth": 453,
+          "displayHeight": 283,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Findustries%2Findustrial-equipment-repair-and-retrofitting.webp&w=640&q=75",
+          "alt": "Sheet metal machine housings guards and structural components for machinery manufacturing",
+          "naturalWidth": 460,
+          "naturalHeight": 346,
+          "displayWidth": 453,
+          "displayHeight": 283,
+          "loading": "lazy",
+          "complete": true
+        }
+      ]
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "desktop",
+      "status": 200,
+      "imageElements": 38,
+      "brokenImages": [],
+      "images": [
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fzyron-header-logo-2026.webp&w=256&q=75",
+          "alt": "",
+          "naturalWidth": 189,
+          "naturalHeight": 126,
+          "displayWidth": 190,
+          "displayHeight": 48,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fproduct-detail-hero-background.webp&w=1440&q=75",
+          "alt": "",
+          "naturalWidth": 1440,
+          "naturalHeight": 720,
+          "displayWidth": 1440,
+          "displayHeight": 918,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fhydraulic-guillotine-shearing-machine-white.webp&w=1024&q=75",
+          "alt": "ZYRON hydraulic guillotine shearing machine",
+          "naturalWidth": 792,
+          "naturalHeight": 528,
+          "displayWidth": 779,
+          "displayHeight": 623,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fproduct-detail-hero-background.webp&w=1440&q=75",
+          "alt": "",
+          "naturalWidth": 1440,
+          "naturalHeight": 720,
+          "displayWidth": 1440,
+          "displayHeight": 892,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fhydraulic-guillotine-shearing-machine-white.webp&w=1024&q=75",
+          "alt": "ZYRON hydraulic guillotine shearing machine",
+          "naturalWidth": 792,
+          "naturalHeight": 528,
+          "displayWidth": 770,
+          "displayHeight": 497,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fproduct-detail-hero-background.webp&w=1440&q=75",
+          "alt": "",
+          "naturalWidth": 1440,
+          "naturalHeight": 720,
+          "displayWidth": 1440,
+          "displayHeight": 1116,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fhydraulic-guillotine-shearing-machine-white.webp&w=640&q=75",
+          "alt": "ZYRON hydraulic guillotine shearing machine",
+          "naturalWidth": 430,
+          "naturalHeight": 286,
+          "displayWidth": 437,
+          "displayHeight": 328,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fhigh-alloy-tool-steel-blade-clean.webp&w=640&q=75",
+          "alt": "Shearing blade assembly",
+          "naturalWidth": 430,
+          "naturalHeight": 241,
+          "displayWidth": 437,
+          "displayHeight": 328,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fpolyurethane-hold-down-system-clean.webp&w=640&q=75",
+          "alt": "Sheet hold-down device",
+          "naturalWidth": 430,
+          "naturalHeight": 241,
+          "displayWidth": 437,
+          "displayHeight": 328,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fmanual-backgauge-clean.webp&w=640&q=75",
+          "alt": "Back gauge positioning assembly",
+          "naturalWidth": 430,
+          "naturalHeight": 241,
+          "displayWidth": 437,
+          "displayHeight": 328,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fball-transfer-units-clean.webp&w=640&q=75",
+          "alt": "Sheet support and transfer surface",
+          "naturalWidth": 430,
+          "naturalHeight": 241,
+          "displayWidth": 437,
+          "displayHeight": 328,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fbrake-assembly-clean.webp&w=640&q=75",
+          "alt": "Blade clearance adjustment assembly",
+          "naturalWidth": 430,
+          "naturalHeight": 241,
+          "displayWidth": 437,
+          "displayHeight": 328,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fproduct-detail-hero-background.webp&w=1440&q=75",
+          "alt": "",
+          "naturalWidth": 1440,
+          "naturalHeight": 720,
+          "displayWidth": 1440,
+          "displayHeight": 1084,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fproduct-detail-hero-background.webp&w=1440&q=75",
+          "alt": "",
+          "naturalWidth": 1440,
+          "naturalHeight": 720,
+          "displayWidth": 1440,
+          "displayHeight": 966,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2Fproducts%2Ffoot-shear-content%2Fmaterial-mild-steel.webp&w=256&q=75",
+          "alt": "Mild steel sheets",
+          "naturalWidth": 201,
+          "naturalHeight": 126,
+          "displayWidth": 186,
+          "displayHeight": 212,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2Fproducts%2Ffoot-shear-content%2Fmaterial-stainless-steel.webp&w=256&q=75",
+          "alt": "Stainless steel sheets",
+          "naturalWidth": 201,
+          "naturalHeight": 126,
+          "displayWidth": 186,
+          "displayHeight": 212,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2Fproducts%2Ffoot-shear-content%2Fmaterial-galvanized-steel.webp&w=256&q=75",
+          "alt": "Galvanized steel sheets",
+          "naturalWidth": 201,
+          "naturalHeight": 126,
+          "displayWidth": 186,
+          "displayHeight": 212,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2Fproducts%2Ffoot-shear-content%2Fmaterial-aluminum.webp&w=256&q=75",
+          "alt": "Aluminum sheets",
+          "naturalWidth": 201,
+          "naturalHeight": 126,
+          "displayWidth": 186,
+          "displayHeight": 212,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2Fproducts%2Ffoot-shear-content%2Fmaterial-copper.webp&w=256&q=75",
+          "alt": "Copper sheets",
+          "naturalWidth": 201,
+          "naturalHeight": 126,
+          "displayWidth": 186,
+          "displayHeight": 212,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2Fproducts%2Ffoot-shear-content%2Fmaterial-brass.webp&w=256&q=75",
+          "alt": "Brass sheets",
+          "naturalWidth": 201,
+          "naturalHeight": 126,
+          "displayWidth": 186,
+          "displayHeight": 212,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fproduct-detail-hero-background.webp&w=1440&q=75",
+          "alt": "",
+          "naturalWidth": 1440,
+          "naturalHeight": 720,
+          "displayWidth": 1440,
+          "displayHeight": 2814,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fproduct-detail-hero-background.webp&w=1440&q=75",
+          "alt": "",
+          "naturalWidth": 1440,
+          "naturalHeight": 720,
+          "displayWidth": 1440,
+          "displayHeight": 1311,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fdetail-control-box.webp&w=360&q=75",
+          "alt": "CNC control system",
+          "naturalWidth": 360,
+          "naturalHeight": 270,
+          "displayWidth": 327,
+          "displayHeight": 226,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fhigh-alloy-tool-steel-blade-clean.webp&w=360&q=75",
+          "alt": "Blade gap adjustment assembly",
+          "naturalWidth": 360,
+          "naturalHeight": 203,
+          "displayWidth": 327,
+          "displayHeight": 226,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fpolyurethane-hold-down-system-clean.webp&w=360&q=75",
+          "alt": "Automatic rake angle adjustment",
+          "naturalWidth": 360,
+          "naturalHeight": 203,
+          "displayWidth": 327,
+          "displayHeight": 226,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fmanual-backgauge-clean.webp&w=360&q=75",
+          "alt": "Servo driven backgauge",
+          "naturalWidth": 360,
+          "naturalHeight": 203,
+          "displayWidth": 327,
+          "displayHeight": 226,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fmanual-backgauge-clean.webp&w=360&q=75",
+          "alt": "Extended backgauge",
+          "naturalWidth": 360,
+          "naturalHeight": 203,
+          "displayWidth": 327,
+          "displayHeight": 226,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fball-transfer-units-clean.webp&w=360&q=75",
+          "alt": "Pneumatic sheet support system",
+          "naturalWidth": 360,
+          "naturalHeight": 203,
+          "displayWidth": 327,
+          "displayHeight": 226,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Felectrical-control-box-clean.webp&w=360&q=75",
+          "alt": "Safety protection equipment",
+          "naturalWidth": 360,
+          "naturalHeight": 203,
+          "displayWidth": 327,
+          "displayHeight": 226,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fcore-components%2Fprecision-shearing-blades.webp&w=360&q=75",
+          "alt": "Precision shearing blades",
+          "naturalWidth": 360,
+          "naturalHeight": 180,
+          "displayWidth": 327,
+          "displayHeight": 226,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fproduct-detail-hero-background.webp&w=1440&q=75",
+          "alt": "",
+          "naturalWidth": 1440,
+          "naturalHeight": 720,
+          "displayWidth": 1440,
+          "displayHeight": 1395,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2Fproducts%2Ffoot-shear-content%2Fmaterial-mild-steel.webp&w=640&q=75",
+          "alt": "Sheet metal blanks in a fabrication workshop",
+          "naturalWidth": 475,
+          "naturalHeight": 297,
+          "displayWidth": 443,
+          "displayHeight": 233,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fapplications%2Fhvac-ductwork.webp&w=640&q=75",
+          "alt": "HVAC duct production",
+          "naturalWidth": 475,
+          "naturalHeight": 267,
+          "displayWidth": 443,
+          "displayHeight": 233,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fapplications%2Fenclosures-cabinets.webp&w=640&q=75",
+          "alt": "Electrical cabinet manufacturing",
+          "naturalWidth": 475,
+          "naturalHeight": 267,
+          "displayWidth": 443,
+          "displayHeight": 233,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fsingle-table-fiber-laser-cutting-machine-applications%2Fkitchen-equipment.webp&w=640&q=75",
+          "alt": "Stainless steel kitchen equipment",
+          "naturalWidth": 475,
+          "naturalHeight": 267,
+          "displayWidth": 443,
+          "displayHeight": 233,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fsheet-and-tube-fiber-laser-cutting-machine-applications%2Fmetal-door-window-parts.webp&w=640&q=75",
+          "alt": "Metal doors and windows",
+          "naturalWidth": 475,
+          "naturalHeight": 710,
+          "displayWidth": 443,
+          "displayHeight": 233,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Felectro-hydraulic-servo-cnc-press-brake-applications%2Fsteel-structure-components.webp&w=640&q=75",
+          "alt": "General steel structure parts",
+          "naturalWidth": 475,
+          "naturalHeight": 712,
+          "displayWidth": 443,
+          "displayHeight": 233,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fproduct-detail-hero-background.webp&w=1440&q=75",
+          "alt": "",
+          "naturalWidth": 1440,
+          "naturalHeight": 720,
+          "displayWidth": 1440,
+          "displayHeight": 1088,
+          "loading": "lazy",
+          "complete": true
+        }
+      ]
+    },
+    {
+      "pagePath": "/products/series/bending-machines",
+      "viewport": "desktop",
+      "status": 200,
+      "imageElements": 17,
+      "brokenImages": [],
+      "images": [
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fzyron-header-logo-2026.webp&w=256&q=75",
+          "alt": "",
+          "naturalWidth": 189,
+          "naturalHeight": 126,
+          "displayWidth": 190,
+          "displayHeight": 48,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fexplorer%2Findustrial-studio-background.webp&w=1440&q=75",
+          "alt": "",
+          "naturalWidth": 1440,
+          "naturalHeight": 675,
+          "displayWidth": 1440,
+          "displayHeight": 840,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Fbending-machine-series.webp&w=1024&q=75",
+          "alt": "Bending Machine Series by ZYRON",
+          "naturalWidth": 864,
+          "naturalHeight": 486,
+          "displayWidth": 748,
+          "displayHeight": 907,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fbending%2Foverview%2Fpress-brake-vs-sheet-metal-folding-machine.webp&w=1024&q=75",
+          "alt": "Press brake bending and sheet metal folding principles",
+          "naturalWidth": 864,
+          "naturalHeight": 432,
+          "displayWidth": 791,
+          "displayHeight": 396,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2Fproducts%2Fcatalog%2Felectric-sheet-metal-folding-machine.png&w=768&q=75",
+          "alt": "Electric Sheet Metal Folding Machine by ZYRON",
+          "naturalWidth": 662,
+          "naturalHeight": 496,
+          "displayWidth": 684,
+          "displayHeight": 500,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2Fproducts%2Fcatalog%2Felectro-hydraulic-servo-cnc-press-brake.png&w=768&q=75",
+          "alt": "Electro-Hydraulic Servo CNC Press Brake by ZYRON",
+          "naturalWidth": 662,
+          "naturalHeight": 496,
+          "displayWidth": 684,
+          "displayHeight": 500,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2Fproducts%2Fcatalog%2Fhydraulic-sheet-metal-folding-machine.png&w=768&q=75",
+          "alt": "Hydraulic Sheet Metal Folding Machine by ZYRON",
+          "naturalWidth": 662,
+          "naturalHeight": 496,
+          "displayWidth": 684,
+          "displayHeight": 500,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2Fproducts%2Fcatalog%2Fmanual-sheet-metal-folding-machine.png&w=768&q=75",
+          "alt": "Manual Sheet Metal Folding Machine by ZYRON",
+          "naturalWidth": 662,
+          "naturalHeight": 496,
+          "displayWidth": 684,
+          "displayHeight": 500,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2Fproducts%2Fcatalog%2Fnc-hydraulic-press-brake.png&w=768&q=75",
+          "alt": "NC Hydraulic Press Brake by ZYRON",
+          "naturalWidth": 662,
+          "naturalHeight": 496,
+          "displayWidth": 684,
+          "displayHeight": 500,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2Fproducts%2Fcatalog%2Fpneumatic-sheet-metal-folding-machine.png&w=768&q=75",
+          "alt": "Pneumatic Sheet Metal Folding Machine by ZYRON",
+          "naturalWidth": 662,
+          "naturalHeight": 496,
+          "displayWidth": 684,
+          "displayHeight": 500,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2Fproducts%2Fcatalog%2Ftorsion-bar-cnc-press-brake.png&w=768&q=75",
+          "alt": "Torsion Bar CNC Press Brake by ZYRON",
+          "naturalWidth": 662,
+          "naturalHeight": 496,
+          "displayWidth": 684,
+          "displayHeight": 500,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fbending%2Fpress-brake-bending-force-diagram.webp&w=640&q=75",
+          "alt": "Air bending force diagram",
+          "naturalWidth": 559,
+          "naturalHeight": 526,
+          "displayWidth": 503,
+          "displayHeight": 473,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Fbending-machine-series.webp&w=1024&q=75",
+          "alt": "Press Brake Tooling for Bending Machine Series",
+          "naturalWidth": 907,
+          "naturalHeight": 510,
+          "displayWidth": 863,
+          "displayHeight": 531,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Fbending-machine-series.webp&w=640&q=75",
+          "alt": "Cabinets & Enclosures application for Bending Machine Series",
+          "naturalWidth": 460,
+          "naturalHeight": 259,
+          "displayWidth": 453,
+          "displayHeight": 283,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Fbending-machine-series.webp&w=640&q=75",
+          "alt": "HVAC Fabrication application for Bending Machine Series",
+          "naturalWidth": 460,
+          "naturalHeight": 259,
+          "displayWidth": 453,
+          "displayHeight": 283,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Fbending-machine-series.webp&w=640&q=75",
+          "alt": "Metal Furniture application for Bending Machine Series",
+          "naturalWidth": 460,
+          "naturalHeight": 259,
+          "displayWidth": 453,
+          "displayHeight": 283,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Fbending-machine-series.webp&w=640&q=75",
+          "alt": "Precision Components application for Bending Machine Series",
+          "naturalWidth": 460,
+          "naturalHeight": 259,
+          "displayWidth": 453,
+          "displayHeight": 283,
+          "loading": "lazy",
+          "complete": true
+        }
+      ]
+    },
+    {
+      "pagePath": "/products/series/laser-cutting-machines",
+      "viewport": "desktop",
+      "status": 200,
+      "imageElements": 12,
+      "brokenImages": [],
+      "images": [
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fzyron-header-logo-2026.webp&w=256&q=75",
+          "alt": "",
+          "naturalWidth": 189,
+          "naturalHeight": 126,
+          "displayWidth": 190,
+          "displayHeight": 48,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fexplorer%2Findustrial-studio-background.webp&w=1440&q=75",
+          "alt": "",
+          "naturalWidth": 1440,
+          "naturalHeight": 675,
+          "displayWidth": 1440,
+          "displayHeight": 840,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Ffiber-laser-cutting-machine-series.webp&w=1024&q=75",
+          "alt": "Fiber Laser Cutting Machine Series by ZYRON",
+          "naturalWidth": 864,
+          "naturalHeight": 486,
+          "displayWidth": 679,
+          "displayHeight": 823,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Flaser%2Foverview%2Ffiber-laser-cutting-principle.webp&w=1024&q=75",
+          "alt": "Fiber laser cutting principle showing the beam path, focusing lens, nozzle and workpiece",
+          "naturalWidth": 864,
+          "naturalHeight": 648,
+          "displayWidth": 791,
+          "displayHeight": 594,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Flaser%2Frange%2Fsingle-table-fiber-laser-cutting-machine.webp&w=768&q=75",
+          "alt": "Single-Table Fiber Laser Cutting Machine by ZYRON",
+          "naturalWidth": 662,
+          "naturalHeight": 496,
+          "displayWidth": 684,
+          "displayHeight": 576,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Flaser%2Frange%2Fsheet-and-tube-fiber-laser-cutting-machine.webp&w=768&q=75",
+          "alt": "Sheet and Tube Fiber Laser Cutting Machine by ZYRON",
+          "naturalWidth": 662,
+          "naturalHeight": 372,
+          "displayWidth": 684,
+          "displayHeight": 604,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Flaser%2Frange%2Ffiber-laser-tube-cutting-machine.webp&w=768&q=75",
+          "alt": "Fiber Tube Laser Cutting Machine by ZYRON",
+          "naturalWidth": 662,
+          "naturalHeight": 564,
+          "displayWidth": 684,
+          "displayHeight": 604,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Ffiber-laser-cutting-machine-series.webp&w=1024&q=75",
+          "alt": "Cutting Head for Fiber Laser Cutting Machine Series",
+          "naturalWidth": 907,
+          "naturalHeight": 510,
+          "displayWidth": 863,
+          "displayHeight": 531,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Ffiber-laser-cutting-machine-series.webp&w=640&q=75",
+          "alt": "Sheet Metal Processing application for Fiber Laser Cutting Machine Series",
+          "naturalWidth": 460,
+          "naturalHeight": 259,
+          "displayWidth": 453,
+          "displayHeight": 283,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Ffiber-laser-cutting-machine-series.webp&w=640&q=75",
+          "alt": "Tube Fabrication application for Fiber Laser Cutting Machine Series",
+          "naturalWidth": 460,
+          "naturalHeight": 259,
+          "displayWidth": 453,
+          "displayHeight": 283,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Ffiber-laser-cutting-machine-series.webp&w=640&q=75",
+          "alt": "Machinery Components application for Fiber Laser Cutting Machine Series",
+          "naturalWidth": 460,
+          "naturalHeight": 259,
+          "displayWidth": 453,
+          "displayHeight": 283,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Ffiber-laser-cutting-machine-series.webp&w=640&q=75",
+          "alt": "Metal Furniture application for Fiber Laser Cutting Machine Series",
+          "naturalWidth": 460,
+          "naturalHeight": 259,
+          "displayWidth": 453,
+          "displayHeight": 283,
+          "loading": "lazy",
+          "complete": true
+        }
+      ]
+    },
+    {
+      "pagePath": "/",
+      "viewport": "mobile",
+      "status": 200,
+      "imageElements": 23,
+      "brokenImages": [],
+      "images": [
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fzyron-header-logo-2026.webp&w=256&q=75",
+          "alt": "",
+          "naturalWidth": 189,
+          "naturalHeight": 126,
+          "displayWidth": 190,
+          "displayHeight": 48,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Fhydraulic-guillotine-shear.webp&w=390&q=75",
+          "alt": "Shearing Machine Series",
+          "naturalWidth": 390,
+          "naturalHeight": 292,
+          "displayWidth": 348,
+          "displayHeight": 319,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Felectro-hydraulic-servo-cnc-press-brake.webp&w=390&q=75",
+          "alt": "Bending Machine Series",
+          "naturalWidth": 390,
+          "naturalHeight": 292,
+          "displayWidth": 348,
+          "displayHeight": 319,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Fexchange-table-fiber-laser-cutting-machine.webp&w=390&q=75",
+          "alt": "Fiber Laser Cutting Machine Series",
+          "naturalWidth": 390,
+          "naturalHeight": 292,
+          "displayWidth": 348,
+          "displayHeight": 319,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Fhydraulic-four-roll-plate-rolling-machine.webp&w=390&q=75",
+          "alt": "Plate Rolling Machine Series",
+          "naturalWidth": 390,
+          "naturalHeight": 292,
+          "displayWidth": 348,
+          "displayHeight": 319,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Ffour-column-hydraulic-press.webp&w=390&q=75",
+          "alt": "Press Machine Series",
+          "naturalWidth": 390,
+          "naturalHeight": 292,
+          "displayWidth": 348,
+          "displayHeight": 319,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Fu-shaped-auto-duct-production-line-5.webp&w=390&q=75",
+          "alt": "Rectangular Duct Production Machine Series",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 348,
+          "displayHeight": 319,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Fsteel-strip-spiral-duct-production-line.webp&w=390&q=75",
+          "alt": "Round Duct Production Machine Series",
+          "naturalWidth": 390,
+          "naturalHeight": 292,
+          "displayWidth": 348,
+          "displayHeight": 319,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fcatalog%2Fdual-shaft-shredder.webp&w=390&q=75",
+          "alt": "Shredder Series",
+          "naturalWidth": 390,
+          "naturalHeight": 292,
+          "displayWidth": 348,
+          "displayHeight": 319,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Ffactory-showcase.webp&w=390&q=75",
+          "alt": "ZYRON Heavy Industry factory exterior",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 390,
+          "displayHeight": 993,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Ffactory-showcase.webp&w=390&q=75",
+          "alt": "ZYRON machinery production environment",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 348,
+          "displayHeight": 403,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-01.webp&w=390&q=75",
+          "alt": "Precision on the show floor.",
+          "naturalWidth": 390,
+          "naturalHeight": 292,
+          "displayWidth": 348,
+          "displayHeight": 331,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-02.webp&w=390&q=75",
+          "alt": "Built to bend. Built to last.",
+          "naturalWidth": 390,
+          "naturalHeight": 292,
+          "displayWidth": 348,
+          "displayHeight": 331,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-03.webp&w=390&q=75",
+          "alt": "Closer to global customers.",
+          "naturalWidth": 390,
+          "naturalHeight": 260,
+          "displayWidth": 348,
+          "displayHeight": 331,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-04.webp&w=390&q=75",
+          "alt": "A stronger industrial presence.",
+          "naturalWidth": 390,
+          "naturalHeight": 292,
+          "displayWidth": 348,
+          "displayHeight": 331,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-05.webp&w=390&q=75",
+          "alt": "Machines customers can inspect.",
+          "naturalWidth": 390,
+          "naturalHeight": 292,
+          "displayWidth": 348,
+          "displayHeight": 331,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-06.webp&w=390&q=75",
+          "alt": "Engineering in conversation.",
+          "naturalWidth": 390,
+          "naturalHeight": 292,
+          "displayWidth": 348,
+          "displayHeight": 331,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-01.webp&w=96&q=75",
+          "alt": "",
+          "naturalWidth": 66,
+          "naturalHeight": 49,
+          "displayWidth": 57,
+          "displayHeight": 39,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-02.webp&w=96&q=75",
+          "alt": "",
+          "naturalWidth": 66,
+          "naturalHeight": 49,
+          "displayWidth": 57,
+          "displayHeight": 39,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-03.webp&w=96&q=75",
+          "alt": "",
+          "naturalWidth": 66,
+          "naturalHeight": 44,
+          "displayWidth": 57,
+          "displayHeight": 39,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-04.webp&w=96&q=75",
+          "alt": "",
+          "naturalWidth": 66,
+          "naturalHeight": 49,
+          "displayWidth": 57,
+          "displayHeight": 39,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-05.webp&w=96&q=75",
+          "alt": "",
+          "naturalWidth": 66,
+          "naturalHeight": 49,
+          "displayWidth": 57,
+          "displayHeight": 39,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fexhibition%2Fexhibition-booth-06.webp&w=96&q=75",
+          "alt": "",
+          "naturalWidth": 66,
+          "naturalHeight": 49,
+          "displayWidth": 58,
+          "displayHeight": 39,
+          "loading": "lazy",
+          "complete": true
+        }
+      ]
+    },
+    {
+      "pagePath": "/products/series/shearing-machines",
+      "viewport": "mobile",
+      "status": 200,
+      "imageElements": 16,
+      "brokenImages": [],
+      "images": [
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fzyron-header-logo-2026.webp&w=256&q=75",
+          "alt": "",
+          "naturalWidth": 189,
+          "naturalHeight": 126,
+          "displayWidth": 190,
+          "displayHeight": 48,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fexplorer%2Findustrial-studio-background.webp&w=390&q=75",
+          "alt": "",
+          "naturalWidth": 390,
+          "naturalHeight": 183,
+          "displayWidth": 390,
+          "displayHeight": 1201,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fhydraulic-guillotine-shearing-machine-hero.webp&w=390&q=75",
+          "alt": "ZYRON hydraulic guillotine shearing machine for accurate sheet metal cutting",
+          "naturalWidth": 390,
+          "naturalHeight": 260,
+          "displayWidth": 390,
+          "displayHeight": 330,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Foverview%2Fguillotine-vs-swing-beam-shear-cutting-mechanism.webp&w=390&q=75",
+          "alt": "Comparison of guillotine and swing beam shear cutting principles",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 358,
+          "displayHeight": 201,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fhydraulic-guillotine-shearing-machine-hero.webp&w=390&q=75",
+          "alt": "ZYRON hydraulic guillotine shearing machine for precision sheet metal cutting",
+          "naturalWidth": 390,
+          "naturalHeight": 260,
+          "displayWidth": 356,
+          "displayHeight": 290,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fproduct-range%2Fhydraulic-swing-beam-shearing-machine.webp&w=390&q=75",
+          "alt": "ZYRON hydraulic swing beam shearing machine for sheet metal fabrication",
+          "naturalWidth": 390,
+          "naturalHeight": 260,
+          "displayWidth": 356,
+          "displayHeight": 290,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fproduct-range%2Fenergy-saving-electric-shearing-machine.webp&w=390&q=75",
+          "alt": "ZYRON energy-saving electric shearing machine for daily sheet metal cutting",
+          "naturalWidth": 390,
+          "naturalHeight": 260,
+          "displayWidth": 356,
+          "displayHeight": 290,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fproduct-range%2Fsmall-electric-sheet-metal-shearing-machine.webp&w=390&q=75",
+          "alt": "ZYRON small electric sheet metal shearing machine for compact workshops",
+          "naturalWidth": 390,
+          "naturalHeight": 260,
+          "displayWidth": 356,
+          "displayHeight": 290,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fproduct-range%2Ffoot-operated-sheet-metal-shear.webp&w=390&q=75",
+          "alt": "ZYRON foot-operated sheet metal shear for manual cutting",
+          "naturalWidth": 390,
+          "naturalHeight": 260,
+          "displayWidth": 356,
+          "displayHeight": 290,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fcore-components%2Fprecision-shearing-blades.webp&w=390&q=75",
+          "alt": "ZYRON precision shearing machine blades made from high-alloy tool steel with four cutting edges.",
+          "naturalWidth": 390,
+          "naturalHeight": 195,
+          "displayWidth": 366,
+          "displayHeight": 183,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Findustries%2Fsheet-metal-fabrication-and-machinery-manufacturing.webp&w=390&q=75",
+          "alt": "Sheet metal blanks prepared for industrial fabrication and further processing",
+          "naturalWidth": 390,
+          "naturalHeight": 293,
+          "displayWidth": 358,
+          "displayHeight": 224,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Findustries%2Fhvac-and-ventilation-systems.webp&w=390&q=75",
+          "alt": "Galvanized sheet metal components used in HVAC duct manufacturing",
+          "naturalWidth": 390,
+          "naturalHeight": 293,
+          "displayWidth": 358,
+          "displayHeight": 224,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Findustries%2Felectrical-and-power-distribution-equipment-manufacturing.webp&w=390&q=75",
+          "alt": "Sheet metal electrical enclosures and control cabinet housings",
+          "naturalWidth": 390,
+          "naturalHeight": 293,
+          "displayWidth": 358,
+          "displayHeight": 224,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Findustries%2Fcommercial-kitchen-and-foodservice-equipment-manufacturing.webp&w=390&q=75",
+          "alt": "Stainless steel sheets and fabricated components for commercial kitchen equipment",
+          "naturalWidth": 390,
+          "naturalHeight": 293,
+          "displayWidth": 358,
+          "displayHeight": 224,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Findustries%2Fmetal-building-envelopes-and-architectural-finishes.webp&w=390&q=75",
+          "alt": "Metal roofing sheets and architectural sheet metal components",
+          "naturalWidth": 390,
+          "naturalHeight": 293,
+          "displayWidth": 358,
+          "displayHeight": 224,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Findustries%2Findustrial-equipment-repair-and-retrofitting.webp&w=390&q=75",
+          "alt": "Sheet metal machine housings guards and structural components for machinery manufacturing",
+          "naturalWidth": 390,
+          "naturalHeight": 293,
+          "displayWidth": 358,
+          "displayHeight": 224,
+          "loading": "lazy",
+          "complete": true
+        }
+      ]
+    },
+    {
+      "pagePath": "/products/hydraulic-guillotine-shear",
+      "viewport": "mobile",
+      "status": 200,
+      "imageElements": 38,
+      "brokenImages": [],
+      "images": [
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fzyron-header-logo-2026.webp&w=256&q=75",
+          "alt": "",
+          "naturalWidth": 189,
+          "naturalHeight": 126,
+          "displayWidth": 190,
+          "displayHeight": 48,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fproduct-detail-hero-background.webp&w=390&q=75",
+          "alt": "",
+          "naturalWidth": 390,
+          "naturalHeight": 195,
+          "displayWidth": 390,
+          "displayHeight": 1450,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fhydraulic-guillotine-shearing-machine-white.webp&w=390&q=75",
+          "alt": "ZYRON hydraulic guillotine shearing machine",
+          "naturalWidth": 390,
+          "naturalHeight": 260,
+          "displayWidth": 378,
+          "displayHeight": 302,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fproduct-detail-hero-background.webp&w=390&q=75",
+          "alt": "",
+          "naturalWidth": 390,
+          "naturalHeight": 195,
+          "displayWidth": 390,
+          "displayHeight": 1589,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fhydraulic-guillotine-shearing-machine-white.webp&w=390&q=75",
+          "alt": "ZYRON hydraulic guillotine shearing machine",
+          "naturalWidth": 390,
+          "naturalHeight": 260,
+          "displayWidth": 350,
+          "displayHeight": 226,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fproduct-detail-hero-background.webp&w=390&q=75",
+          "alt": "",
+          "naturalWidth": 390,
+          "naturalHeight": 195,
+          "displayWidth": 390,
+          "displayHeight": 2134,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fhydraulic-guillotine-shearing-machine-white.webp&w=390&q=75",
+          "alt": "ZYRON hydraulic guillotine shearing machine",
+          "naturalWidth": 390,
+          "naturalHeight": 260,
+          "displayWidth": 350,
+          "displayHeight": 263,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fhigh-alloy-tool-steel-blade-clean.webp&w=390&q=75",
+          "alt": "Shearing blade assembly",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 350,
+          "displayHeight": 263,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fpolyurethane-hold-down-system-clean.webp&w=390&q=75",
+          "alt": "Sheet hold-down device",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 350,
+          "displayHeight": 263,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fmanual-backgauge-clean.webp&w=390&q=75",
+          "alt": "Back gauge positioning assembly",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 350,
+          "displayHeight": 263,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fball-transfer-units-clean.webp&w=390&q=75",
+          "alt": "Sheet support and transfer surface",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 350,
+          "displayHeight": 263,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fbrake-assembly-clean.webp&w=390&q=75",
+          "alt": "Blade clearance adjustment assembly",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 350,
+          "displayHeight": 263,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fproduct-detail-hero-background.webp&w=390&q=75",
+          "alt": "",
+          "naturalWidth": 390,
+          "naturalHeight": 195,
+          "displayWidth": 390,
+          "displayHeight": 2406,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fproduct-detail-hero-background.webp&w=390&q=75",
+          "alt": "",
+          "naturalWidth": 390,
+          "naturalHeight": 195,
+          "displayWidth": 390,
+          "displayHeight": 2643,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2Fproducts%2Ffoot-shear-content%2Fmaterial-mild-steel.webp&w=390&q=75",
+          "alt": "Mild steel sheets",
+          "naturalWidth": 390,
+          "naturalHeight": 244,
+          "displayWidth": 348,
+          "displayHeight": 176,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2Fproducts%2Ffoot-shear-content%2Fmaterial-stainless-steel.webp&w=390&q=75",
+          "alt": "Stainless steel sheets",
+          "naturalWidth": 390,
+          "naturalHeight": 244,
+          "displayWidth": 348,
+          "displayHeight": 176,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2Fproducts%2Ffoot-shear-content%2Fmaterial-galvanized-steel.webp&w=390&q=75",
+          "alt": "Galvanized steel sheets",
+          "naturalWidth": 390,
+          "naturalHeight": 244,
+          "displayWidth": 348,
+          "displayHeight": 176,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2Fproducts%2Ffoot-shear-content%2Fmaterial-aluminum.webp&w=390&q=75",
+          "alt": "Aluminum sheets",
+          "naturalWidth": 390,
+          "naturalHeight": 244,
+          "displayWidth": 348,
+          "displayHeight": 176,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2Fproducts%2Ffoot-shear-content%2Fmaterial-copper.webp&w=390&q=75",
+          "alt": "Copper sheets",
+          "naturalWidth": 390,
+          "naturalHeight": 244,
+          "displayWidth": 348,
+          "displayHeight": 176,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2Fproducts%2Ffoot-shear-content%2Fmaterial-brass.webp&w=390&q=75",
+          "alt": "Brass sheets",
+          "naturalWidth": 390,
+          "naturalHeight": 244,
+          "displayWidth": 348,
+          "displayHeight": 176,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fproduct-detail-hero-background.webp&w=390&q=75",
+          "alt": "",
+          "naturalWidth": 390,
+          "naturalHeight": 195,
+          "displayWidth": 390,
+          "displayHeight": 2940,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fproduct-detail-hero-background.webp&w=390&q=75",
+          "alt": "",
+          "naturalWidth": 390,
+          "naturalHeight": 195,
+          "displayWidth": 390,
+          "displayHeight": 3800,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fdetail-control-box.webp&w=390&q=75",
+          "alt": "CNC control system",
+          "naturalWidth": 390,
+          "naturalHeight": 292,
+          "displayWidth": 348,
+          "displayHeight": 240,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fhigh-alloy-tool-steel-blade-clean.webp&w=390&q=75",
+          "alt": "Blade gap adjustment assembly",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 348,
+          "displayHeight": 240,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fpolyurethane-hold-down-system-clean.webp&w=390&q=75",
+          "alt": "Automatic rake angle adjustment",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 348,
+          "displayHeight": 240,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fmanual-backgauge-clean.webp&w=390&q=75",
+          "alt": "Servo driven backgauge",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 348,
+          "displayHeight": 240,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fmanual-backgauge-clean.webp&w=390&q=75",
+          "alt": "Extended backgauge",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 348,
+          "displayHeight": 240,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Fball-transfer-units-clean.webp&w=390&q=75",
+          "alt": "Pneumatic sheet support system",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 348,
+          "displayHeight": 240,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fsmall-electric%2Fdetails%2Felectrical-control-box-clean.webp&w=390&q=75",
+          "alt": "Safety protection equipment",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 348,
+          "displayHeight": 240,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fshearing%2Fcore-components%2Fprecision-shearing-blades.webp&w=390&q=75",
+          "alt": "Precision shearing blades",
+          "naturalWidth": 390,
+          "naturalHeight": 195,
+          "displayWidth": 348,
+          "displayHeight": 240,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fproduct-detail-hero-background.webp&w=390&q=75",
+          "alt": "",
+          "naturalWidth": 390,
+          "naturalHeight": 195,
+          "displayWidth": 390,
+          "displayHeight": 2887,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2Fproducts%2Ffoot-shear-content%2Fmaterial-mild-steel.webp&w=390&q=75",
+          "alt": "Sheet metal blanks in a fabrication workshop",
+          "naturalWidth": 390,
+          "naturalHeight": 244,
+          "displayWidth": 348,
+          "displayHeight": 183,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fapplications%2Fhvac-ductwork.webp&w=390&q=75",
+          "alt": "HVAC duct production",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 348,
+          "displayHeight": 183,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fapplications%2Fenclosures-cabinets.webp&w=390&q=75",
+          "alt": "Electrical cabinet manufacturing",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 348,
+          "displayHeight": 183,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fsingle-table-fiber-laser-cutting-machine-applications%2Fkitchen-equipment.webp&w=390&q=75",
+          "alt": "Stainless steel kitchen equipment",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 348,
+          "displayHeight": 183,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fsheet-and-tube-fiber-laser-cutting-machine-applications%2Fmetal-door-window-parts.webp&w=390&q=75",
+          "alt": "Metal doors and windows",
+          "naturalWidth": 390,
+          "naturalHeight": 583,
+          "displayWidth": 348,
+          "displayHeight": 183,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Felectro-hydraulic-servo-cnc-press-brake-applications%2Fsteel-structure-components.webp&w=390&q=75",
+          "alt": "General steel structure parts",
+          "naturalWidth": 390,
+          "naturalHeight": 585,
+          "displayWidth": 348,
+          "displayHeight": 183,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fproduct-detail-hero-background.webp&w=390&q=75",
+          "alt": "",
+          "naturalWidth": 390,
+          "naturalHeight": 195,
+          "displayWidth": 390,
+          "displayHeight": 2042,
+          "loading": "lazy",
+          "complete": true
+        }
+      ]
+    },
+    {
+      "pagePath": "/products/series/bending-machines",
+      "viewport": "mobile",
+      "status": 200,
+      "imageElements": 17,
+      "brokenImages": [],
+      "images": [
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fzyron-header-logo-2026.webp&w=256&q=75",
+          "alt": "",
+          "naturalWidth": 189,
+          "naturalHeight": 126,
+          "displayWidth": 190,
+          "displayHeight": 48,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fexplorer%2Findustrial-studio-background.webp&w=390&q=75",
+          "alt": "",
+          "naturalWidth": 390,
+          "naturalHeight": 183,
+          "displayWidth": 390,
+          "displayHeight": 1174,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Fbending-machine-series.webp&w=390&q=75",
+          "alt": "Bending Machine Series by ZYRON",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 390,
+          "displayHeight": 330,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fbending%2Foverview%2Fpress-brake-vs-sheet-metal-folding-machine.webp&w=390&q=75",
+          "alt": "Press brake bending and sheet metal folding principles",
+          "naturalWidth": 390,
+          "naturalHeight": 195,
+          "displayWidth": 358,
+          "displayHeight": 179,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2Fproducts%2Fcatalog%2Felectric-sheet-metal-folding-machine.png&w=390&q=75",
+          "alt": "Electric Sheet Metal Folding Machine by ZYRON",
+          "naturalWidth": 390,
+          "naturalHeight": 293,
+          "displayWidth": 356,
+          "displayHeight": 290,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2Fproducts%2Fcatalog%2Felectro-hydraulic-servo-cnc-press-brake.png&w=390&q=75",
+          "alt": "Electro-Hydraulic Servo CNC Press Brake by ZYRON",
+          "naturalWidth": 390,
+          "naturalHeight": 293,
+          "displayWidth": 356,
+          "displayHeight": 290,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2Fproducts%2Fcatalog%2Fhydraulic-sheet-metal-folding-machine.png&w=390&q=75",
+          "alt": "Hydraulic Sheet Metal Folding Machine by ZYRON",
+          "naturalWidth": 390,
+          "naturalHeight": 293,
+          "displayWidth": 356,
+          "displayHeight": 290,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2Fproducts%2Fcatalog%2Fmanual-sheet-metal-folding-machine.png&w=390&q=75",
+          "alt": "Manual Sheet Metal Folding Machine by ZYRON",
+          "naturalWidth": 390,
+          "naturalHeight": 293,
+          "displayWidth": 356,
+          "displayHeight": 290,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2Fproducts%2Fcatalog%2Fnc-hydraulic-press-brake.png&w=390&q=75",
+          "alt": "NC Hydraulic Press Brake by ZYRON",
+          "naturalWidth": 390,
+          "naturalHeight": 293,
+          "displayWidth": 356,
+          "displayHeight": 290,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2Fproducts%2Fcatalog%2Fpneumatic-sheet-metal-folding-machine.png&w=390&q=75",
+          "alt": "Pneumatic Sheet Metal Folding Machine by ZYRON",
+          "naturalWidth": 390,
+          "naturalHeight": 293,
+          "displayWidth": 356,
+          "displayHeight": 290,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2Fproducts%2Fcatalog%2Ftorsion-bar-cnc-press-brake.png&w=390&q=75",
+          "alt": "Torsion Bar CNC Press Brake by ZYRON",
+          "naturalWidth": 390,
+          "naturalHeight": 293,
+          "displayWidth": 356,
+          "displayHeight": 290,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fbending%2Fpress-brake-bending-force-diagram.webp&w=390&q=75",
+          "alt": "Air bending force diagram",
+          "naturalWidth": 390,
+          "naturalHeight": 367,
+          "displayWidth": 312,
+          "displayHeight": 294,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Fbending-machine-series.webp&w=390&q=75",
+          "alt": "Press Brake Tooling for Bending Machine Series",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 366,
+          "displayHeight": 183,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Fbending-machine-series.webp&w=390&q=75",
+          "alt": "Cabinets & Enclosures application for Bending Machine Series",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 358,
+          "displayHeight": 224,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Fbending-machine-series.webp&w=390&q=75",
+          "alt": "HVAC Fabrication application for Bending Machine Series",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 358,
+          "displayHeight": 224,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Fbending-machine-series.webp&w=390&q=75",
+          "alt": "Metal Furniture application for Bending Machine Series",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 358,
+          "displayHeight": 224,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Fbending-machine-series.webp&w=390&q=75",
+          "alt": "Precision Components application for Bending Machine Series",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 358,
+          "displayHeight": 224,
+          "loading": "lazy",
+          "complete": true
+        }
+      ]
+    },
+    {
+      "pagePath": "/products/series/laser-cutting-machines",
+      "viewport": "mobile",
+      "status": 200,
+      "imageElements": 12,
+      "brokenImages": [],
+      "images": [
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fbrand%2Fzyron-header-logo-2026.webp&w=256&q=75",
+          "alt": "",
+          "naturalWidth": 189,
+          "naturalHeight": 126,
+          "displayWidth": 190,
+          "displayHeight": 48,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fexplorer%2Findustrial-studio-background.webp&w=390&q=75",
+          "alt": "",
+          "naturalWidth": 390,
+          "naturalHeight": 183,
+          "displayWidth": 390,
+          "displayHeight": 1174,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Ffiber-laser-cutting-machine-series.webp&w=390&q=75",
+          "alt": "Fiber Laser Cutting Machine Series by ZYRON",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 390,
+          "displayHeight": 330,
+          "loading": "auto",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Flaser%2Foverview%2Ffiber-laser-cutting-principle.webp&w=390&q=75",
+          "alt": "Fiber laser cutting principle showing the beam path, focusing lens, nozzle and workpiece",
+          "naturalWidth": 390,
+          "naturalHeight": 293,
+          "displayWidth": 358,
+          "displayHeight": 269,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Flaser%2Frange%2Fsingle-table-fiber-laser-cutting-machine.webp&w=390&q=75",
+          "alt": "Single-Table Fiber Laser Cutting Machine by ZYRON",
+          "naturalWidth": 390,
+          "naturalHeight": 292,
+          "displayWidth": 356,
+          "displayHeight": 290,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Flaser%2Frange%2Fsheet-and-tube-fiber-laser-cutting-machine.webp&w=390&q=75",
+          "alt": "Sheet and Tube Fiber Laser Cutting Machine by ZYRON",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 356,
+          "displayHeight": 290,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Flaser%2Frange%2Ffiber-laser-tube-cutting-machine.webp&w=390&q=75",
+          "alt": "Fiber Tube Laser Cutting Machine by ZYRON",
+          "naturalWidth": 390,
+          "naturalHeight": 333,
+          "displayWidth": 356,
+          "displayHeight": 290,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Ffiber-laser-cutting-machine-series.webp&w=390&q=75",
+          "alt": "Cutting Head for Fiber Laser Cutting Machine Series",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 366,
+          "displayHeight": 183,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Ffiber-laser-cutting-machine-series.webp&w=390&q=75",
+          "alt": "Sheet Metal Processing application for Fiber Laser Cutting Machine Series",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 358,
+          "displayHeight": 224,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Ffiber-laser-cutting-machine-series.webp&w=390&q=75",
+          "alt": "Tube Fabrication application for Fiber Laser Cutting Machine Series",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 358,
+          "displayHeight": 224,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Ffiber-laser-cutting-machine-series.webp&w=390&q=75",
+          "alt": "Machinery Components application for Fiber Laser Cutting Machine Series",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 358,
+          "displayHeight": 224,
+          "loading": "lazy",
+          "complete": true
+        },
+        {
+          "src": "http://localhost:3100/_next/image?url=%2F_optimized%2Fproducts%2Fseries-heroes%2Ffiber-laser-cutting-machine-series.webp&w=390&q=75",
+          "alt": "Metal Furniture application for Fiber Laser Cutting Machine Series",
+          "naturalWidth": 390,
+          "naturalHeight": 219,
+          "displayWidth": 358,
+          "displayHeight": 224,
+          "loading": "lazy",
+          "complete": true
+        }
+      ]
+    }
+  ]
+}

@@ -16,7 +16,7 @@ const category: CategoryPageCategory = {
   name: "Fiber Laser Cutting Machine Series",
   summary: "Fiber laser cutting systems.",
   description: "Fiber laser cutting systems.",
-  heroImage: "/products/series-heroes/fiber-laser-cutting-machine-series.png",
+  heroImage: "/_optimized/products/series-heroes/fiber-laser-cutting-machine-series.webp",
   capability: "Precision Fiber Laser Cutting",
 };
 
@@ -51,7 +51,7 @@ describe("fiber laser overview diagram", () => {
       eyebrow: "FIBER LASER CUTTING MACHINE SERIES OVERVIEW",
       title: "Keep this title",
       paragraphs: ["Keep paragraph one", "Keep paragraph two"],
-      image: "/products/series-heroes/fiber-laser-cutting-machine-series.png",
+      image: "/_optimized/products/series-heroes/fiber-laser-cutting-machine-series.webp",
       diagramAnnotations: [],
     };
 
@@ -75,7 +75,7 @@ describe("fiber laser overview diagram", () => {
       nodes: [
         customHero,
         ...document.nodes.slice(1).map((node) => node.id === legacyOverview.id
-          ? { ...node, content: { ...(node.content as Record<string, unknown>), image: "/products/series-heroes/fiber-laser-cutting-machine-series.png", diagramAnnotations: [] } }
+          ? { ...node, content: { ...(node.content as Record<string, unknown>), image: "/_optimized/products/series-heroes/fiber-laser-cutting-machine-series.webp", diagramAnnotations: [] } }
           : node),
       ],
     };

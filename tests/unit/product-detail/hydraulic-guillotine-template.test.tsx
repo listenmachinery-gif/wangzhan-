@@ -15,7 +15,7 @@ const content = upgradeHydraulicGuillotineProductDetailContent(createProductDeta
   summary: "Verified hydraulic guillotine shear.",
   description: "Verified product description.",
   categoryName: "Shearing Machines",
-  image: "/products/shearing/hydraulic-guillotine-shearing-machine-transparent.png",
+  image: "/_optimized/products/shearing/hydraulic-guillotine-shearing-machine-transparent.webp",
   imageAlt: "ZYRON hydraulic guillotine shearing machine",
   modules: [{ type: "TECHNICAL", data: { columns: [{ key: "model", label: "Model" }, { key: "length", label: "Cutting length", unit: "mm" }], rows: [{ model: "QC11Y-6×3200", length: "3200" }] } }],
   legacy: { highlights: [], specs: [], applications: [], options: [] },

@@ -15,7 +15,7 @@ const category: CategoryPageCategory = {
   name: "Bending Machines",
   summary: "Sheet metal bending and folding equipment.",
   description: "Industrial press brake and folding solutions.",
-  heroImage: "/products/product-center-hero.png",
+  heroImage: "/_optimized/products/product-center-hero.webp",
   capability: "Precision Forming",
 };
 

@@ -57,84 +57,84 @@ export const applicationPhotos: readonly ApplicationPhoto[] = [
     title: "Metal furniture",
     text: "Round, square and rectangular tube parts can be prepared with cut ends, holes and slots before welding furniture frames.",
     image:
-      "/products/fiber-tube-laser-cutting-machine-applications/metal-furniture.jpg",
+      "/_optimized/products/fiber-tube-laser-cutting-machine-applications/metal-furniture.webp",
     alt: "Real metal furniture made from shaped metal tube frames",
   },
   {
     title: "Fitness equipment",
     text: "Dedicated tube processing suits equipment frames, supports and connection features that need repeatable fit-up.",
     image:
-      "/products/fiber-tube-laser-cutting-machine-applications/fitness-equipment.jpg",
+      "/_optimized/products/fiber-tube-laser-cutting-machine-applications/fitness-equipment.webp",
     alt: "Real fitness equipment with welded metal tube frames",
   },
   {
     title: "Guardrail and fence",
     text: "Tube and profile parts can be cut to length and prepared with connection holes before rail and fence assembly.",
     image:
-      "/products/fiber-tube-laser-cutting-machine-applications/guardrail-fence.jpg",
+      "/_optimized/products/fiber-tube-laser-cutting-machine-applications/guardrail-fence.webp",
     alt: "Real steel guardrail constructed from metal profiles",
   },
   {
     title: "Door and window frame",
     text: "Profile cutting supports frame members, mounting features and joining geometry when the tube shape matches the selected chuck system.",
     image:
-      "/products/fiber-tube-laser-cutting-machine-applications/door-window-frame.jpg",
+      "/_optimized/products/fiber-tube-laser-cutting-machine-applications/door-window-frame.webp",
     alt: "Real metal door and window frame application",
   },
   {
     title: "Machinery frame",
     text: "Structural tube members can be prepared with holes, slots and connection contours for downstream welding and assembly.",
     image:
-      "/products/fiber-tube-laser-cutting-machine-applications/machinery-frame.jpg",
+      "/_optimized/products/fiber-tube-laser-cutting-machine-applications/machinery-frame.webp",
     alt: "Real machinery manufacturing environment with metal frame production",
   },
   {
     title: "Shelf and rack manufacturing",
     text: "Repeated upright, beam and brace parts benefit from a coordinated tube-cutting workflow before rack assembly.",
     image:
-      "/products/fiber-tube-laser-cutting-machine-applications/shelf-rack-manufacturing.jpg",
+      "/_optimized/products/fiber-tube-laser-cutting-machine-applications/shelf-rack-manufacturing.webp",
     alt: "Real industrial warehouse with steel shelf and rack structures",
   },
   {
     title: "Automotive and motorcycle parts",
     text: "Tube components and brackets can be prepared for fixtures and welding when material, section and tolerance requirements are confirmed.",
     image:
-      "/products/fiber-tube-laser-cutting-machine-applications/automotive-motorcycle-parts.jpg",
+      "/_optimized/products/fiber-tube-laser-cutting-machine-applications/automotive-motorcycle-parts.webp",
     alt: "Real automotive metal part welding and fabrication",
   },
   {
     title: "Agricultural machinery",
     text: "Frame tubes, guards and support members can move from programmed cutting to bending, welding and final machine assembly.",
     image:
-      "/products/fiber-tube-laser-cutting-machine-applications/agricultural-machinery.jpg",
+      "/_optimized/products/fiber-tube-laser-cutting-machine-applications/agricultural-machinery.webp",
     alt: "Real agricultural machinery with structural metal components",
   },
   {
     title: "Construction machinery",
     text: "The process supports selected structural tube and profile components used around equipment frames, guards and access structures.",
     image:
-      "/products/fiber-tube-laser-cutting-machine-applications/construction-machinery.jpg",
+      "/_optimized/products/fiber-tube-laser-cutting-machine-applications/construction-machinery.webp",
     alt: "Real construction machinery operating on a work site",
   },
   {
     title: "Steel structure tube parts",
     text: "Connection holes, tube ends and selected profiles can be prepared for structural welding when the configuration is matched to the drawing.",
     image:
-      "/products/fiber-tube-laser-cutting-machine-applications/steel-structure-tube-parts.jpg",
+      "/_optimized/products/fiber-tube-laser-cutting-machine-applications/steel-structure-tube-parts.webp",
     alt: "Real steel structure component fabrication in a workshop",
   },
   {
     title: "Stainless steel products",
     text: "Stainless tube parts can be cut for product frames and assemblies with power, gas and edge-quality requirements selected together.",
     image:
-      "/products/fiber-tube-laser-cutting-machine-applications/stainless-steel-products.jpg",
+      "/_optimized/products/fiber-tube-laser-cutting-machine-applications/stainless-steel-products.webp",
     alt: "Real stainless steel product fabrication environment",
   },
   {
     title: "General tube fabrication workshop",
     text: "A dedicated system gives mixed tube orders a clear path from drawings and clamping to finished parts and welding.",
     image:
-      "/products/fiber-tube-laser-cutting-machine-applications/general-tube-fabrication-workshop.jpg",
+      "/_optimized/products/fiber-tube-laser-cutting-machine-applications/general-tube-fabrication-workshop.webp",
     alt: "Real general metal fabrication workshop processing tube components",
   },
 ] as const;

@@ -44,77 +44,77 @@ export const applicationPhotos: readonly ApplicationPhoto[] = [
     title: "Sheet metal fabrication",
     text: "Supports mixed jobs that combine flat brackets, panels and connection parts with tube-based frames or structures.",
     image:
-      "/products/sheet-and-tube-fiber-laser-cutting-machine-applications/sheet-metal-fabrication.jpg",
+      "/_optimized/products/sheet-and-tube-fiber-laser-cutting-machine-applications/sheet-metal-fabrication.webp",
     alt: "Real sheet metal fabrication work in an industrial workshop",
   },
   {
     title: "Metal furniture",
     text: "Prepares sheet details and tubular furniture structures from one coordinated front-end cutting system.",
     image:
-      "/products/sheet-and-tube-fiber-laser-cutting-machine-applications/metal-furniture.jpg",
+      "/_optimized/products/sheet-and-tube-fiber-laser-cutting-machine-applications/metal-furniture.webp",
     alt: "Real metal furniture made with sheet and tube components",
   },
   {
     title: "Fitness equipment",
     text: "Fits products that use tube frames together with sheet gussets, mounting plates, slots and connection points.",
     image:
-      "/products/sheet-and-tube-fiber-laser-cutting-machine-applications/fitness-equipment.jpg",
+      "/_optimized/products/sheet-and-tube-fiber-laser-cutting-machine-applications/fitness-equipment.webp",
     alt: "Real fitness equipment with metal tube and sheet structures",
   },
   {
     title: "Guardrail and fence",
     text: "Cuts suitable rail tubes, frame profiles, decorative elements and mounting plates when the chuck configuration supports them.",
     image:
-      "/products/sheet-and-tube-fiber-laser-cutting-machine-applications/guardrail-fence.jpg",
+      "/_optimized/products/sheet-and-tube-fiber-laser-cutting-machine-applications/guardrail-fence.webp",
     alt: "Real metal guardrail and fence structure",
   },
   {
     title: "Electrical cabinet and enclosure",
     text: "Cuts flat cabinet panels and brackets while adding tube capability for bases, supports and protective frames.",
     image:
-      "/products/electro-hydraulic-servo-cnc-press-brake-applications/electrical-cabinet-manufacturing.jpg",
+      "/_optimized/products/electro-hydraulic-servo-cnc-press-brake-applications/electrical-cabinet-manufacturing.webp",
     alt: "Real electrical cabinet and enclosure production environment",
   },
   {
     title: "Machinery frame and structure",
     text: "Combines plate covers, brackets and guards with round, square or rectangular structural tube work.",
     image:
-      "/products/sheet-and-tube-fiber-laser-cutting-machine-applications/machinery-frame-structure.jpg",
+      "/_optimized/products/sheet-and-tube-fiber-laser-cutting-machine-applications/machinery-frame-structure.webp",
     alt: "Real machinery manufacturing and metal frame environment",
   },
   {
     title: "Stainless steel products",
     text: "Processes configured stainless sheet and tube parts for housings, frames and fabricated products.",
     image:
-      "/products/electro-hydraulic-servo-cnc-press-brake-applications/stainless-steel-products.jpg",
+      "/_optimized/products/electro-hydraulic-servo-cnc-press-brake-applications/stainless-steel-products.webp",
     alt: "Real stainless steel product manufacturing environment",
   },
   {
     title: "Advertising signage",
     text: "Produces sheet letters and decorative profiles together with tube supports or display frames.",
     image:
-      "/products/sheet-and-tube-fiber-laser-cutting-machine-applications/advertising-signage.jpg",
+      "/_optimized/products/sheet-and-tube-fiber-laser-cutting-machine-applications/advertising-signage.webp",
     alt: "Real advertising signage fabrication work",
   },
   {
     title: "Metal door and window parts",
     text: "Prepares suitable frame tubes, reinforcement pieces, brackets and decorative sheet components.",
     image:
-      "/products/sheet-and-tube-fiber-laser-cutting-machine-applications/metal-door-window-parts.jpg",
+      "/_optimized/products/sheet-and-tube-fiber-laser-cutting-machine-applications/metal-door-window-parts.webp",
     alt: "Real fabricated metal door and window product",
   },
   {
     title: "Agricultural and construction machinery",
     text: "Supports mixed structural components where sheet plates, guards and brackets meet tube frames or supports.",
     image:
-      "/products/sheet-and-tube-fiber-laser-cutting-machine-applications/agricultural-construction-machinery.jpg",
+      "/_optimized/products/sheet-and-tube-fiber-laser-cutting-machine-applications/agricultural-construction-machinery.webp",
     alt: "Real agricultural and construction machinery application",
   },
   {
     title: "General metalworking workshop",
     text: "Adds one flexible cutting station for changing sheet and tube orders before forming, welding and assembly.",
     image:
-      "/products/electric-two-roll-plate-rolling-machine-applications/general-sheet-metal-workshop.jpg",
+      "/_optimized/products/electric-two-roll-plate-rolling-machine-applications/general-sheet-metal-workshop.webp",
     alt: "Real general metalworking workshop",
   },
 ] as const;

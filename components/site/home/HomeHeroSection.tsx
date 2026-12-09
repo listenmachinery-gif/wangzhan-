@@ -11,9 +11,10 @@ export type HomeHeroContent = {
   alt: string;
 };
 
-const roboticBendingHeroImage = "/images/home/zyron-cnc-press-brake-robotic-bending-system.webp";
+const roboticBendingHeroImage = "/_optimized/images/home/zyron-cnc-press-brake-robotic-bending-system.webp";
 const previousDefaultHeroImages = new Set([
-  "/images/products/press-brake.webp",
+  "/_optimized/images/products/press-brake.webp",
+  "/_optimized/images/products/press-brake.webp",
   "/api/media/cmx7ca0bi000008jtp644v4mn",
 ]);
 

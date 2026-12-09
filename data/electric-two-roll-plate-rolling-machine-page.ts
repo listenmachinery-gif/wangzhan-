@@ -45,70 +45,70 @@ export const applicationPhotos: readonly ApplicationPhoto[] = [
     title: "HVAC and ventilation fabrication",
     text: "Representative ventilation systems show a real downstream industry for rolled thin-sheet sleeves, connectors and round duct parts.",
     image:
-      "/products/electric-two-roll-plate-rolling-machine-applications/hvac-round-duct-parts.jpg",
+      "/_optimized/products/electric-two-roll-plate-rolling-machine-applications/hvac-round-duct-parts.webp",
     alt: "Real HVAC duct and ventilation installation",
   },
   {
     title: "Ventilation sleeves",
     text: "Short cylindrical sleeves can continue into seaming, flanging and assembly for air-handling systems.",
     image:
-      "/products/electric-two-roll-plate-rolling-machine-applications/ventilation-sleeves.jpg",
+      "/_optimized/products/electric-two-roll-plate-rolling-machine-applications/ventilation-sleeves.webp",
     alt: "Real industrial ventilation sleeves and ducts",
   },
   {
     title: "Filter shells and components",
     text: "Cylindrical filter-related parts show the round formats used in air-handling and filtration assemblies.",
     image:
-      "/products/electric-two-roll-plate-rolling-machine-applications/filter-shells-and-components.jpg",
+      "/_optimized/products/electric-two-roll-plate-rolling-machine-applications/filter-shells-and-components.webp",
     alt: "Real circular filter and metal air-handling components",
   },
   {
     title: "Exhaust pipes and covers",
     text: "Thin metal blanks can be rolled into compatible round shells for exhaust and protective-cover fabrication.",
     image:
-      "/products/electric-two-roll-plate-rolling-machine-applications/exhaust-pipes-and-covers.jpg",
+      "/_optimized/products/electric-two-roll-plate-rolling-machine-applications/exhaust-pipes-and-covers.webp",
     alt: "Real round metal exhaust pipe",
   },
   {
     title: "Fire extinguisher shells",
     text: "Small-diameter cylindrical body production is a representative two-roll application when material and dimensions are confirmed.",
     image:
-      "/products/electric-two-roll-plate-rolling-machine-applications/fire-extinguisher-shells.jpg",
+      "/_optimized/products/electric-two-roll-plate-rolling-machine-applications/fire-extinguisher-shells.webp",
     alt: "Real cylindrical fire extinguisher bodies",
   },
   {
     title: "Small tank shells",
     text: "Rolled stainless or mild-steel shells can enter welding and finishing processes for compatible small vessels.",
     image:
-      "/products/electric-two-roll-plate-rolling-machine-applications/small-tank-shells.jpg",
+      "/_optimized/products/electric-two-roll-plate-rolling-machine-applications/small-tank-shells.webp",
     alt: "Real stainless steel cylindrical tank shells",
   },
   {
     title: "Lighting covers",
     text: "Round lighting bodies and metal shades represent light-gauge decorative shell forming.",
     image:
-      "/products/electric-two-roll-plate-rolling-machine-applications/lighting-covers.jpg",
+      "/_optimized/products/electric-two-roll-plate-rolling-machine-applications/lighting-covers.webp",
     alt: "Real round metal lighting cover",
   },
   {
     title: "Stainless cylindrical products",
     text: "Food-service, container and light-industrial products often combine rolled stainless bodies with welded end details.",
     image:
-      "/products/electric-two-roll-plate-rolling-machine-applications/stainless-steel-cylindrical-products.jpg",
+      "/_optimized/products/electric-two-roll-plate-rolling-machine-applications/stainless-steel-cylindrical-products.webp",
     alt: "Real stainless steel cylindrical containers",
   },
   {
     title: "Thin-sheet metal shells",
     text: "General metal containers demonstrate the cylindrical shell geometry used across many light-fabrication products.",
     image:
-      "/products/electric-two-roll-plate-rolling-machine-applications/thin-sheet-metal-shells.jpg",
+      "/_optimized/products/electric-two-roll-plate-rolling-machine-applications/thin-sheet-metal-shells.webp",
     alt: "Real thin sheet metal cylindrical shells",
   },
   {
     title: "General sheet-metal workshop",
     text: "Rolling normally connects with cutting, welding, grinding, surface treatment and final assembly.",
     image:
-      "/products/electric-two-roll-plate-rolling-machine-applications/general-sheet-metal-workshop.jpg",
+      "/_optimized/products/electric-two-roll-plate-rolling-machine-applications/general-sheet-metal-workshop.webp",
     alt: "Real sheet metal fabrication workshop",
   },
 ] as const;

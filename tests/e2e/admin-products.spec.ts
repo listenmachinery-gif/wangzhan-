@@ -57,7 +57,7 @@ test.beforeAll(async () => {
               eyebrow: "E2E",
               title: "E2E Admin Product",
               subtitle: "Draft content",
-              images: { desktop: "/products/product-center-hero.png", alt: "E2E admin product" },
+              images: { desktop: "/_optimized/products/product-center-hero.webp", alt: "E2E admin product" },
               primaryCta: { label: "Request a Quote", href: "/contact" },
             } as Prisma.InputJsonValue,
           },

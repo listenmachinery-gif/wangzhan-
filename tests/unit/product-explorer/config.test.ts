@@ -66,17 +66,17 @@ describe("product explorer configuration", () => {
 
   it("uses one persistent full-width background and eight transparent equipment assets", () => {
     expect(DEFAULT_PRODUCT_EXPLORER_CONTENT.backgroundImage).toBe(
-      "/products/explorer/industrial-studio-background.webp",
+      "/_optimized/products/explorer/industrial-studio-background.webp",
     );
     expect(DEFAULT_PRODUCT_EXPLORER_CONTENT.categories.map((item) => item.heroImage)).toEqual([
-      "/products/explorer/shearing-machines.webp",
-      "/products/explorer/press-brakes.webp",
-      "/products/explorer/laser-cutting-machines.webp",
-      "/products/explorer/plate-rolling-machines.webp",
-      "/products/explorer/hydraulic-presses.webp",
-      "/products/explorer/rectangular-duct-machines.webp",
-      "/products/explorer/round-duct-machines.webp",
-      "/products/explorer/shredding-machines.webp",
+      "/_optimized/products/explorer/shearing-machines.webp",
+      "/_optimized/products/explorer/press-brakes.webp",
+      "/_optimized/products/explorer/laser-cutting-machines.webp",
+      "/_optimized/products/explorer/plate-rolling-machines.webp",
+      "/_optimized/products/explorer/hydraulic-presses.webp",
+      "/_optimized/products/explorer/rectangular-duct-machines.webp",
+      "/_optimized/products/explorer/round-duct-machines.webp",
+      "/_optimized/products/explorer/shredding-machines.webp",
     ]);
   });
 
@@ -112,7 +112,7 @@ describe("product explorer configuration", () => {
       title: "A previously edited product title",
     });
 
-    expect(parsed.backgroundImage).toBe("/products/explorer/industrial-studio-background.webp");
+    expect(parsed.backgroundImage).toBe("/_optimized/products/explorer/industrial-studio-background.webp");
     expect(parsed.title).toBe("A previously edited product title");
   });
 

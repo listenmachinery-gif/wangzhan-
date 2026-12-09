@@ -58,6 +58,16 @@ export class S3StorageAdapter implements StorageAdapter {
     );
   }
 
+  async get(key: string) {
+    const result = await this.client.send(new GetObjectCommand({ Bucket: this.config.bucket, Key: key }));
+    if (!result.Body) throw new Error("Stored object has no body.");
+    return {
+      body: await result.Body.transformToByteArray(),
+      contentType: result.ContentType ?? "application/octet-stream",
+      cacheControl: result.CacheControl,
+    };
+  }
+
   async delete(key: string) {
     await this.client.send(new DeleteObjectCommand({ Bucket: this.config.bucket, Key: key }));
   }

@@ -19,7 +19,7 @@ export async function getAdminCategoryPageContext(identifier: { id: string } | {
     listPublishedShippingHighlights({ categorySlug: categoryRow.slug, limit: 6 }),
   ]);
   const legacyCategory = legacyCategories.find((item) => item.id === categoryRow.slug);
-  const fallbackImage = "/products/product-center-hero.png";
+  const fallbackImage = "/_optimized/products/product-center-hero.webp";
   return {
     category: {
       id: categoryRow.id,

@@ -1,12 +1,15 @@
 import type { PageDocument } from "@/lib/page-builder/schema";
 
 const LEGACY_TITLE = "A Complete Range of Sheet Metal Cutting Solutions";
-const LEGACY_IMAGE = "/products/shearing/small-electric/showcase/front-left.webp";
+const LEGACY_IMAGES = new Set([
+  "/products/shearing/small-electric/showcase/front-left.webp",
+  "/_optimized/products/shearing/small-electric/showcase/front-left.webp",
+]);
 const LEGACY_FIRST_PARAGRAPH = "A shearing machine is an essential piece of equipment in modern sheet metal fabrication. As a sheet metal cutting machine, it uses opposing cutting blades to separate metal sheets and plates along a straight line, preparing accurate blanks for subsequent manufacturing processes.";
 const PRIMARY_OVERVIEW_NODE_ID = "category-overview";
 
 export const SHEARING_OVERVIEW_DIAGRAM_CONTENT = {
-  image: "/products/shearing/overview/guillotine-vs-swing-beam-shear-cutting-mechanism.png",
+  image: "/_optimized/products/shearing/overview/guillotine-vs-swing-beam-shear-cutting-mechanism.webp",
   imageAlt: "Comparison of guillotine and swing beam shear cutting principles",
   layout: "SHEARING_DIAGRAM" as const,
   diagramPosition: "CENTER" as const,
@@ -53,7 +56,8 @@ function isExactLegacyShearingOverview(content: Record<string, unknown>) {
   const paragraphs = content.paragraphs;
   return content.anchorId === "overview"
     && content.title === LEGACY_TITLE
-    && content.image === LEGACY_IMAGE
+    && typeof content.image === "string"
+    && LEGACY_IMAGES.has(content.image)
     && Array.isArray(paragraphs)
     && paragraphs[0] === LEGACY_FIRST_PARAGRAPH
     && content.layout === undefined;

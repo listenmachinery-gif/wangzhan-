@@ -5,31 +5,31 @@ const MACHINE_MEDIA = [
   {
     name: "Hydraulic Guillotine Shearing Machine",
     model: "QC11K",
-    image: "/products/shearing/hydraulic-guillotine-shearing-machine-hero.png",
+    image: "/_optimized/products/shearing/hydraulic-guillotine-shearing-machine-hero.webp",
     detailsLabel: "View Guillotine Shear",
   },
   {
     name: "Hydraulic Swing Beam Shearing Machine",
     model: "QC12Y",
-    image: "/products/shearing/product-range/hydraulic-swing-beam-shearing-machine.png",
+    image: "/_optimized/products/shearing/product-range/hydraulic-swing-beam-shearing-machine.webp",
     detailsLabel: "View Swing Beam Shear",
   },
   {
     name: "Energy-Saving Electric Shearing Machine",
     model: "Q11G",
-    image: "/products/shearing/product-range/energy-saving-electric-shearing-machine.png",
+    image: "/_optimized/products/shearing/product-range/energy-saving-electric-shearing-machine.webp",
     detailsLabel: "View Energy-Saving Shear",
   },
   {
     name: "Small Electric Shearing Machine",
     model: "Q11G",
-    image: "/products/shearing/product-range/small-electric-sheet-metal-shearing-machine.png",
+    image: "/_optimized/products/shearing/product-range/small-electric-sheet-metal-shearing-machine.webp",
     detailsLabel: "View Small Electric Shear",
   },
   {
     name: "Foot Shearing Machine",
     model: "Q11",
-    image: "/products/shearing/product-range/foot-operated-sheet-metal-shear.png",
+    image: "/_optimized/products/shearing/product-range/foot-operated-sheet-metal-shear.webp",
     detailsLabel: "View Foot Shear",
   },
 ] as const;

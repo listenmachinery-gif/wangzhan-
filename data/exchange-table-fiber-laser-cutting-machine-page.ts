@@ -45,21 +45,21 @@ export const applicationPhotos: readonly ApplicationPhoto[] = [
     title: "Sheet metal fabrication",
     text: "Supports repeatable cutting of profiles, holes and mixed sheet-metal parts for daily fabrication work, subject to the selected configuration.",
     image:
-      "/products/electro-hydraulic-servo-cnc-press-brake-applications/precision-sheet-metal-fabrication.jpg",
+      "/_optimized/products/electro-hydraulic-servo-cnc-press-brake-applications/precision-sheet-metal-fabrication.webp",
     alt: "Sheet metal fabrication workshop preparing metal parts",
   },
   {
     title: "Electrical cabinet and enclosure",
     text: "Suitable for cabinet panels, control-box openings and enclosure components that move on to bending and assembly.",
     image:
-      "/products/electro-hydraulic-servo-cnc-press-brake-applications/electrical-cabinet-manufacturing.jpg",
+      "/_optimized/products/electro-hydraulic-servo-cnc-press-brake-applications/electrical-cabinet-manufacturing.webp",
     alt: "Electrical cabinet manufacturing workshop with real production equipment",
   },
   {
     title: "Stainless steel products",
     text: "Cuts stainless-steel product blanks and appearance parts when power, gas and edge requirements are correctly matched.",
     image:
-      "/products/electro-hydraulic-servo-cnc-press-brake-applications/stainless-steel-products.jpg",
+      "/_optimized/products/electro-hydraulic-servo-cnc-press-brake-applications/stainless-steel-products.webp",
     alt: "Real stainless steel product fabrication in an industrial workshop",
   },
   {
@@ -79,14 +79,14 @@ export const applicationPhotos: readonly ApplicationPhoto[] = [
     title: "HVAC duct and ventilation parts",
     text: "Prepares flat duct parts, flanges and ventilation components for subsequent forming and connection processes.",
     image:
-      "/products/electric-two-roll-plate-rolling-machine-applications/hvac-round-duct-parts.jpg",
+      "/_optimized/products/electric-two-roll-plate-rolling-machine-applications/hvac-round-duct-parts.webp",
     alt: "Real HVAC duct and ventilation parts production area",
   },
   {
     title: "Machinery manufacturing",
     text: "Cuts covers, brackets, guards and structural sheet components for machinery-building workflows.",
     image:
-      "/products/electro-hydraulic-servo-cnc-press-brake-applications/machinery-manufacturing.jpg",
+      "/_optimized/products/electro-hydraulic-servo-cnc-press-brake-applications/machinery-manufacturing.webp",
     alt: "Real machinery manufacturing workshop processing metal components",
   },
   {
@@ -99,14 +99,14 @@ export const applicationPhotos: readonly ApplicationPhoto[] = [
     title: "Steel structure components",
     text: "Supports repeatable cutting of connection plates, brackets and related sheet components within the configured cutting range.",
     image:
-      "/products/electro-hydraulic-servo-cnc-press-brake-applications/steel-structure-components.jpg",
+      "/_optimized/products/electro-hydraulic-servo-cnc-press-brake-applications/steel-structure-components.webp",
     alt: "Real steel structure component fabrication workshop",
   },
   {
     title: "General metalworking workshop",
     text: "A practical front-end cutting platform for mixed orders, batch blanks and varied workshop production.",
     image:
-      "/products/electro-hydraulic-servo-cnc-press-brake-applications/general-metalworking-workshop.jpg",
+      "/_optimized/products/electro-hydraulic-servo-cnc-press-brake-applications/general-metalworking-workshop.webp",
     alt: "Real general metalworking workshop with active fabrication work",
   },
 ] as const;

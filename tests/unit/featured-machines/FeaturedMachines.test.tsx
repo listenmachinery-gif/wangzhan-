@@ -80,7 +80,7 @@ describe("FeaturedMachines", () => {
 
     const picture = container.querySelector("picture");
     expect(picture?.querySelector("source")?.getAttribute("srcset")).toBe("/products/featured-machines/press-brake-mobile.webp");
-    expect(picture?.querySelector("img")?.getAttribute("src")).toContain("press-brake.png");
+    expect(picture?.querySelector("img")?.getAttribute("src")).toContain("press-brake.webp");
   });
 
   it("renders nothing when the module is disabled", () => {

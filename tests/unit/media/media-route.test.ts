@@ -1,0 +1,91 @@
+import { NextRequest } from "next/server";
+import sharp from "sharp";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const mocks = vi.hoisted(() => ({
+  findFirst: vi.fn(),
+  get: vi.fn(),
+  put: vi.fn(),
+  upsert: vi.fn(),
+}));
+
+vi.mock("@/lib/db/client", () => ({
+  db: {
+    mediaAsset: { findFirst: mocks.findFirst },
+    mediaDerivative: { upsert: mocks.upsert },
+  },
+}));
+
+vi.mock("@/lib/storage", () => ({
+  getStorageAdapter: () => ({ get: mocks.get, put: mocks.put }),
+}));
+
+import { GET } from "@/app/api/media/[id]/route";
+
+describe("public media route", () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  it("serves the optimized derivative with immutable CDN caching", async () => {
+    mocks.findFirst.mockResolvedValue({
+      objectKey: "media/original.png",
+      mimeType: "image/png",
+      checksum: "original-checksum",
+      derivatives: [{ objectKey: "media/original.optimized.webp", mimeType: "image/webp", checksum: "web-checksum" }],
+    });
+    mocks.get.mockResolvedValue({ body: new Uint8Array([1, 2, 3]), contentType: "image/webp" });
+
+    const response = await GET(
+      new NextRequest("https://www.zyroncnc.com/api/media/media-id"),
+      { params: Promise.resolve({ id: "media-id" }) },
+    );
+
+    expect(mocks.get).toHaveBeenCalledWith("media/original.optimized.webp");
+    expect(response.headers.get("content-type")).toBe("image/webp");
+    expect(response.headers.get("cache-control")).toContain("immutable");
+    expect(response.headers.get("etag")).toBe('"web-checksum"');
+  });
+
+  it("falls back to the original for legacy assets without a derivative", async () => {
+    mocks.findFirst.mockResolvedValue({
+      objectKey: "media/original.png",
+      mimeType: "image/png",
+      checksum: "original-checksum",
+      derivatives: [],
+    });
+    mocks.get.mockResolvedValue({ body: new Uint8Array([4]), contentType: "image/png" });
+
+    const response = await GET(
+      new NextRequest("https://www.zyroncnc.com/api/media/media-id"),
+      { params: Promise.resolve({ id: "media-id" }) },
+    );
+
+    expect(mocks.get).toHaveBeenCalledWith("media/original.png");
+    expect(response.headers.get("content-type")).toBe("image/png");
+  });
+
+  it("optimizes and persists a legacy transparent asset before sending it to the browser", async () => {
+    const source = await sharp({
+      create: { width: 900, height: 700, channels: 4, background: { r: 80, g: 90, b: 100, alpha: 0.4 } },
+    }).png().toBuffer();
+    mocks.findFirst.mockResolvedValue({
+      id: "media-id",
+      objectKey: "media/original.png",
+      mimeType: "image/png",
+      checksum: "original-checksum",
+      derivatives: [],
+    });
+    mocks.get.mockResolvedValue({ body: source, contentType: "image/png" });
+    mocks.put.mockResolvedValue(undefined);
+    mocks.upsert.mockResolvedValue({ id: "derivative" });
+
+    const response = await GET(
+      new NextRequest("https://www.zyroncnc.com/api/media/media-id"),
+      { params: Promise.resolve({ id: "media-id" }) },
+    );
+
+    expect(response.headers.get("content-type")).toBe("image/webp");
+    expect(mocks.put).toHaveBeenCalledWith(expect.objectContaining({ contentType: "image/webp" }));
+    expect(mocks.upsert).toHaveBeenCalled();
+    expect((await response.arrayBuffer()).byteLength).toBeLessThan(source.byteLength);
+  });
+});

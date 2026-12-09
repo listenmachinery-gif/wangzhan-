@@ -16,12 +16,12 @@ const category: CategoryPageCategory = {
   name: "Shearing Machines",
   summary: "Straight sheet cutting equipment.",
   description: "Published shearing machines.",
-  heroImage: "/products/product-center-hero.png",
+  heroImage: "/_optimized/products/product-center-hero.webp",
   capability: "Precision Cutting",
 };
 
 const products: CategoryPageProduct[] = [
-  { id: "product-1", slug: "published-shear", name: "Published Shear", summary: "Real product summary.", image: "/products/product-center-hero.png" },
+  { id: "product-1", slug: "published-shear", name: "Published Shear", summary: "Real product summary.", image: "/_optimized/products/product-center-hero.webp" },
 ];
 
 describe("category structured data", () => {

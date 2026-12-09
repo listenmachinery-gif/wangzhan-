@@ -17,7 +17,7 @@ const category: CategoryPageCategory = {
   name: "Shearing Machines",
   summary: "Straight cutting equipment for sheet metal production.",
   description: "Published shearing machines for industrial sheet processing.",
-  heroImage: "/products/product-center-hero.png",
+  heroImage: "/_optimized/products/product-center-hero.webp",
   capability: "Precision Cutting",
 };
 
@@ -27,7 +27,7 @@ const products: CategoryPageProduct[] = [
     slug: "compact-electric-shearing-machine",
     name: "Small Electric Shearing Machine",
     summary: "Compact electric shearing for light-gauge sheet.",
-    image: "/products/shearing/small-electric-shearing-machine.png",
+    image: "/_optimized/products/shearing/small-electric-shearing-machine.webp",
   },
 ];
 
@@ -173,7 +173,7 @@ describe("category page rendering", () => {
   it("upgrades the previously published shearing hero image without changing later modules", () => {
     const document = createDefaultCategoryPageDocument(category, products);
     document.nodes = document.nodes.map((node) => node.type === "CATEGORY_HERO"
-      ? { ...node, content: { ...(node.content as Record<string, unknown>), image: "/products/shearing/hydraulic-guillotine-shearing-machine-transparent.png" } }
+      ? { ...node, content: { ...(node.content as Record<string, unknown>), image: "/_optimized/products/shearing/hydraulic-guillotine-shearing-machine-transparent.webp" } }
       : node);
 
     const { container } = renderCategory(document);

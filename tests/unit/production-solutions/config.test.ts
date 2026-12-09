@@ -22,12 +22,12 @@ const expectedTitles = [
 ];
 
 const expectedImages = [
-  "/products/production-solutions/automated-shearing-line.webp",
-  "/products/production-solutions/automated-bending.webp",
-  "/products/production-solutions/automated-laser-cutting.webp",
-  "/products/production-solutions/automated-plate-rolling-welding.webp",
-  "/products/production-solutions/automated-stamping.webp",
-  "/products/production-solutions/automated-shredding.webp",
+  "/_optimized/products/production-solutions/automated-shearing-line.webp",
+  "/_optimized/products/production-solutions/automated-bending.webp",
+  "/_optimized/products/production-solutions/automated-laser-cutting.webp",
+  "/_optimized/products/production-solutions/automated-plate-rolling-welding.webp",
+  "/_optimized/products/production-solutions/automated-stamping.webp",
+  "/_optimized/products/production-solutions/automated-shredding.webp",
 ];
 
 const retiredLaserMarker = {

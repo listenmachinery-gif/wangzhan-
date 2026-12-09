@@ -25,7 +25,7 @@ const category: CategoryPageCategory = {
   name: "Shearing Machines",
   summary: "Cutting equipment",
   description: "Cutting equipment",
-  heroImage: "/products/product-center-hero.png",
+  heroImage: "/_optimized/products/product-center-hero.webp",
   capability: "Precision Cutting",
 };
 
@@ -78,7 +78,7 @@ describe("category page administration", () => {
 
     expect(editor.getByLabelText("展示布局")).toHaveValue("MACHINE_SHOWCASE");
     expect(editor.getByLabelText("模块标题")).toHaveValue("Shearing Machines");
-    expect(editor.getByLabelText("图片")).toHaveValue("/products/product-center-hero.png");
+    expect(editor.getByLabelText("图片")).toHaveValue("/_optimized/products/product-center-hero.webp");
     expect(editor.getByRole("button", { name: "从媒体库选择图片" })).toBeInTheDocument();
   });
 

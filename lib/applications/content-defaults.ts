@@ -10,20 +10,20 @@ import {
 import { APPLICATIONS_HERO_VISUAL, getIndustryVisual, type IndustryVisual } from "@/lib/applications/industry-visuals";
 
 const PROCESS_VISUALS: Record<string, string> = {
-  S: "/products/series-heroes/shearing-machine-series.png",
-  L: "/products/series-heroes/fiber-laser-cutting-machine-series.png",
-  P: "/products/catalog/mechanical-punch-press.png",
-  B: "/products/series-heroes/bending-machine-series.png",
-  F: "/products/catalog/electric-sheet-metal-folding-machine.png",
-  R: "/products/series-heroes/plate-rolling-machine-series.png",
-  H: "/products/series-heroes/press-machine-series.png",
-  D: "/products/series-heroes/rectangular-duct-production-machine-series.png",
-  C: "/products/series-heroes/round-duct-production-machine-series.png",
-  W: "/products/production-solutions/automated-plate-rolling-welding.webp",
+  S: "/_optimized/products/series-heroes/shearing-machine-series.webp",
+  L: "/_optimized/products/series-heroes/fiber-laser-cutting-machine-series.webp",
+  P: "/_optimized/products/catalog/mechanical-punch-press.webp",
+  B: "/_optimized/products/series-heroes/bending-machine-series.webp",
+  F: "/_optimized/products/catalog/electric-sheet-metal-folding-machine.webp",
+  R: "/_optimized/products/series-heroes/plate-rolling-machine-series.webp",
+  H: "/_optimized/products/series-heroes/press-machine-series.webp",
+  D: "/_optimized/products/series-heroes/rectangular-duct-production-machine-series.webp",
+  C: "/_optimized/products/series-heroes/round-duct-production-machine-series.webp",
+  W: "/_optimized/products/production-solutions/automated-plate-rolling-welding.webp",
   X: "/products/foot-shear-content/material-stainless-steel.webp",
-  RF: "/products/production-solutions/automated-shearing-line.webp",
-  ST: "/products/production-solutions/automated-stamping.webp",
-  VG: "/products/electro-hydraulic-servo-cnc-press-brake-applications/precision-sheet-metal-fabrication.jpg",
+  RF: "/_optimized/products/production-solutions/automated-shearing-line.webp",
+  ST: "/_optimized/products/production-solutions/automated-stamping.webp",
+  VG: "/_optimized/products/electro-hydraulic-servo-cnc-press-brake-applications/precision-sheet-metal-fabrication.webp",
 };
 
 type SectionItem = ApplicationContentSection["items"][number];
@@ -374,7 +374,7 @@ export function buildApplicationsContentDrafts(dataset: ApplicationsDataset): Ap
     title: "Electrical Cabinet Manufacturing Line & Equipment",
     subtitle: "A source-based process flow for engineering review",
     intro: "This illustrative solution organizes supplied electrical cabinet application routes into a station sequence. It is not an installed-line claim or a final equipment proposal.",
-    hero: { src: "/products/production-solutions/automated-bending.webp", alt: "Automated sheet metal bending production equipment", focalPoint: { x: 50, y: 50 } },
+    hero: { src: "/_optimized/products/production-solutions/automated-bending.webp", alt: "Automated sheet metal bending production equipment", focalPoint: { x: 50, y: 50 } },
     sections: [
       section({ id: "input-output", type: "INTRO", title: "Input Material and Finished Parts", description: "Input material, finished enclosure type, dimensions and production volume must be confirmed before line configuration." }),
       section({ id: "stations", type: "PROCESS_ROUTE", title: "Station-by-Station Process Flow", items: electricalCodes.map((code, index) => {

@@ -1,0 +1,273 @@
+url,kind,exists,byteSize,references
+https://www.zyroncnc.com/_optimized/brand/zyron-header-logo-2026.webp,external,,,data/company.ts
+/_optimized/brand/exhibition/exhibition-booth-01.webp,optimized-static,true,157554,components/ExhibitionCarousel.tsx
+/_optimized/brand/exhibition/exhibition-booth-02.webp,optimized-static,true,206248,components/ExhibitionCarousel.tsx
+/_optimized/brand/exhibition/exhibition-booth-03.webp,optimized-static,true,187330,components/ExhibitionCarousel.tsx
+/_optimized/brand/exhibition/exhibition-booth-04.webp,optimized-static,true,178798,components/ExhibitionCarousel.tsx
+/_optimized/brand/exhibition/exhibition-booth-05.webp,optimized-static,true,179510,components/ExhibitionCarousel.tsx
+/_optimized/brand/exhibition/exhibition-booth-06.webp,optimized-static,true,183350,components/ExhibitionCarousel.tsx
+/_optimized/brand/factory-showcase.webp,optimized-static,true,182832,app/(site)/page.tsx | components/company/CompanyHero.tsx | components/company/CompanySupportSections.tsx | lib/page-builder/default-homepage.ts | lib/page-builder/harsle-layout-templates.ts | lib/page-builder/industrial-templates.ts | lib/page-builder/registry.ts
+/_optimized/brand/zyron-header-logo-2026.webp,optimized-static,true,105282,components/SiteHeader.tsx
+/_optimized/brand/zyron-logo.webp,optimized-static,true,13142,components/FootShearSolutionPage.tsx
+/_optimized/images/about/laser-cutting-workshop.webp,optimized-static,true,218156,lib/page-builder/about-delivery-processes.ts | lib/page-builder/about-zyron-content.ts
+/_optimized/images/about/power-press-workshop.webp,optimized-static,true,288698,lib/page-builder/about-delivery-processes.ts | lib/page-builder/about-zyron-content.ts
+/_optimized/images/about/press-brake-workshop.webp,optimized-static,true,155182,lib/page-builder/about-zyron-content.ts
+/_optimized/images/about/shearing-machine-workshop.webp,optimized-static,true,223422,lib/page-builder/about-zyron-content.ts
+/_optimized/images/about/zyron-factory-exterior.webp,optimized-static,true,244160,app/(site)/factory/page.tsx | lib/homepage/homepage-content.ts | lib/page-builder/about-delivery-processes.ts | lib/page-builder/about-zyron-content.ts
+/_optimized/images/about/zyron-global-delivery-map.webp,optimized-static,true,56690,lib/page-builder/about-zyron-content.ts | lib/page-builder/registry.ts
+/_optimized/images/about/zyron-why-choose-us.webp,optimized-static,true,134034,lib/homepage/homepage-content.ts
+/_optimized/images/home/zyron-cnc-press-brake-robotic-bending-system.webp,optimized-static,true,100830,components/site/home/HomeHeroSection.tsx | lib/homepage/homepage-content.ts
+/_optimized/images/products/hydraulic-press.webp,optimized-static,true,61954,lib/homepage/homepage-content.ts
+/_optimized/images/products/laser-cutting-machine.webp,optimized-static,true,56486,lib/homepage/homepage-content.ts
+/_optimized/images/products/plate-rolling-machine.webp,optimized-static,true,59824,lib/homepage/homepage-content.ts
+/_optimized/images/products/press-brake.webp,optimized-static,true,74736,components/site/home/HomeHeroSection.tsx | lib/homepage/homepage-content.ts
+/_optimized/images/products/rectangular-duct-machine.webp,optimized-static,true,100338,lib/homepage/homepage-content.ts
+/_optimized/images/products/round-duct-machine.webp,optimized-static,true,82574,lib/homepage/homepage-content.ts
+/_optimized/images/products/shearing-machine.webp,optimized-static,true,72746,lib/homepage/homepage-content.ts
+/_optimized/images/products/shredding-machine.webp,optimized-static,true,70792,lib/homepage/homepage-content.ts
+/_optimized/products/applications/applications-metal-header.webp,optimized-static,true,13524,lib/applications/industry-visuals.ts | lib/product-applications/config.ts
+/_optimized/products/applications/cylinders-curved-parts.webp,optimized-static,true,47998,lib/product-applications/config.ts
+/_optimized/products/applications/enclosures-cabinets.webp,optimized-static,true,26200,lib/product-applications/config.ts | lib/product-detail/hydraulic-guillotine-content.ts
+/_optimized/products/applications/hvac-ductwork.webp,optimized-static,true,88470,lib/product-applications/config.ts | lib/product-detail/hydraulic-guillotine-content.ts
+/_optimized/products/applications/material-recycling.webp,optimized-static,true,67400,lib/product-applications/config.ts
+/_optimized/products/applications/metal-components.webp,optimized-static,true,102662,lib/product-applications/config.ts
+/_optimized/products/applications/stamped-formed-parts.webp,optimized-static,true,82696,lib/product-applications/config.ts
+/_optimized/products/bending/overview/press-brake-vs-sheet-metal-folding-machine.webp,optimized-static,true,84678,lib/category-page/bending-overview.ts
+/_optimized/products/bending/press-brake-bending-force-diagram.webp,optimized-static,true,34874,components/category-page/PressBrakeBendingForceCalculator.tsx
+/_optimized/products/catalog/dual-shaft-shredder.webp,optimized-static,true,104988,data/products.ts
+/_optimized/products/catalog/electric-sheet-metal-folding-machine.webp,optimized-static,true,139254,lib/applications/content-defaults.ts
+/_optimized/products/catalog/electro-hydraulic-servo-cnc-press-brake.webp,optimized-static,true,125832,data/products.ts
+/_optimized/products/catalog/exchange-table-fiber-laser-cutting-machine.webp,optimized-static,true,62272,data/products.ts | lib/category-page/laser-product-range.ts
+/_optimized/products/catalog/four-column-hydraulic-press.webp,optimized-static,true,91392,data/products.ts
+/_optimized/products/catalog/hydraulic-four-roll-plate-rolling-machine.webp,optimized-static,true,78212,data/products.ts
+/_optimized/products/catalog/hydraulic-guillotine-shear.webp,optimized-static,true,116886,data/products.ts
+/_optimized/products/catalog/mechanical-punch-press.webp,optimized-static,true,138838,lib/applications/content-defaults.ts
+/_optimized/products/catalog/steel-strip-spiral-duct-production-line.webp,optimized-static,true,154876,data/products.ts
+/_optimized/products/catalog/u-shaped-auto-duct-production-line-5.webp,optimized-static,true,151912,data/products.ts
+/_optimized/products/detail-control-box.webp,optimized-static,true,147686,lib/product-detail/hydraulic-guillotine-content.ts
+/_optimized/products/detail-feeding-balls.webp,optimized-static,true,118386,app/(site)/cases/page.tsx
+/_optimized/products/detail-front.webp,optimized-static,true,489362,app/(site)/cases/page.tsx | components/company/CompanySupportSections.tsx
+/_optimized/products/detail-welded-body.webp,optimized-static,true,329578,app/(site)/cases/page.tsx
+/_optimized/products/electric-two-roll-plate-rolling-machine-applications/exhaust-pipes-and-covers.webp,optimized-static,true,85856,data/electric-two-roll-plate-rolling-machine-page.ts
+/_optimized/products/electric-two-roll-plate-rolling-machine-applications/filter-shells-and-components.webp,optimized-static,true,235516,data/electric-two-roll-plate-rolling-machine-page.ts
+/_optimized/products/electric-two-roll-plate-rolling-machine-applications/fire-extinguisher-shells.webp,optimized-static,true,65604,data/electric-two-roll-plate-rolling-machine-page.ts
+/_optimized/products/electric-two-roll-plate-rolling-machine-applications/general-sheet-metal-workshop.webp,optimized-static,true,117986,data/electric-two-roll-plate-rolling-machine-page.ts | data/sheet-and-tube-fiber-laser-cutting-machine-page.ts | data/single-table-fiber-laser-cutting-machine-page.ts
+/_optimized/products/electric-two-roll-plate-rolling-machine-applications/hvac-round-duct-parts.webp,optimized-static,true,141982,data/electric-two-roll-plate-rolling-machine-page.ts | data/electro-hydraulic-servo-cnc-press-brake-page.ts | data/exchange-table-fiber-laser-cutting-machine-page.ts | data/single-table-fiber-laser-cutting-machine-page.ts
+/_optimized/products/electric-two-roll-plate-rolling-machine-applications/lighting-covers.webp,optimized-static,true,32740,data/electric-two-roll-plate-rolling-machine-page.ts
+/_optimized/products/electric-two-roll-plate-rolling-machine-applications/small-tank-shells.webp,optimized-static,true,169658,data/electric-two-roll-plate-rolling-machine-page.ts
+/_optimized/products/electric-two-roll-plate-rolling-machine-applications/stainless-steel-cylindrical-products.webp,optimized-static,true,154060,data/electric-two-roll-plate-rolling-machine-page.ts
+/_optimized/products/electric-two-roll-plate-rolling-machine-applications/thin-sheet-metal-shells.webp,optimized-static,true,130894,data/electric-two-roll-plate-rolling-machine-page.ts
+/_optimized/products/electric-two-roll-plate-rolling-machine-applications/ventilation-sleeves.webp,optimized-static,true,226942,data/electric-two-roll-plate-rolling-machine-page.ts
+/_optimized/products/electro-hydraulic-servo-cnc-press-brake-applications/electrical-cabinet-manufacturing.webp,optimized-static,true,234964,data/electro-hydraulic-servo-cnc-press-brake-page.ts | data/exchange-table-fiber-laser-cutting-machine-page.ts | data/sheet-and-tube-fiber-laser-cutting-machine-page.ts | data/single-table-fiber-laser-cutting-machine-page.ts | lib/applications/industry-visuals.ts
+/_optimized/products/electro-hydraulic-servo-cnc-press-brake-applications/general-metalworking-workshop.webp,optimized-static,true,147028,data/electro-hydraulic-servo-cnc-press-brake-page.ts | data/exchange-table-fiber-laser-cutting-machine-page.ts
+/_optimized/products/electro-hydraulic-servo-cnc-press-brake-applications/machinery-manufacturing.webp,optimized-static,true,471862,data/electro-hydraulic-servo-cnc-press-brake-page.ts | data/exchange-table-fiber-laser-cutting-machine-page.ts
+/_optimized/products/electro-hydraulic-servo-cnc-press-brake-applications/metal-furniture-and-panels.webp,optimized-static,true,391020,data/electro-hydraulic-servo-cnc-press-brake-page.ts
+/_optimized/products/electro-hydraulic-servo-cnc-press-brake-applications/precision-sheet-metal-fabrication.webp,optimized-static,true,313696,data/electro-hydraulic-servo-cnc-press-brake-page.ts | data/exchange-table-fiber-laser-cutting-machine-page.ts | lib/applications/content-defaults.ts | lib/applications/industry-visuals.ts
+/_optimized/products/electro-hydraulic-servo-cnc-press-brake-applications/stainless-steel-products.webp,optimized-static,true,129230,data/electro-hydraulic-servo-cnc-press-brake-page.ts | data/exchange-table-fiber-laser-cutting-machine-page.ts | data/sheet-and-tube-fiber-laser-cutting-machine-page.ts | data/single-table-fiber-laser-cutting-machine-page.ts
+/_optimized/products/electro-hydraulic-servo-cnc-press-brake-applications/steel-structure-components.webp,optimized-static,true,211150,data/electro-hydraulic-servo-cnc-press-brake-page.ts | data/exchange-table-fiber-laser-cutting-machine-page.ts | lib/product-detail/hydraulic-guillotine-content.ts
+/_optimized/products/explorer/hydraulic-presses.webp,optimized-static,true,150250,lib/product-explorer/config.ts
+/_optimized/products/explorer/industrial-studio-background.webp,optimized-static,true,68250,components/category-page/sections/PrimarySections.tsx | lib/product-explorer/config.ts
+/_optimized/products/explorer/laser-cutting-machines.webp,optimized-static,true,103404,lib/product-explorer/config.ts
+/_optimized/products/explorer/plate-rolling-machines.webp,optimized-static,true,138136,lib/product-explorer/config.ts
+/_optimized/products/explorer/press-brakes.webp,optimized-static,true,164924,lib/product-explorer/config.ts
+/_optimized/products/explorer/rectangular-duct-machines.webp,optimized-static,true,180546,lib/product-explorer/config.ts
+/_optimized/products/explorer/round-duct-machines.webp,optimized-static,true,225756,lib/product-explorer/config.ts
+/_optimized/products/explorer/shearing-machines.webp,optimized-static,true,157852,lib/page-builder/registry.ts | lib/product-explorer/config.ts
+/_optimized/products/explorer/shredding-machines.webp,optimized-static,true,177600,lib/product-explorer/config.ts
+/_optimized/products/featured-machines/backgrounds/industrial-section-background.webp,optimized-static,true,13234,lib/featured-machines/config.ts
+/_optimized/products/featured-machines/backgrounds/machinery-card-studio-background.webp,optimized-static,true,14480,lib/featured-machines/config.ts
+/_optimized/products/featured-machines/fiber-laser-cutting-machine.webp,optimized-static,true,103110,lib/featured-machines/config.ts
+/_optimized/products/featured-machines/four-roll-plate-rolling-machine.webp,optimized-static,true,136100,lib/featured-machines/config.ts
+/_optimized/products/featured-machines/press-brake.webp,optimized-static,true,162278,lib/featured-machines/config.ts
+/_optimized/products/fiber-tube-laser-cutting-machine-applications/agricultural-machinery.webp,optimized-static,true,149452,data/fiber-tube-laser-cutting-machine-page.ts | lib/applications/industry-visuals.ts
+/_optimized/products/fiber-tube-laser-cutting-machine-applications/automotive-motorcycle-parts.webp,optimized-static,true,399530,data/fiber-tube-laser-cutting-machine-page.ts | lib/applications/industry-visuals.ts
+/_optimized/products/fiber-tube-laser-cutting-machine-applications/construction-machinery.webp,optimized-static,true,465482,data/fiber-tube-laser-cutting-machine-page.ts | lib/applications/industry-visuals.ts
+/_optimized/products/fiber-tube-laser-cutting-machine-applications/door-window-frame.webp,optimized-static,true,204862,data/fiber-tube-laser-cutting-machine-page.ts | lib/applications/industry-visuals.ts
+/_optimized/products/fiber-tube-laser-cutting-machine-applications/fitness-equipment.webp,optimized-static,true,290864,data/fiber-tube-laser-cutting-machine-page.ts
+/_optimized/products/fiber-tube-laser-cutting-machine-applications/general-tube-fabrication-workshop.webp,optimized-static,true,118828,data/fiber-tube-laser-cutting-machine-page.ts
+/_optimized/products/fiber-tube-laser-cutting-machine-applications/guardrail-fence.webp,optimized-static,true,74214,data/fiber-tube-laser-cutting-machine-page.ts
+/_optimized/products/fiber-tube-laser-cutting-machine-applications/machinery-frame.webp,optimized-static,true,394780,data/fiber-tube-laser-cutting-machine-page.ts | lib/applications/industry-visuals.ts
+/_optimized/products/fiber-tube-laser-cutting-machine-applications/metal-furniture.webp,optimized-static,true,168330,data/fiber-tube-laser-cutting-machine-page.ts | lib/applications/industry-visuals.ts
+/_optimized/products/fiber-tube-laser-cutting-machine-applications/shelf-rack-manufacturing.webp,optimized-static,true,323790,data/fiber-tube-laser-cutting-machine-page.ts
+/_optimized/products/fiber-tube-laser-cutting-machine-applications/stainless-steel-products.webp,optimized-static,true,127844,data/fiber-tube-laser-cutting-machine-page.ts
+/_optimized/products/fiber-tube-laser-cutting-machine-applications/steel-structure-tube-parts.webp,optimized-static,true,185242,data/fiber-tube-laser-cutting-machine-page.ts
+/_optimized/products/hydraulic-four-roll-plate-rolling-machine-applications/arc-plates.webp,optimized-static,true,69760,data/hydraulic-four-roll-plate-rolling-machine-page.ts
+/_optimized/products/hydraulic-four-roll-plate-rolling-machine-applications/boiler-shells.webp,optimized-static,true,132268,data/hydraulic-four-roll-plate-rolling-machine-page.ts
+/_optimized/products/hydraulic-four-roll-plate-rolling-machine-applications/cone-parts.webp,optimized-static,true,203242,data/hydraulic-four-roll-plate-rolling-machine-page.ts
+/_optimized/products/hydraulic-four-roll-plate-rolling-machine-applications/construction-machinery-shells.webp,optimized-static,true,304384,data/hydraulic-four-roll-plate-rolling-machine-page.ts
+/_optimized/products/hydraulic-four-roll-plate-rolling-machine-applications/heavy-cylinders.webp,optimized-static,true,106086,data/hydraulic-four-roll-plate-rolling-machine-page.ts
+/_optimized/products/hydraulic-four-roll-plate-rolling-machine-applications/heavy-fabrication-workshop.webp,optimized-static,true,176570,data/hydraulic-four-roll-plate-rolling-machine-page.ts
+/_optimized/products/hydraulic-four-roll-plate-rolling-machine-applications/pipe-sections.webp,optimized-static,true,135518,data/hydraulic-four-roll-plate-rolling-machine-page.ts
+/_optimized/products/hydraulic-four-roll-plate-rolling-machine-applications/pressure-vessel-shells.webp,optimized-static,true,95676,data/hydraulic-four-roll-plate-rolling-machine-page.ts | lib/applications/industry-visuals.ts
+/_optimized/products/hydraulic-four-roll-plate-rolling-machine-applications/shipbuilding-components.webp,optimized-static,true,114540,data/hydraulic-four-roll-plate-rolling-machine-page.ts | lib/applications/industry-visuals.ts
+/_optimized/products/hydraulic-four-roll-plate-rolling-machine-applications/steel-structure-components.webp,optimized-static,true,251172,data/hydraulic-four-roll-plate-rolling-machine-page.ts
+/_optimized/products/hydraulic-four-roll-plate-rolling-machine-applications/storage-tank-shells.webp,optimized-static,true,32420,data/hydraulic-four-roll-plate-rolling-machine-page.ts
+/_optimized/products/hydraulic-four-roll-plate-rolling-machine-applications/wind-tower-sections.webp,optimized-static,true,29074,data/hydraulic-four-roll-plate-rolling-machine-page.ts | lib/applications/industry-visuals.ts
+/_optimized/products/hydraulic-press-brake-hero.webp,optimized-static,true,71618,app/(site)/page.tsx | app/layout.tsx | lib/page-builder/harsle-layout-templates.ts | lib/page-builder/industrial-templates.ts | lib/page-builder/registry.ts
+/_optimized/products/laser/overview/fiber-laser-cutting-principle.webp,optimized-static,true,84214,lib/category-page/laser-overview.ts
+/_optimized/products/laser/range/fiber-laser-tube-cutting-machine.webp,optimized-static,true,138436,lib/category-page/laser-product-range.ts
+/_optimized/products/laser/range/sheet-and-tube-fiber-laser-cutting-machine.webp,optimized-static,true,164160,lib/category-page/laser-product-range.ts
+/_optimized/products/laser/range/single-table-fiber-laser-cutting-machine.webp,optimized-static,true,159050,lib/category-page/laser-product-range.ts
+/_optimized/products/product-center-hero.webp,optimized-static,true,74328,app/admin/pages/[id]/edit/page.tsx | lib/category-page/server-context.ts | lib/page-builder/harsle-layout-templates.ts | lib/page-builder/industrial-templates.ts | lib/page-builder/registry.ts | lib/repositories/public-catalogue-view.ts
+/_optimized/products/product-detail-hero-background.webp,optimized-static,true,7302,lib/product-detail/schema.ts
+/_optimized/products/production-solutions/automated-bending.webp,optimized-static,true,92864,lib/applications/content-defaults.ts | lib/production-solutions/config.ts
+/_optimized/products/production-solutions/automated-laser-cutting.webp,optimized-static,true,79072,lib/applications/industry-visuals.ts | lib/production-solutions/config.ts
+/_optimized/products/production-solutions/automated-plate-rolling-welding.webp,optimized-static,true,74766,lib/applications/content-defaults.ts | lib/applications/industry-visuals.ts | lib/production-solutions/config.ts
+/_optimized/products/production-solutions/automated-shearing-line.webp,optimized-static,true,62990,lib/applications/content-defaults.ts | lib/production-solutions/config.ts
+/_optimized/products/production-solutions/automated-shredding.webp,optimized-static,true,79622,lib/production-solutions/config.ts
+/_optimized/products/production-solutions/automated-stamping.webp,optimized-static,true,73218,lib/applications/content-defaults.ts | lib/production-solutions/config.ts
+/_optimized/products/search/precision-metal-background.webp,optimized-static,true,50544,lib/product-search/config.ts
+/_optimized/products/series-heroes/bending-machine-series.webp,optimized-static,true,74800,data/products.ts | lib/applications/content-defaults.ts
+/_optimized/products/series-heroes/fiber-laser-cutting-machine-series.webp,optimized-static,true,109856,data/products.ts | lib/applications/content-defaults.ts | lib/category-page/laser-overview.ts
+/_optimized/products/series-heroes/plate-rolling-machine-series.webp,optimized-static,true,52428,data/products.ts | lib/applications/content-defaults.ts
+/_optimized/products/series-heroes/press-machine-series.webp,optimized-static,true,98554,data/products.ts | lib/applications/content-defaults.ts
+/_optimized/products/series-heroes/rectangular-duct-production-machine-series.webp,optimized-static,true,81770,data/products.ts | lib/applications/content-defaults.ts
+/_optimized/products/series-heroes/round-duct-production-machine-series.webp,optimized-static,true,106978,data/products.ts | lib/applications/content-defaults.ts
+/_optimized/products/series-heroes/shearing-machine-series.webp,optimized-static,true,93250,data/products.ts | lib/applications/content-defaults.ts | lib/page-builder/harsle-layout-templates.ts | lib/page-builder/industrial-templates.ts
+/_optimized/products/series-heroes/shredder-series.webp,optimized-static,true,147050,data/products.ts
+/_optimized/products/shearing/core-components/precision-shearing-blades.webp,optimized-static,true,196072,lib/category-page/shearing-core-components-document.ts | lib/product-detail/hydraulic-guillotine-content.ts
+/_optimized/products/shearing/energy-saving-electric-shearing-machine-transparent.webp,optimized-static,true,96058,lib/category-page/defaults.ts
+/_optimized/products/shearing/foot-operated-shearing-machine-main.webp,optimized-static,true,159314,components/FootShearSolutionPage.tsx
+/_optimized/products/shearing/foot-operated-shearing-machine-transparent.webp,optimized-static,true,219400,lib/category-page/defaults.ts
+/_optimized/products/shearing/hydraulic-guillotine-shearing-machine-hero.webp,optimized-static,true,128912,components/category-page/sections/PrimarySections.tsx | lib/category-page/defaults.ts | lib/category-page/shearing-product-range.ts
+/_optimized/products/shearing/hydraulic-guillotine-shearing-machine-transparent.webp,optimized-static,true,119162,components/category-page/sections/PrimarySections.tsx | lib/category-page/defaults.ts
+/_optimized/products/shearing/hydraulic-guillotine-shearing-machine-white.webp,optimized-static,true,152862,lib/product-detail/hydraulic-guillotine-content.ts
+/_optimized/products/shearing/hydraulic-swing-beam-shearing-machine-transparent.webp,optimized-static,true,133246,lib/category-page/defaults.ts
+/_optimized/products/shearing/overview/guillotine-vs-swing-beam-shear-cutting-mechanism.webp,optimized-static,true,114602,lib/category-page/shearing-overview.ts
+/_optimized/products/shearing/product-range/energy-saving-electric-shearing-machine.webp,optimized-static,true,138858,lib/category-page/defaults.ts | lib/category-page/shearing-product-range.ts
+/_optimized/products/shearing/product-range/foot-operated-sheet-metal-shear.webp,optimized-static,true,172588,lib/category-page/defaults.ts | lib/category-page/shearing-product-range.ts
+/_optimized/products/shearing/product-range/hydraulic-swing-beam-shearing-machine.webp,optimized-static,true,127876,lib/category-page/defaults.ts | lib/category-page/shearing-product-range.ts
+/_optimized/products/shearing/product-range/small-electric-sheet-metal-shearing-machine.webp,optimized-static,true,140260,lib/category-page/defaults.ts | lib/category-page/shearing-product-range.ts
+/_optimized/products/shearing/small-electric-shearing-machine-transparent.webp,optimized-static,true,102902,lib/category-page/defaults.ts
+/_optimized/products/shearing/small-electric/backgauge-options/handwheel-adjustable-backgauge.webp,optimized-static,true,89150,data/small-electric-shear-page.ts
+/_optimized/products/shearing/small-electric/backgauge-options/manually-adjustable-backgauge.webp,optimized-static,true,81422,data/small-electric-shear-page.ts
+/_optimized/products/shearing/small-electric/backgauge-options/motorized-backgauge.webp,optimized-static,true,91274,data/small-electric-shear-page.ts
+/_optimized/products/shearing/small-electric/details/ball-transfer-units-clean.webp,optimized-static,true,106286,data/small-electric-shear-page.ts | lib/product-detail/hydraulic-guillotine-content.ts
+/_optimized/products/shearing/small-electric/details/brake-assembly-clean.webp,optimized-static,true,105868,data/small-electric-shear-page.ts | lib/product-detail/hydraulic-guillotine-content.ts
+/_optimized/products/shearing/small-electric/details/direct-coupled-motor-gear-reducer-clean.webp,optimized-static,true,148830,data/small-electric-shear-page.ts
+/_optimized/products/shearing/small-electric/details/electrical-control-box-clean.webp,optimized-static,true,106558,data/small-electric-shear-page.ts | lib/product-detail/hydraulic-guillotine-content.ts
+/_optimized/products/shearing/small-electric/details/high-alloy-tool-steel-blade-clean.webp,optimized-static,true,115766,data/small-electric-shear-page.ts | lib/category-page/defaults.ts | lib/product-detail/hydraulic-guillotine-content.ts
+/_optimized/products/shearing/small-electric/details/manual-backgauge-clean.webp,optimized-static,true,91814,data/small-electric-shear-page.ts | lib/category-page/defaults.ts | lib/product-detail/hydraulic-guillotine-content.ts
+/_optimized/products/shearing/small-electric/details/polyurethane-hold-down-system-clean.webp,optimized-static,true,81748,data/small-electric-shear-page.ts | lib/category-page/defaults.ts | lib/product-detail/hydraulic-guillotine-content.ts
+/_optimized/products/shearing/small-electric/details/welded-steel-plate-construction-clean.webp,optimized-static,true,107486,data/small-electric-shear-page.ts | lib/category-page/defaults.ts
+/_optimized/products/shearing/small-electric/hero/desktop-v2.webp,optimized-static,true,133154,data/small-electric-shear-page.ts
+/_optimized/products/shearing/small-electric/hero/mobile-v2.webp,optimized-static,true,125246,data/small-electric-shear-page.ts
+/_optimized/products/shearing/small-electric/hero/tablet-v2.webp,optimized-static,true,97124,data/small-electric-shear-page.ts
+/_optimized/products/shearing/small-electric/industries/commercial-kitchen-and-foodservice-equipment-manufacturing.webp,optimized-static,true,70976,data/small-electric-shear-page.ts | lib/applications/industry-visuals.ts | lib/category-page/defaults.ts
+/_optimized/products/shearing/small-electric/industries/commercial-signage-fabrication.webp,optimized-static,true,75502,data/small-electric-shear-page.ts
+/_optimized/products/shearing/small-electric/industries/electrical-and-power-distribution-equipment-manufacturing.webp,optimized-static,true,53134,data/small-electric-shear-page.ts | lib/category-page/defaults.ts
+/_optimized/products/shearing/small-electric/industries/home-appliance-and-commercial-refrigeration-equipment-manufacturing.webp,optimized-static,true,76126,data/small-electric-shear-page.ts | lib/applications/industry-visuals.ts
+/_optimized/products/shearing/small-electric/industries/hvac-and-ventilation-systems.webp,optimized-static,true,74344,data/small-electric-shear-page.ts | lib/category-page/defaults.ts
+/_optimized/products/shearing/small-electric/industries/industrial-equipment-repair-and-retrofitting.webp,optimized-static,true,80188,data/small-electric-shear-page.ts | lib/category-page/defaults.ts
+/_optimized/products/shearing/small-electric/industries/metal-building-envelopes-and-architectural-finishes.webp,optimized-static,true,109772,data/small-electric-shear-page.ts | lib/category-page/defaults.ts
+/_optimized/products/shearing/small-electric/industries/metal-furniture-and-storage-equipment-manufacturing.webp,optimized-static,true,70372,data/small-electric-shear-page.ts
+/_optimized/products/shearing/small-electric/industries/sheet-metal-fabrication-and-machinery-manufacturing.webp,optimized-static,true,59544,data/small-electric-shear-page.ts | lib/category-page/defaults.ts
+/_optimized/products/shearing/small-electric/material-range/aluminum-sheet.webp,optimized-static,true,11242,data/small-electric-shear-page.ts
+/_optimized/products/shearing/small-electric/material-range/copper-sheet.webp,optimized-static,true,24610,data/small-electric-shear-page.ts
+/_optimized/products/shearing/small-electric/material-range/galvanized-steel-sheet.webp,optimized-static,true,40968,data/small-electric-shear-page.ts
+/_optimized/products/shearing/small-electric/material-range/glass-epoxy-laminate-sheet.webp,optimized-static,true,32980,data/small-electric-shear-page.ts
+/_optimized/products/shearing/small-electric/material-range/mild-steel-sheet.webp,optimized-static,true,15706,data/small-electric-shear-page.ts
+/_optimized/products/shearing/small-electric/material-range/prepainted-steel-sheet.webp,optimized-static,true,11332,data/small-electric-shear-page.ts
+/_optimized/products/shearing/small-electric/material-range/printed-circuit-board.webp,optimized-static,true,55512,data/small-electric-shear-page.ts
+/_optimized/products/shearing/small-electric/material-range/stainless-steel-security-mesh.webp,optimized-static,true,84560,data/small-electric-shear-page.ts
+/_optimized/products/shearing/small-electric/material-range/stainless-steel-sheet.webp,optimized-static,true,20614,data/small-electric-shear-page.ts
+/_optimized/products/shearing/small-electric/showcase/front-left.webp,optimized-static,true,76952,data/small-electric-shear-page.ts | lib/category-page/shearing-overview.ts
+/_optimized/products/shearing/small-electric/showcase/front-right.webp,optimized-static,true,69102,data/small-electric-shear-page.ts
+/_optimized/products/shearing/small-electric/showcase/rear-left.webp,optimized-static,true,79018,data/small-electric-shear-page.ts
+/_optimized/products/shearing/small-electric/showcase/rear-right.webp,optimized-static,true,74236,data/small-electric-shear-page.ts
+/_optimized/products/sheet-and-tube-fiber-laser-cutting-machine-applications/advertising-signage.webp,optimized-static,true,54770,data/sheet-and-tube-fiber-laser-cutting-machine-page.ts | data/single-table-fiber-laser-cutting-machine-page.ts | lib/applications/industry-visuals.ts
+/_optimized/products/sheet-and-tube-fiber-laser-cutting-machine-applications/agricultural-construction-machinery.webp,optimized-static,true,177186,data/sheet-and-tube-fiber-laser-cutting-machine-page.ts
+/_optimized/products/sheet-and-tube-fiber-laser-cutting-machine-applications/fitness-equipment.webp,optimized-static,true,400752,data/sheet-and-tube-fiber-laser-cutting-machine-page.ts
+/_optimized/products/sheet-and-tube-fiber-laser-cutting-machine-applications/guardrail-fence.webp,optimized-static,true,102490,data/sheet-and-tube-fiber-laser-cutting-machine-page.ts
+/_optimized/products/sheet-and-tube-fiber-laser-cutting-machine-applications/machinery-frame-structure.webp,optimized-static,true,384892,data/sheet-and-tube-fiber-laser-cutting-machine-page.ts | data/single-table-fiber-laser-cutting-machine-page.ts
+/_optimized/products/sheet-and-tube-fiber-laser-cutting-machine-applications/metal-door-window-parts.webp,optimized-static,true,208216,data/sheet-and-tube-fiber-laser-cutting-machine-page.ts | data/single-table-fiber-laser-cutting-machine-page.ts | lib/product-detail/hydraulic-guillotine-content.ts
+/_optimized/products/sheet-and-tube-fiber-laser-cutting-machine-applications/metal-furniture.webp,optimized-static,true,215390,data/sheet-and-tube-fiber-laser-cutting-machine-page.ts
+/_optimized/products/sheet-and-tube-fiber-laser-cutting-machine-applications/sheet-metal-fabrication.webp,optimized-static,true,133266,data/sheet-and-tube-fiber-laser-cutting-machine-page.ts | data/single-table-fiber-laser-cutting-machine-page.ts
+/_optimized/products/single-table-fiber-laser-cutting-machine-applications/kitchen-equipment.webp,optimized-static,true,117186,data/single-table-fiber-laser-cutting-machine-page.ts | lib/product-detail/hydraulic-guillotine-content.ts
+/icons/product-search/arrow-right.svg,original-static,true,224,components/products/ProductSearch.tsx
+/icons/product-search/cnc-press-brake.svg,original-static,true,344,lib/product-search/config.ts
+/icons/product-search/fast-search.svg,original-static,true,228,lib/product-search/config.ts
+/icons/product-search/fiber-laser.svg,original-static,true,358,lib/product-search/config.ts
+/icons/product-search/full-product-range.svg,original-static,true,257,lib/product-search/config.ts
+/icons/product-search/plate-rolling.svg,original-static,true,404,lib/product-search/config.ts
+/icons/product-search/precise-match.svg,original-static,true,362,lib/product-search/config.ts
+/icons/product-search/search.svg,original-static,true,242,components/products/ProductSearch.tsx
+/icons/product-search/shearing-machine.svg,original-static,true,335,lib/product-search/config.ts
+/products/electric-folding-applications/architectural-sheet-metal.webp,original-static,true,87654,data/electric-folding-machine-page.ts | data/exchange-table-fiber-laser-cutting-machine-page.ts | data/nc-hydraulic-press-brake-page.ts | data/torsion-bar-cnc-press-brake-page.ts
+/products/electric-folding-applications/electrical-cabinet-enclosure.webp,original-static,true,67464,data/electric-folding-machine-page.ts | data/nc-hydraulic-press-brake-page.ts | data/small-electric-shear-page.ts | data/torsion-bar-cnc-press-brake-page.ts
+/products/electric-folding-applications/general-sheet-metal-workshop.webp,original-static,true,54210,data/electric-folding-machine-page.ts | data/nc-hydraulic-press-brake-page.ts | data/small-electric-shear-page.ts | data/torsion-bar-cnc-press-brake-page.ts
+/products/electric-folding-applications/hvac-duct-panel-folding.webp,original-static,true,72000,data/electric-folding-machine-page.ts | data/small-electric-shear-page.ts
+/products/electric-folding-applications/roofing-sheet-metal-work.webp,original-static,true,22198,data/electric-folding-machine-page.ts | data/small-electric-shear-page.ts
+/products/electric-folding-applications/signage-fabrication.webp,original-static,true,30572,data/electric-folding-machine-page.ts | data/exchange-table-fiber-laser-cutting-machine-page.ts | data/small-electric-shear-page.ts
+/products/electric-folding-applications/stainless-steel-fabrication.webp,original-static,true,89776,data/electric-folding-machine-page.ts | data/exchange-table-fiber-laser-cutting-machine-page.ts | data/nc-hydraulic-press-brake-page.ts | data/torsion-bar-cnc-press-brake-page.ts
+/products/electric-folding-applications/ventilation-duct-fabrication.webp,original-static,true,40542,data/electric-folding-machine-page.ts | data/nc-hydraulic-press-brake-page.ts | data/small-electric-shear-page.ts | data/torsion-bar-cnc-press-brake-page.ts
+/products/electro-hydraulic-servo-cnc-press-brake-applications/automotive-equipment-parts.jpg,original-static,true,449589,data/electro-hydraulic-servo-cnc-press-brake-page.ts
+/products/final-modules/engineering-support-background.webp,original-static,true,11014,components/products/EngineeringSupport.module.css
+/products/foot-shear-content/application-automotive-body.webp,original-static,true,195058,data/foot-shear-page.ts
+/products/foot-shear-content/application-general-fabrication.webp,original-static,true,172394,data/foot-shear-page.ts | lib/applications/industry-visuals.ts
+/products/foot-shear-content/application-hvac-duct.webp,original-static,true,59198,data/foot-shear-page.ts
+/products/foot-shear-content/application-light-metalworking.webp,original-static,true,61324,data/foot-shear-page.ts
+/products/foot-shear-content/application-prototyping.webp,original-static,true,65168,data/foot-shear-page.ts | data/small-electric-shear-page.ts
+/products/foot-shear-content/application-repair-maintenance.webp,original-static,true,57424,data/foot-shear-page.ts | data/small-electric-shear-page.ts
+/products/foot-shear-content/application-small-batch.webp,original-static,true,62460,data/foot-shear-page.ts
+/products/foot-shear-content/application-training-workshop.webp,original-static,true,76896,data/foot-shear-page.ts
+/products/foot-shear-content/material-aluminum.webp,original-static,true,37790,data/foot-shear-page.ts | data/small-electric-shear-page.ts | lib/product-detail/hydraulic-guillotine-content.ts
+/products/foot-shear-content/material-brass.webp,original-static,true,23204,data/foot-shear-page.ts | data/small-electric-shear-page.ts | lib/product-detail/hydraulic-guillotine-content.ts
+/products/foot-shear-content/material-copper.webp,original-static,true,59478,data/foot-shear-page.ts | data/small-electric-shear-page.ts | lib/product-detail/hydraulic-guillotine-content.ts
+/products/foot-shear-content/material-galvanized-steel.webp,original-static,true,148738,data/foot-shear-page.ts | data/small-electric-shear-page.ts | lib/product-detail/hydraulic-guillotine-content.ts
+/products/foot-shear-content/material-mild-steel.webp,original-static,true,63798,data/foot-shear-page.ts | data/small-electric-shear-page.ts | lib/product-detail/hydraulic-guillotine-content.ts
+/products/foot-shear-content/material-stainless-steel.webp,original-static,true,63648,data/foot-shear-page.ts | data/small-electric-shear-page.ts | lib/applications/content-defaults.ts | lib/applications/industry-visuals.ts | lib/product-detail/hydraulic-guillotine-content.ts
+/products/fully-automatic-three-roll-plate-rolling-machine-applications/arc-plates.webp,original-static,true,36990,data/fully-automatic-three-roll-plate-rolling-machine-page.ts
+/products/fully-automatic-three-roll-plate-rolling-machine-applications/boiler-shells.webp,original-static,true,175362,data/fully-automatic-three-roll-plate-rolling-machine-page.ts
+/products/fully-automatic-three-roll-plate-rolling-machine-applications/cone-parts.webp,original-static,true,28306,data/fully-automatic-three-roll-plate-rolling-machine-page.ts
+/products/fully-automatic-three-roll-plate-rolling-machine-applications/construction-machinery-shells.webp,original-static,true,79722,data/fully-automatic-three-roll-plate-rolling-machine-page.ts
+/products/fully-automatic-three-roll-plate-rolling-machine-applications/heavy-cylinders.webp,original-static,true,77044,data/fully-automatic-three-roll-plate-rolling-machine-page.ts
+/products/fully-automatic-three-roll-plate-rolling-machine-applications/heavy-fabrication-workshop.webp,original-static,true,113242,data/fully-automatic-three-roll-plate-rolling-machine-page.ts
+/products/fully-automatic-three-roll-plate-rolling-machine-applications/pipe-sections.webp,original-static,true,42410,data/fully-automatic-three-roll-plate-rolling-machine-page.ts
+/products/fully-automatic-three-roll-plate-rolling-machine-applications/pressure-vessel-shells.webp,original-static,true,116498,data/fully-automatic-three-roll-plate-rolling-machine-page.ts
+/products/fully-automatic-three-roll-plate-rolling-machine-applications/shipbuilding-parts.webp,original-static,true,92222,data/fully-automatic-three-roll-plate-rolling-machine-page.ts
+/products/fully-automatic-three-roll-plate-rolling-machine-applications/steel-structure-components.webp,original-static,true,114580,data/fully-automatic-three-roll-plate-rolling-machine-page.ts
+/products/fully-automatic-three-roll-plate-rolling-machine-applications/storage-tank-shells.webp,original-static,true,63160,data/fully-automatic-three-roll-plate-rolling-machine-page.ts
+/products/fully-automatic-three-roll-plate-rolling-machine-applications/wind-tower-sections.webp,original-static,true,132828,data/fully-automatic-three-roll-plate-rolling-machine-page.ts
+/products/hydraulic-folding-applications/architectural-sheet-metal.webp,original-static,true,36592,data/hydraulic-folding-machine-page.ts
+/products/hydraulic-folding-applications/electrical-cabinet-enclosure.webp,original-static,true,84572,data/hydraulic-folding-machine-page.ts
+/products/hydraulic-folding-applications/general-sheet-metal-workshop.webp,original-static,true,131266,data/hydraulic-folding-machine-page.ts
+/products/hydraulic-folding-applications/hvac-duct-panel-folding.webp,original-static,true,57772,data/hydraulic-folding-machine-page.ts
+/products/hydraulic-folding-applications/long-edge-sheet-metal-bending.webp,original-static,true,45386,data/hydraulic-folding-machine-page.ts
+/products/hydraulic-folding-applications/rectangular-air-duct-fabrication.webp,original-static,true,35442,data/hydraulic-folding-machine-page.ts
+/products/hydraulic-folding-applications/roofing-sheet-metal-work.webp,original-static,true,44076,data/hydraulic-folding-machine-page.ts
+/products/hydraulic-folding-applications/stainless-steel-light-fabrication.webp,original-static,true,80640,data/hydraulic-folding-machine-page.ts
+/products/manual-folding-applications/architectural-sheet-metal.webp,original-static,true,33752,data/manual-folding-machine-page.ts | data/nc-hydraulic-press-brake-page.ts | data/torsion-bar-cnc-press-brake-page.ts | lib/applications/industry-visuals.ts
+/products/manual-folding-applications/electrical-cabinet-enclosure.webp,original-static,true,85482,data/manual-folding-machine-page.ts | lib/applications/industry-visuals.ts
+/products/manual-folding-applications/hvac-duct-panel-folding.webp,original-static,true,22152,data/manual-folding-machine-page.ts | lib/applications/industry-visuals.ts
+/products/manual-folding-applications/light-sheet-metal-workshop.webp,original-static,true,140056,data/manual-folding-machine-page.ts
+/products/manual-folding-applications/on-site-sheet-metal-bending.webp,original-static,true,43248,data/manual-folding-machine-page.ts
+/products/manual-folding-applications/repair-maintenance-workshop.webp,original-static,true,47072,data/manual-folding-machine-page.ts | data/nc-hydraulic-press-brake-page.ts | data/torsion-bar-cnc-press-brake-page.ts
+/products/manual-folding-applications/roofing-sheet-metal-work.webp,original-static,true,60390,data/manual-folding-machine-page.ts
+/products/manual-folding-applications/signage-fabrication.webp,original-static,true,48936,data/manual-folding-machine-page.ts
+/products/pneumatic-folding-applications/construction-sheet-metal-work.webp,original-static,true,58374,data/nc-hydraulic-press-brake-page.ts | data/pneumatic-folding-machine-page.ts | data/torsion-bar-cnc-press-brake-page.ts
+/products/pneumatic-folding-applications/electrical-cabinet-enclosure.webp,original-static,true,73840,data/pneumatic-folding-machine-page.ts
+/products/pneumatic-folding-applications/galvanized-sheet-folding.webp,original-static,true,54622,data/pneumatic-folding-machine-page.ts
+/products/pneumatic-folding-applications/hvac-duct-panel-folding.webp,original-static,true,44332,data/pneumatic-folding-machine-page.ts
+/products/pneumatic-folding-applications/light-sheet-metal-fabrication.webp,original-static,true,53194,data/pneumatic-folding-machine-page.ts
+/products/pneumatic-folding-applications/rectangular-air-duct-fabrication.webp,original-static,true,80230,data/pneumatic-folding-machine-page.ts
+/products/pneumatic-folding-applications/stainless-steel-light-forming.webp,original-static,true,88852,data/pneumatic-folding-machine-page.ts
+/products/pneumatic-folding-applications/ventilation-duct-workshop.webp,original-static,true,123650,data/pneumatic-folding-machine-page.ts
+/products/semi-automatic-three-roll-plate-rolling-machine-applications/cone-parts.webp,original-static,true,234194,data/semi-automatic-three-roll-plate-rolling-machine-page.ts
+/products/semi-automatic-three-roll-plate-rolling-machine-applications/curved-panels.webp,original-static,true,50700,data/semi-automatic-three-roll-plate-rolling-machine-page.ts
+/products/semi-automatic-three-roll-plate-rolling-machine-applications/cylindrical-sections.webp,original-static,true,172106,data/semi-automatic-three-roll-plate-rolling-machine-page.ts
+/products/semi-automatic-three-roll-plate-rolling-machine-applications/fabrication-workshop.webp,original-static,true,48856,data/semi-automatic-three-roll-plate-rolling-machine-page.ts
+/products/semi-automatic-three-roll-plate-rolling-machine-applications/hvac-ductwork.webp,original-static,true,50130,data/semi-automatic-three-roll-plate-rolling-machine-page.ts
+/products/semi-automatic-three-roll-plate-rolling-machine-applications/metal-housings.webp,original-static,true,140592,data/semi-automatic-three-roll-plate-rolling-machine-page.ts
+/products/semi-automatic-three-roll-plate-rolling-machine-applications/pipe-sections.webp,original-static,true,58166,data/semi-automatic-three-roll-plate-rolling-machine-page.ts
+/products/semi-automatic-three-roll-plate-rolling-machine-applications/silo-shells.webp,original-static,true,32246,data/semi-automatic-three-roll-plate-rolling-machine-page.ts
+/products/semi-automatic-three-roll-plate-rolling-machine-applications/stainless-products.webp,original-static,true,53580,data/semi-automatic-three-roll-plate-rolling-machine-page.ts
+/products/semi-automatic-three-roll-plate-rolling-machine-applications/tank-shell.webp,original-static,true,105952,data/semi-automatic-three-roll-plate-rolling-machine-page.ts
+/products/shearing/small-electric/models/q11g-1-2x2500-small-electric-shearing-machine.webp,original-static,true,52158,data/small-electric-shear-page.ts
+/products/shearing/small-electric/models/q11g-1-5x2000-small-electric-shearing-machine.webp,original-static,true,50988,data/small-electric-shear-page.ts
+/products/shearing/small-electric/models/q11g-2x1000-small-electric-shearing-machine.webp,original-static,true,56906,data/small-electric-shear-page.ts
+/products/shearing/small-electric/models/q11g-2x1300-small-electric-shearing-machine.webp,original-static,true,60280,data/small-electric-shear-page.ts
+/products/shearing/small-electric/models/q11g-2x1600-small-electric-shearing-machine.webp,original-static,true,61176,data/small-electric-shear-page.ts
+/products/shearing/small-electric/models/q11g-2x600-small-electric-shearing-machine.webp,original-static,true,46334,data/small-electric-shear-page.ts
+/products/shearing/small-electric/models/q11g-2x800-small-electric-shearing-machine.webp,original-static,true,59462,data/small-electric-shear-page.ts
+/products/shearing/small-electric/showcase/front-left.webp,original-static,true,95788,lib/category-page/shearing-overview.ts

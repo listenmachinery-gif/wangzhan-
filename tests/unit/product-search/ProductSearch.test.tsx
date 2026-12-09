@@ -18,7 +18,7 @@ const index: ProductSearchIndexItem[] = [
     summary: "Precision sheet bending",
     categoryName: "Bending Machines",
     categorySlug: "bending-machines",
-    image: "/products/catalog/torsion-bar-cnc-press-brake.png",
+    image: "/_optimized/products/catalog/torsion-bar-cnc-press-brake.webp",
     imageAlt: "CNC Press Brake",
     models: ["WE67K-160T3200"],
     aliases: ["Bending Machine"],
