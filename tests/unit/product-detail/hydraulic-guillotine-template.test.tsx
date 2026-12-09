@@ -70,10 +70,14 @@ describe("HydraulicGuillotineProductDetailPage", () => {
     const { container } = render(<ProductDetailPageTemplate content={content} />);
     const optionalConfigurations = container.querySelector("#optional-configurations");
     const grid = optionalConfigurations?.querySelector("[data-optional-configurations-grid]");
+    const images = grid?.querySelectorAll("img") ?? [];
 
     expect(screen.queryByText(/Designed for dependable straight-line sheet cutting/i)).not.toBeInTheDocument();
     expect(grid?.className).toContain("lg:grid-cols-3");
     expect(grid?.children).toHaveLength(6);
+    expect(images).toHaveLength(6);
+    expect([...images].every((image) => image.className.includes("object-cover"))).toBe(true);
+    expect([...images].every((image) => !image.className.includes("p-3"))).toBe(true);
   });
 
   it("renders editable media and preserves the real specification values", () => {

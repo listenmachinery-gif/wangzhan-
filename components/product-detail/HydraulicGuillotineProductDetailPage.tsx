@@ -168,7 +168,32 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
         <Backdrop src={background} />
         <div className="mx-auto max-w-[1440px]">
           <SectionHeading eyebrow={sections["optional-configurations"].eyebrow} title={sections["optional-configurations"].title} highlight="Machine Upgrades" description={sections["optional-configurations"].description} />
-          <div data-optional-configurations-grid className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{sections["optional-configurations"].items.slice(0, 6).map((item) => <article key={item.id} className="overflow-hidden rounded-2xl border border-[#D5DADE] bg-white/90 shadow-sm">{item.image ? <div className="relative aspect-[1.45/1] bg-[#F4F6F7]"><Image unoptimized={isCmsMedia(item.image)} src={item.image} alt={item.imageAlt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-contain p-3" /><span className="absolute right-3 top-3 rounded-full border border-[#80C900] bg-white/90 px-3 py-1 text-[10px] font-bold uppercase text-[#5F9500]">{item.availability}</span></div> : null}<div className="p-6"><h3 className="text-xl font-bold leading-tight">{item.title}</h3><p className="mt-3 text-sm leading-6 text-[#4D555D]">{item.description}</p><span aria-hidden="true" className="mt-5 block h-1 w-12 bg-[#80C900]" /></div></article>)}</div>
+          <div data-optional-configurations-grid className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {sections["optional-configurations"].items.slice(0, 6).map((item) => (
+              <article key={item.id} className="overflow-hidden rounded-2xl border border-[#D5DADE] bg-white/90 shadow-sm">
+                {item.image ? (
+                  <div className="relative aspect-[1.45/1] bg-[#F4F6F7]">
+                    <Image
+                      unoptimized={isCmsMedia(item.image)}
+                      src={item.image}
+                      alt={item.imageAlt}
+                      fill
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover object-center"
+                    />
+                    <span className="absolute right-3 top-3 rounded-full border border-[#80C900] bg-white/90 px-3 py-1 text-[10px] font-bold uppercase text-[#5F9500]">
+                      {item.availability}
+                    </span>
+                  </div>
+                ) : null}
+                <div className="p-6">
+                  <h3 className="text-xl font-bold leading-tight">{item.title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-[#4D555D]">{item.description}</p>
+                  <span aria-hidden="true" className="mt-5 block h-1 w-12 bg-[#80C900]" />
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
