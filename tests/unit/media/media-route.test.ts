@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   findFirst: vi.fn(),
   get: vi.fn(),
+  getSignedUrl: vi.fn(),
   put: vi.fn(),
   upsert: vi.fn(),
 }));
@@ -17,7 +18,7 @@ vi.mock("@/lib/db/client", () => ({
 }));
 
 vi.mock("@/lib/storage", () => ({
-  getStorageAdapter: () => ({ get: mocks.get, put: mocks.put }),
+  getStorageAdapter: () => ({ get: mocks.get, getSignedUrl: mocks.getSignedUrl, put: mocks.put }),
 }));
 
 import { GET } from "@/app/api/media/[id]/route";
@@ -87,5 +88,27 @@ describe("public media route", () => {
     expect(mocks.put).toHaveBeenCalledWith(expect.objectContaining({ contentType: "image/webp" }));
     expect(mocks.upsert).toHaveBeenCalled();
     expect((await response.arrayBuffer()).byteLength).toBeLessThan(source.byteLength);
+  });
+
+  it("serves the original signed URL while the derivative migration is not installed", async () => {
+    mocks.findFirst
+      .mockRejectedValueOnce(Object.assign(new Error("MediaDerivative table does not exist"), { code: "P2021" }))
+      .mockResolvedValueOnce({
+        id: "media-id",
+        objectKey: "media/original.png",
+        mimeType: "image/png",
+        checksum: "original-checksum",
+      });
+    mocks.getSignedUrl.mockResolvedValue("https://storage.example.com/media/original.png?signature=valid");
+
+    const response = await GET(
+      new NextRequest("https://www.zyroncnc.com/api/media/media-id"),
+      { params: Promise.resolve({ id: "media-id" }) },
+    );
+
+    expect(mocks.findFirst).toHaveBeenCalledTimes(2);
+    expect(mocks.getSignedUrl).toHaveBeenCalledWith("media/original.png");
+    expect(response.status).toBe(307);
+    expect(response.headers.get("location")).toContain("storage.example.com/media/original.png");
   });
 });
