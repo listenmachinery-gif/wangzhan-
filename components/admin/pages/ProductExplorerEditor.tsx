@@ -274,7 +274,7 @@ export function ProductExplorerEditor({ content, categoryOptions, productOptions
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <h5 className="text-xs font-bold text-neutral-900">具体产品卡片</h5>
-                    <p className="mt-1 text-[10px] leading-4 text-neutral-500">仅覆盖产品总页显示，不修改产品详情页及链接。</p>
+                    <p className="mt-1 text-[10px] leading-4 text-neutral-500">同步控制产品总页搜索框下方的卡片文字和图片，不修改产品详情页及链接。</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="rounded-full bg-neutral-100 px-2 py-1 text-[10px] font-semibold text-neutral-600">

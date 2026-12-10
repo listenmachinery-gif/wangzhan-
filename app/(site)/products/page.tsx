@@ -26,6 +26,7 @@ import { buildProductSelectionIndex } from "@/lib/product-selection/config";
 import type { MachineFinderItem, MachineSelectionField } from "@/lib/machine-finder/types";
 import { machineCapabilityEnvelopeSchema, machineSelectionFieldOptionsSchema } from "@/lib/machine-finder/config";
 import { getPublishedMachineFinderData } from "@/lib/repositories/machine-finder-repository";
+import { applyProductCardOverrideToMachineFinderItem } from "@/lib/machine-finder/card-presentation";
 import {
   DEFAULT_FEATURED_MACHINES_CONTENT,
   featuredMachinesContentSchema,
@@ -153,7 +154,7 @@ export default async function ProductsPage() {
         position: field.position,
       };
     }) ?? [];
-    return [{
+    return [applyProductCardOverrideToMachineFinderItem({
       id: item.id,
       slug: item.slug,
       name: publishedFinderConfig?.title || item.name,
@@ -180,7 +181,7 @@ export default async function ProductsPage() {
           return parsed.success ? [parsed.data] : [];
         }),
       })),
-    }];
+    }, content.productCardOverrides)];
   });
 
   const itemList = categories.flatMap((category) => category.products).map((product, index) => ({

@@ -36,35 +36,56 @@ export function MediaAssetPicker({
   const [query, setQuery] = useState("");
   const [appliedQuery, setAppliedQuery] = useState("");
   const [items, setItems] = useState<MediaItem[]>([]);
-  const [cursor, setCursor] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const requestIdRef = useRef(0);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
 
-  const load = useCallback(async (search: string, nextCursor: string | null = null) => {
+  const load = useCallback(async (search: string) => {
+    const requestId = ++requestIdRef.current;
     setBusy(true);
     setError("");
+    setItems([]);
     try {
-      const params = new URLSearchParams({ limit: "24", kind });
-      if (search) params.set("query", search);
-      if (nextCursor) params.set("cursor", nextCursor);
-      const response = await fetch("/api/admin/media?" + params.toString(), { cache: "no-store" });
-      const data = await response.json() as MediaResult;
-      if (!response.ok) throw new Error(data.message || "无法读取媒体资源，请检查媒体读取权限。");
-      setItems((current) => nextCursor ? [...current, ...data.items] : data.items);
-      setCursor(data.nextCursor ?? null);
+      const collected = new Map<string, MediaItem>();
+      const visitedCursors = new Set<string>();
+      let nextCursor: string | null = null;
+
+      do {
+        const params = new URLSearchParams({ limit: "100", kind });
+        if (search) params.set("query", search);
+        if (nextCursor) params.set("cursor", nextCursor);
+        const response = await fetch("/api/admin/media?" + params.toString(), { cache: "no-store" });
+        const data = await response.json() as MediaResult;
+        if (!response.ok) throw new Error(data.message || "无法读取媒体资源，请检查媒体读取权限。");
+        if (requestIdRef.current !== requestId) return;
+        for (const item of data.items) collected.set(item.id, item);
+        setItems(Array.from(collected.values()));
+
+        const candidate = data.nextCursor ?? null;
+        if (!candidate || visitedCursors.has(candidate)) {
+          nextCursor = null;
+        } else {
+          visitedCursors.add(candidate);
+          nextCursor = candidate;
+        }
+      } while (nextCursor);
     } catch (cause) {
+      if (requestIdRef.current !== requestId) return;
       setError(cause instanceof Error ? cause.message : "媒体资源读取失败");
     } finally {
-      setBusy(false);
+      if (requestIdRef.current === requestId) setBusy(false);
     }
   }, [kind]);
 
   useEffect(() => {
     if (!open) return;
     void load("");
+    return () => {
+      requestIdRef.current += 1;
+    };
   }, [open, load]);
 
   useEffect(() => {
@@ -175,10 +196,8 @@ export function MediaAssetPicker({
                   ))}
                 </div>
               ) : !busy && !error ? <p className="py-16 text-center text-sm text-neutral-500">当前条件下没有可用素材。请先在“媒体资源”上传图片或视频。</p> : null}
-              {busy ? <p role="status" className="py-4 text-center text-sm text-neutral-500">读取媒体资源中…</p> : null}
-              {cursor && !busy ? (
-                <button type="button" onClick={() => void load(appliedQuery, cursor)} className="mx-auto mt-6 block rounded border px-5 py-2 text-sm font-medium">加载更多</button>
-              ) : null}
+              {busy ? <p role="status" className="py-4 text-center text-sm text-neutral-500">正在读取全部媒体资源…已加载 {items.length} 项</p> : null}
+              {!busy && !error && items.length ? <p className="pt-4 text-center text-xs text-neutral-500">已显示全部 {items.length} 项{appliedQuery ? "搜索结果" : "媒体资源"}</p> : null}
             </div>
             <footer className="border-t p-3 text-right text-xs text-neutral-500">选中素材后，在页面设计器中保存草稿并发布才能更新前台。</footer>
           </div>
