@@ -21,12 +21,16 @@ const content = createProductDetailDraft({
 });
 
 content.sections.overview.title = "Editable Swing Beam Overview";
+content.sections.overview.highlights.push({
+  label: "Working range",
+  value: "Legacy overview detail that must stay hidden.",
+});
 content.sections.overview.image = {
   src: "/api/media/swing-beam-overview",
   alt: "Editable swing beam overview image",
   caption: "",
 };
-content.sections["core-advantages"].title = "Editable Swing Beam Advantages";
+content.sections["core-advantages"].title = "Why Choose a Hydraulic Guillotine Shear?";
 content.sections["core-advantages"].items[0] = {
   ...content.sections["core-advantages"].items[0],
   image: "/api/media/swing-beam-advantage",
@@ -51,7 +55,7 @@ content.sections["material-versatility"] = {
 afterEach(cleanup);
 
 describe("HydraulicSwingBeamProductDetailPage", () => {
-  it("uses the hydraulic guillotine section structure while preserving the existing material module", () => {
+  it("uses the complete hydraulic guillotine section presentation", () => {
     const { container } = render(<ProductDetailPageTemplate content={content} />);
     const expectedOrder = [
       "overview",
@@ -73,17 +77,21 @@ describe("HydraulicSwingBeamProductDetailPage", () => {
     ).toEqual(expectedOrder.map((anchor) => `#${anchor}`));
 
     expect(screen.getByRole("heading", { name: "Editable Swing Beam Overview" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Editable Swing Beam Advantages" })).toBeInTheDocument();
+    const advantagesHeading = screen.getByRole("heading", { name: "Why Choose a Hydraulic Guillotine Shear?" });
+    expect(within(advantagesHeading).getByText("Hydraulic Guillotine Shear?")).toHaveClass("text-[#68AA00]");
+    expect(within(container.querySelector("#overview") as HTMLElement).queryByText("Working range")).not.toBeInTheDocument();
     expect(screen.getByAltText("Editable swing beam overview image")).toHaveAttribute("src", "/api/media/swing-beam-overview");
     expect(screen.getByAltText("Editable swing beam advantage image")).toHaveAttribute("src", "/api/media/swing-beam-advantage");
 
-    expect(materialSection).toHaveClass("bg-white");
+    expect(materialSection).toHaveClass("relative", "isolate", "overflow-hidden");
     expect(within(materialSection as HTMLElement).getByRole("heading", { name: "Existing Swing Beam Materials" })).toBeInTheDocument();
     expect(within(materialSection as HTMLElement).getByText("Existing Mild Steel")).toBeInTheDocument();
     expect(within(materialSection as HTMLElement).getByText("Existing verified cutting capability.")).toBeInTheDocument();
-    expect(within(materialSection as HTMLElement).getByText("Existing model selection limitation.")).toBeInTheDocument();
     expect(within(materialSection as HTMLElement).getByText("Existing material note remains unchanged.")).toBeInTheDocument();
-    expect(materialSection?.querySelector("article")).toHaveClass("border-t-2", "border-t-[#80C900]");
-    expect(materialSection?.querySelector("img")).toBeNull();
+    expect(materialSection?.querySelector("article")).toHaveClass("grid", "rounded-2xl");
+    expect(within(materialSection as HTMLElement).getByAltText("Existing material image")).toHaveAttribute(
+      "src",
+      "/api/media/existing-material-image",
+    );
   });
 });

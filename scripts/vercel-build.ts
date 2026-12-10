@@ -22,6 +22,7 @@ import { shouldRunLaserProductRangePublication } from "@/lib/deployment/laser-pr
 import { shouldRunProductDetailMigration } from "@/lib/deployment/product-detail-migration-gate";
 import { shouldRunDeploymentDataTasks } from "@/lib/deployment/deployment-data-tasks-gate";
 import { shouldRunHydraulicGuillotineDetailRelease } from "@/lib/deployment/hydraulic-guillotine-detail-release-gate";
+import { shouldRunHydraulicSwingBeamDetailRelease } from "@/lib/deployment/hydraulic-swing-beam-detail-release-gate";
 
 function run(command: string, args: string[], environment: Record<string, string> = {}) {
   const result = spawnSync(command, args, {
@@ -80,6 +81,11 @@ run("npm", ["run", "build"]);
 if (shouldRunHydraulicGuillotineDetailRelease(process.env)) {
   console.log("Hydraulic guillotine product detail release is active.");
   run("npm", ["run", "hydraulic-guillotine-detail:publish", "--", "--apply"]);
+}
+
+if (shouldRunHydraulicSwingBeamDetailRelease(process.env)) {
+  console.log("Hydraulic swing beam product detail release is active.");
+  run("npm", ["run", "hydraulic-swing-beam-detail:publish", "--", "--apply"]);
 }
 
 if (deploymentDataTasksEnabled && shouldRunReelShearRemoval(process.env)) {

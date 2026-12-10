@@ -33,7 +33,7 @@ export function ProductDetailPageTemplate({ content }: { content: ProductDetailP
     return <HydraulicGuillotineProductDetailPage content={content} />;
   }
   if (content.slug === "hydraulic-swing-beam-shear") {
-    return <HydraulicGuillotineProductDetailPage content={content} preserveMaterialVersatility />;
+    return <HydraulicGuillotineProductDetailPage content={content} />;
   }
   const sections = content.sections;
   const overviewHighlights = content.slug === "hydraulic-guillotine-shear"
