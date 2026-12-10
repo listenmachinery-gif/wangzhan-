@@ -69,6 +69,7 @@
     "product-pages:migrate": "node --conditions=react-server --import tsx scripts/migrate-unified-product-detail-pages.ts",
     "hydraulic-guillotine-detail:publish": "node --conditions=react-server --import tsx scripts/publish-hydraulic-guillotine-product-detail.ts",
     "hydraulic-swing-beam-detail:publish": "node --conditions=react-server --import tsx scripts/publish-hydraulic-swing-beam-product-detail.ts",
+    "energy-saving-electric-detail:publish": "node --conditions=react-server --import tsx scripts/publish-energy-saving-electric-product-detail.ts",
     "machine-finder:excel:preflight": "tsx scripts/preflight-machine-finder-excel.ts",
     "applications:import": "tsx scripts/import-applications-database.ts",
     "applications:verify": "tsx scripts/verify-applications-dataset.ts",
