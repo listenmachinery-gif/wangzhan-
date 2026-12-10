@@ -63,12 +63,14 @@ if (deploymentDataTasksEnabled && shouldRunApplicationsStage3Release(process.env
   run("node", ["--conditions=react-server", "--import", "tsx", "scripts/migrate-applications-navigation.ts"], releaseEnvironment);
 }
 
-if (deploymentDataTasksEnabled && shouldRunProductionMigrations(process.env)) {
+if (shouldRunProductionMigrations(process.env)) {
   console.log("Approved one-time Production migration gate is active.");
   run("npx", ["prisma", "migrate", "deploy"]);
-  run("npx", ["tsx", "prisma/seed-crm.ts"]);
-  run("npx", ["tsx", "prisma/seed-rbac.ts"]);
-  run("npm", ["run", "machine-finder:seed", "--", "--apply"]);
+  if (deploymentDataTasksEnabled) {
+    run("npx", ["tsx", "prisma/seed-crm.ts"]);
+    run("npx", ["tsx", "prisma/seed-rbac.ts"]);
+    run("npm", ["run", "machine-finder:seed", "--", "--apply"]);
+  }
 }
 
 if (deploymentDataTasksEnabled && shouldRunProductionPasswordReset(process.env)) {

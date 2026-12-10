@@ -5,6 +5,7 @@ import { Prisma, type MediaAsset, type PrismaClient } from "@prisma/client";
 
 import { can, type Permission, type Principal } from "@/lib/auth/permissions";
 import { db } from "@/lib/db/client";
+import { mediaDerivativeSchemaAvailable } from "@/lib/media/derivative-schema";
 import { createOptimizedImageDerivative } from "@/lib/media/image-optimization";
 import {
   DuplicateMediaError,
@@ -86,7 +87,10 @@ export class MediaService {
       throw new DuplicateMediaError(inspection.checksum);
     }
     const objectKey = objectKeyFor(input.filename);
-    const optimized = inspection.detectedMime.startsWith("image/")
+    const canPersistDerivative = inspection.detectedMime.startsWith("image/")
+      ? await mediaDerivativeSchemaAvailable(this.database)
+      : false;
+    const optimized = canPersistDerivative
       ? await createOptimizedImageDerivative({
           bytes: input.bytes,
           mimeType: inspection.detectedMime,

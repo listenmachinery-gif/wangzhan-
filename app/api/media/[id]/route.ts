@@ -4,20 +4,12 @@ import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 
 import { db } from "@/lib/db/client";
+import { isMissingMediaDerivativeTable } from "@/lib/media/derivative-schema";
 import { createOptimizedImageDerivative } from "@/lib/media/image-optimization";
 import { getStorageAdapter } from "@/lib/storage";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-
-function isMissingDerivativeTable(error: unknown) {
-  if (!error || typeof error !== "object") return false;
-  const code = "code" in error ? String(error.code) : "";
-  const message = "message" in error ? String(error.message) : "";
-  return code === "P2021"
-    || code === "42P01"
-    || (message.includes("MediaDerivative") && /does not exist|not exist/i.test(message));
-}
 
 async function signedOriginalResponse(objectKey: string) {
   const url = await getStorageAdapter().getSignedUrl(objectKey);
@@ -48,7 +40,7 @@ export async function GET(_: NextRequest, context: { params: Promise<{ id: strin
         },
       },
     }).catch(async (error: unknown) => {
-      if (!isMissingDerivativeTable(error)) throw error;
+      if (!isMissingMediaDerivativeTable(error)) throw error;
       derivativeSchemaAvailable = false;
       const legacyAsset = await db.mediaAsset.findFirst({
         where: { id, lifecycleStatus: "ACTIVE" },

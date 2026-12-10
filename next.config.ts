@@ -4,6 +4,7 @@ import { staticAssetRedirects } from "./data/static-asset-redirects";
 
 const nextConfig: NextConfig = {
   images: {
+    unoptimized: true,
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 31536000,
     deviceSizes: [360, 390, 640, 768, 1024, 1280, 1440, 1920],
