@@ -50,6 +50,10 @@ describe("public managed site navigation", () => {
     expect(container.textContent).toMatch(/APPLICATIONS/i);
     expect(screen.getAllByRole("link", { name: "APPLICATIONS" })[0]).toHaveAttribute("href", "/applications");
     expect(container.textContent).not.toMatch(/SHOWCASE/i);
+    expect(container.querySelector("header img")).toHaveAttribute(
+      "src",
+      "/_optimized/brand/zyron-header-logo-2026-compact.webp",
+    );
   });
 
   it("renders all optional footer sections from the published snapshot without a fake subscription form", () => {
@@ -145,9 +149,24 @@ describe("public managed site navigation", () => {
     expect(within(menu).queryByText(/catalogue 01/i)).not.toBeInTheDocument();
     const productDirectory = screen.getByRole("region", { name: "SHEARING MACHINES products" });
     expect(within(productDirectory).getAllByRole("link").length).toBeGreaterThan(1);
-    expect(within(productDirectory).getAllByRole("img")[0]).toHaveAttribute("loading", "lazy");
+    expect(within(productDirectory).getAllByRole("img")[0]).toHaveAttribute("loading", "eager");
     expect(screen.getByRole("link", { name: "View all SHEARING MACHINES" })).toHaveAttribute("href", "/products/series/shearing-machines");
     expect(within(menu).queryByText(/Technical Support/i)).not.toBeInTheDocument();
+  });
+
+  it("requests CMS product images through the navigation thumbnail variant", async () => {
+    const user = userEvent.setup();
+    const cmsMenu = structuredClone(machinesMenu);
+    cmsMenu.categories[0].products[0].image = "/api/media/navigation-machine";
+    render(<SiteHeader navigation={DEFAULT_NAVIGATION} machinesMenu={cmsMenu} />);
+
+    await user.click(screen.getByRole("button", { name: "Open Products menu" }));
+
+    const productDirectory = screen.getByRole("region", { name: "SHEARING MACHINES products" });
+    expect(within(productDirectory).getAllByRole("img")[0]).toHaveAttribute(
+      "src",
+      "/api/media/navigation-machine?variant=thumbnail",
+    );
   });
 
   it("opens the Products menu from pointer hover after the configured intent delay", async () => {

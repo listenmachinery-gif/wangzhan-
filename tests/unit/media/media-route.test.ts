@@ -111,4 +111,32 @@ describe("public media route", () => {
     expect(response.status).toBe(307);
     expect(response.headers.get("location")).toContain("storage.example.com/media/original.png");
   });
+
+  it("serves a cached thumbnail instead of redirecting a legacy asset to the full original", async () => {
+    const source = await sharp({
+      create: { width: 1536, height: 1024, channels: 4, background: { r: 80, g: 90, b: 100, alpha: 0.4 } },
+    }).png().toBuffer();
+    mocks.findFirst
+      .mockRejectedValueOnce(Object.assign(new Error("MediaDerivative table does not exist"), { code: "P2021" }))
+      .mockResolvedValueOnce({
+        id: "media-id",
+        objectKey: "media/original.png",
+        mimeType: "image/png",
+        checksum: "original-checksum",
+      });
+    mocks.get.mockResolvedValue({ body: source, contentType: "image/png" });
+
+    const response = await GET(
+      new NextRequest("https://www.zyroncnc.com/api/media/media-id?variant=thumbnail"),
+      { params: Promise.resolve({ id: "media-id" }) },
+    );
+
+    expect(mocks.getSignedUrl).not.toHaveBeenCalled();
+    expect(mocks.get).toHaveBeenCalledWith("media/original.png");
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-type")).toBe("image/webp");
+    expect(response.headers.get("cache-control")).toContain("s-maxage=31536000");
+    const metadata = await sharp(Buffer.from(await response.arrayBuffer())).metadata();
+    expect(Math.max(metadata.width ?? 0, metadata.height ?? 0)).toBeLessThanOrEqual(960);
+  });
 });
