@@ -30,7 +30,11 @@ export default async function AdminMediaPage() {
   return (
     <div className="space-y-6">
       <div><p className="text-sm font-semibold text-[#5F9500]">内容资产</p><h1 className="mt-2 text-3xl font-semibold tracking-tight">媒体资源</h1><p className="mt-2 text-sm text-neutral-600">上传、检索和安全复用网站图片、文档与视频。</p></div>
-      <MediaLibrary initialItems={initialItems} canDelete={can(principal, "media.delete")} />
+      <MediaLibrary
+        initialItems={initialItems}
+        initialNextCursor={result.nextCursor}
+        canDelete={can(principal, "media.delete")}
+      />
     </div>
   );
 }

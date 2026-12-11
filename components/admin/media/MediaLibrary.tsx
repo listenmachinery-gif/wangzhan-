@@ -20,17 +20,71 @@ export type MediaLibraryItem = {
 
 type Reference = { entityType: string; entityId: string; field: string };
 
-export function MediaLibrary({ initialItems, canDelete }: { initialItems: MediaLibraryItem[]; canDelete: boolean }) {
+type MediaListResponse = {
+  items: MediaLibraryItem[];
+  nextCursor?: string | null;
+  message?: string;
+};
+
+export function MediaLibrary({
+  initialItems,
+  initialNextCursor = null,
+  canDelete,
+}: {
+  initialItems: MediaLibraryItem[];
+  initialNextCursor?: string | null;
+  canDelete: boolean;
+}) {
   const [items, setItems] = useState(initialItems);
   const [query, setQuery] = useState("");
+  const [appliedQuery, setAppliedQuery] = useState("");
+  const [nextCursor, setNextCursor] = useState(initialNextCursor);
+  const [busy, setBusy] = useState(false);
   const [selected, setSelected] = useState<MediaLibraryItem | null>(null);
   const [references, setReferences] = useState<Reference[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
 
   async function search() {
-    const response = await fetch(`/api/admin/media?query=${encodeURIComponent(query)}`);
-    const body = await response.json();
-    if (response.ok) setItems(body.items);
+    const nextQuery = query.trim();
+    const params = new URLSearchParams({ limit: "24" });
+    if (nextQuery) params.set("query", nextQuery);
+    setBusy(true);
+    setNotice(null);
+    try {
+      const response = await fetch(`/api/admin/media?${params.toString()}`, { cache: "no-store" });
+      const body = await response.json() as MediaListResponse;
+      if (!response.ok) throw new Error(body.message || "无法读取媒体资源");
+      setItems(body.items);
+      setAppliedQuery(nextQuery);
+      setNextCursor(body.nextCursor ?? null);
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "无法读取媒体资源");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function loadMore() {
+    if (!nextCursor || busy) return;
+    const params = new URLSearchParams({ limit: "24", cursor: nextCursor });
+    if (appliedQuery) params.set("query", appliedQuery);
+    setBusy(true);
+    setNotice(null);
+    try {
+      const response = await fetch(`/api/admin/media?${params.toString()}`, { cache: "no-store" });
+      const body = await response.json() as MediaListResponse;
+      if (!response.ok) throw new Error(body.message || "无法读取更多媒体资源");
+      setItems((current) => {
+        const merged = new Map(current.map((item) => [item.id, item]));
+        for (const item of body.items) merged.set(item.id, item);
+        return Array.from(merged.values());
+      });
+      setNextCursor(body.nextCursor ?? null);
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "无法读取更多媒体资源");
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function openPreview(item: MediaLibraryItem) {
@@ -74,7 +128,7 @@ export function MediaLibrary({ initialItems, canDelete }: { initialItems: MediaL
       <div className="flex gap-2">
         <label className="sr-only" htmlFor="media-search">搜索媒体</label>
         <input id="media-search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="按文件名、替代文本或分类搜索" className="min-w-0 flex-1 rounded-lg border border-neutral-300 bg-white px-3 py-2" />
-        <button type="button" onClick={search} className="inline-flex items-center gap-2 rounded-lg border border-neutral-300 bg-white px-4 text-sm font-medium"><Search className="h-4 w-4" />搜索</button>
+        <button type="button" onClick={search} disabled={busy} className="inline-flex items-center gap-2 rounded-lg border border-neutral-300 bg-white px-4 text-sm font-medium disabled:opacity-50"><Search className="h-4 w-4" />搜索</button>
       </div>
       {items.length ? (
         <ul aria-label="媒体资源列表" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -90,6 +144,24 @@ export function MediaLibrary({ initialItems, canDelete }: { initialItems: MediaL
           ))}
         </ul>
       ) : <div className="rounded-xl border border-dashed border-neutral-300 bg-white p-10 text-center text-neutral-500">暂无媒体资源</div>}
+      {items.length ? (
+        <div className="flex flex-col items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-white px-4 py-3 sm:flex-row">
+          <p className="text-sm text-neutral-500">
+            {nextCursor ? `已显示 ${items.length} 项媒体资源` : `已显示全部 ${items.length} 项媒体资源`}
+          </p>
+          {nextCursor ? (
+            <button
+              type="button"
+              onClick={loadMore}
+              disabled={busy}
+              className="rounded-lg bg-[#76B900] px-5 py-2 text-sm font-semibold text-[#0B0D10] disabled:opacity-50"
+            >
+              {busy ? "正在加载…" : "加载更多媒体资源"}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+      {notice && !selected ? <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">{notice}</p> : null}
       {selected ? (
         <div role="dialog" aria-modal="true" aria-label="媒体预览" className="fixed inset-0 z-50 grid place-items-center bg-black/50 p-4">
           <div className="w-full max-w-xl rounded-2xl bg-white p-6 shadow-2xl">
