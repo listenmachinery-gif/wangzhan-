@@ -6,6 +6,7 @@ import { CategoryAdvantageTabs } from "@/components/category-page/CategoryIntera
 import { CategorySection, SectionHeader, emptyMediaClass } from "@/components/category-page/SectionPrimitives";
 import type { PageNode } from "@/lib/page-builder/schema";
 import type { CategoryAccessoriesContent, CategoryAdvantagesContent, CategoryApplicationsContent, CategoryComparisonContent, CategorySelectionGuideContent } from "@/lib/category-page/types";
+import { normalizeProductHref } from "@/lib/products/public-product-url";
 
 export function CategoryAdvantagesSection({ node, content }: { node: PageNode; content: CategoryAdvantagesContent }) {
   if (content.layout === "ENGINEERING_GRID") {
@@ -42,6 +43,7 @@ function ComparisonMatrixTable({ title, comparison }: { title?: string; comparis
 }
 
 export function CategoryComparisonSection({ node, content }: { node: PageNode; content: CategoryComparisonContent }) {
+  content = { ...content, products: content.products.map((product) => ({ ...product, href: normalizeProductHref(product.href) })) };
   if (content.layout === "SHEARING_MATRIX") {
     return <CategorySection node={node} anchorId={content.anchorId} comparisonLayout="shearing-matrix" className="categoryComparisonMatrix">
       <div className="categoryComparisonMatrixShell">

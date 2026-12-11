@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import { trackAnalyticsEvent } from "@/lib/analytics/client-events";
 import type { ProductSearchIndexItem } from "@/lib/product-search/config";
+import { productPublicPath } from "@/lib/products/public-product-url";
 
 export function ProductSearchResults({ query, results }: { query: string; results: ProductSearchIndexItem[] }) {
   return (
@@ -26,7 +27,7 @@ export function ProductSearchResults({ query, results }: { query: string; result
             {results.map((product, index) => (
               <Link
                 key={product.id}
-                href={`/products/${product.slug}`}
+                href={productPublicPath(product.slug)}
                 onClick={() => trackAnalyticsEvent("product_search_result_click", { product_slug: product.slug, result_position: index + 1 })}
                 className="group overflow-hidden border border-white/10 bg-white/[0.04] transition hover:-translate-y-1 hover:border-[#80c900]/70"
               >

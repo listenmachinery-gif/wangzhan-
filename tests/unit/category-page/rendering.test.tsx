@@ -217,7 +217,7 @@ describe("category page rendering", () => {
 
     expect(screen.getByRole("link", { name: /View Small Electric Shearing Machine details/ })).toHaveAttribute(
       "href",
-      "/products/compact-electric-shearing-machine",
+      "/products/small-electric-shearing-machine",
     );
   });
 

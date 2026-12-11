@@ -277,7 +277,7 @@ export const pneumaticFoldingMachinePageContent: PneumaticFoldingMachinePageCont
     },
   ],
   equipment: [
-    { title: "Shearing Machine", role: "Cuts the flat sheet to the required blank size.", href: "/products/compact-electric-shearing-machine" },
+    { title: "Shearing Machine", role: "Cuts the flat sheet to the required blank size.", href: "/products/small-electric-shearing-machine" },
     { title: "Beading Machine", role: "Adds reinforcement beads to duct panels.", href: "/products/five-line-beading-machine" },
     { title: "Lock Forming Machine", role: "Forms Pittsburgh and other duct-lock profiles.", href: "/products/multi-function-lock-forming-machine" },
     { title: "TDF Flange Forming Machine", role: "Forms integrated flange edges for rectangular duct assembly.", href: "/products/tdf-flange-forming-machine" },

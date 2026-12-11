@@ -1,6 +1,7 @@
 import { parseCategoryFaqContent } from "@/lib/category-page/shearing-faq";
 import type { CategoryPageCategory, CategoryPageProduct } from "@/lib/category-page/types";
 import type { PageDocument } from "@/lib/page-builder/schema";
+import { productPublicUrl } from "@/lib/products/public-product-url";
 
 type JsonLd = Record<string, unknown>;
 
@@ -16,7 +17,7 @@ export function buildCategoryStructuredData({ category, products, document }: { 
       "@type": "ListItem",
       position: index + 1,
       name: product.name,
-      url: `${siteUrl}/products/${product.slug}`,
+      url: productPublicUrl(product.slug),
     })),
   };
   const schemas: JsonLd[] = [

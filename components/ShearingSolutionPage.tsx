@@ -22,6 +22,7 @@ import {
   ZapOff,
 } from "lucide-react";
 import type { Product } from "@/data/products";
+import { productPublicUrl } from "@/lib/products/public-product-url";
 import type {
   ShearingSolutionContent,
   ShearingSolutionSectionId,
@@ -72,7 +73,7 @@ export default function ShearingSolutionPage({ product, content }: ShearingSolut
   const manufacturer = content.manufacturer;
   const structureCallouts = content.structureCallouts;
   const siteUrl = "https://www.zyroncnc.com";
-  const productUrl = `${siteUrl}/products/${product.id}`;
+  const productUrl = productPublicUrl(product.id);
   const productImageUrl = `${siteUrl}${product.image}`;
   const organizationId = `${siteUrl}/#organization`;
   const parameterRows = technicalParameters?.rows ?? [];

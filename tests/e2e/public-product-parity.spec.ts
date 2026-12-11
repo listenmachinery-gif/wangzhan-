@@ -127,13 +127,13 @@ test.afterAll(async () => {
 });
 
 test("renders database-published products at unchanged URLs with the shared layout", async ({ page }) => {
-  await page.goto("/products/compact-electric-shearing-machine");
-  await expect(page).toHaveURL(/\/products\/compact-electric-shearing-machine$/);
+  await page.goto("/products/small-electric-shearing-machine");
+  await expect(page).toHaveURL(/\/products\/small-electric-shearing-machine$/);
   await expect(page.locator("[data-product-detail-page='compact-electric-shearing-machine']")).toBeVisible();
   await expect(page.getByRole("heading", { level: 1, name: /Electric Shearing Machine/ })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Product sections" })).toBeVisible();
   await expect(page.locator("main > section")).toHaveCount(8);
-  await expect(page.locator("link[rel='canonical']")).toHaveAttribute("href", /\/products\/compact-electric-shearing-machine$/);
+  await expect(page.locator("link[rel='canonical']")).toHaveAttribute("href", /\/products\/small-electric-shearing-machine$/);
   await page.getByRole("link", { name: "View Specifications" }).click();
   await expect(page).toHaveURL(/#technical-specifications$/);
   await expect(page.locator("section#technical-specifications")).toBeInViewport();

@@ -6,6 +6,7 @@ import { ProductDetailInquiry } from "@/components/product-detail/ProductDetailI
 import { HydraulicGuillotineProductDetailPage } from "@/components/product-detail/HydraulicGuillotineProductDetailPage";
 import { ProductDetailStickyNav } from "@/components/product-detail/ProductDetailStickyNav";
 import { PRODUCT_DETAIL_HERO_BACKGROUND, type ProductDetailPageContent } from "@/lib/product-detail/schema";
+import { productPublicUrl } from "@/lib/products/public-product-url";
 
 function json(value: object) {
   return JSON.stringify(value).replace(/</g, "\\u003c");
@@ -46,7 +47,7 @@ export function ProductDetailPageTemplate({ content }: { content: ProductDetailP
     ? sections.overview.highlights.filter((item) => !removedHydraulicGuillotineOverviewLabels.has(item.label))
     : sections.overview.highlights;
   const heroTagline = content.hero.tagline || content.hero.highlights[0];
-  const productUrl = `https://www.zyroncnc.com/products/${content.slug}`;
+  const productUrl = productPublicUrl(content.slug);
   const productSchema = { "@context": "https://schema.org", "@type": "Product", name: content.hero.title, description: content.seo.description, image: `https://www.zyroncnc.com${content.hero.image}`, url: productUrl, brand: { "@type": "Brand", name: "ZYRON" } };
   const breadcrumbSchema = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: "https://www.zyroncnc.com/" },

@@ -14,6 +14,7 @@ import { createBendingFaqContent } from "@/lib/category-page/bending-faq-documen
 import { createLaserFaqContent } from "@/lib/category-page/laser-faq-document";
 import { createShearingCoreComponentsNode } from "@/lib/category-page/shearing-core-components-document";
 import { createShearingInquiryNode } from "@/lib/category-page/shearing-inquiry-document";
+import { productPublicPath } from "@/lib/products/public-product-url";
 
 type Profile = {
   overviewTitle: string;
@@ -487,7 +488,7 @@ export function createDefaultCategoryPageDocument(
     imageAlt: `${product.name} by ZYRON`,
     videoUrl: "",
     highlights: [],
-    href: `/products/${product.slug}`,
+    href: productPublicPath(product.slug),
     detailsLabel: `View ${product.name}`,
   }));
   const comparisonItems = products.slice(0, 7);
@@ -499,7 +500,7 @@ export function createDefaultCategoryPageDocument(
     name: product.name,
     image: product.image,
     imageAlt: `${product.name} by ZYRON`,
-    href: product.slug ? `/products/${product.slug}` : "#get-a-quote",
+    href: product.slug ? productPublicPath(product.slug) : "#get-a-quote",
   }));
   const comparisonHeaders = ["COMPARISON ITEM", ...comparisonColumns.map((product) => product.name)];
   const comparisonValue = (value: string) => value.length > 237 ? `${value.slice(0, 237)}...` : value;

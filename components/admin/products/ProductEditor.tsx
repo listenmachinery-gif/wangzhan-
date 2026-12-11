@@ -8,6 +8,7 @@ import { createDraftProductModule } from "@/lib/product-modules/drafts";
 import { SMALL_ELECTRIC_PRODUCT_MODULE_LABELS } from "@/lib/product-modules/small-electric-template";
 import { formatAdminEnum } from "@/lib/admin/localization";
 import { PRODUCT_MODULE_TYPES, type ProductModuleType } from "@/lib/product-modules/types";
+import { productPublicPath } from "@/lib/products/public-product-url";
 import { ModuleEditorRegistry, type JsonValue } from "./ModuleEditorRegistry";
 
 type Section = { id: string; type: ProductModuleType; position: number; visible: boolean; content: JsonValue; mediaAssetIds: string[] };
@@ -102,7 +103,7 @@ export function ProductEditor({ initialProduct, categories, media, pageDesignerH
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <label className="text-sm font-medium">名称<input value={product.name} onChange={(event) => setProduct({ ...product, name: event.target.value })} className="mt-2 w-full rounded-lg border px-3 py-2" /></label>
           <label className="text-sm font-medium">分类<select value={product.categoryId} onChange={(event) => setProduct({ ...product, categoryId: event.target.value })} className="mt-2 w-full rounded-lg border px-3 py-2">{categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select></label>
-          <label className="text-sm font-medium sm:col-span-2">固定 URL<input value={`/products/${product.slug}`} readOnly className="mt-2 w-full rounded-lg border bg-neutral-50 px-3 py-2 text-neutral-500" /></label>
+          <label className="text-sm font-medium sm:col-span-2">固定 URL<input value={productPublicPath(product.slug)} readOnly className="mt-2 w-full rounded-lg border bg-neutral-50 px-3 py-2 text-neutral-500" /></label>
           <label className="text-sm font-medium sm:col-span-2">摘要<textarea value={product.summary} onChange={(event) => setProduct({ ...product, summary: event.target.value })} rows={3} className="mt-2 w-full rounded-lg border px-3 py-2" /></label>
           <label className="text-sm font-medium sm:col-span-2">详细说明<textarea value={product.description ?? ""} onChange={(event) => setProduct({ ...product, description: event.target.value || null })} rows={5} className="mt-2 w-full rounded-lg border px-3 py-2" /></label>
         </div>

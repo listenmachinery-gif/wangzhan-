@@ -18,6 +18,7 @@ import type {
   ProductExplorerContent,
   ProductExplorerCategoryKey,
 } from "@/lib/product-explorer/config";
+import { productPublicPath } from "@/lib/products/public-product-url";
 
 export type ProductExplorerViewProduct = {
   id: string;
@@ -275,7 +276,7 @@ export function ProductExplorer({
                 {activeCategory.products.map((product) => (
                   <Link
                     key={product.id}
-                    href={`/products/${product.slug}`}
+                    href={productPublicPath(product.slug)}
                     className={styles.productCard}
                     data-product-card
                     onClick={() => trackAnalyticsEvent("product_card_click", {

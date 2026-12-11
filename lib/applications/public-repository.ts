@@ -14,6 +14,7 @@ import type {
   ApplicationPublicMembership,
 } from "@/lib/applications/public-view";
 import { db } from "@/lib/db/client";
+import { productPublicPath } from "@/lib/products/public-product-url";
 
 export type PublishedApplicationPage = {
   id: string;
@@ -201,7 +202,7 @@ function toEquipment(candidate: {
     id: candidate.id,
     name: candidate.equipmentNameEn,
     processCode: candidate.processCode,
-    catalogHref: `/products/${product.slug}`,
+    catalogHref: productPublicPath(product.slug),
     catalogProductName: product.name,
     catalogModelName: candidate.catalogModel?.name ?? null,
   };

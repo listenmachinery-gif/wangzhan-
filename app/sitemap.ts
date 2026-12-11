@@ -4,6 +4,7 @@ import { listPublishedCategories } from "@/lib/repositories/category-repository"
 import { listNoindexSeoPaths } from "@/lib/repositories/seo-repository";
 import { listPublishedShippingHighlights } from "@/lib/repositories/shipping-highlight-repository";
 import { listApplicationSitemapRecords } from "@/lib/applications/public-repository";
+import { productPublicUrl } from "@/lib/products/public-product-url";
 
 export const dynamic = "force-dynamic";
 
@@ -46,7 +47,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.85,
     })),
     ...categories.flatMap((category) => category.products.map((product) => ({
-      url: `${siteUrl}/products/${product.slug}`,
+      url: productPublicUrl(product.slug),
       lastModified: product.publishedAt ?? now,
       changeFrequency: "monthly" as const,
       priority: 0.8,

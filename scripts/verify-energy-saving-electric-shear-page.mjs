@@ -172,7 +172,7 @@ for (const faq of expectedFaqs) {
 
 const expectedLinks = [
   ["shearing machines", "/products/series/shearing-machines"],
-  ["small electric shearing machine", "/products/compact-electric-shearing-machine"],
+  ["small electric shearing machine", "/products/small-electric-shearing-machine"],
   ["foot operated shearing machine", "/products/foot-shear"],
   ["hydraulic swing beam shearing machine", "/products/hydraulic-swing-beam-shear"],
   ["hydraulic guillotine shearing machine", "/products/hydraulic-guillotine-shear"],

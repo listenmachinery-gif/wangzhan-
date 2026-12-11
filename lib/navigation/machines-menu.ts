@@ -2,6 +2,7 @@ import type { Product, ProductCategory } from "@/data/products";
 import { getCategoryHref } from "@/data/products";
 import { DEFAULT_NAVIGATION } from "@/lib/navigation/default-navigation";
 import type { MachinesMenuConfig, NavigationSnapshot } from "@/lib/navigation/schema";
+import { normalizeProductHref, productPublicPath } from "@/lib/products/public-product-url";
 
 export type MachinesMenuProduct = {
   id: string;
@@ -94,7 +95,7 @@ export function buildMachinesMenuView(
           description: override?.shortDescriptionOverride ?? product.tagline,
           image: override?.imageOverride ?? product.image,
           alt: override?.altOverride ?? product.name,
-          href: override?.hrefOverride ?? `/products/${product.id}`,
+          href: override?.hrefOverride ? normalizeProductHref(override.hrefOverride) : productPublicPath(product.id),
         };
       });
       if (resolvedProducts.length === 0 && !settings.showEmptyCategories) return [];

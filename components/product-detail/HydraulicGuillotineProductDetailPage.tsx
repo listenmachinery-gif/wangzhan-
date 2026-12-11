@@ -24,6 +24,7 @@ import { ProductDetailInquiry } from "@/components/product-detail/ProductDetailI
 import { ProductDetailStickyNav } from "@/components/product-detail/ProductDetailStickyNav";
 import { HYDRAULIC_GUILLOTINE_OBSOLETE_OVERVIEW_DESCRIPTION, HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS } from "@/lib/product-detail/hydraulic-guillotine-content";
 import type { ProductDetailAnchor, ProductDetailPageContent } from "@/lib/product-detail/schema";
+import { productPublicUrl, SMALL_ELECTRIC_PRODUCT_DATA_SLUG } from "@/lib/products/public-product-url";
 
 function json(value: object) {
   return JSON.stringify(value).replace(/</g, "\\u003c");
@@ -74,21 +75,30 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
   const sections = content.sections;
   const background = content.hero.backgroundImage;
   const isGuillotine = content.slug === "hydraulic-guillotine-shear";
+  const heroTitle = content.slug === SMALL_ELECTRIC_PRODUCT_DATA_SLUG
+    ? "Small Electric Shearing Machine"
+    : content.hero.title;
   const overviewDescription = sections.overview.description.trim() === HYDRAULIC_GUILLOTINE_OBSOLETE_OVERVIEW_DESCRIPTION ? "" : sections.overview.description;
   const overviewHighlights = sections.overview.highlights.filter((item) => !obsoleteOverviewLabels.has(item.label));
-  const coreAdvantagesHighlight = sections["core-advantages"].title.includes("Hydraulic Guillotine Shear?")
+  const coreAdvantagesTitle = content.slug === SMALL_ELECTRIC_PRODUCT_DATA_SLUG
+    && sections["core-advantages"].title === "Why Choose a Hydraulic Guillotine Shear?"
+    ? "Why Choose a Small Electric Shearing Machine?"
+    : sections["core-advantages"].title;
+  const coreAdvantagesHighlight = coreAdvantagesTitle.includes("Small Electric Shearing Machine?")
+    ? "Small Electric Shearing Machine?"
+    : coreAdvantagesTitle.includes("Hydraulic Guillotine Shear?")
     ? "Hydraulic Guillotine Shear?"
-    : sections["core-advantages"].title.includes("Hydraulic Swing Beam Shear?")
+    : coreAdvantagesTitle.includes("Hydraulic Swing Beam Shear?")
       ? "Hydraulic Swing Beam Shear?"
       : undefined;
-  const productUrl = `https://www.zyroncnc.com/products/${content.slug}`;
-  const productSchema = { "@context": "https://schema.org", "@type": "Product", name: content.hero.title, description: content.seo.description, image: `https://www.zyroncnc.com${content.hero.image}`, url: productUrl, brand: { "@type": "Brand", name: "ZYRON" } };
+  const productUrl = productPublicUrl(content.slug);
+  const productSchema = { "@context": "https://schema.org", "@type": "Product", name: heroTitle, description: content.seo.description, image: `https://www.zyroncnc.com${content.hero.image}`, url: productUrl, brand: { "@type": "Brand", name: "ZYRON" } };
   const breadcrumbSchema = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: "https://www.zyroncnc.com/" },
     { "@type": "ListItem", position: 2, name: "Products", item: "https://www.zyroncnc.com/products" },
-    { "@type": "ListItem", position: 3, name: content.hero.title, item: productUrl },
+    { "@type": "ListItem", position: 3, name: heroTitle, item: productUrl },
   ] };
-  const heroTitleParts = content.hero.title.includes("Shearing Machine") ? content.hero.title.split("Shearing Machine") : null;
+  const heroTitleParts = heroTitle.includes("Shearing Machine") ? heroTitle.split("Shearing Machine") : null;
   const heroTitleLead = heroTitleParts?.[0].trim();
   const heroTitleTail = heroTitleParts?.slice(1).join("Shearing Machine").trim();
 
@@ -101,7 +111,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
       <div className="mx-auto grid max-w-[1440px] gap-10 lg:min-h-[560px] lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
         <div className="relative z-10 max-w-[680px]">
           <div className="flex items-center gap-4 text-sm font-bold uppercase tracking-[0.16em] text-[#3B424B]"><span className="text-xl tracking-[-0.35em] text-[#80C900]">{"///"}</span><span>{content.hero.eyebrow}</span><span aria-hidden="true" className="h-px w-28 bg-[#80C900]" /></div>
-          <h1 className="mt-8 text-[clamp(1.8rem,9vw,3rem)] font-bold leading-[0.98] tracking-[-0.05em] text-[#3E444D] sm:text-[clamp(2.75rem,6vw,4rem)] lg:text-[clamp(2.75rem,4.25vw,4.1rem)]">{heroTitleParts ? <><span data-hydraulic-hero-title-line className="block whitespace-nowrap">{heroTitleLead}</span>{" "}<span data-hydraulic-hero-title-line className="block whitespace-nowrap text-[#68AA00]">Shearing Machine{heroTitleTail ? ` ${heroTitleTail}` : ""}</span></> : content.hero.title}</h1>
+          <h1 className="mt-8 text-[clamp(1.8rem,9vw,3rem)] font-bold leading-[0.98] tracking-[-0.05em] text-[#3E444D] sm:text-[clamp(2.75rem,6vw,4rem)] lg:text-[clamp(2.75rem,4.25vw,4.1rem)]">{heroTitleParts ? <><span data-hydraulic-hero-title-line className="block whitespace-nowrap">{heroTitleLead}</span>{" "}<span data-hydraulic-hero-title-line className="block whitespace-nowrap text-[#68AA00]">Shearing Machine{heroTitleTail ? ` ${heroTitleTail}` : ""}</span></> : heroTitle}</h1>
           {content.hero.tagline ? <p className="mt-6 text-2xl font-bold leading-tight text-[#3E444D] sm:text-3xl">{content.hero.tagline}</p> : null}
           <span aria-hidden="true" className="mt-7 block h-1 w-16 bg-[#80C900]" />
           <div className="mt-7 space-y-4 text-base leading-7 text-[#3E444D] sm:text-lg sm:leading-8">{content.hero.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
@@ -144,7 +154,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
       <section id="core-advantages" className={sectionClass}>
         <Backdrop src={background} />
         <div className="mx-auto max-w-[1440px]">
-          <SectionHeading eyebrow={sections["core-advantages"].eyebrow} title={sections["core-advantages"].title} highlight={coreAdvantagesHighlight} description={sections["core-advantages"].description || HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS["core-advantages"]} />
+          <SectionHeading eyebrow={sections["core-advantages"].eyebrow} title={coreAdvantagesTitle} highlight={coreAdvantagesHighlight} description={sections["core-advantages"].description || HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS["core-advantages"]} />
           <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{sections["core-advantages"].items.map((item, index) => {
             const Icon = advantageIcons[index] ?? Settings;
             return <article key={item.id} className="relative min-h-[270px] overflow-hidden rounded-2xl border border-[#D3D9DE] bg-white/85 p-8 shadow-[0_12px_28px_rgba(60,70,78,0.07)]"><span className="absolute left-0 top-0 rounded-br-2xl bg-[#ECF7DC] px-6 py-3 text-2xl font-bold text-[#3E444D]">{String(index + 1).padStart(2, "0")}</span>{item.image ? <div className="relative ml-auto h-20 w-28"><Image unoptimized={isCmsMedia(item.image)} src={item.image} alt={item.imageAlt} fill sizes="112px" className="object-contain" /></div> : <Icon aria-hidden="true" className="ml-auto size-16 text-[#70B500]" strokeWidth={1.6} />}<h3 className="mt-6 text-2xl font-bold">{item.title}</h3><span aria-hidden="true" className="mt-4 block h-1 w-14 bg-[#80C900]" /><p className="mt-4 leading-7 text-[#4C545C]">{item.description}</p></article>;

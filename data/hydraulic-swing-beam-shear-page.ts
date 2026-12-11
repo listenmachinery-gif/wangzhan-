@@ -476,7 +476,7 @@ export const hydraulicSwingBeamShearPageContent = {
     },
     {
       label: "small electric shearing machine",
-      href: "/products/compact-electric-shearing-machine",
+      href: "/products/small-electric-shearing-machine",
     },
     {
       label: "energy-saving electric shearing machine",

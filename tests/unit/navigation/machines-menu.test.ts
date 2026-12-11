@@ -93,4 +93,31 @@ describe("Machines menu resolver", () => {
     expect(view.categories.map((item) => item.id)).toEqual(["shearing-machines", "bending-machines"]);
     expect(view.categories[0].products.map((item) => item.id)).toEqual(["hidden-shear", "visible-shear"]);
   });
+
+  it("uses the new public URL for the existing small electric product id", () => {
+    const smallElectric: Product = {
+      id: "compact-electric-shearing-machine",
+      name: "Small Electric Shearing Machine",
+      categoryId: "shearing-machines",
+      categoryName: "Shearing",
+      tagline: "Compact electric cutting",
+      image: "/small-electric.png",
+      specs: [],
+      highlights: [],
+      applications: [],
+      options: [],
+    };
+    const config = structuredClone(DEFAULT_NAVIGATION.machines!);
+    config.mode = "MANUAL";
+    config.categories = [{
+      categoryId: "shearing-machines",
+      sortOrder: 0,
+      enabled: true,
+      isDefault: true,
+      products: [{ productId: smallElectric.id, sortOrder: 0, enabled: true }],
+    }];
+
+    const view = buildMachinesMenuView(config, categories, [smallElectric]);
+    expect(view.categories[0].products[0].href).toBe("/products/small-electric-shearing-machine");
+  });
 });

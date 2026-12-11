@@ -15,6 +15,11 @@ const nextConfig: NextConfig = {
       ...staticAssetRedirects,
       ...legacyProductRedirects,
       {
+        source: "/products/compact-electric-shearing-machine",
+        destination: "/products/small-electric-shearing-machine",
+        permanent: true,
+      },
+      {
         source: "/categories/shearing-machines",
         destination: "/products/series/shearing-machines",
         permanent: true,

@@ -48,6 +48,7 @@ import {
   DEFAULT_PRODUCT_INQUIRY_CONTENT,
   productInquiryContentSchema,
 } from "@/lib/product-inquiry/config";
+import { productPublicUrl } from "@/lib/products/public-product-url";
 
 export const dynamic = "force-dynamic";
 
@@ -188,7 +189,7 @@ export default async function ProductsPage() {
     "@type": "ListItem",
     position: index + 1,
     name: product.name,
-    url: `https://www.zyroncnc.com/products/${product.slug}`,
+    url: productPublicUrl(product.slug),
   }));
   const explorerTypography = explorerNode
     ? elementTypographyOverrides([explorerNode])

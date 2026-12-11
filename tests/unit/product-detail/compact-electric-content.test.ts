@@ -52,7 +52,7 @@ describe("cloneEnergySavingContentForCompactElectricShear", () => {
     target.sections["technical-specifications"].note = "Keep the compact machine specification note.";
     target.seo.title = "Small Electric Shearing Machine | ZYRON";
     target.seo.description = "ZYRON small electric shearing machine supports straight, repeatable thin-sheet cutting with a compact mechanical drive and adjustable backgauge positioning.";
-    target.seo.canonical = "/products/compact-electric-shearing-machine";
+    target.seo.canonical = "/products/small-electric-shearing-machine";
 
     const sourceBefore = structuredClone(source);
     const targetBefore = structuredClone(target);
