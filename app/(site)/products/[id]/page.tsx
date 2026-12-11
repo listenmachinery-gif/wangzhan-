@@ -5,6 +5,7 @@ import { cache } from "react";
 import { ProductViewTracker } from "@/components/analytics/ProductViewTracker";
 import { PageRenderer } from "@/components/page-builder/PageRenderer";
 import { productDetailMetadata, resolvePublishedProductDetail } from "@/lib/product-detail/publication";
+import { productDataSlugForPublicSlug } from "@/lib/products/public-product-url";
 import { getPublishedPageBySlug } from "@/lib/repositories/page-repository";
 import { getPublishedProductBySlug } from "@/lib/repositories/product-repository";
 
@@ -15,11 +16,12 @@ type ProductDetailProps = {
 };
 
 const loadUnifiedProductPage = cache(async (slug: string) => {
-  const product = await getPublishedProductBySlug(slug);
+  const dataSlug = productDataSlugForPublicSlug(slug);
+  const product = await getPublishedProductBySlug(dataSlug);
   if (!product || product.source !== "database") return null;
 
-  const document = await getPublishedPageBySlug(`product-${slug}`);
-  const content = resolvePublishedProductDetail(document, slug, product.id);
+  const document = await getPublishedPageBySlug(`product-${dataSlug}`);
+  const content = resolvePublishedProductDetail(document, dataSlug, product.id);
   if (!document || !content) return null;
 
   return { product, document, content };

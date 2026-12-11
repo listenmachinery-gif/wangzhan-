@@ -113,7 +113,7 @@ for (const question of [
 
 for (const route of [
   "/products/series/shearing-machines",
-  "/products/compact-electric-shearing-machine",
+  "/products/small-electric-shearing-machine",
   "/products/hydraulic-swing-beam-shear",
   "/products/hydraulic-guillotine-shear",
 ]) {

@@ -128,7 +128,7 @@ export const DEFAULT_SHEARING_SELECTOR_CONTENT: CategoryShearingSelectorContent 
 
 const productHrefByMachineType: Record<string, string> = {
   foot: "/products/foot-shear",
-  "small-electric": "/products/compact-electric-shearing-machine",
+  "small-electric": "/products/small-electric-shearing-machine",
   "energy-saving-electric": "/products/energy-saving-electric-shearing-machine",
   "hydraulic-swing-beam": "/products/hydraulic-swing-beam-shear",
   "hydraulic-guillotine": "/products/hydraulic-guillotine-shear",

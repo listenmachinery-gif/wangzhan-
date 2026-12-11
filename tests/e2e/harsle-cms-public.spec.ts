@@ -79,7 +79,7 @@ const pages = [
   ["company", "/factory"],
   ["products", "/products"],
   ["series", "/products/series/shearing-machines"],
-  ["detail", "/products/compact-electric-shearing-machine"],
+  ["detail", "/products/small-electric-shearing-machine"],
   ["support", "/support"],
   ["showcase", "/showcase"],
   ["contact", "/contact"],
@@ -157,8 +157,8 @@ test("contact inquiry stores a real test-database lead and reports success", asy
 test("core public pages expose stable canonical URLs", async ({ page }) => {
   await page.goto("/contact", { waitUntil: "domcontentloaded" });
   await expect(page.locator("link[rel='canonical']")).toHaveAttribute("href", /\/contact$/);
-  await page.goto("/products/compact-electric-shearing-machine", { waitUntil: "domcontentloaded" });
-  await expect(page.locator("link[rel='canonical']")).toHaveAttribute("href", /\/products\/compact-electric-shearing-machine$/);
+  await page.goto("/products/small-electric-shearing-machine", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("link[rel='canonical']")).toHaveAttribute("href", /\/products\/small-electric-shearing-machine$/);
 });
 
 test("homepage update section uses a real destination instead of a fake subscription form", async ({ page }) => {

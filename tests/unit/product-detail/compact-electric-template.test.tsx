@@ -20,7 +20,8 @@ const content = createProductDetailDraft({
   legacy: { highlights: [], specs: [], applications: [], options: [] },
 });
 
-content.sections.overview.title = "Energy-Saving Electric Shearing Machine";
+content.sections.overview.title = "Small Electric Shearing Machine";
+content.sections["core-advantages"].title = "Why Choose a Hydraulic Guillotine Shear?";
 content.sections.overview.image = {
   src: "/api/media/energy-saving-overview",
   alt: "Energy-saving electric shear overview image",
@@ -63,5 +64,14 @@ describe("CompactElectricProductDetailPage", () => {
     );
     expect(screen.getByRole("table", { name: "Small Electric Shear Technical Specifications" })).toBeInTheDocument();
     expect(screen.getByText("Q11G-2×600")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Small Electric Shearing Machine" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Why Choose a Small Electric Shearing Machine?" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Why Choose a Hydraulic Guillotine Shear?" })).not.toBeInTheDocument();
+    expect(container.querySelector("script[data-product-schema]")?.textContent).toContain(
+      "https://www.zyroncnc.com/products/small-electric-shearing-machine",
+    );
+    expect(container.querySelector("script[data-breadcrumb-schema]")?.textContent).not.toContain(
+      "https://www.zyroncnc.com/products/compact-electric-shearing-machine",
+    );
   });
 });

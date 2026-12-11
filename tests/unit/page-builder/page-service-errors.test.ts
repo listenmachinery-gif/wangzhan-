@@ -13,7 +13,7 @@ describe("page service transaction errors", () => {
     expect(publicPathsForPageSlug("home")).toEqual(["/"]);
     expect(publicPathsForPageSlug("products")).toEqual(["/products"]);
     expect(publicPathsForPageSlug("product-compact-electric-shearing-machine")).toEqual([
-      "/products/compact-electric-shearing-machine",
+      "/products/small-electric-shearing-machine",
       "/products",
     ]);
     expect(publicPathsForPageSlug("series-shearing-machines")).toEqual([

@@ -12,6 +12,7 @@ import {
   type ProductSearchContent,
   type ProductSearchIndexItem,
 } from "@/lib/product-search/config";
+import { productPublicPath } from "@/lib/products/public-product-url";
 
 type Props = {
   content: ProductSearchContent;
@@ -148,7 +149,7 @@ export function ProductSearch({ content, index, nodeId }: Props) {
       event.preventDefault();
       const product = results[activeIndex];
       trackAnalyticsEvent("product_search_suggestion_click", { product_slug: product.slug, result_position: activeIndex + 1 });
-      router.push(`/products/${product.slug}`);
+      router.push(productPublicPath(product.slug));
       setOpen(false);
     } else if (event.key === "Escape") {
       setOpen(false);
@@ -209,7 +210,7 @@ export function ProductSearch({ content, index, nodeId }: Props) {
                   className={`${styles.suggestion} ${activeIndex === resultIndex ? styles.activeSuggestion : ""}`}
                 >
                   <Link
-                    href={`/products/${product.slug}`}
+                    href={productPublicPath(product.slug)}
                     onClick={() => trackAnalyticsEvent("product_search_suggestion_click", { product_slug: product.slug, result_position: resultIndex + 1 })}
                   >
                     <Image src={product.image} alt={product.imageAlt} width={84} height={62} sizes="84px" />

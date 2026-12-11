@@ -3,7 +3,7 @@ const { chromium } = require("playwright");
 
 const baseUrl = process.env.BASE_URL || "http://localhost:3100";
 const chromePath = process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const productPath = "/products/compact-electric-shearing-machine";
+const productPath = "/products/small-electric-shearing-machine";
 
 async function inspectPage(page, viewportName) {
   const consoleErrors = [];

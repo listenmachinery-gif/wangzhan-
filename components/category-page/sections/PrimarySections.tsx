@@ -7,6 +7,7 @@ import { CategorySection, SectionHeader, emptyMediaClass } from "@/components/ca
 import type { CategoryPageRenderContext } from "@/lib/category-page/context";
 import type { PageNode } from "@/lib/page-builder/schema";
 import type { CategoryHeroContent, CategoryOverviewContent, CategoryProductSeriesContent } from "@/lib/category-page/types";
+import { normalizeProductHref, productPublicPath } from "@/lib/products/public-product-url";
 
 export function CategoryHeroSection({ node, content }: { node: PageNode; content: CategoryHeroContent }) {
   const isShearingShowcase = content.layout === "MACHINE_SHOWCASE"
@@ -112,12 +113,13 @@ export function CategoryProductSeriesSection({ node, content, context }: { node:
     enabled: true, order: index + 1,
     model: "",
     subtitle: context.category.name, description: product.summary, image: product.image,
-    imageAlt: `${product.name} by ZYRON`, imageTitle: product.name, href: `/products/${product.slug}`,
+    imageAlt: `${product.name} by ZYRON`, imageTitle: product.name, href: productPublicPath(product.slug),
     label: context.category.capability, highlights: [] as string[], videoUrl: "",
     quoteLabel: "", detailsLabel: "", updatedAt: "",
   })) : content.manualItems.map((item) => ({
     ...item,
-    productSlug: item.href.startsWith("/products/") ? item.href.slice("/products/".length).split(/[?#]/)[0] : "",
+    href: normalizeProductHref(item.href),
+    productSlug: normalizeProductHref(item.href).startsWith("/products/") ? normalizeProductHref(item.href).slice("/products/".length).split(/[?#]/)[0] : "",
   }))).filter((item) => item.enabled).sort((left, right) => left.order - right.order);
   if (content.layout === "LASER_EDITORIAL") {
     return <CategorySection node={node} anchorId={content.anchorId} productLayout="laser-editorial" className="categoryLaserRange">

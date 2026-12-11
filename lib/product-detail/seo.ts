@@ -1,4 +1,5 @@
 import type { ProductDetailPageContent } from "@/lib/product-detail/schema";
+import { productPublicPath } from "@/lib/products/public-product-url";
 
 const SITE_URL = "https://www.zyroncnc.com";
 const HYDRAULIC_GUILLOTINE_TITLE = "Hydraulic Guillotine Shearing Machine | ZYRON";
@@ -29,7 +30,7 @@ export function resolveProductDetailSeoContent(slug: string, seo: ProductDetailS
   return {
     ...seo,
     ...PRODUCT_SEO_COPY[slug],
-    canonical: PRODUCT_SEO_COPY[slug] ? `/products/${slug}` : seo.canonical,
+    canonical: PRODUCT_SEO_COPY[slug] ? productPublicPath(slug) : seo.canonical,
   };
 }
 
@@ -39,14 +40,14 @@ export function resolveProductDetailSeo(content: ProductDetailPageContent) {
     ? {
         ...content.seo,
         title:
-          content.seo.title === HYDRAULIC_GUILLOTINE_TITLE
+          content.slug === "compact-electric-shearing-machine" || content.seo.title === HYDRAULIC_GUILLOTINE_TITLE
             ? replacement.title
             : content.seo.title,
         description:
           content.seo.description === HYDRAULIC_GUILLOTINE_DESCRIPTION
             ? replacement.description
             : content.seo.description,
-        canonical: `/products/${content.slug}`,
+        canonical: productPublicPath(content.slug),
       }
     : content.seo;
   return {

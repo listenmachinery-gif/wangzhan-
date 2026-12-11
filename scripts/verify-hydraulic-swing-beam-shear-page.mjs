@@ -161,7 +161,7 @@ for (const faq of expectedFaqs) assert.ok(data.includes(faq), `Missing FAQ: ${fa
 const links = [
   ["shearing machines", "/products/series/shearing-machines"],
   ["hydraulic guillotine shearing machine", "/products/hydraulic-guillotine-shear"],
-  ["small electric shearing machine", "/products/compact-electric-shearing-machine"],
+  ["small electric shearing machine", "/products/small-electric-shearing-machine"],
   ["energy-saving electric shearing machine", "/products/energy-saving-electric-shearing-machine"],
   ["NC hydraulic press brake", "/products/nc-hydraulic-press-brake"],
   ["hydraulic four-roll plate rolling machine", "/products/hydraulic-four-roll-plate-rolling-machine"],

@@ -10,6 +10,7 @@ import { db } from "@/lib/db/client";
 import { getComponentDefinition } from "@/lib/page-builder/registry";
 import { pageDocumentSchema, type PageDocument, type PageNode } from "@/lib/page-builder/schema";
 import { productDetailPublicationIssues } from "@/lib/product-detail/publishing";
+import { productPublicPath } from "@/lib/products/public-product-url";
 
 type Revalidate = (path: string) => void | Promise<void>;
 
@@ -147,7 +148,7 @@ export function publicPathsForPageSlug(slug: string) {
   if (slug === "products") return ["/products"];
   if (slug === "company") return ["/factory"];
   if (slug.startsWith("product-") && slug.length > "product-".length) {
-    return [`/products/${slug.slice("product-".length)}`, "/products"];
+    return [productPublicPath(slug.slice("product-".length)), "/products"];
   }
   if (slug.startsWith("series-") && slug.length > "series-".length) {
     return [`/products/series/${slug.slice("series-".length)}`, "/products"];

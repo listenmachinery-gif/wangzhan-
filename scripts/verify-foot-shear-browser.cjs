@@ -133,7 +133,7 @@ async function inspectPage(page, viewportName) {
       `Legacy product URL did not redirect to the canonical page: ${desktopPage.url()}`,
     );
 
-    await desktopPage.goto(`${baseUrl}/products/compact-electric-shearing-machine`, { waitUntil: "networkidle" });
+    await desktopPage.goto(`${baseUrl}/products/small-electric-shearing-machine`, { waitUntil: "networkidle" });
     assert.equal(
       (await desktopPage.locator("h1").textContent()).trim(),
       "Small Electric Shearing Machine for Fast Thin Sheet Cutting",

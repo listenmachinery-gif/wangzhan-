@@ -505,7 +505,7 @@ export const energySavingElectricShearPageContent = {
     { label: "shearing machines", href: "/products/series/shearing-machines" },
     {
       label: "small electric shearing machine",
-      href: "/products/compact-electric-shearing-machine",
+      href: "/products/small-electric-shearing-machine",
     },
     { label: "foot operated shearing machine", href: "/products/foot-shear" },
     {

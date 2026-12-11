@@ -4,6 +4,7 @@ import SmallElectricShearSelector from "@/components/SmallElectricShearSelector"
 import { SMALL_ELECTRIC_PRODUCT_LAYOUT_GROUPS } from "@/lib/product-modules/small-electric-template";
 import type { ProductModule, ProductModuleType } from "@/lib/product-modules/types";
 import type { PageNode, ProductPageSlotPlacement } from "@/lib/page-builder/schema";
+import { productPublicUrl } from "@/lib/products/public-product-url";
 
 export function StandardProductPage({ product, cmsSlots = {} }: { product: {
   slug: string;
@@ -12,7 +13,7 @@ export function StandardProductPage({ product, cmsSlots = {} }: { product: {
   modules: ProductModule<unknown>[];
   registeredWidget: string | null;
 }; cmsSlots?: Partial<Record<ProductPageSlotPlacement, PageNode[]>> }) {
-  const productUrl = `https://www.zyroncnc.com/products/${product.slug}`;
+  const productUrl = productPublicUrl(product.slug);
   const serialize = (value: object) => JSON.stringify(value).replace(/</g, "\\u003c");
   const visibleModules = product.modules.filter((item) => item.visible);
   return (

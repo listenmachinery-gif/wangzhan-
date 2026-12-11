@@ -81,11 +81,15 @@ describe("product detail publication boundary", () => {
     expect(metadata).toMatchObject({
       title,
       description,
-      alternates: { canonical: `https://www.zyroncnc.com/products/${slug}` },
+      alternates: { canonical: slug === "compact-electric-shearing-machine"
+        ? "https://www.zyroncnc.com/products/small-electric-shearing-machine"
+        : `https://www.zyroncnc.com/products/${slug}` },
       openGraph: {
         title,
         description,
-        url: `https://www.zyroncnc.com/products/${slug}`,
+        url: slug === "compact-electric-shearing-machine"
+          ? "https://www.zyroncnc.com/products/small-electric-shearing-machine"
+          : `https://www.zyroncnc.com/products/${slug}`,
       },
       twitter: { title, description },
     });
@@ -95,23 +99,27 @@ describe("product detail publication boundary", () => {
     "compact-electric-shearing-machine",
     "energy-saving-electric-shearing-machine",
     "hydraulic-swing-beam-shear",
-  ])("preserves administrator-authored SEO for %s while enforcing its self-canonical", (slug) => {
+  ])("preserves administrator-authored SEO where allowed while enforcing each self-canonical for %s", (slug) => {
     const content = fixture(slug, "Editable Machine");
     content.seo.title = "Administrator SEO Title | ZYRON";
     content.seo.description = "Administrator-authored product metadata.";
     content.seo.canonical = "/products/hydraulic-guillotine-shear";
 
     expect(productDetailMetadata(content)).toMatchObject({
-      title: content.seo.title,
+      title: slug === "compact-electric-shearing-machine" ? "Small Electric Shearing Machine | ZYRON" : content.seo.title,
       description: content.seo.description,
-      alternates: { canonical: `https://www.zyroncnc.com/products/${slug}` },
+      alternates: { canonical: slug === "compact-electric-shearing-machine"
+        ? "https://www.zyroncnc.com/products/small-electric-shearing-machine"
+        : `https://www.zyroncnc.com/products/${slug}` },
       openGraph: {
-        title: content.seo.title,
+        title: slug === "compact-electric-shearing-machine" ? "Small Electric Shearing Machine | ZYRON" : content.seo.title,
         description: content.seo.description,
-        url: `https://www.zyroncnc.com/products/${slug}`,
+        url: slug === "compact-electric-shearing-machine"
+          ? "https://www.zyroncnc.com/products/small-electric-shearing-machine"
+          : `https://www.zyroncnc.com/products/${slug}`,
       },
       twitter: {
-        title: content.seo.title,
+        title: slug === "compact-electric-shearing-machine" ? "Small Electric Shearing Machine | ZYRON" : content.seo.title,
         description: content.seo.description,
       },
     });

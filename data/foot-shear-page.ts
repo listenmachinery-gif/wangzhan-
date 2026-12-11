@@ -156,7 +156,7 @@ export const footShearPageContent = {
       { label: "Automation level", foot: "Manual", electric: "Powered; model-dependent controls" },
     ],
     linkText: "View the compact electric shearing machine for higher daily cutting output.",
-    linkHref: "/products/compact-electric-shearing-machine",
+    linkHref: "/products/small-electric-shearing-machine",
   },
   selection: {
     eyebrow: "Purchasing Checklist",
@@ -209,7 +209,7 @@ export const footShearPageContent = {
     title: "Compare the Complete Shearing Machine Range",
     items: [
       { title: "Shearing Machines", text: "Review manual, electric and hydraulic sheet cutting equipment in one product family.", href: "/products/series/shearing-machines", anchor: "View all shearing machines" },
-      { title: "Compact Electric Shear", text: "Consider powered cutting when daily output is higher than practical manual operation.", href: "/products/compact-electric-shearing-machine", anchor: "Compact electric shearing machine" },
+      { title: "Compact Electric Shear", text: "Consider powered cutting when daily output is higher than practical manual operation.", href: "/products/small-electric-shearing-machine", anchor: "Compact electric shearing machine" },
       { title: "Hydraulic Swing Beam Shear", text: "Compare a hydraulic option for higher cutting capacity and production requirements.", href: "/products/hydraulic-swing-beam-shear", anchor: "Hydraulic swing beam shearing machine" },
       { title: "Hydraulic Guillotine Shear", text: "Review guillotine cutting for heavier plate and more demanding straight-line work.", href: "/products/hydraulic-guillotine-shear", anchor: "Hydraulic guillotine shearing machine" },
     ] satisfies readonly FootShearLink[],

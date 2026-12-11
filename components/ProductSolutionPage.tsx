@@ -18,6 +18,7 @@ import {
   type SolutionCard,
 } from "@/data/product-solution-profiles";
 import type { Product, ProductCategory } from "@/data/products";
+import { productPublicUrl } from "@/lib/products/public-product-url";
 
 type ProductSolutionPageProps = {
   product: Product;
@@ -68,7 +69,7 @@ export default function ProductSolutionPage({
 }: ProductSolutionPageProps) {
   const content = buildProductSolutionViewModel(product, category);
   const technicalParameters = product.technicalParameters;
-  const productUrl = `https://www.zyroncnc.com/products/${product.id}`;
+  const productUrl = productPublicUrl(product.id);
   const productImage = `https://www.zyroncnc.com${product.image}`;
   const categoryUrl = `https://www.zyroncnc.com/products/series/${category.id}`;
   const productSchema = {

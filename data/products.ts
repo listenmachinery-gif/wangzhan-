@@ -262,7 +262,6 @@ const productSeeds: Record<string, ProductSeed[]> = {
       name: "Compact Electric Shearing Machine",
       tagline: "Compact motorized shearing for small factories, repair shops, and light sheet production.",
       detailKey: "small-electric-shearing-machine",
-      legacyIds: ["small-electric-shearing-machine"],
       seoTerms: ["Small Electric Sheet Metal Shear"],
     },
     {

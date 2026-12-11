@@ -96,6 +96,21 @@ describe("applications public routes and navigation", () => {
     expect(urls).toContain("https://www.zyroncnc.com/applications/industries/electrical-equipment");
   });
 
+  it("lists only the new public URL for the existing small electric product record", async () => {
+    mocks.categories.mockResolvedValue([{
+      slug: "shearing-machines",
+      publishedAt: new Date("2026-12-11"),
+      products: [{
+        slug: "compact-electric-shearing-machine",
+        publishedAt: new Date("2026-12-11"),
+      }],
+    }]);
+
+    const urls = (await sitemap()).map((entry) => entry.url);
+    expect(urls).toContain("https://www.zyroncnc.com/products/small-electric-shearing-machine");
+    expect(urls).not.toContain("https://www.zyroncnc.com/products/compact-electric-shearing-machine");
+  });
+
   it("replaces SHOWCASE with one first-level Applications link and no dropdown, idempotently", () => {
     const migrated = migrateApplicationsNavigationSnapshot(structuredClone(DEFAULT_NAVIGATION));
     const applicationNodes = migrated.primary.filter((node) => node.href === "/applications" || node.id === "applications");

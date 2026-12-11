@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import type { PageDocument, PageNode } from "@/lib/page-builder/schema";
+import { normalizeProductHref, productPublicPath } from "@/lib/products/public-product-url";
 
 const shortText = z.string().max(240);
 const longText = z.string().max(5_000);
@@ -301,7 +302,7 @@ export function resolveFeaturedMachines(
       productId: product.id,
       name: slot.customName.trim() || product.name,
       description: slot.customDescription.trim() || product.summary,
-      href: slot.customHref || `/products/${product.slug}`,
+      href: slot.customHref ? normalizeProductHref(slot.customHref) : productPublicPath(product.slug),
       image,
       imageAlt: slot.imageAlt.trim() || product.imageAlt?.trim() || product.name,
     }];
