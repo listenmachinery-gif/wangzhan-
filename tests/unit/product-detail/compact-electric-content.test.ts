@@ -50,6 +50,8 @@ describe("cloneEnergySavingContentForCompactElectricShear", () => {
       { id: "compact-row", cells: { model: "Q11G-2×600", length: "600" } },
     ];
     target.sections["technical-specifications"].note = "Keep the compact machine specification note.";
+    target.seo.title = "Small Electric Shearing Machine | ZYRON";
+    target.seo.description = "ZYRON small electric shearing machine supports straight, repeatable thin-sheet cutting with a compact mechanical drive and adjustable backgauge positioning.";
     target.seo.canonical = "/products/compact-electric-shearing-machine";
 
     const sourceBefore = structuredClone(source);
@@ -64,7 +66,7 @@ describe("cloneEnergySavingContentForCompactElectricShear", () => {
     }
     expect(result.productId).toBe(target.productId);
     expect(result.slug).toBe(target.slug);
-    expect(result.seo).toEqual({ ...source.seo, canonical: target.seo.canonical });
+    expect(result.seo).toEqual(target.seo);
     expect(result.sourceFingerprint).toBe(COMPACT_ELECTRIC_SHEAR_RELEASE_FINGERPRINT);
     expect(isCompactElectricShearReleaseApplied(result)).toBe(true);
     expect(isCompactElectricShearReleaseApplied(target)).toBe(false);

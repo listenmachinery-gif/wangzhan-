@@ -2,6 +2,7 @@ import {
   productDetailPageContentSchema,
   type ProductDetailPageContent,
 } from "@/lib/product-detail/schema";
+import { resolveProductDetailSeoContent } from "@/lib/product-detail/seo";
 
 export const COMPACT_ELECTRIC_SHEAR_RELEASE_FINGERPRINT =
   "compact-electric-energy-saving-sync-2026-12-11";
@@ -30,9 +31,6 @@ export function cloneEnergySavingContentForCompactElectricShear(
       ...sourceCopy.sections,
       "technical-specifications": targetTechnicalSpecifications,
     },
-    seo: {
-      ...sourceCopy.seo,
-      canonical: target.seo.canonical,
-    },
+    seo: resolveProductDetailSeoContent(target.slug, target.seo),
   });
 }

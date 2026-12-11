@@ -4,10 +4,10 @@ import { createProductDetailDraft, productDetailDocument } from "@/lib/product-d
 import { productDetailMetadata, resolvePublishedProductDetail } from "@/lib/product-detail/publication";
 import { productDetailPublicationIssues } from "@/lib/product-detail/publishing";
 
-function fixture() {
+function fixture(slug = "machine-1", name = "Machine One") {
   const content = createProductDetailDraft({
-    productId: "machine-1", slug: "machine-1", name: "Machine One", summary: "Verified product summary.", description: "Verified overview.", categoryName: "Machines",
-    image: "/products/machine-1.png", imageAlt: "Machine One", modules: [],
+    productId: slug, slug, name, summary: "Verified product summary.", description: "Verified overview.", categoryName: "Machines",
+    image: `/products/${slug}.png`, imageAlt: name, modules: [],
     legacy: { highlights: ["Rigid frame"], specs: [{ label: "Model", value: "M1" }], applications: ["Fabrication"], options: ["Guard"] },
   });
   content.migrationStatus = "ready";
@@ -45,9 +45,68 @@ describe("product detail publication boundary", () => {
     expect(metadata).toMatchObject({
       title: "Machine One | ZYRON",
       description: "Verified SEO description.",
-      alternates: { canonical: "/products/machine-1" },
+      alternates: { canonical: "https://www.zyroncnc.com/products/machine-1" },
       robots: { index: true, follow: true },
     });
     expect(JSON.stringify(metadata.openGraph)).toContain("/products/machine-1.png");
+  });
+
+  it.each([
+    {
+      slug: "compact-electric-shearing-machine",
+      name: "Small Electric Shearing Machine",
+      title: "Small Electric Shearing Machine | ZYRON",
+      description: "ZYRON small electric shearing machine supports straight, repeatable thin-sheet cutting with a compact mechanical drive and adjustable backgauge positioning.",
+    },
+    {
+      slug: "energy-saving-electric-shearing-machine",
+      name: "Energy-Saving Electric Shearing Machine",
+      title: "Energy-Saving Electric Shearing Machine | ZYRON",
+      description: "ZYRON energy-saving electric shearing machine supports repeatable thin-sheet cutting with an efficient mechanical drive and adjustable backgauge positioning.",
+    },
+    {
+      slug: "hydraulic-swing-beam-shear",
+      name: "Hydraulic Swing Beam Shearing Machine",
+      title: "Hydraulic Swing Beam Shearing Machine | ZYRON",
+      description: "ZYRON hydraulic swing beam shearing machine supports reliable sheet and plate cutting with hydraulic drive, adjustable blade clearance and backgauge positioning.",
+    },
+  ])("repairs contaminated metadata for $slug without relying on a database rewrite", ({ slug, name, title, description }) => {
+    const content = fixture(slug, name);
+    content.seo.title = "Hydraulic Guillotine Shearing Machine | ZYRON";
+    content.seo.description = "Explore the ZYRON hydraulic guillotine shearing machine.";
+    content.seo.canonical = `/products/${slug}`;
+
+    const metadata = productDetailMetadata(content);
+
+    expect(metadata).toMatchObject({
+      title,
+      description,
+      alternates: { canonical: `https://www.zyroncnc.com/products/${slug}` },
+      openGraph: {
+        title,
+        description,
+        url: `https://www.zyroncnc.com/products/${slug}`,
+      },
+      twitter: { title, description },
+    });
+  });
+
+  it("keeps the hydraulic guillotine metadata copy while normalizing its canonical URL", () => {
+    const content = fixture("hydraulic-guillotine-shear", "Hydraulic Guillotine Shearing Machine");
+    content.seo.title = "Hydraulic Guillotine Shearing Machine | ZYRON";
+    content.seo.description = "Explore the ZYRON hydraulic guillotine shearing machine, its rigid welded frame, guided blade beam, material capability, options, applications and verified technical specifications.";
+    content.seo.canonical = "/products/hydraulic-guillotine-shear";
+
+    expect(productDetailMetadata(content)).toMatchObject({
+      title: content.seo.title,
+      description: content.seo.description,
+      alternates: { canonical: "https://www.zyroncnc.com/products/hydraulic-guillotine-shear" },
+      openGraph: {
+        title: content.seo.title,
+        description: content.seo.description,
+        url: "https://www.zyroncnc.com/products/hydraulic-guillotine-shear",
+      },
+      twitter: { title: content.seo.title, description: content.seo.description },
+    });
   });
 });

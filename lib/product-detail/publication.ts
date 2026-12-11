@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import type { PageDocument } from "@/lib/page-builder/schema";
 import { productDetailPublicationIssues } from "@/lib/product-detail/publishing";
 import { productDetailPageContentSchema, type ProductDetailPageContent } from "@/lib/product-detail/schema";
+import { resolveProductDetailSeo } from "@/lib/product-detail/seo";
 
 export function resolvePublishedProductDetail(
   document: PageDocument | null | undefined,
@@ -17,22 +18,23 @@ export function resolvePublishedProductDetail(
 }
 
 export function productDetailMetadata(content: ProductDetailPageContent): Metadata {
+  const seo = resolveProductDetailSeo(content);
   return {
-    title: content.seo.title,
-    description: content.seo.description,
-    alternates: { canonical: content.seo.canonical },
-    robots: { index: content.seo.robotsIndex, follow: content.seo.robotsIndex },
+    title: seo.title,
+    description: seo.description,
+    alternates: { canonical: seo.canonical },
+    robots: { index: seo.robotsIndex, follow: seo.robotsIndex },
     openGraph: {
-      title: content.seo.title,
-      description: content.seo.description,
-      url: content.seo.canonical,
-      images: [{ url: content.seo.openGraphImage, alt: content.seo.openGraphImageAlt }],
+      title: seo.title,
+      description: seo.description,
+      url: seo.canonical,
+      images: [{ url: seo.openGraphImage, alt: seo.openGraphImageAlt }],
     },
     twitter: {
       card: "summary_large_image",
-      title: content.seo.title,
-      description: content.seo.description,
-      images: [content.seo.openGraphImage],
+      title: seo.title,
+      description: seo.description,
+      images: [seo.openGraphImage],
     },
   };
 }
