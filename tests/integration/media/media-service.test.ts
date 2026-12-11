@@ -16,6 +16,7 @@ class TestStorage implements StorageAdapter {
   readonly objects = new Map<string, { body: Uint8Array; contentType: string }>();
   failNextPut = false;
   failNextDelete = false;
+  failDelete = false;
 
   async put(input: StoragePutInput) {
     if (this.failNextPut) {
@@ -38,6 +39,7 @@ class TestStorage implements StorageAdapter {
   }
 
   async delete(key: string) {
+    if (this.failDelete) throw new Error("delete unavailable");
     if (this.failNextDelete) {
       this.failNextDelete = false;
       throw new Error("delete unavailable");
@@ -293,6 +295,42 @@ describe("MediaService", () => {
     expect(storage.objects.has(second.objectKey)).toBe(true);
     await expect(db.mediaAsset.findUniqueOrThrow({ where: { id: first.id } })).resolves.toMatchObject({
       lifecycleStatus: "DELETED",
+      checksum: expect.not.stringMatching(new RegExp(`^${first.checksum}$`)),
+    });
+  });
+
+  it("allows the same file to be uploaded again when the previous asset is stuck tombstoned", async () => {
+    const first = await service.createUpload(administrator, {
+      filename: "machine-original.png",
+      declaredMime: "image/png",
+      bytes: png,
+      altText: "Original machine",
+      usage: "EDITORIAL_IMAGE",
+    });
+    storage.failDelete = true;
+
+    await expect(service.deleteUnreferenced(administrator, first.id)).rejects.toThrow("delete unavailable");
+    await expect(db.mediaAsset.findUniqueOrThrow({ where: { id: first.id } })).resolves.toMatchObject({
+      lifecycleStatus: "TOMBSTONED",
+    });
+
+    const second = await service.createUpload(administrator, {
+      filename: "machine-restored.png",
+      declaredMime: "image/png",
+      bytes: png,
+      altText: "Restored machine",
+      category: "factory",
+      usage: "EDITORIAL_IMAGE",
+    });
+
+    expect(second.id).not.toBe(first.id);
+    expect(second).toMatchObject({
+      originalName: "machine-restored.png",
+      checksum: first.checksum,
+      lifecycleStatus: "ACTIVE",
+    });
+    await expect(db.mediaAsset.findUniqueOrThrow({ where: { id: first.id } })).resolves.toMatchObject({
+      lifecycleStatus: "TOMBSTONED",
       checksum: expect.not.stringMatching(new RegExp(`^${first.checksum}$`)),
     });
   });

@@ -83,7 +83,7 @@ export class MediaService {
       where: { checksum: inspection.checksum },
       select: { id: true, lifecycleStatus: true },
     });
-    if (duplicate && duplicate.lifecycleStatus !== "DELETED") {
+    if (duplicate?.lifecycleStatus === "ACTIVE") {
       throw new DuplicateMediaError(inspection.checksum);
     }
     const objectKey = objectKeyFor(input.filename);
@@ -121,12 +121,12 @@ export class MediaService {
 
     try {
       return await this.database.$transaction(async (transaction) => {
-        if (duplicate?.lifecycleStatus === "DELETED") {
+        if (duplicate && duplicate.lifecycleStatus !== "ACTIVE") {
           await transaction.mediaAsset.updateMany({
             where: {
               id: duplicate.id,
               checksum: inspection.checksum,
-              lifecycleStatus: "DELETED",
+              lifecycleStatus: duplicate.lifecycleStatus,
             },
             data: { checksum: releasedDeletedChecksum(inspection.checksum, duplicate.id) },
           });
