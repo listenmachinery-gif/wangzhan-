@@ -1,6 +1,9 @@
 import type { ProductDetailPageContent } from "@/lib/product-detail/schema";
 
 const SITE_URL = "https://www.zyroncnc.com";
+const HYDRAULIC_GUILLOTINE_TITLE = "Hydraulic Guillotine Shearing Machine | ZYRON";
+const HYDRAULIC_GUILLOTINE_DESCRIPTION =
+  "Explore the ZYRON hydraulic guillotine shearing machine, its rigid welded frame, guided blade beam, material capability, options, applications and verified technical specifications.";
 
 type ProductDetailSeo = ProductDetailPageContent["seo"];
 
@@ -31,7 +34,21 @@ export function resolveProductDetailSeoContent(slug: string, seo: ProductDetailS
 }
 
 export function resolveProductDetailSeo(content: ProductDetailPageContent) {
-  const seo = resolveProductDetailSeoContent(content.slug, content.seo);
+  const replacement = PRODUCT_SEO_COPY[content.slug];
+  const seo = replacement
+    ? {
+        ...content.seo,
+        title:
+          content.seo.title === HYDRAULIC_GUILLOTINE_TITLE
+            ? replacement.title
+            : content.seo.title,
+        description:
+          content.seo.description === HYDRAULIC_GUILLOTINE_DESCRIPTION
+            ? replacement.description
+            : content.seo.description,
+        canonical: `/products/${content.slug}`,
+      }
+    : content.seo;
   return {
     ...seo,
     canonical: new URL(seo.canonical, SITE_URL).toString(),

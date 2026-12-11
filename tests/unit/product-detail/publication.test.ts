@@ -73,7 +73,7 @@ describe("product detail publication boundary", () => {
   ])("repairs contaminated metadata for $slug without relying on a database rewrite", ({ slug, name, title, description }) => {
     const content = fixture(slug, name);
     content.seo.title = "Hydraulic Guillotine Shearing Machine | ZYRON";
-    content.seo.description = "Explore the ZYRON hydraulic guillotine shearing machine.";
+    content.seo.description = "Explore the ZYRON hydraulic guillotine shearing machine, its rigid welded frame, guided blade beam, material capability, options, applications and verified technical specifications.";
     content.seo.canonical = `/products/${slug}`;
 
     const metadata = productDetailMetadata(content);
@@ -88,6 +88,32 @@ describe("product detail publication boundary", () => {
         url: `https://www.zyroncnc.com/products/${slug}`,
       },
       twitter: { title, description },
+    });
+  });
+
+  it.each([
+    "compact-electric-shearing-machine",
+    "energy-saving-electric-shearing-machine",
+    "hydraulic-swing-beam-shear",
+  ])("preserves administrator-authored SEO for %s while enforcing its self-canonical", (slug) => {
+    const content = fixture(slug, "Editable Machine");
+    content.seo.title = "Administrator SEO Title | ZYRON";
+    content.seo.description = "Administrator-authored product metadata.";
+    content.seo.canonical = "/products/hydraulic-guillotine-shear";
+
+    expect(productDetailMetadata(content)).toMatchObject({
+      title: content.seo.title,
+      description: content.seo.description,
+      alternates: { canonical: `https://www.zyroncnc.com/products/${slug}` },
+      openGraph: {
+        title: content.seo.title,
+        description: content.seo.description,
+        url: `https://www.zyroncnc.com/products/${slug}`,
+      },
+      twitter: {
+        title: content.seo.title,
+        description: content.seo.description,
+      },
     });
   });
 
