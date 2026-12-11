@@ -15,6 +15,11 @@ const nextConfig: NextConfig = {
       ...staticAssetRedirects,
       ...legacyProductRedirects,
       {
+        source: "/categories/shearing-machines",
+        destination: "/products/series/shearing-machines",
+        permanent: true,
+      },
+      {
         source: "/products/round-duct-seam-closing-machine",
         destination: "/products/series/round-duct-production",
         permanent: true,

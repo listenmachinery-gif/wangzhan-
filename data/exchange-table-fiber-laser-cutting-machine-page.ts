@@ -461,7 +461,7 @@ export const exchangeTableFiberLaserCuttingMachinePage = {
       title: "Single-table fiber laser cutting machine",
       href: "/products/single-table-fiber-laser-cutting-machine",
     },
-    { title: "Sheet metal shearing machine", href: "/categories/shearing-machines" },
+    { title: "Sheet metal shearing machine", href: "/products/series/shearing-machines" },
     { title: "Hydraulic press brake", href: "/products/nc-hydraulic-press-brake" },
     {
       title: "CNC press brake",
