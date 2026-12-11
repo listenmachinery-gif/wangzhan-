@@ -43,6 +43,8 @@ describe("cloneGuillotineContentForEnergySavingElectricShear", () => {
       { id: "q11g-row", cells: { model: "Q11G-3×2500", length: "2500" } },
     ];
     target.sections["technical-specifications"].note = "Keep the verified Q11G specification note.";
+    target.seo.title = "Energy-Saving Electric Shearing Machine | ZYRON";
+    target.seo.description = "ZYRON energy-saving electric shearing machine supports repeatable thin-sheet cutting with an efficient mechanical drive and adjustable backgauge positioning.";
     target.seo.canonical = "/products/energy-saving-electric-shearing-machine";
 
     const sourceBefore = structuredClone(source);
@@ -57,7 +59,7 @@ describe("cloneGuillotineContentForEnergySavingElectricShear", () => {
     }
     expect(result.productId).toBe(target.productId);
     expect(result.slug).toBe(target.slug);
-    expect(result.seo).toEqual({ ...source.seo, canonical: target.seo.canonical });
+    expect(result.seo).toEqual(target.seo);
     expect(result.sourceFingerprint).toBe(ENERGY_SAVING_ELECTRIC_SHEAR_RELEASE_FINGERPRINT);
     expect(isEnergySavingElectricShearReleaseApplied(result)).toBe(true);
     expect(isEnergySavingElectricShearReleaseApplied(target)).toBe(false);

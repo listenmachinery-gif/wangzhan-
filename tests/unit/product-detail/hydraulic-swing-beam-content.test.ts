@@ -43,6 +43,8 @@ describe("cloneGuillotineContentForSwingBeam", () => {
       { id: "swing-row", cells: { model: "QC12Y", length: "3200" } },
     ];
     target.sections["technical-specifications"].note = "Keep the swing beam specification note.";
+    target.seo.title = "Hydraulic Swing Beam Shearing Machine | ZYRON";
+    target.seo.description = "ZYRON hydraulic swing beam shearing machine supports reliable sheet and plate cutting with hydraulic drive, adjustable blade clearance and backgauge positioning.";
     target.seo.canonical = "/products/hydraulic-swing-beam-shear";
 
     const sourceBefore = structuredClone(source);
@@ -57,7 +59,7 @@ describe("cloneGuillotineContentForSwingBeam", () => {
     }
     expect(result.productId).toBe(target.productId);
     expect(result.slug).toBe(target.slug);
-    expect(result.seo).toEqual({ ...source.seo, canonical: target.seo.canonical });
+    expect(result.seo).toEqual(target.seo);
     expect(result.sourceFingerprint).toBe(HYDRAULIC_SWING_BEAM_RELEASE_FINGERPRINT);
     expect(isHydraulicSwingBeamReleaseApplied(result)).toBe(true);
     expect(isHydraulicSwingBeamReleaseApplied(target)).toBe(false);

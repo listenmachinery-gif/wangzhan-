@@ -2,6 +2,7 @@ import {
   productDetailPageContentSchema,
   type ProductDetailPageContent,
 } from "@/lib/product-detail/schema";
+import { resolveProductDetailSeoContent } from "@/lib/product-detail/seo";
 
 export const ENERGY_SAVING_ELECTRIC_SHEAR_RELEASE_FINGERPRINT =
   "energy-saving-electric-guillotine-sync-2026-12-10";
@@ -30,9 +31,6 @@ export function cloneGuillotineContentForEnergySavingElectricShear(
       ...sourceCopy.sections,
       "technical-specifications": targetTechnicalSpecifications,
     },
-    seo: {
-      ...sourceCopy.seo,
-      canonical: target.seo.canonical,
-    },
+    seo: resolveProductDetailSeoContent(target.slug, target.seo),
   });
 }
