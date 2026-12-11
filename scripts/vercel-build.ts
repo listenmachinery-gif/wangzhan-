@@ -24,6 +24,7 @@ import { shouldRunDeploymentDataTasks } from "@/lib/deployment/deployment-data-t
 import { shouldRunHydraulicGuillotineDetailRelease } from "@/lib/deployment/hydraulic-guillotine-detail-release-gate";
 import { shouldRunHydraulicSwingBeamDetailRelease } from "@/lib/deployment/hydraulic-swing-beam-detail-release-gate";
 import { shouldRunEnergySavingElectricDetailRelease } from "@/lib/deployment/energy-saving-electric-detail-release-gate";
+import { shouldRunCompactElectricDetailRelease } from "@/lib/deployment/compact-electric-detail-release-gate";
 
 function run(command: string, args: string[], environment: Record<string, string> = {}) {
   const result = spawnSync(command, args, {
@@ -94,6 +95,11 @@ if (shouldRunHydraulicSwingBeamDetailRelease(process.env)) {
 if (shouldRunEnergySavingElectricDetailRelease(process.env)) {
   console.log("Energy-saving electric shear product detail release is active.");
   run("npm", ["run", "energy-saving-electric-detail:publish", "--", "--apply"]);
+}
+
+if (shouldRunCompactElectricDetailRelease(process.env)) {
+  console.log("Compact electric shear product detail release is active.");
+  run("npm", ["run", "compact-electric-detail:publish", "--", "--apply"]);
 }
 
 if (deploymentDataTasksEnabled && shouldRunReelShearRemoval(process.env)) {

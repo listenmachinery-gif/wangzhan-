@@ -38,6 +38,9 @@ export function ProductDetailPageTemplate({ content }: { content: ProductDetailP
   if (content.slug === "energy-saving-electric-shearing-machine") {
     return <HydraulicGuillotineProductDetailPage content={content} />;
   }
+  if (content.slug === "compact-electric-shearing-machine") {
+    return <HydraulicGuillotineProductDetailPage content={content} />;
+  }
   const sections = content.sections;
   const overviewHighlights = content.slug === "hydraulic-guillotine-shear"
     ? sections.overview.highlights.filter((item) => !removedHydraulicGuillotineOverviewLabels.has(item.label))
