@@ -166,7 +166,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
         </div>
       </section>
 
-      <ProductDetailsSection content={content} background={background} maxItems={isFootShear ? 4 : 6} />
+      <ProductDetailsSection content={content} background={background} maxItems={isFootShear ? 4 : 6} twoColumn={isFootShear} />
 
       <section id="core-advantages" className={sectionClass}>
         <Backdrop src={background} />
@@ -258,7 +258,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
   </div>;
 }
 
-function ProductDetailsSection({ content, background, maxItems = 6 }: { content: ProductDetailPageContent; background: string; maxItems?: number }) {
+function ProductDetailsSection({ content, background, maxItems = 6, twoColumn = false }: { content: ProductDetailPageContent; background: string; maxItems?: number; twoColumn?: boolean }) {
   const section = content.sections["product-details"];
   const items = section.items.slice(0, maxItems);
 
@@ -267,7 +267,7 @@ function ProductDetailsSection({ content, background, maxItems = 6 }: { content:
     <div className="mx-auto max-w-[1440px]">
       <SectionHeading eyebrow={section.eyebrow} title={section.title} description={section.description} />
 
-      <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3 xl:gap-8">
+      <div data-product-details-grid className={`mt-12 grid gap-6 md:grid-cols-2 ${twoColumn ? "xl:grid-cols-2" : "xl:grid-cols-3"} xl:gap-8`}>
         {items.map((item) => <article data-product-detail-feature-card key={item.id} className="group overflow-hidden bg-white shadow-[0_12px_30px_rgba(52,58,67,0.08)] focus-within:ring-2 focus-within:ring-[#80C900]">
           <figure data-product-detail-image className="relative aspect-[4/3] overflow-hidden bg-[#E9EDF0]">
             <Image
