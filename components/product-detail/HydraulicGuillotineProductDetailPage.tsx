@@ -52,6 +52,16 @@ const hydraulicSectionOrder = [
   "industry-applications",
   "request-a-quote",
 ] satisfies readonly ProductDetailAnchor[];
+const footShearSectionOrder = [
+  "overview",
+  "product-details",
+  "core-advantages",
+  "material-versatility",
+  "technical-specifications",
+  "industry-applications",
+  "related-products",
+  "request-a-quote",
+] satisfies readonly ProductDetailAnchor[];
 
 function Backdrop({ src }: { src: string }) {
   return <Image src={src} alt="" fill sizes="100vw" className="-z-10 object-cover object-center" />;
@@ -75,9 +85,16 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
   const sections = content.sections;
   const background = content.hero.backgroundImage;
   const isGuillotine = content.slug === "hydraulic-guillotine-shear";
+  const isFootShear = content.slug === "foot-shear";
+  const sectionOrder: readonly ProductDetailAnchor[] = isFootShear
+    ? sections["related-products"]
+      ? footShearSectionOrder
+      : footShearSectionOrder.filter((anchor) => anchor !== "related-products")
+    : hydraulicSectionOrder;
   const heroTitle = content.slug === SMALL_ELECTRIC_PRODUCT_DATA_SLUG
     ? "Small Electric Shearing Machine"
     : content.hero.title;
+  const inquiryProductName = isFootShear ? "Foot Shearing Machine" : heroTitle;
   const overviewDescription = sections.overview.description.trim() === HYDRAULIC_GUILLOTINE_OBSOLETE_OVERVIEW_DESCRIPTION ? "" : sections.overview.description;
   const overviewHighlights = sections.overview.highlights.filter((item) => !obsoleteOverviewLabels.has(item.label));
   const coreAdvantagesTitle = content.slug === SMALL_ELECTRIC_PRODUCT_DATA_SLUG
@@ -128,7 +145,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
       </div>
     </header>
 
-    <ProductDetailStickyNav anchors={hydraulicSectionOrder} />
+    <ProductDetailStickyNav anchors={sectionOrder} />
 
     <main>
       <section id="overview" className={sectionClass}>
@@ -149,7 +166,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
         </div>
       </section>
 
-      <ProductDetailsSection content={content} background={background} />
+      <ProductDetailsSection content={content} background={background} maxItems={isFootShear ? 4 : 6} />
 
       <section id="core-advantages" className={sectionClass}>
         <Backdrop src={background} />
@@ -180,7 +197,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
         </div>
       </section>
 
-      <section id="optional-configurations" className={sectionClass}>
+      {!isFootShear ? <section id="optional-configurations" className={sectionClass}>
         <Backdrop src={background} />
         <div className="mx-auto max-w-[1440px]">
           <SectionHeading eyebrow={sections["optional-configurations"].eyebrow} title={sections["optional-configurations"].title} highlight="Machine Upgrades" description={sections["optional-configurations"].description} />
@@ -211,7 +228,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
             ))}
           </div>
         </div>
-      </section>
+      </section> : null}
 
       <section id="industry-applications" className={sectionClass}>
         <Backdrop src={background} />
@@ -225,6 +242,8 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
         </div>
       </section>
 
+      {sections["related-products"] ? <RelatedProductsSection section={sections["related-products"]} background={background} /> : null}
+
       <section id="request-a-quote" className={sectionClass}>
         <Backdrop src={background} />
         <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
@@ -232,16 +251,16 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
             const Icon = [Gauge, Layers3, Settings, BadgeCheck][index] ?? Wrench;
             return <article key={service.id} className="grid grid-cols-[82px_48px_1fr] items-center overflow-hidden rounded-xl border border-[#D5DADF] bg-white/90 shadow-sm"><span className="flex h-full min-h-24 items-center justify-center bg-[#80C900] text-3xl font-bold text-white">{service.number}</span><Icon className="mx-auto size-7 text-[#4A525A]" /><div className="border-l border-[#CBD1D6] p-4"><h3 className="text-lg font-bold">{service.title}</h3><p className="mt-1 text-sm leading-5 text-[#555D65]">{service.description}</p></div></article>;
           })}</div></div>
-          <ProductDetailInquiry content={sections["request-a-quote"]} productName={content.hero.title} productId={content.productId} slug={content.slug} />
+          <ProductDetailInquiry content={sections["request-a-quote"]} productName={inquiryProductName} productId={content.productId} slug={content.slug} />
         </div>
       </section>
     </main>
   </div>;
 }
 
-function ProductDetailsSection({ content, background }: { content: ProductDetailPageContent; background: string }) {
+function ProductDetailsSection({ content, background, maxItems = 6 }: { content: ProductDetailPageContent; background: string; maxItems?: number }) {
   const section = content.sections["product-details"];
-  const items = section.items.slice(0, 6);
+  const items = section.items.slice(0, maxItems);
 
   return <section id="product-details" className={sectionClass}>
     <Backdrop src={background} />
@@ -266,6 +285,45 @@ function ProductDetailsSection({ content, background }: { content: ProductDetail
             </figcaption>
           </figure>
         </article>)}
+      </div>
+    </div>
+  </section>;
+}
+
+function RelatedProductsSection({
+  section,
+  background,
+}: {
+  section: NonNullable<ProductDetailPageContent["sections"]["related-products"]>;
+  background: string;
+}) {
+  return <section id="related-products" className={sectionClass}>
+    <Backdrop src={background} />
+    <div className="mx-auto max-w-[1440px]">
+      <SectionHeading eyebrow={section.eyebrow} title={section.title} description={section.description} />
+      <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        {section.items.map((item) => <Link
+          data-testid="related-machine-card"
+          key={item.id}
+          href={item.href}
+          className="group flex min-h-full flex-col overflow-hidden rounded-2xl border border-[#D5DADE] bg-white/90 shadow-[0_12px_28px_rgba(60,70,78,0.07)] transition hover:-translate-y-1 hover:border-[#A7D566] hover:shadow-[0_18px_34px_rgba(60,70,78,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#80C900] motion-reduce:transform-none"
+        >
+          <div className="relative aspect-[1.45/1] overflow-hidden bg-[#F4F6F7]">
+            <Image
+              unoptimized={isCmsMedia(item.image)}
+              src={item.image}
+              alt={item.imageAlt}
+              fill
+              sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
+              className="object-contain p-4 transition duration-300 group-hover:scale-[1.03] motion-reduce:transform-none"
+            />
+          </div>
+          <div className="flex flex-1 flex-col p-6">
+            <h3 className="text-xl font-bold leading-tight text-[#343A43]">{item.title}</h3>
+            <p className="mt-3 flex-1 text-sm leading-6 text-[#4D555D]">{item.description}</p>
+            <span className="mt-6 inline-flex items-center gap-2 font-bold text-[#5F9500]">{item.ctaLabel}<ArrowRight className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transform-none" /></span>
+          </div>
+        </Link>)}
       </div>
     </div>
   </section>;

@@ -11,7 +11,7 @@ export const PRODUCT_DETAIL_ANCHORS = [
   "request-a-quote",
 ] as const;
 
-export type ProductDetailAnchor = (typeof PRODUCT_DETAIL_ANCHORS)[number];
+export type ProductDetailAnchor = (typeof PRODUCT_DETAIL_ANCHORS)[number] | "related-products";
 
 export const PRODUCT_DETAIL_HERO_BACKGROUND = "/_optimized/products/product-detail-hero-background.webp";
 
@@ -143,6 +143,17 @@ export const productDetailPageContentSchema = z.object({
         href: link,
       }).strict()).min(1).max(40),
     }).strict(),
+    "related-products": sectionHeading.extend({
+      items: z.array(z.object({
+        id,
+        title: shortText,
+        description: text,
+        image: mediaUrl,
+        imageAlt: shortText,
+        href: link,
+        ctaLabel: shortText,
+      }).strict()).min(1).max(12),
+    }).strict().optional(),
     "request-a-quote": sectionHeading.extend({
       services: z.array(z.object({ id, number: shortText, title: shortText, description: text }).strict()).min(1).max(8),
       formHeading: shortText,

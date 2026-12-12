@@ -13,6 +13,7 @@ const labels: Record<ProductDetailAnchor, string> = {
   "technical-specifications": "Technical Specifications",
   "optional-configurations": "Optional Configurations",
   "industry-applications": "Industry Applications",
+  "related-products": "Related Machines",
   "request-a-quote": "Request a Quote",
 };
 

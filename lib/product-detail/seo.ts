@@ -5,6 +5,12 @@ const SITE_URL = "https://www.zyroncnc.com";
 const HYDRAULIC_GUILLOTINE_TITLE = "Hydraulic Guillotine Shearing Machine | ZYRON";
 const HYDRAULIC_GUILLOTINE_DESCRIPTION =
   "Explore the ZYRON hydraulic guillotine shearing machine, its rigid welded frame, guided blade beam, material capability, options, applications and verified technical specifications.";
+const LEGACY_FOOT_SHEAR_TITLE = "Foot Shear | ZYRON Heavy Industry";
+const LEGACY_FOOT_SHEAR_DESCRIPTION =
+  "Manual straight cutting for light-gauge sheet metal with foot-pedal control and no electrical power.";
+const PREVIOUS_FOOT_SHEAR_TITLE = "Foot Shearing Machine | ZYRON";
+const PREVIOUS_FOOT_SHEAR_DESCRIPTION =
+  "Explore the ZYRON Q11 foot shearing machine for manual, electricity-free straight cutting of light-gauge sheet metal in workshops and small-batch production.";
 
 type ProductDetailSeo = ProductDetailPageContent["seo"];
 
@@ -24,6 +30,11 @@ const PRODUCT_SEO_COPY: Record<string, Pick<ProductDetailSeo, "title" | "descrip
     description:
       "ZYRON hydraulic swing beam shearing machine supports reliable sheet and plate cutting with hydraulic drive, adjustable blade clearance and backgauge positioning.",
   },
+  "foot-shear": {
+    title: "Foot Shearing Machine for Sheet Metal | ZYRON",
+    description:
+      "Explore ZYRON’s foot-operated sheet metal shear for straight cuts. Review machine specifications and request a quote for your sheet metal workshop.",
+  },
 };
 
 export function resolveProductDetailSeoContent(slug: string, seo: ProductDetailSeo): ProductDetailSeo {
@@ -40,11 +51,20 @@ export function resolveProductDetailSeo(content: ProductDetailPageContent) {
     ? {
         ...content.seo,
         title:
-          content.slug === "compact-electric-shearing-machine" || content.seo.title === HYDRAULIC_GUILLOTINE_TITLE
+          content.slug === "compact-electric-shearing-machine" ||
+          content.seo.title === HYDRAULIC_GUILLOTINE_TITLE ||
+          (content.slug === "foot-shear" && (
+            content.seo.title === LEGACY_FOOT_SHEAR_TITLE ||
+            content.seo.title === PREVIOUS_FOOT_SHEAR_TITLE
+          ))
             ? replacement.title
             : content.seo.title,
         description:
-          content.seo.description === HYDRAULIC_GUILLOTINE_DESCRIPTION
+          content.seo.description === HYDRAULIC_GUILLOTINE_DESCRIPTION ||
+          (content.slug === "foot-shear" && (
+            content.seo.description === LEGACY_FOOT_SHEAR_DESCRIPTION ||
+            content.seo.description === PREVIOUS_FOOT_SHEAR_DESCRIPTION
+          ))
             ? replacement.description
             : content.seo.description,
         canonical: productPublicPath(content.slug),
