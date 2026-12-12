@@ -102,4 +102,3 @@
 - [ ] Update the existing draft PR and wait for Vercel checks.
 - [ ] Fetch the preview product URL and verify HTTP 200, one title, one description, unchanged canonical/H1, recovered modules, and absence of Optional Configurations.
 - [ ] Report any environment limitation explicitly; do not claim production deployment.
-
