@@ -59,6 +59,7 @@
     "verify:foot-shear-seo": "vitest run tests/unit/product-detail/publication.test.ts tests/unit/product-detail/foot-shear-content.test.ts tests/unit/product-detail/foot-shear-template.test.tsx",
     "verify:foot-shear-media": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/verify-foot-shear-media.mjs",
     "foot-shear-detail:publish": "node --conditions=react-server --import tsx scripts/publish-foot-shear-product-detail.ts",
+    "bending-product-details:publish": "node --conditions=react-server --import tsx scripts/publish-bending-product-details.ts",
     "verify:small-electric-shear-seo": "node scripts/verify-small-electric-shear-page.mjs",
     "verify:small-electric-shear-media": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/verify-small-electric-shear-media.mjs",
     "verify:small-electric-shear-selector": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/verify-small-electric-shear-selector.mjs",
