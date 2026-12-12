@@ -1,23 +1,37 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
+  AlignVerticalSpaceAround,
   ArrowRight,
   BadgeCheck,
+  BadgeDollarSign,
+  BatteryCharging,
+  Boxes,
   CheckCircle2,
+  Cog,
   Construction,
   Crosshair,
   Droplets,
+  Footprints,
   Gauge,
+  GripHorizontal,
   Layers3,
+  Minimize2,
   MoveVertical,
   MonitorCog,
   PanelsTopLeft,
+  RotateCcw,
+  RotateCw,
   Ruler,
+  ScanLine,
+  ScissorsLineDashed,
   Settings,
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
+  Unplug,
   Wrench,
+  type LucideIcon,
 } from "lucide-react";
 
 import { ProductDetailInquiry } from "@/components/product-detail/ProductDetailInquiry";
@@ -41,6 +55,64 @@ const sectionDescriptionClass = "mt-6 max-w-4xl text-base leading-[1.55] text-[#
 const advantageIcons = [Construction, Crosshair, SlidersHorizontal, Ruler, Layers3, Droplets] as const;
 const overviewIcons = [PanelsTopLeft, MoveVertical, MonitorCog] as const;
 const heroIcons = [Layers3, Crosshair, ShieldCheck] as const;
+const shearingFeatureIcons: Readonly<Record<string, LucideIcon>> = {
+  "Rigid Construction": Construction,
+  "Precision Cutting": Crosshair,
+  "Reliable Hydraulic System": Droplets,
+  "Swing-Beam Cutting": RotateCw,
+  "Adjustable Blade Clearance": AlignVerticalSpaceAround,
+  "Reliable Hydraulic Drive": Droplets,
+  "Energy-Efficient Electric Drive": BatteryCharging,
+  "Reliable Thin-Sheet Cutting": ScissorsLineDashed,
+  "Repeatable Backgauge Positioning": Ruler,
+  "Compact Workshop Layout": Minimize2,
+  "Motorized Sheet Cutting": Cog,
+  "Adjustable Backgauge": Ruler,
+  "Foot-Pedal Operation": Footprints,
+  "No Electricity Required": Unplug,
+  "Manual Backgauge Positioning": Ruler,
+  "Controlled Blade Motion": MoveVertical,
+  "Vertical Blade Guidance": MoveVertical,
+  "Adjustable Cutting Parameters": SlidersHorizontal,
+  "Flexible Control Options": MonitorCog,
+  "NC / CNC Ready": MonitorCog,
+  "Durable Shear Blades": ScissorsLineDashed,
+  "Precise Backgauge Positioning": Ruler,
+  "NC Backgauge Positioning": Ruler,
+  "Motor & Reduction Drive": Cog,
+  "Stable Sheet Clamping": GripHorizontal,
+  "Rigid Welded Frame": Construction,
+  "Secure Sheet Clamping": GripHorizontal,
+  "Manual Foot-Pedal Drive": Footprints,
+  "Spring-Assisted Return": RotateCcw,
+  "High-Precision Cutting": Crosshair,
+  "Optimized Cutting Quality": ScanLine,
+  "Accurate Backgauge Positioning": Ruler,
+  "Versatile Material Cutting": Layers3,
+  "Reliable Hydraulic Performance": Droplets,
+  "Welded Steel Frame": Construction,
+  "Hydraulic Transmission": Droplets,
+  "Hydraulic Cylinder Drive": Droplets,
+  "Hold-down Cylinders": GripHorizontal,
+  "Back Gauge System": Ruler,
+  "Front Support and Squaring Arm": PanelsTopLeft,
+  "Rigid Welded Construction": Construction,
+  "Easy Operation & Maintenance": Wrench,
+  "Consistent Cutting Quality": ScissorsLineDashed,
+  "Proven Swing-Beam Design": RotateCw,
+  "Cost-Effective Production": BadgeDollarSign,
+  "Consistent Thin-Sheet Cutting": ScissorsLineDashed,
+  "Repeatable Cutting Dimensions": Ruler,
+  "Practical Everyday Operation": Gauge,
+  "Simplified Routine Maintenance": Wrench,
+  "Compact Machine Design": Minimize2,
+  "Motorized Shearing Operation": Cog,
+  "Simple Mechanical Maintenance": Wrench,
+  "Manual Foot-Pedal Operation": Footprints,
+  "Rigid Steel Construction": Construction,
+  "Simple Operation & Maintenance": Wrench,
+  "Economical Small-Batch Production": Boxes,
+};
 const obsoleteOverviewLabels = new Set(["Working range", "Material", "Drive", "Configuration"]);
 const hydraulicSectionOrder = [
   "overview",
@@ -133,7 +205,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
           <span aria-hidden="true" className="mt-7 block h-1 w-16 bg-[#80C900]" />
           <div className="mt-7 space-y-4 text-base leading-7 text-[#3E444D] sm:text-lg sm:leading-8">{content.hero.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
           <ul className="mt-8 grid gap-3 sm:grid-cols-3">{content.hero.highlights.map((highlight, index) => {
-            const Icon = heroIcons[index] ?? BadgeCheck;
+            const Icon = shearingFeatureIcons[highlight] ?? heroIcons[index] ?? BadgeCheck;
             return <li key={highlight} className="flex items-center gap-3 rounded-xl border border-[#D8DDE2] bg-white/80 p-4 shadow-sm backdrop-blur"><Icon aria-hidden="true" className="size-8 shrink-0 text-[#70B500]" strokeWidth={1.8} /><span className="text-sm font-bold leading-tight">{highlight}</span></li>;
           })}</ul>
           <div className="mt-9 flex flex-wrap gap-4">
@@ -159,7 +231,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
           <div className="self-center">
             <figure className="relative mx-auto aspect-[1.55/1] w-full self-center"><MachineImage src={sections.overview.image.src} alt={sections.overview.image.alt} /></figure>
             <div className="grid gap-4 sm:grid-cols-3">{overviewHighlights.map((item, index) => {
-              const Icon = overviewIcons[index] ?? BadgeCheck;
+              const Icon = shearingFeatureIcons[item.label] ?? overviewIcons[index] ?? BadgeCheck;
               return <article key={item.label} className="rounded-xl border border-[#D9DEE3] bg-white/85 p-5 shadow-sm"><div className="flex items-center gap-3"><Icon className="size-8 shrink-0 text-[#70B500]" /><h3 className="font-bold leading-tight">{item.label}</h3></div><p className="mt-3 text-sm leading-6 text-[#555D65]">{item.value}</p></article>;
             })}</div>
           </div>
@@ -173,7 +245,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
         <div className="mx-auto max-w-[1440px]">
           <SectionHeading eyebrow={sections["core-advantages"].eyebrow} title={coreAdvantagesTitle} highlight={coreAdvantagesHighlight} description={sections["core-advantages"].description || HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS["core-advantages"]} />
           <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{sections["core-advantages"].items.map((item, index) => {
-            const Icon = advantageIcons[index] ?? Settings;
+            const Icon = shearingFeatureIcons[item.title] ?? advantageIcons[index] ?? Settings;
             return <article key={item.id} className="relative min-h-[270px] overflow-hidden rounded-2xl border border-[#D3D9DE] bg-white/85 p-8 shadow-[0_12px_28px_rgba(60,70,78,0.07)]"><span className="absolute left-0 top-0 rounded-br-2xl bg-[#ECF7DC] px-6 py-3 text-2xl font-bold text-[#3E444D]">{String(index + 1).padStart(2, "0")}</span>{item.image ? <div className="relative ml-auto h-20 w-28"><Image unoptimized={isCmsMedia(item.image)} src={item.image} alt={item.imageAlt} fill sizes="112px" className="object-contain" /></div> : <Icon aria-hidden="true" className="ml-auto size-16 text-[#70B500]" strokeWidth={1.6} />}<h3 className="mt-6 text-2xl font-bold">{item.title}</h3><span aria-hidden="true" className="mt-4 block h-1 w-14 bg-[#80C900]" /><p className="mt-4 leading-7 text-[#4C545C]">{item.description}</p></article>;
           })}</div>
         </div>
