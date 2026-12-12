@@ -90,6 +90,16 @@ describe("HydraulicGuillotineProductDetailPage", () => {
     expect(within(table).getByRole("cell", { name: "3200" })).toBeInTheDocument();
   });
 
+  it("does not render the product or workpiece icon summary below Industry Applications", () => {
+    const { container } = render(<ProductDetailPageTemplate content={content} />);
+    const applications = container.querySelector("#industry-applications") as HTMLElement;
+
+    expect(within(applications).getAllByRole("link")).toHaveLength(6);
+    expect(within(applications).queryByText("Batch Production")).not.toBeInTheDocument();
+    expect(within(applications).queryByText("Dimensional Consistency")).not.toBeInTheDocument();
+    expect(within(applications).queryByText("Workshop Flexibility")).not.toBeInTheDocument();
+  });
+
   it("uses the shearing category banner typography scale for every module heading and description", () => {
     const { container } = render(<ProductDetailPageTemplate content={content} />);
 

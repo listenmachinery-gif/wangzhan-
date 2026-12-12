@@ -154,6 +154,28 @@ describe("unified product detail page builder", () => {
     expect(within(panel).getAllByText("建议尺寸：1448 × 1086 px（4:3）")).toHaveLength(6);
   });
 
+  it("removes the product or workpiece field for the five shearing product pages only", () => {
+    const shearingSlugs = [
+      "hydraulic-guillotine-shear",
+      "hydraulic-swing-beam-shear",
+      "energy-saving-electric-shearing-machine",
+      "compact-electric-shearing-machine",
+      "foot-shear",
+    ];
+
+    for (const slug of shearingSlugs) {
+      const shearingContent = { ...structuredClone(content), slug };
+      const view = render(<ProductDetailPageEditor content={shearingContent} onChange={vi.fn()} />);
+      fireEvent.click(screen.getByRole("tab", { name: "行业应用" }));
+      expect(screen.queryByLabelText("对应产品或工件")).not.toBeInTheDocument();
+      view.unmount();
+    }
+
+    render(<ProductDetailPageEditor content={content} onChange={vi.fn()} />);
+    fireEvent.click(screen.getByRole("tab", { name: "行业应用" }));
+    expect(screen.getAllByLabelText("对应产品或工件").length).toBeGreaterThan(0);
+  });
+
   it("replaces Optional Configurations with editable Related Machines controls for Foot Shear", async () => {
     const footShear = {
       ...structuredClone(content),
