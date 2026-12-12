@@ -109,15 +109,15 @@ describe("HydraulicGuillotineProductDetailPage", () => {
     const overview = container.querySelector("#overview");
     const advantages = container.querySelector("#core-advantages");
 
-    expect(overview?.querySelector("svg.lucide-panels-top-left")).toBeTruthy();
+    expect(overview?.querySelector("svg.lucide-construction")).toBeTruthy();
     expect(overview?.querySelector("svg.lucide-move-vertical")).toBeTruthy();
     expect(overview?.querySelector("svg.lucide-monitor-cog")).toBeTruthy();
     expect(advantages?.querySelector("svg.lucide-construction")).toBeTruthy();
-    expect(advantages?.querySelector("svg.lucide-crosshair")).toBeTruthy();
-    expect(advantages?.querySelector("svg.lucide-sliders-horizontal")).toBeTruthy();
-    expect(advantages?.querySelector("svg.lucide-ruler")).toBeTruthy();
-    expect(advantages?.querySelector("svg.lucide-layers")).toBeTruthy();
     expect(advantages?.querySelector("svg.lucide-droplets")).toBeTruthy();
+    expect(advantages?.querySelector("svg.lucide-grip-horizontal")).toBeTruthy();
+    expect(advantages?.querySelector("svg.lucide-align-vertical-space-around")).toBeTruthy();
+    expect(advantages?.querySelector("svg.lucide-ruler")).toBeTruthy();
+    expect(advantages?.querySelector("svg.lucide-panels-top-left")).toBeTruthy();
   });
 
   it("shows the new module descriptions when an older published record still has empty description fields", () => {
