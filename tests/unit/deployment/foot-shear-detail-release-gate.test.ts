@@ -19,12 +19,15 @@ describe("Foot Shear detail release gate", () => {
     expect(releaseGate.shouldRunFootShearDetailRelease({})).toBe(false);
   });
 
-  it("keeps one-time CMS publication out of ordinary Vercel builds", () => {
+  it("runs the one-time CMS publication after a successful production build", () => {
     const buildSource = readFileSync(resolve(process.cwd(), "scripts/vercel-build.ts"), "utf8");
     const packageSource = JSON.parse(readFileSync(resolve(process.cwd(), "package.json"), "utf8")) as { scripts: Record<string, string> };
 
-    expect(buildSource).not.toContain("shouldRunFootShearDetailRelease");
-    expect(buildSource).not.toContain("foot-shear-detail:publish");
+    expect(buildSource).toContain('import { shouldRunFootShearDetailRelease } from "@/lib/deployment/foot-shear-detail-release-gate";');
+    expect(buildSource).toContain('run("npm", ["run", "foot-shear-detail:publish", "--", "--apply"]);');
+    expect(buildSource.indexOf('run("npm", ["run", "build"]);')).toBeLessThan(
+      buildSource.indexOf('run("npm", ["run", "foot-shear-detail:publish", "--", "--apply"]);'),
+    );
     expect(packageSource.scripts["foot-shear-detail:publish"]).toBe(
       "node --conditions=react-server --import tsx scripts/publish-foot-shear-product-detail.ts",
     );
