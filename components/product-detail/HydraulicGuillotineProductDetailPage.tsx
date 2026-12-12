@@ -28,7 +28,6 @@ import {
   Settings,
   ShieldCheck,
   SlidersHorizontal,
-  Sparkles,
   Unplug,
   Wrench,
   type LucideIcon,
@@ -307,10 +306,6 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
         <div className="mx-auto max-w-[1440px]">
           <SectionHeading eyebrow={sections["industry-applications"].eyebrow} title={sections["industry-applications"].title} highlight="Add Value" description={sections["industry-applications"].description || HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS["industry-applications"]} />
           <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{sections["industry-applications"].items.map((item, index) => <Link key={item.id} href={item.href} className="group overflow-hidden rounded-2xl border border-[#D6DBDF] bg-white/90 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#80C900]">{item.image ? <div className="relative aspect-[1.9/1] bg-[#F4F6F7]"><Image unoptimized={isCmsMedia(item.image)} src={item.image} alt={item.imageAlt} fill sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover transition duration-300 group-hover:scale-[1.03]" /></div> : null}<article className="p-6"><div className="flex items-start gap-4"><span className="rounded-md bg-[#70B500] px-4 py-2 font-bold text-white">{String(index + 1).padStart(2, "0")}</span><h3 className="text-xl font-bold leading-tight">{item.title}</h3></div><p className="mt-4 text-sm leading-6 text-[#4D555D]">{item.description}</p></article></Link>)}</div>
-          <div className="mt-10 grid overflow-hidden rounded-xl border border-[#CCD3D8] bg-white/85 sm:grid-cols-3">{sections["industry-applications"].items.slice(0, 3).map((item, index) => {
-            const Icon = heroIcons[index] ?? Sparkles;
-            return <div key={item.id} className="flex items-center justify-center gap-4 border-b border-[#CCD3D8] px-6 py-5 last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0"><Icon className="size-7 text-[#70B500]" /><span className="font-bold">{item.productOrPart}</span></div>;
-          })}</div>
         </div>
       </section>
 
