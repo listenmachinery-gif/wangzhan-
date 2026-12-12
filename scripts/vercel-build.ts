@@ -26,6 +26,7 @@ import { shouldRunHydraulicSwingBeamDetailRelease } from "@/lib/deployment/hydra
 import { shouldRunEnergySavingElectricDetailRelease } from "@/lib/deployment/energy-saving-electric-detail-release-gate";
 import { shouldRunCompactElectricDetailRelease } from "@/lib/deployment/compact-electric-detail-release-gate";
 import { shouldRunFootShearDetailRelease } from "@/lib/deployment/foot-shear-detail-release-gate";
+import { shouldRunBendingProductDetailRelease } from "@/lib/deployment/bending-product-detail-release-gate";
 
 function run(command: string, args: string[], environment: Record<string, string> = {}) {
   const result = spawnSync(command, args, {
@@ -106,6 +107,11 @@ if (shouldRunCompactElectricDetailRelease(process.env)) {
 if (shouldRunFootShearDetailRelease(process.env)) {
   console.log("Foot shear product detail release is active.");
   run("npm", ["run", "foot-shear-detail:publish", "--", "--apply"]);
+}
+
+if (shouldRunBendingProductDetailRelease(process.env)) {
+  console.log("Seven bending product detail pages release is active.");
+  run("npm", ["run", "bending-product-details:publish", "--", "--apply"]);
 }
 
 if (deploymentDataTasksEnabled && shouldRunReelShearRemoval(process.env)) {

@@ -5,6 +5,7 @@ import { ArrowRight, BadgeCheck, Crosshair, Layers3 } from "lucide-react";
 import { ProductDetailInquiry } from "@/components/product-detail/ProductDetailInquiry";
 import { HydraulicGuillotineProductDetailPage } from "@/components/product-detail/HydraulicGuillotineProductDetailPage";
 import { ProductDetailStickyNav } from "@/components/product-detail/ProductDetailStickyNav";
+import { isBendingGuillotineTarget } from "@/lib/product-detail/bending-guillotine-content";
 import { PRODUCT_DETAIL_HERO_BACKGROUND, type ProductDetailPageContent } from "@/lib/product-detail/schema";
 import { productPublicUrl } from "@/lib/products/public-product-url";
 
@@ -43,6 +44,9 @@ export function ProductDetailPageTemplate({ content }: { content: ProductDetailP
     return <HydraulicGuillotineProductDetailPage content={content} />;
   }
   if (content.slug === "foot-shear") {
+    return <HydraulicGuillotineProductDetailPage content={content} />;
+  }
+  if (isBendingGuillotineTarget(content.slug)) {
     return <HydraulicGuillotineProductDetailPage content={content} />;
   }
   const sections = content.sections;
