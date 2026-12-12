@@ -2,6 +2,7 @@
 
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { ProductDetailPageEditor } from "@/components/admin/product-detail/ProductDetailPageEditor";
@@ -9,6 +10,7 @@ import { PageRenderer } from "@/components/page-builder/PageRenderer";
 import { upgradeHydraulicGuillotineProductDetailContent } from "@/lib/product-detail/hydraulic-guillotine-content";
 import { createProductDetailDraft, productDetailDocument } from "@/lib/product-detail/migration";
 import { getComponentDefinition } from "@/lib/page-builder/registry";
+import { productDetailPageContentSchema, type ProductDetailPageContent } from "@/lib/product-detail/schema";
 
 const content = createProductDetailDraft({
   productId: "product-1",
@@ -150,5 +152,90 @@ describe("unified product detail page builder", () => {
     await userEvent.click(screen.getByRole("tab", { name: "产品细节" }));
     const panel = screen.getByRole("tabpanel", { name: "产品细节" });
     expect(within(panel).getAllByText("建议尺寸：1448 × 1086 px（4:3）")).toHaveLength(6);
+  });
+
+  it("replaces Optional Configurations with editable Related Machines controls for Foot Shear", async () => {
+    const footShear = {
+      ...structuredClone(content),
+      slug: "foot-shear",
+      sections: {
+        ...structuredClone(content.sections),
+        "related-products": {
+          eyebrow: "RELATED MACHINES",
+          title: "Explore More Shearing Solutions",
+          description: "Compare other ZYRON shearing machines.",
+          items: [{
+            id: "small-electric-shear",
+            title: "Small Electric Shearing Machine",
+            description: "Compact electric sheet cutting for routine workshop production.",
+            image: "/_optimized/products/shearing/product-range/small-electric-sheet-metal-shearing-machine.webp",
+            imageAlt: "ZYRON small electric shearing machine",
+            href: "/products/small-electric-shearing-machine",
+            ctaLabel: "Learn More",
+          }],
+        },
+      },
+    } as ProductDetailPageContent;
+    const onChange = vi.fn();
+    render(<ProductDetailPageEditor content={footShear} onChange={onChange} />);
+
+    expect(screen.queryByRole("tab", { name: "可选配置" })).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("tab", { name: "了解更多" }));
+    const panel = screen.getByRole("tabpanel", { name: "了解更多" });
+
+    expect(within(panel).getByLabelText("关联设备名称")).toHaveValue("Small Electric Shearing Machine");
+    expect(within(panel).getByRole("button", { name: "从媒体库选择关联设备图片" })).toBeInTheDocument();
+    fireEvent.change(within(panel).getByLabelText("关联设备名称"), { target: { value: "Updated Machine" } });
+    fireEvent.blur(within(panel).getByLabelText("关联设备名称"));
+    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({
+      sections: expect.objectContaining({
+        "related-products": expect.objectContaining({
+          items: [expect.objectContaining({ title: "Updated Machine" })],
+        }),
+      }),
+    }));
+  });
+
+  it("keeps Related Machines editing mounted while a multiword required title is being typed", async () => {
+    const initial = {
+      ...structuredClone(content),
+      slug: "foot-shear",
+      sections: {
+        ...structuredClone(content.sections),
+        "related-products": {
+          eyebrow: "RELATED MACHINES",
+          title: "Explore More Shearing Solutions",
+          description: "Compare other ZYRON shearing machines.",
+          items: [{
+            id: "small-electric-shear",
+            title: "Small Electric Shearing Machine",
+            description: "Compact electric sheet cutting for routine workshop production.",
+            image: "/_optimized/products/shearing/product-range/small-electric-sheet-metal-shearing-machine.webp",
+            imageAlt: "ZYRON small electric shearing machine",
+            href: "/products/small-electric-shearing-machine",
+            ctaLabel: "Learn More",
+          }],
+        },
+      },
+    };
+
+    function ParsingHarness() {
+      const [raw, setRaw] = useState(initial);
+      const parsed = productDetailPageContentSchema.safeParse(raw);
+      if (!parsed.success) return <div role="alert">Invalid editor state</div>;
+      return <ProductDetailPageEditor content={parsed.data} onChange={(next: ProductDetailPageContent) => setRaw(next as typeof initial)} />;
+    }
+
+    const user = userEvent.setup();
+    render(<ParsingHarness />);
+    await user.click(screen.getByRole("tab", { name: "了解更多" }));
+    const input = screen.getByLabelText("关联设备名称");
+    await user.clear(input);
+    await user.type(input, "New Machine");
+
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.getByLabelText("关联设备名称")).toHaveValue("New Machine");
+    await user.tab();
+    expect(screen.getByLabelText("关联设备名称")).toHaveValue("New Machine");
   });
 });

@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import { MediaAssetPicker } from "@/components/admin/pages/MediaAssetPicker";
 import type { ProductDetailPageContent } from "@/lib/product-detail/schema";
@@ -10,7 +10,7 @@ type Sections = ProductDetailPageContent["sections"];
 type SectionKey = keyof Sections;
 type TabKey = "hero" | SectionKey | "seo";
 
-const tabs: Array<{ key: TabKey; label: string }> = [
+const allTabs: Array<{ key: TabKey; label: string }> = [
   { key: "hero", label: "Banner" },
   { key: "overview", label: "概览" },
   { key: "core-advantages", label: "核心优势" },
@@ -19,6 +19,7 @@ const tabs: Array<{ key: TabKey; label: string }> = [
   { key: "technical-specifications", label: "技术参数" },
   { key: "optional-configurations", label: "可选配置" },
   { key: "industry-applications", label: "行业应用" },
+  { key: "related-products", label: "了解更多" },
   { key: "request-a-quote", label: "询盘模块" },
   { key: "seo", label: "SEO" },
 ];
@@ -48,10 +49,26 @@ function TextField({ label, value, onChange, multiline = false }: { label: strin
     : <input aria-label={label} value={value} onChange={(event) => onChange(event.target.value)} className={inputClass} />}</Field>;
 }
 
+function BufferedTextField({ label, value, onCommit, multiline = false }: { label: string; value: string; onCommit(value: string): void; multiline?: boolean }) {
+  const [draft, setDraft] = useState(value);
+  useEffect(() => setDraft(value), [value]);
+  const commit = () => onCommit(draft);
+  return <Field label={label}>{multiline
+    ? <textarea aria-label={label} value={draft} onChange={(event) => setDraft(event.target.value)} onBlur={commit} className={areaClass} />
+    : <input aria-label={label} value={draft} onChange={(event) => setDraft(event.target.value)} onBlur={commit} className={inputClass} />}</Field>;
+}
+
 function MediaField({ label, value, alt, recommendedSize, onChange }: { label: string; value: string; alt: string; recommendedSize?: string; onChange(value: string, alt?: string): void }) {
   return <div>
     <TextField label={label} value={value} onChange={(next) => onChange(next)} />
     {recommendedSize ? <p className="mt-1 text-xs text-neutral-500">建议尺寸：{recommendedSize}</p> : null}
+    <div className="mt-2"><MediaAssetPicker kind="image" label={`从媒体库选择${label}`} onSelect={(media) => onChange(media.url, media.altText || alt)} /></div>
+  </div>;
+}
+
+function BufferedMediaField({ label, value, alt, onChange }: { label: string; value: string; alt: string; onChange(value: string, alt?: string): void }) {
+  return <div>
+    <BufferedTextField label={label} value={value} onCommit={(next) => onChange(next)} />
     <div className="mt-2"><MediaAssetPicker kind="image" label={`从媒体库选择${label}`} onSelect={(media) => onChange(media.url, media.altText || alt)} /></div>
   </div>;
 }
@@ -85,6 +102,12 @@ function HeadingFields({ section, onChange }: { section: { eyebrow: string; titl
 
 export function ProductDetailPageEditor({ content, onChange }: { content: ProductDetailPageContent; onChange(content: ProductDetailPageContent): void }) {
   const [active, setActive] = useState<TabKey>("hero");
+  const isFootShear = content.slug === "foot-shear";
+  const tabs = allTabs.filter((tab) => {
+    if (tab.key === "optional-configurations" && isFootShear) return false;
+    if (tab.key === "related-products" && !content.sections["related-products"]) return false;
+    return true;
+  });
   const tabLabel = tabs.find((tab) => tab.key === active)?.label ?? "内容";
 
   function patchSection<K extends SectionKey>(key: K, patch: Partial<Sections[K]>) {
@@ -176,6 +199,36 @@ export function ProductDetailPageEditor({ content, onChange }: { content: Produc
     return <Panel title="Industry Applications" description="每个行业应用可以独立设置图片、产品/工件和真实链接。"><HeadingFields section={section} onChange={(patch) => patchSection("industry-applications", patch)} />{section.items.map((item, index) => <article key={item.id} className="space-y-3 rounded-lg border p-3"><div className="flex items-center justify-between"><strong className="text-xs">应用 {index + 1}</strong><ListActions index={index} count={section.items.length} onMove={(direction) => patchSection("industry-applications", { items: move(section.items, index, direction) })} onDelete={() => patchSection("industry-applications", { items: section.items.filter((_, itemIndex) => itemIndex !== index) })} /></div><TextField label="行业/应用标题" value={item.title} onChange={(title) => patchSection("industry-applications", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, title } : entry) })} /><TextField label="应用说明" value={item.description} multiline onChange={(description) => patchSection("industry-applications", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, description } : entry) })} /><TextField label="对应产品或工件" value={item.productOrPart} onChange={(productOrPart) => patchSection("industry-applications", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, productOrPart } : entry) })} /><MediaField label="应用图片" value={item.image} alt={item.imageAlt} onChange={(image, imageAlt) => patchSection("industry-applications", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, image, imageAlt: imageAlt ?? entry.imageAlt } : entry) })} /><TextField label="图片 ALT" value={item.imageAlt} onChange={(imageAlt) => patchSection("industry-applications", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, imageAlt } : entry) })} /><TextField label="详情链接" value={item.href} onChange={(href) => patchSection("industry-applications", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, href } : entry) })} /></article>)}<AddButton label="新增行业应用" onClick={() => patchSection("industry-applications", { items: [...section.items, { id: makeId("application"), title: "New application", description: "Add verified application content.", productOrPart: "Workpiece", image: "", imageAlt: "", href: `/products/${content.slug}` }] })} /></Panel>;
   }
 
+  function renderRelatedProducts() {
+    const section = content.sections["related-products"];
+    if (!section) return null;
+    const patchRelated = (patch: Partial<typeof section>) => onChange({
+      ...content,
+      sections: {
+        ...content.sections,
+        "related-products": { ...section, ...patch },
+      },
+    });
+
+    return <Panel title="Related Machines" description="编辑了解更多模块的标题、设备卡片、图片、链接和按钮文字。">
+      <div className="grid gap-3">
+        <BufferedTextField label="顶部小标题" value={section.eyebrow} onCommit={(eyebrow) => patchRelated({ eyebrow })} />
+        <BufferedTextField label="模块主标题" value={section.title} onCommit={(title) => patchRelated({ title })} />
+        <BufferedTextField label="模块说明" value={section.description} multiline onCommit={(description) => patchRelated({ description })} />
+      </div>
+      {section.items.map((item, index) => <article key={item.id} className="space-y-3 rounded-lg border p-3">
+        <div className="flex items-center justify-between"><strong className="text-xs">关联设备 {index + 1}</strong><ListActions index={index} count={section.items.length} onMove={(direction) => patchRelated({ items: move(section.items, index, direction) })} onDelete={() => patchRelated({ items: section.items.filter((_, itemIndex) => itemIndex !== index) })} /></div>
+        <BufferedTextField label="关联设备名称" value={item.title} onCommit={(title) => patchRelated({ items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, title } : entry) })} />
+        <BufferedTextField label="关联设备说明" value={item.description} multiline onCommit={(description) => patchRelated({ items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, description } : entry) })} />
+        <BufferedMediaField label="关联设备图片" value={item.image} alt={item.imageAlt} onChange={(image, imageAlt) => patchRelated({ items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, image, imageAlt: imageAlt ?? entry.imageAlt } : entry) })} />
+        <BufferedTextField label="关联设备图片 ALT" value={item.imageAlt} onCommit={(imageAlt) => patchRelated({ items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, imageAlt } : entry) })} />
+        <BufferedTextField label="产品链接" value={item.href} onCommit={(href) => patchRelated({ items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, href } : entry) })} />
+        <BufferedTextField label="按钮文字" value={item.ctaLabel} onCommit={(ctaLabel) => patchRelated({ items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, ctaLabel } : entry) })} />
+      </article>)}
+      <AddButton label="新增关联设备" onClick={() => patchRelated({ items: [...section.items, { id: makeId("related"), title: "New machine", description: "Add verified product guidance.", image: content.hero.image, imageAlt: content.hero.imageAlt, href: "/products", ctaLabel: "Learn More" }] })} />
+    </Panel>;
+  }
+
   function renderQuote() {
     const section = content.sections["request-a-quote"];
     const fieldKeys = Object.keys(section.fields) as Array<keyof typeof section.fields>;
@@ -196,6 +249,7 @@ export function ProductDetailPageEditor({ content, onChange }: { content: Produc
     "technical-specifications": renderSpecifications,
     "optional-configurations": renderOptions,
     "industry-applications": renderApplications,
+    "related-products": renderRelatedProducts,
     "request-a-quote": renderQuote,
     seo: renderSeo,
   };
