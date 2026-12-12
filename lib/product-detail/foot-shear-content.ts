@@ -2,6 +2,7 @@ import {
   productDetailPageContentSchema,
   type ProductDetailPageContent,
 } from "@/lib/product-detail/schema";
+import { resolveProductDetailSeoContent } from "@/lib/product-detail/seo";
 
 export const FOOT_SHEAR_RELEASE_FINGERPRINT =
   "foot-shear-energy-saving-sync-2026-12-12";
@@ -125,9 +126,9 @@ export function cloneEnergySavingContentForFootShear(
       "technical-specifications": structuredClone(target.sections["technical-specifications"]),
       "related-products": structuredClone(relatedProducts),
     },
-    seo: {
+    seo: resolveProductDetailSeoContent(target.slug, {
       ...sourceCopy.seo,
       canonical: target.seo.canonical,
-    },
+    }),
   });
 }

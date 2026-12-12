@@ -65,6 +65,8 @@ describe("Foot Shear managed content recovery", () => {
       "/products/hydraulic-guillotine-shear",
     ]);
     expect(result.seo.canonical).toBe("/products/foot-shear");
+    expect(result.seo.title).toBe("Foot Shearing Machine for Sheet Metal | ZYRON");
+    expect(result.seo.description).toBe("Explore ZYRON’s foot-operated sheet metal shear for straight cuts. Review machine specifications and request a quote for your sheet metal workshop.");
     expect(source).toEqual(sourceBefore);
     expect(target).toEqual(targetBefore);
   });

@@ -73,8 +73,8 @@ describe("product detail publication boundary", () => {
     {
       slug: "foot-shear",
       name: "Foot Shearing Machine",
-      title: "Foot Shearing Machine | ZYRON",
-      description: "Explore the ZYRON Q11 foot shearing machine for manual, electricity-free straight cutting of light-gauge sheet metal in workshops and small-batch production.",
+      title: "Foot Shearing Machine for Sheet Metal | ZYRON",
+      description: "Explore ZYRON’s foot-operated sheet metal shear for straight cuts. Review machine specifications and request a quote for your sheet metal workshop.",
     },
   ])("repairs contaminated metadata for $slug without relying on a database rewrite", ({ slug, name, title, description }) => {
     const content = fixture(slug, name);
@@ -138,17 +138,17 @@ describe("product detail publication boundary", () => {
     content.seo.canonical = "/products/foot-shear";
 
     expect(productDetailMetadata(content)).toMatchObject({
-      title: "Foot Shearing Machine | ZYRON",
-      description: "Explore the ZYRON Q11 foot shearing machine for manual, electricity-free straight cutting of light-gauge sheet metal in workshops and small-batch production.",
+      title: "Foot Shearing Machine for Sheet Metal | ZYRON",
+      description: "Explore ZYRON’s foot-operated sheet metal shear for straight cuts. Review machine specifications and request a quote for your sheet metal workshop.",
       alternates: { canonical: "https://www.zyroncnc.com/products/foot-shear" },
       openGraph: {
-        title: "Foot Shearing Machine | ZYRON",
-        description: "Explore the ZYRON Q11 foot shearing machine for manual, electricity-free straight cutting of light-gauge sheet metal in workshops and small-batch production.",
+        title: "Foot Shearing Machine for Sheet Metal | ZYRON",
+        description: "Explore ZYRON’s foot-operated sheet metal shear for straight cuts. Review machine specifications and request a quote for your sheet metal workshop.",
         url: "https://www.zyroncnc.com/products/foot-shear",
       },
       twitter: {
-        title: "Foot Shearing Machine | ZYRON",
-        description: "Explore the ZYRON Q11 foot shearing machine for manual, electricity-free straight cutting of light-gauge sheet metal in workshops and small-batch production.",
+        title: "Foot Shearing Machine for Sheet Metal | ZYRON",
+        description: "Explore ZYRON’s foot-operated sheet metal shear for straight cuts. Review machine specifications and request a quote for your sheet metal workshop.",
       },
     });
   });
