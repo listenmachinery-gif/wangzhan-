@@ -71,6 +71,8 @@ describe("Foot Shear unified product detail page", () => {
     expect(within(screen.getByRole("navigation", { name: "Product sections" })).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual(expectedOrder.map((anchor) => `#${anchor}`));
     expect(container.querySelector("#optional-configurations")).not.toBeInTheDocument();
     expect(container.querySelectorAll("[data-product-detail-feature-card]")).toHaveLength(4);
+    expect(container.querySelector("[data-product-details-grid]")).toHaveClass("xl:grid-cols-2");
+    expect(container.querySelector("[data-product-details-grid]")).not.toHaveClass("xl:grid-cols-3");
 
     const related = container.querySelector("#related-products") as HTMLElement;
     expect(related).toBeInTheDocument();
