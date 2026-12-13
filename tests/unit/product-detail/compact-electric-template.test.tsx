@@ -67,7 +67,7 @@ describe("CompactElectricProductDetailPage", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Small Electric Shearing Machine" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Why Choose a Small Electric Shearing Machine?" })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Why Choose a Hydraulic Guillotine Shear?" })).not.toBeInTheDocument();
-    expect(container.querySelector("script[data-product-schema]")?.textContent).toContain(
+    expect(container.querySelector("script[data-webpage-schema]")?.textContent).toContain(
       "https://www.zyroncnc.com/products/small-electric-shearing-machine",
     );
     expect(container.querySelector("script[data-breadcrumb-schema]")?.textContent).not.toContain(

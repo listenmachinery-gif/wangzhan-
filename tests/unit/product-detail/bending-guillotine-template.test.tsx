@@ -34,6 +34,8 @@ describe("bending product detail presentation scope", () => {
       slug,
     );
     expect(container.querySelectorAll("[data-hydraulic-hero-title-line]")).toHaveLength(2);
+    expect(container.querySelector("script[data-product-schema]")?.textContent).toContain('"@type":"Product"');
+    expect(container.querySelector("script[data-webpage-schema]")).not.toBeInTheDocument();
   });
 
   it("does not change unrelated product pages", () => {
