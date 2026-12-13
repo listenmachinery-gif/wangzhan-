@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
 import type { ProductDetailPageContent } from "@/lib/product-detail/schema";
+import { productPublicPath, productPublicSlug } from "@/lib/products/public-product-url";
 
 type QuoteContent = ProductDetailPageContent["sections"]["request-a-quote"];
 type SubmitState = "idle" | "sending" | "success" | "error";
@@ -16,6 +17,8 @@ function value(form: FormData, key: string) {
 export function ProductDetailInquiry({ content, productName, productId, slug }: { content: QuoteContent; productName: string; productId: string; slug: string }) {
   const [state, setState] = useState<SubmitState>("idle");
   const [message, setMessage] = useState("");
+  const publicSlug = productPublicSlug(slug);
+  const publicPath = productPublicPath(slug);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -37,10 +40,10 @@ export function ProductDetailInquiry({ content, productName, productId, slug }: 
           destinationCountry: value(data, "country"),
           productInterest: productName,
           productId,
-          productSlug: slug,
+          productSlug: publicSlug,
           productName,
           requirement: value(data, "requirement"),
-          sourcePage: `/products/${slug}`,
+          sourcePage: publicPath,
           website: value(data, "website"),
         }),
       });
@@ -59,7 +62,7 @@ export function ProductDetailInquiry({ content, productName, productId, slug }: 
   return (
     <form aria-label={`Request a quote for ${productName}`} onSubmit={submit} noValidate className="bg-white p-6 text-[#22262B] shadow-[0_24px_70px_rgba(10,18,24,0.18)] sm:p-8 lg:p-10">
       <input className="sr-only" readOnly name="productInterest" value={productName} />
-      <input className="sr-only" readOnly name="sourcePage" value={`/products/${slug}`} />
+      <input className="sr-only" readOnly name="sourcePage" value={publicPath} />
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5F9500]">Request a Quote</p>
       <h3 className="mt-3 text-3xl font-semibold tracking-tight">{content.formHeading}</h3>
       <p className="mt-3 leading-7 text-neutral-600">{content.formDescription}</p>

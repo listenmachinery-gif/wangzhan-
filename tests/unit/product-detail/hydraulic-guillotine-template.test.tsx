@@ -32,12 +32,19 @@ describe("HydraulicGuillotineProductDetailPage", () => {
       "overview",
       "product-details",
       "core-advantages",
-      ...PRODUCT_DETAIL_ANCHORS.slice(3),
+      ...PRODUCT_DETAIL_ANCHORS.slice(3, -1),
+      "faq",
+      "related-products",
+      "request-a-quote",
     ];
     expect([...container.querySelectorAll("main > section")].map((section) => section.id)).toEqual(expectedOrder);
     expect(within(screen.getByRole("navigation", { name: "Product sections" })).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual(expectedOrder.map((anchor) => `#${anchor}`));
     expect(screen.getByRole("heading", { level: 1, name: "Hydraulic Guillotine Shearing Machine" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Flexible Machine Upgrades" })).toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Frequently Asked Questions" })).toBeInTheDocument();
+    expect(container.querySelectorAll("#faq details")).toHaveLength(5);
+    expect(within(container.querySelector("#related-products") as HTMLElement).getByRole("link", { name: /Hydraulic Swing Beam Shearing Machine/i })).toHaveAttribute("href", "/products/hydraulic-swing-beam-shear");
   });
 
   it("renders the hero product name as two deliberate lines without changing its text", () => {
@@ -106,8 +113,8 @@ describe("HydraulicGuillotineProductDetailPage", () => {
     const headings = container.querySelectorAll("[data-hydraulic-section-heading]");
     const descriptions = container.querySelectorAll("[data-hydraulic-section-description]");
 
-    expect(headings).toHaveLength(8);
-    expect(descriptions).toHaveLength(7);
+    expect(headings).toHaveLength(10);
+    expect(descriptions).toHaveLength(9);
     expect([...headings].every((heading) => heading.className.includes("text-[clamp(38px,11vw,50px)]"))).toBe(true);
     expect([...headings].every((heading) => heading.className.includes("xl:text-[clamp(45px,3.15vw,54px)]"))).toBe(true);
     expect([...descriptions].every((description) => description.className.includes("text-base"))).toBe(true);

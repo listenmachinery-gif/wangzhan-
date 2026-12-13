@@ -44,7 +44,10 @@ describe("EnergySavingElectricProductDetailPage", () => {
       "overview",
       "product-details",
       "core-advantages",
-      ...PRODUCT_DETAIL_ANCHORS.slice(3),
+      ...PRODUCT_DETAIL_ANCHORS.slice(3, -1),
+      "faq",
+      "related-products",
+      "request-a-quote",
     ];
 
     expect(container.querySelector("[data-hydraulic-shear-detail]"))?.toHaveAttribute(
@@ -63,5 +66,7 @@ describe("EnergySavingElectricProductDetailPage", () => {
     );
     expect(screen.getByRole("table", { name: "Q11G Technical Specifications" })).toBeInTheDocument();
     expect(screen.getByText("Q11G-3×2500")).toBeInTheDocument();
+    expect(container.querySelectorAll("#faq details")).toHaveLength(5);
+    expect(within(container.querySelector("#related-products") as HTMLElement).getByRole("link", { name: /Small Electric Shearing Machine/i })).toHaveAttribute("href", "/products/small-electric-shearing-machine");
   });
 });

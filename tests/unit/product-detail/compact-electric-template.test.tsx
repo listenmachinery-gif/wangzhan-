@@ -45,7 +45,10 @@ describe("CompactElectricProductDetailPage", () => {
       "overview",
       "product-details",
       "core-advantages",
-      ...PRODUCT_DETAIL_ANCHORS.slice(3),
+      ...PRODUCT_DETAIL_ANCHORS.slice(3, -1),
+      "faq",
+      "related-products",
+      "request-a-quote",
     ];
 
     expect(container.querySelector("[data-hydraulic-shear-detail]")).toHaveAttribute(
@@ -73,5 +76,7 @@ describe("CompactElectricProductDetailPage", () => {
     expect(container.querySelector("script[data-breadcrumb-schema]")?.textContent).not.toContain(
       "https://www.zyroncnc.com/products/compact-electric-shearing-machine",
     );
+    expect(container.querySelectorAll("#faq details")).toHaveLength(5);
+    expect(within(container.querySelector("#related-products") as HTMLElement).getByRole("link", { name: /Foot Operated Shearing Machine/i })).toHaveAttribute("href", "/products/foot-shear");
   });
 });

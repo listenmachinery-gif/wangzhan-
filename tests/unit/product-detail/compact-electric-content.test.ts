@@ -66,7 +66,10 @@ describe("cloneEnergySavingContentForCompactElectricShear", () => {
     }
     expect(result.productId).toBe(target.productId);
     expect(result.slug).toBe(target.slug);
-    expect(result.seo).toEqual(target.seo);
+    expect(result.seo).toEqual({
+      ...target.seo,
+      description: "Compact electric sheet metal shears for small workshops and thin-sheet cutting. Explore Q11G models from 600 to 2500 mm and request pricing.",
+    });
     expect(result.sourceFingerprint).toBe(COMPACT_ELECTRIC_SHEAR_RELEASE_FINGERPRINT);
     expect(isCompactElectricShearReleaseApplied(result)).toBe(true);
     expect(isCompactElectricShearReleaseApplied(target)).toBe(false);

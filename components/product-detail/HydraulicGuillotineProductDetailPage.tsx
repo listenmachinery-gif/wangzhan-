@@ -8,6 +8,7 @@ import {
   BatteryCharging,
   Boxes,
   CheckCircle2,
+  ChevronDown,
   Cog,
   Construction,
   Crosshair,
@@ -39,6 +40,8 @@ import { ProductDetailStickyNav } from "@/components/product-detail/ProductDetai
 import { bendingGuillotineHeroTitleLines, isBendingGuillotineTarget } from "@/lib/product-detail/bending-guillotine-content";
 import { HYDRAULIC_GUILLOTINE_OBSOLETE_OVERVIEW_DESCRIPTION, HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS } from "@/lib/product-detail/hydraulic-guillotine-content";
 import type { ProductDetailAnchor, ProductDetailPageContent } from "@/lib/product-detail/schema";
+import { resolveShearingImageAlt, resolveShearingInquiryDescription, shearingInquiryProductName } from "@/lib/product-detail/shearing-public-content";
+import { shearingFaqForProduct, shearingRelatedProductsForProduct, type ShearingProductFaqSection, type ShearingRelatedSection } from "@/lib/product-detail/shearing-seo-sections";
 import { productPublicUrl, SMALL_ELECTRIC_PRODUCT_DATA_SLUG } from "@/lib/products/public-product-url";
 
 function json(value: object) {
@@ -123,6 +126,18 @@ const hydraulicSectionOrder = [
   "technical-specifications",
   "optional-configurations",
   "industry-applications",
+  "faq",
+  "related-products",
+  "request-a-quote",
+] satisfies readonly ProductDetailAnchor[];
+const bendingSectionOrder = [
+  "overview",
+  "product-details",
+  "core-advantages",
+  "material-versatility",
+  "technical-specifications",
+  "optional-configurations",
+  "industry-applications",
   "request-a-quote",
 ] satisfies readonly ProductDetailAnchor[];
 const footShearSectionOrder = [
@@ -132,6 +147,7 @@ const footShearSectionOrder = [
   "material-versatility",
   "technical-specifications",
   "industry-applications",
+  "faq",
   "related-products",
   "request-a-quote",
 ] satisfies readonly ProductDetailAnchor[];
@@ -160,7 +176,11 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
   const isGuillotine = content.slug === "hydraulic-guillotine-shear";
   const isFootShear = content.slug === "foot-shear";
   const isBendingPage = isBendingGuillotineTarget(content.slug);
-  const sectionOrder: readonly ProductDetailAnchor[] = isFootShear
+  const faqSection = isBendingPage ? null : shearingFaqForProduct(content.slug);
+  const relatedSection = sections["related-products"] ?? (isBendingPage ? null : shearingRelatedProductsForProduct(content.slug));
+  const sectionOrder: readonly ProductDetailAnchor[] = isBendingPage
+    ? bendingSectionOrder
+    : isFootShear
     ? sections["related-products"]
       ? footShearSectionOrder
       : footShearSectionOrder.filter((anchor) => anchor !== "related-products")
@@ -168,7 +188,15 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
   const heroTitle = content.slug === SMALL_ELECTRIC_PRODUCT_DATA_SLUG
     ? "Small Electric Shearing Machine"
     : content.hero.title;
-  const inquiryProductName = isFootShear ? "Foot Shearing Machine" : heroTitle;
+  const inquiryProductName = shearingInquiryProductName(content.slug, heroTitle);
+  const inquiryContent = {
+    ...sections["request-a-quote"],
+    formDescription: resolveShearingInquiryDescription(
+      content.slug,
+      inquiryProductName,
+      sections["request-a-quote"].formDescription,
+    ),
+  };
   const overviewDescription = !isBendingPage
     && sections.overview.description.trim() === HYDRAULIC_GUILLOTINE_OBSOLETE_OVERVIEW_DESCRIPTION
     ? ""
@@ -208,6 +236,18 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
       <script data-product-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: json(legacyProductSchema) }} />
       <script data-breadcrumb-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: json(legacyBreadcrumbSchema) }} />
     </> : <ProductDetailStructuredData content={content} pageName={heroTitle} />}
+
+    {!isBendingPage ? <nav aria-label="Breadcrumb" className="border-b border-[#E1E5E8] bg-white px-5 py-3 text-sm text-[#59616A] sm:px-8">
+      <ol className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-2">
+        <li><Link className="transition hover:text-[#5F9500]" href="/">Home</Link></li>
+        <li aria-hidden="true">/</li>
+        <li><Link className="transition hover:text-[#5F9500]" href="/products">Products</Link></li>
+        <li aria-hidden="true">/</li>
+        <li><Link className="transition hover:text-[#5F9500]" href="/products/series/shearing-machines">Shearing Machines</Link></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" className="font-semibold text-[#343A43]">{heroTitle}</li>
+      </ol>
+    </nav> : null}
 
     <header className="relative isolate overflow-hidden px-5 py-14 sm:px-8 lg:min-h-[720px] lg:py-20">
       <Backdrop src={background} />
@@ -269,7 +309,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
         <Backdrop src={background} />
         <div className="mx-auto max-w-[1440px]">
           <SectionHeading eyebrow={sections["material-versatility"].eyebrow} title={sections["material-versatility"].title} description={isBendingPage ? sections["material-versatility"].description : sections["material-versatility"].description || HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS["material-versatility"]} />
-          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{sections["material-versatility"].items.map((item) => <article key={item.id} className="grid min-h-[190px] overflow-hidden rounded-2xl border border-[#D4D9DE] bg-white/90 shadow-sm sm:grid-cols-[42%_58%]">{item.image ? <div className="relative min-h-44 bg-[#F4F6F7]"><Image unoptimized={isCmsMedia(item.image)} src={item.image} alt={item.imageAlt} fill sizes="(min-width: 1280px) 14vw, (min-width: 640px) 21vw, 100vw" className="object-cover" /></div> : null}<div className="p-6"><div className="flex items-start justify-between gap-3"><h3 className="text-xl font-bold">{item.material}</h3>{item.verified ? <span className="inline-flex items-center gap-1 rounded-full bg-[#EFF8E2] px-2 py-1 text-xs font-bold text-[#5F9500]"><CheckCircle2 className="size-4" />Verified</span> : null}</div><span aria-hidden="true" className="mt-4 block h-1 w-10 bg-[#80C900]" /><p className="mt-4 text-sm leading-6 text-[#4D555D]">{item.capability}</p></div></article>)}</div>
+          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{sections["material-versatility"].items.map((item) => <article key={item.id} className="grid min-h-[190px] overflow-hidden rounded-2xl border border-[#D4D9DE] bg-white/90 shadow-sm sm:grid-cols-[42%_58%]">{item.image ? <div className="relative min-h-44 bg-[#F4F6F7]"><Image unoptimized={isCmsMedia(item.image)} src={item.image} alt={resolveShearingImageAlt({ slug: content.slug, kind: "material", label: item.material, currentAlt: item.imageAlt })} fill sizes="(min-width: 1280px) 14vw, (min-width: 640px) 21vw, 100vw" className="object-cover" /></div> : null}<div className="p-6"><div className="flex items-start justify-between gap-3"><h3 className="text-xl font-bold">{item.material}</h3>{item.verified ? <span className="inline-flex items-center gap-1 rounded-full bg-[#EFF8E2] px-2 py-1 text-xs font-bold text-[#5F9500]"><CheckCircle2 className="size-4" />Verified</span> : null}</div><span aria-hidden="true" className="mt-4 block h-1 w-10 bg-[#80C900]" /><p className="mt-4 text-sm leading-6 text-[#4D555D]">{item.capability}</p></div></article>)}</div>
           <p className="mt-8 rounded-xl border border-[#A7D566] bg-white/80 px-6 py-5 text-sm font-semibold leading-6 text-[#454C54]">{sections["material-versatility"].note}</p>
         </div>
       </section>
@@ -324,7 +364,9 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
         </div>
       </section>
 
-      {sections["related-products"] ? <RelatedProductsSection section={sections["related-products"]} background={background} /> : null}
+      {faqSection ? <ProductFaqSection section={faqSection} background={background} /> : null}
+
+      {relatedSection ? <RelatedProductsSection section={relatedSection} background={background} /> : null}
 
       <section id="request-a-quote" className={sectionClass}>
         <Backdrop src={background} />
@@ -333,7 +375,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
             const Icon = [Gauge, Layers3, Settings, BadgeCheck][index] ?? Wrench;
             return <article key={service.id} className="grid grid-cols-[82px_48px_1fr] items-center overflow-hidden rounded-xl border border-[#D5DADF] bg-white/90 shadow-sm"><span className="flex h-full min-h-24 items-center justify-center bg-[#80C900] text-3xl font-bold text-white">{service.number}</span><Icon className="mx-auto size-7 text-[#4A525A]" /><div className="border-l border-[#CBD1D6] p-4"><h3 className="text-lg font-bold">{service.title}</h3><p className="mt-1 text-sm leading-5 text-[#555D65]">{service.description}</p></div></article>;
           })}</div></div>
-          <ProductDetailInquiry content={sections["request-a-quote"]} productName={inquiryProductName} productId={content.productId} slug={content.slug} />
+          <ProductDetailInquiry content={inquiryContent} productName={inquiryProductName} productId={content.productId} slug={content.slug} />
         </div>
       </section>
     </main>
@@ -355,7 +397,12 @@ function ProductDetailsSection({ content, background, maxItems = 6, twoColumn = 
             <Image
               unoptimized={isCmsMedia(item.image)}
               src={item.image || content.hero.image}
-              alt={item.alt || item.componentName}
+              alt={resolveShearingImageAlt({
+                slug: content.slug,
+                kind: "component",
+                label: item.componentName,
+                currentAlt: item.alt || item.componentName,
+              })}
               fill
               sizes="(min-width: 1280px) 430px, (min-width: 768px) 50vw, 100vw"
               className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none"
@@ -376,7 +423,7 @@ function RelatedProductsSection({
   section,
   background,
 }: {
-  section: NonNullable<ProductDetailPageContent["sections"]["related-products"]>;
+  section: NonNullable<ProductDetailPageContent["sections"]["related-products"]> | ShearingRelatedSection;
   background: string;
 }) {
   return <section id="related-products" className={sectionClass}>
@@ -406,6 +453,24 @@ function RelatedProductsSection({
             <span className="mt-6 inline-flex items-center gap-2 font-bold text-[#5F9500]">{item.ctaLabel}<ArrowRight className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transform-none" /></span>
           </div>
         </Link>)}
+      </div>
+    </div>
+  </section>;
+}
+
+function ProductFaqSection({ section, background }: { section: ShearingProductFaqSection; background: string }) {
+  return <section id="faq" className={sectionClass}>
+    <Backdrop src={background} />
+    <div className="mx-auto max-w-[1440px]">
+      <SectionHeading eyebrow={section.eyebrow} title={section.title} description={section.description} />
+      <div className="mt-12 divide-y divide-[#D6DBDF] border-y border-[#D6DBDF] bg-white/75 px-5 sm:px-8">
+        {section.items.map((item, index) => <details key={item.id} className="group">
+          <summary className="flex min-h-20 cursor-pointer list-none items-center justify-between gap-5 py-5 font-bold text-[#343A43] marker:content-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#80C900]">
+            <span className="flex items-start gap-4"><span className="font-mono text-[#68AA00]">{String(index + 1).padStart(2, "0")}</span><span>{item.question}</span></span>
+            <ChevronDown aria-hidden="true" className="size-5 shrink-0 text-[#68AA00] transition-transform group-open:rotate-180 motion-reduce:transition-none" />
+          </summary>
+          <p className="max-w-5xl pb-6 pl-10 pr-8 text-sm leading-7 text-[#59616A] sm:text-base sm:leading-8">{item.answer}</p>
+        </details>)}
       </div>
     </div>
   </section>;

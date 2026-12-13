@@ -56,25 +56,25 @@ describe("product detail publication boundary", () => {
       slug: "compact-electric-shearing-machine",
       name: "Small Electric Shearing Machine",
       title: "Small Electric Shearing Machine | ZYRON",
-      description: "ZYRON small electric shearing machine supports straight, repeatable thin-sheet cutting with a compact mechanical drive and adjustable backgauge positioning.",
+      description: "Compact electric sheet metal shears for small workshops and thin-sheet cutting. Explore Q11G models from 600 to 2500 mm and request pricing.",
     },
     {
       slug: "energy-saving-electric-shearing-machine",
       name: "Energy-Saving Electric Shearing Machine",
       title: "Energy-Saving Electric Shearing Machine | ZYRON",
-      description: "ZYRON energy-saving electric shearing machine supports repeatable thin-sheet cutting with an efficient mechanical drive and adjustable backgauge positioning.",
+      description: "Explore Q11G electric sheet metal shears with a mechanical drive, adjustable backgauge and energy-conscious operation. Compare models and configurations.",
     },
     {
       slug: "hydraulic-swing-beam-shear",
       name: "Hydraulic Swing Beam Shearing Machine",
       title: "Hydraulic Swing Beam Shearing Machine | ZYRON",
-      description: "ZYRON hydraulic swing beam shearing machine supports reliable sheet and plate cutting with hydraulic drive, adjustable blade clearance and backgauge positioning.",
+      description: "Explore QC12Y hydraulic swing beam shears with adjustable blade clearance, NC backgauge positioning and reliable hydraulic cutting. Request a quote.",
     },
     {
       slug: "foot-shear",
-      name: "Foot Shearing Machine",
-      title: "Foot Shearing Machine for Sheet Metal | ZYRON",
-      description: "Explore ZYRON’s foot-operated sheet metal shear for straight cuts. Review machine specifications and request a quote for your sheet metal workshop.",
+      name: "Foot Operated Shearing Machine",
+      title: "Foot Operated Shearing Machine & Manual Shear | ZYRON",
+      description: "Explore Q11 manual foot-operated sheet metal shears in 1000, 1300 and 1500 mm widths. No electricity required. Compare models and request pricing.",
     },
   ])("repairs contaminated metadata for $slug without relying on a database rewrite", ({ slug, name, title, description }) => {
     const content = fixture(slug, name);
@@ -138,37 +138,40 @@ describe("product detail publication boundary", () => {
     content.seo.canonical = "/products/foot-shear";
 
     expect(productDetailMetadata(content)).toMatchObject({
-      title: "Foot Shearing Machine for Sheet Metal | ZYRON",
-      description: "Explore ZYRON’s foot-operated sheet metal shear for straight cuts. Review machine specifications and request a quote for your sheet metal workshop.",
+      title: "Foot Operated Shearing Machine & Manual Shear | ZYRON",
+      description: "Explore Q11 manual foot-operated sheet metal shears in 1000, 1300 and 1500 mm widths. No electricity required. Compare models and request pricing.",
       alternates: { canonical: "https://www.zyroncnc.com/products/foot-shear" },
       openGraph: {
-        title: "Foot Shearing Machine for Sheet Metal | ZYRON",
-        description: "Explore ZYRON’s foot-operated sheet metal shear for straight cuts. Review machine specifications and request a quote for your sheet metal workshop.",
+        title: "Foot Operated Shearing Machine & Manual Shear | ZYRON",
+        description: "Explore Q11 manual foot-operated sheet metal shears in 1000, 1300 and 1500 mm widths. No electricity required. Compare models and request pricing.",
         url: "https://www.zyroncnc.com/products/foot-shear",
       },
       twitter: {
-        title: "Foot Shearing Machine for Sheet Metal | ZYRON",
-        description: "Explore ZYRON’s foot-operated sheet metal shear for straight cuts. Review machine specifications and request a quote for your sheet metal workshop.",
+        title: "Foot Operated Shearing Machine & Manual Shear | ZYRON",
+        description: "Explore Q11 manual foot-operated sheet metal shears in 1000, 1300 and 1500 mm widths. No electricity required. Compare models and request pricing.",
       },
     });
   });
 
-  it("keeps the hydraulic guillotine metadata copy while normalizing its canonical URL", () => {
+  it("publishes the approved hydraulic guillotine metadata copy while normalizing its canonical URL", () => {
     const content = fixture("hydraulic-guillotine-shear", "Hydraulic Guillotine Shearing Machine");
     content.seo.title = "Hydraulic Guillotine Shearing Machine | ZYRON";
     content.seo.description = "Explore the ZYRON hydraulic guillotine shearing machine, its rigid welded frame, guided blade beam, material capability, options, applications and verified technical specifications.";
     content.seo.canonical = "/products/hydraulic-guillotine-shear";
 
     expect(productDetailMetadata(content)).toMatchObject({
-      title: content.seo.title,
-      description: content.seo.description,
+      title: "Hydraulic Guillotine Shearing Machine | ZYRON",
+      description: "Explore QC11K hydraulic guillotine shears with guided blade movement, adjustable blade clearance and rake angle. Compare models and request a quote.",
       alternates: { canonical: "https://www.zyroncnc.com/products/hydraulic-guillotine-shear" },
       openGraph: {
-        title: content.seo.title,
-        description: content.seo.description,
+        title: "Hydraulic Guillotine Shearing Machine | ZYRON",
+        description: "Explore QC11K hydraulic guillotine shears with guided blade movement, adjustable blade clearance and rake angle. Compare models and request a quote.",
         url: "https://www.zyroncnc.com/products/hydraulic-guillotine-shear",
       },
-      twitter: { title: content.seo.title, description: content.seo.description },
+      twitter: {
+        title: "Hydraulic Guillotine Shearing Machine | ZYRON",
+        description: "Explore QC11K hydraulic guillotine shears with guided blade movement, adjustable blade clearance and rake angle. Compare models and request a quote.",
+      },
     });
   });
 });

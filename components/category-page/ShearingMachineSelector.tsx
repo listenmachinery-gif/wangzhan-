@@ -208,6 +208,32 @@ export function ShearingMachineSelector({ content }: { content: CategoryShearing
         </aside>
       </div>
 
+      <aside
+        className="categorySelectorStaticGuide"
+        aria-label="Preliminary shearing machine selection guide"
+      >
+        <div className="categorySelectorStaticGuideHeading">
+          <span aria-hidden="true" />
+          <div>
+            <p>SELECTION FACTORS</p>
+            <h3>Preliminary Shearing Machine Selection Guide</h3>
+          </div>
+        </div>
+        <p className="categorySelectorStaticGuideIntro">
+          A dependable machine selection starts with the actual material and production requirement. Review these factors before confirming a model with an engineer.
+        </p>
+        <ol>
+          <li><span>01</span><strong>Material grade and tensile strength</strong></li>
+          <li><span>02</span><strong>Maximum sheet thickness</strong></li>
+          <li><span>03</span><strong>Required cutting length</strong></li>
+          <li><span>04</span><strong>Production volume and drive type</strong></li>
+          <li><span>05</span><strong>Positioning accuracy and control requirements</strong></li>
+        </ol>
+        <p className="categorySelectorStaticGuideNote">
+          Automatic results are preliminary. Requirements outside the maintained selector dataset, including cutting lengths above 6000 mm or unlisted material grades, require manual engineering confirmation.
+        </p>
+      </aside>
+
       {dialogOpen ? (
         <div
           className="categorySelectorDialogBackdrop"

@@ -45,8 +45,9 @@ describe("shearing product range content", () => {
     );
 
     expect(upgraded.layout).toBe("STACKED_GLASS");
-    expect(upgraded.title).toBe("Five Machine Types.");
-    expect(upgraded.highlight).toBe("One Complete Shearing Range.");
+    expect(upgraded.title).toBe("Explore Our Range of");
+    expect(upgraded.highlight).toBe("Sheet Metal Shearing Machines");
+    expect(upgraded.description).toBe("Compare five types of sheet metal shears, including manual foot-operated, compact electric, energy-saving electric, hydraulic swing beam and hydraulic guillotine machines. Select the right cutting technology based on material strength, sheet thickness, cutting length and production volume.");
     expect(upgraded.manualItems).toHaveLength(5);
     expect(upgraded.manualItems[0]).toMatchObject({
       image: "/_optimized/products/shearing/hydraulic-guillotine-shearing-machine-hero.webp",

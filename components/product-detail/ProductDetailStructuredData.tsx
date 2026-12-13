@@ -1,4 +1,6 @@
 import type { ProductDetailPageContent } from "@/lib/product-detail/schema";
+import { resolveProductDetailSeo } from "@/lib/product-detail/seo";
+import { isShearingProductDetail } from "@/lib/product-detail/shearing-public-content";
 import { productPublicUrl } from "@/lib/products/public-product-url";
 
 const SITE_URL = "https://www.zyroncnc.com";
@@ -21,6 +23,8 @@ export function ProductDetailStructuredData({
 }) {
   const pageUrl = productPublicUrl(content.slug);
   const breadcrumbId = `${pageUrl}#breadcrumb`;
+  const seo = resolveProductDetailSeo(content);
+  const isShearingProduct = isShearingProductDetail(content.slug);
 
   const organizationSchema = {
     "@context": "https://schema.org",
@@ -35,7 +39,7 @@ export function ProductDetailStructuredData({
     "@id": `${pageUrl}#webpage`,
     url: pageUrl,
     name: pageName,
-    description: content.seo.description,
+    description: seo.description,
     primaryImageOfPage: {
       "@type": "ImageObject",
       url: absoluteUrl(content.hero.image),
@@ -51,7 +55,13 @@ export function ProductDetailStructuredData({
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
       { "@type": "ListItem", position: 2, name: "Products", item: `${SITE_URL}/products` },
-      { "@type": "ListItem", position: 3, name: pageName, item: pageUrl },
+      ...(isShearingProduct ? [{
+        "@type": "ListItem",
+        position: 3,
+        name: "Shearing Machines",
+        item: `${SITE_URL}/products/series/shearing-machines`,
+      }] : []),
+      { "@type": "ListItem", position: isShearingProduct ? 4 : 3, name: pageName, item: pageUrl },
     ],
   };
 

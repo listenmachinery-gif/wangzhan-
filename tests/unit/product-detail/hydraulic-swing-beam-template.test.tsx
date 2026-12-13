@@ -61,7 +61,10 @@ describe("HydraulicSwingBeamProductDetailPage", () => {
       "overview",
       "product-details",
       "core-advantages",
-      ...PRODUCT_DETAIL_ANCHORS.slice(3),
+      ...PRODUCT_DETAIL_ANCHORS.slice(3, -1),
+      "faq",
+      "related-products",
+      "request-a-quote",
     ];
     const materialSection = container.querySelector("#material-versatility");
 
@@ -93,5 +96,7 @@ describe("HydraulicSwingBeamProductDetailPage", () => {
       "src",
       "/api/media/existing-material-image",
     );
+    expect(container.querySelectorAll("#faq details")).toHaveLength(5);
+    expect(within(container.querySelector("#related-products") as HTMLElement).getByRole("link", { name: /Hydraulic Guillotine Shearing Machine/i })).toHaveAttribute("href", "/products/hydraulic-guillotine-shear");
   });
 });

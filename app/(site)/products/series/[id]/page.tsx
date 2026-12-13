@@ -5,6 +5,7 @@ import { CategoryPageTemplate } from "@/components/category-page/CategoryPageTem
 import { getCategoryHref } from "@/data/products";
 import { createDefaultCategoryPageDocument } from "@/lib/category-page/defaults";
 import { getCategoryPageRenderContext } from "@/lib/category-page/context";
+import { SHEARING_SERIES_METADATA } from "@/lib/category-page/shearing-metadata";
 import type { CategoryPageCategory, CategoryPageProduct } from "@/lib/category-page/types";
 import { getPublishedCategoryBySlug, listPublishedCategories } from "@/lib/repositories/category-repository";
 import { getPublishedPageBySlug } from "@/lib/repositories/page-repository";
@@ -23,10 +24,7 @@ export async function generateMetadata({ params }: ProductSeriesPageProps): Prom
   const publishedCategory = await getPublishedCategoryBySlug(id);
   if (!publishedCategory) return {};
   const category = toPublicCategory(publishedCategory);
-  const shearingMetadata = id === "shearing-machines" ? {
-    title: "Industrial Shearing Machines for Sheet Metal Cutting | ZYRON",
-    description: "Explore ZYRON metal shearing machines, from foot-operated and electric shears to hydraulic swing-beam and guillotine machines for precise sheet metal cutting.",
-  } : null;
+  const shearingMetadata = id === "shearing-machines" ? SHEARING_SERIES_METADATA : null;
   const fallback: Metadata = {
     title: shearingMetadata?.title ?? `${category.name} | ZYRON Heavy Industry`,
     description: shearingMetadata?.description ?? category.description,

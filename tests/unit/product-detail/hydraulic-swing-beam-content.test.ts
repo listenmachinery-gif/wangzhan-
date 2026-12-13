@@ -59,7 +59,10 @@ describe("cloneGuillotineContentForSwingBeam", () => {
     }
     expect(result.productId).toBe(target.productId);
     expect(result.slug).toBe(target.slug);
-    expect(result.seo).toEqual(target.seo);
+    expect(result.seo).toEqual({
+      ...target.seo,
+      description: "Explore QC12Y hydraulic swing beam shears with adjustable blade clearance, NC backgauge positioning and reliable hydraulic cutting. Request a quote.",
+    });
     expect(result.sourceFingerprint).toBe(HYDRAULIC_SWING_BEAM_RELEASE_FINGERPRINT);
     expect(isHydraulicSwingBeamReleaseApplied(result)).toBe(true);
     expect(isHydraulicSwingBeamReleaseApplied(target)).toBe(false);

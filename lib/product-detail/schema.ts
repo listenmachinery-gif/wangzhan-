@@ -11,7 +11,7 @@ export const PRODUCT_DETAIL_ANCHORS = [
   "request-a-quote",
 ] as const;
 
-export type ProductDetailAnchor = (typeof PRODUCT_DETAIL_ANCHORS)[number] | "related-products";
+export type ProductDetailAnchor = (typeof PRODUCT_DETAIL_ANCHORS)[number] | "faq" | "related-products";
 
 export const PRODUCT_DETAIL_HERO_BACKGROUND = "/_optimized/products/product-detail-hero-background.webp";
 

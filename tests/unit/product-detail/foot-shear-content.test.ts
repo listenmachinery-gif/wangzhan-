@@ -65,8 +65,8 @@ describe("Foot Shear managed content recovery", () => {
       "/products/hydraulic-guillotine-shear",
     ]);
     expect(result.seo.canonical).toBe("/products/foot-shear");
-    expect(result.seo.title).toBe("Foot Shearing Machine for Sheet Metal | ZYRON");
-    expect(result.seo.description).toBe("Explore ZYRON’s foot-operated sheet metal shear for straight cuts. Review machine specifications and request a quote for your sheet metal workshop.");
+    expect(result.seo.title).toBe("Foot Operated Shearing Machine & Manual Shear | ZYRON");
+    expect(result.seo.description).toBe("Explore Q11 manual foot-operated sheet metal shears in 1000, 1300 and 1500 mm widths. No electricity required. Compare models and request pricing.");
     expect(source).toEqual(sourceBefore);
     expect(target).toEqual(targetBefore);
   });

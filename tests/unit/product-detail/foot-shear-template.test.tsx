@@ -11,7 +11,7 @@ function contentFixture(): ProductDetailPageContent {
   const content = createProductDetailDraft({
     productId: "foot-shear-product-id",
     slug: "foot-shear",
-    name: "Foot Shear",
+    name: "Foot Operated Shearing Machine",
     summary: "Foot-operated sheet shearing machine.",
     description: "Verified foot shear description.",
     categoryName: "Shearing Machines",
@@ -62,11 +62,12 @@ describe("Foot Shear unified product detail page", () => {
       "material-versatility",
       "technical-specifications",
       "industry-applications",
+      "faq",
       "related-products",
       "request-a-quote",
     ];
 
-    expect(screen.getByRole("heading", { level: 1, name: "Foot Shear" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Foot Operated Shearing Machine" })).toBeInTheDocument();
     expect([...container.querySelectorAll("main > section")].map((section) => section.id)).toEqual(expectedOrder);
     expect(within(screen.getByRole("navigation", { name: "Product sections" })).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual(expectedOrder.map((anchor) => `#${anchor}`));
     expect(container.querySelector("#optional-configurations")).not.toBeInTheDocument();
@@ -77,7 +78,8 @@ describe("Foot Shear unified product detail page", () => {
     const related = container.querySelector("#related-products") as HTMLElement;
     expect(related).toBeInTheDocument();
     expect(within(related).getByRole("link", { name: /Small Electric Shearing Machine/i })).toHaveAttribute("href", "/products/small-electric-shearing-machine");
-    expect(screen.getByRole("form", { name: "Request a quote for Foot Shearing Machine" })).toBeInTheDocument();
+    expect(screen.getByRole("form", { name: "Request a quote for Foot Operated Shearing Machine" })).toBeInTheDocument();
+    expect(container.querySelectorAll("#faq details")).toHaveLength(5);
   });
 
   it("omits the Related Machines navigation item when legacy CMS content lacks that optional section", () => {

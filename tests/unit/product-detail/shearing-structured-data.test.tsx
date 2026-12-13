@@ -83,9 +83,15 @@ describe("B2B shearing product structured data", () => {
         "@type": "BreadcrumbList",
         "@id": `${pageUrl}#breadcrumb`,
       });
-      expect(breadcrumb.itemListElement.at(-1)).toEqual({
+      expect(breadcrumb.itemListElement[2]).toEqual({
         "@type": "ListItem",
         position: 3,
+        name: "Shearing Machines",
+        item: `${SITE_URL}/products/series/shearing-machines`,
+      });
+      expect(breadcrumb.itemListElement.at(-1)).toEqual({
+        "@type": "ListItem",
+        position: 4,
         name: expectedName,
         item: pageUrl,
       });
@@ -99,4 +105,19 @@ describe("B2B shearing product structured data", () => {
       expect(allJsonLd).not.toContain('"aggregateRating"');
     },
   );
+
+  it("keeps WebPage schema description aligned with the resolved public metadata", () => {
+    const content = fixture(
+      "hydraulic-swing-beam-shear",
+      "Hydraulic Swing Beam Shearing Machine",
+    );
+    content.seo.description = "Explore the ZYRON hydraulic guillotine shearing machine, its rigid welded frame, guided blade beam, material capability, options, applications and verified technical specifications.";
+
+    const { container } = render(<ProductDetailPageTemplate content={content} />);
+    const webpage = parseSchema(container, "script[data-webpage-schema]");
+
+    expect(webpage.description).toBe(
+      "Explore QC12Y hydraulic swing beam shears with adjustable blade clearance, NC backgauge positioning and reliable hydraulic cutting. Request a quote.",
+    );
+  });
 });

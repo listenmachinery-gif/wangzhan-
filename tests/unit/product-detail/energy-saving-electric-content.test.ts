@@ -59,7 +59,10 @@ describe("cloneGuillotineContentForEnergySavingElectricShear", () => {
     }
     expect(result.productId).toBe(target.productId);
     expect(result.slug).toBe(target.slug);
-    expect(result.seo).toEqual(target.seo);
+    expect(result.seo).toEqual({
+      ...target.seo,
+      description: "Explore Q11G electric sheet metal shears with a mechanical drive, adjustable backgauge and energy-conscious operation. Compare models and configurations.",
+    });
     expect(result.sourceFingerprint).toBe(ENERGY_SAVING_ELECTRIC_SHEAR_RELEASE_FINGERPRINT);
     expect(isEnergySavingElectricShearReleaseApplied(result)).toBe(true);
     expect(isEnergySavingElectricShearReleaseApplied(target)).toBe(false);

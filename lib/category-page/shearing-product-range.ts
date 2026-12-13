@@ -35,9 +35,9 @@ const MACHINE_MEDIA = [
 ] as const;
 
 export const SHEARING_PRODUCT_RANGE_HEADING = {
-  title: "Five Machine Types.",
-  highlight: "One Complete Shearing Range.",
-  description: "Explore manual, electric and hydraulic sheet metal shearing solutions for different production requirements.",
+  title: "Explore Our Range of",
+  highlight: "Sheet Metal Shearing Machines",
+  description: "Compare five types of sheet metal shears, including manual foot-operated, compact electric, energy-saving electric, hydraulic swing beam and hydraulic guillotine machines. Select the right cutting technology based on material strength, sheet thickness, cutting length and production volume.",
   layout: "STACKED_GLASS" as const,
 };
 
