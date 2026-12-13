@@ -34,6 +34,7 @@ import {
 } from "lucide-react";
 
 import { ProductDetailInquiry } from "@/components/product-detail/ProductDetailInquiry";
+import { ProductDetailStructuredData } from "@/components/product-detail/ProductDetailStructuredData";
 import { ProductDetailStickyNav } from "@/components/product-detail/ProductDetailStickyNav";
 import { bendingGuillotineHeroTitleLines, isBendingGuillotineTarget } from "@/lib/product-detail/bending-guillotine-content";
 import { HYDRAULIC_GUILLOTINE_OBSOLETE_OVERVIEW_DESCRIPTION, HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS } from "@/lib/product-detail/hydraulic-guillotine-content";
@@ -187,8 +188,8 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
       ? "Hydraulic Swing Beam Shear?"
       : undefined;
   const productUrl = productPublicUrl(content.slug);
-  const productSchema = { "@context": "https://schema.org", "@type": "Product", name: heroTitle, description: content.seo.description, image: `https://www.zyroncnc.com${content.hero.image}`, url: productUrl, brand: { "@type": "Brand", name: "ZYRON" } };
-  const breadcrumbSchema = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+  const legacyProductSchema = { "@context": "https://schema.org", "@type": "Product", name: heroTitle, description: content.seo.description, image: `https://www.zyroncnc.com${content.hero.image}`, url: productUrl, brand: { "@type": "Brand", name: "ZYRON" } };
+  const legacyBreadcrumbSchema = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
     { "@type": "ListItem", position: 1, name: "Home", item: "https://www.zyroncnc.com/" },
     { "@type": "ListItem", position: 2, name: "Products", item: "https://www.zyroncnc.com/products" },
     { "@type": "ListItem", position: 3, name: heroTitle, item: productUrl },
@@ -203,8 +204,10 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
     : null);
 
   return <div data-hydraulic-shear-detail data-hydraulic-guillotine-detail={isGuillotine ? "true" : undefined} data-product-detail-page={content.slug} className="overflow-x-clip bg-white text-[#343A43]">
-    <script data-product-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: json(productSchema) }} />
-    <script data-breadcrumb-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: json(breadcrumbSchema) }} />
+    {isBendingPage ? <>
+      <script data-product-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: json(legacyProductSchema) }} />
+      <script data-breadcrumb-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: json(legacyBreadcrumbSchema) }} />
+    </> : <ProductDetailStructuredData content={content} pageName={heroTitle} />}
 
     <header className="relative isolate overflow-hidden px-5 py-14 sm:px-8 lg:min-h-[720px] lg:py-20">
       <Backdrop src={background} />
