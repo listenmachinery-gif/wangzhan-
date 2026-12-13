@@ -66,8 +66,24 @@ export function isBendingGuillotineTarget(slug: string): slug is BendingGuilloti
   return targetBySlug.has(slug as BendingGuillotineTargetSlug);
 }
 
-export function bendingGuillotineHeroTitleLines(slug: string): readonly [string, string] | null {
-  return targetBySlug.get(slug as BendingGuillotineTargetSlug)?.heroTitleLines ?? null;
+export function bendingGuillotineHeroTitleLines(
+  slug: string,
+  title: string,
+): readonly [string, string] | null {
+  const target = targetBySlug.get(slug as BendingGuillotineTargetSlug);
+  if (!target) return null;
+  if (title === target.name) return target.heroTitleLines;
+
+  for (const suffix of ["CNC Press Brake", "Press Brake", "Folding Machine"] as const) {
+    if (title.endsWith(suffix) && title.length > suffix.length) {
+      return [title.slice(0, -suffix.length).trim(), suffix];
+    }
+  }
+
+  const words = title.trim().split(/\s+/).filter(Boolean);
+  if (words.length < 2) return [title, ""];
+  const splitAt = Math.ceil(words.length / 2);
+  return [words.slice(0, splitAt).join(" "), words.slice(splitAt).join(" ")];
 }
 
 export function isBendingProductDetailReleaseApplied(content: ProductDetailPageContent) {

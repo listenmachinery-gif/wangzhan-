@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { ProductDetailPageTemplate } from "@/components/product-detail/ProductDetailPageTemplate";
 import { BENDING_GUILLOTINE_TARGETS } from "@/lib/product-detail/bending-guillotine-content";
+import { HYDRAULIC_GUILLOTINE_OBSOLETE_OVERVIEW_DESCRIPTION } from "@/lib/product-detail/hydraulic-guillotine-content";
 import { createProductDetailDraft } from "@/lib/product-detail/migration";
 
 function content(slug: string, name: string) {
@@ -40,5 +41,40 @@ describe("bending product detail presentation scope", () => {
 
     expect(container.querySelector("[data-hydraulic-shear-detail]")).not.toBeInTheDocument();
     expect(container.querySelector('[data-product-detail-page="unrelated-product"]')).toBeInTheDocument();
+  });
+
+  it("renders the current CMS hero title instead of the release-time product name", () => {
+    const page = content(
+      "electro-hydraulic-servo-cnc-press-brake",
+      "Electro-Hydraulic Servo CNC Press Brake",
+    );
+    page.hero.title = "CMS Edited Precision Press Brake";
+
+    const { container } = render(<ProductDetailPageTemplate content={page} />);
+
+    expect(container.querySelector("h1")).toHaveTextContent("CMS Edited Precision Press Brake");
+    expect(container.querySelector("h1")).not.toHaveTextContent(
+      "Electro-Hydraulic Servo CNC Press Brake",
+    );
+  });
+
+  it("does not suppress CMS overview fields or restore deleted descriptions on the seven bending pages", () => {
+    const page = content(
+      "torsion-bar-cnc-press-brake",
+      "Torsion Bar CNC Press Brake",
+    );
+    page.sections.overview.description = HYDRAULIC_GUILLOTINE_OBSOLETE_OVERVIEW_DESCRIPTION;
+    page.sections.overview.highlights = [
+      { label: "Working range", value: "CMS published working range" },
+    ];
+    page.sections["core-advantages"].description = "";
+
+    const { container } = render(<ProductDetailPageTemplate content={page} />);
+    const overview = container.querySelector("#overview");
+    const advantages = container.querySelector("#core-advantages");
+
+    expect(overview).toHaveTextContent(HYDRAULIC_GUILLOTINE_OBSOLETE_OVERVIEW_DESCRIPTION);
+    expect(overview).toHaveTextContent("CMS published working range");
+    expect(advantages?.querySelector("[data-hydraulic-section-description]")).not.toBeInTheDocument();
   });
 });

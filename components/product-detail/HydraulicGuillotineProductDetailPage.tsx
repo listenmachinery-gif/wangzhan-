@@ -35,7 +35,7 @@ import {
 
 import { ProductDetailInquiry } from "@/components/product-detail/ProductDetailInquiry";
 import { ProductDetailStickyNav } from "@/components/product-detail/ProductDetailStickyNav";
-import { bendingGuillotineHeroTitleLines } from "@/lib/product-detail/bending-guillotine-content";
+import { bendingGuillotineHeroTitleLines, isBendingGuillotineTarget } from "@/lib/product-detail/bending-guillotine-content";
 import { HYDRAULIC_GUILLOTINE_OBSOLETE_OVERVIEW_DESCRIPTION, HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS } from "@/lib/product-detail/hydraulic-guillotine-content";
 import type { ProductDetailAnchor, ProductDetailPageContent } from "@/lib/product-detail/schema";
 import { productPublicUrl, SMALL_ELECTRIC_PRODUCT_DATA_SLUG } from "@/lib/products/public-product-url";
@@ -158,6 +158,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
   const background = content.hero.backgroundImage;
   const isGuillotine = content.slug === "hydraulic-guillotine-shear";
   const isFootShear = content.slug === "foot-shear";
+  const isBendingPage = isBendingGuillotineTarget(content.slug);
   const sectionOrder: readonly ProductDetailAnchor[] = isFootShear
     ? sections["related-products"]
       ? footShearSectionOrder
@@ -167,8 +168,13 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
     ? "Small Electric Shearing Machine"
     : content.hero.title;
   const inquiryProductName = isFootShear ? "Foot Shearing Machine" : heroTitle;
-  const overviewDescription = sections.overview.description.trim() === HYDRAULIC_GUILLOTINE_OBSOLETE_OVERVIEW_DESCRIPTION ? "" : sections.overview.description;
-  const overviewHighlights = sections.overview.highlights.filter((item) => !obsoleteOverviewLabels.has(item.label));
+  const overviewDescription = !isBendingPage
+    && sections.overview.description.trim() === HYDRAULIC_GUILLOTINE_OBSOLETE_OVERVIEW_DESCRIPTION
+    ? ""
+    : sections.overview.description;
+  const overviewHighlights = isBendingPage
+    ? sections.overview.highlights
+    : sections.overview.highlights.filter((item) => !obsoleteOverviewLabels.has(item.label));
   const coreAdvantagesTitle = content.slug === SMALL_ELECTRIC_PRODUCT_DATA_SLUG
     && sections["core-advantages"].title === "Why Choose a Hydraulic Guillotine Shear?"
     ? "Why Choose a Small Electric Shearing Machine?"
@@ -187,7 +193,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
     { "@type": "ListItem", position: 2, name: "Products", item: "https://www.zyroncnc.com/products" },
     { "@type": "ListItem", position: 3, name: heroTitle, item: productUrl },
   ] };
-  const bendingHeroTitleLines = bendingGuillotineHeroTitleLines(content.slug);
+  const bendingHeroTitleLines = bendingGuillotineHeroTitleLines(content.slug, heroTitle);
   const shearingHeroTitleParts = heroTitle.includes("Shearing Machine") ? heroTitle.split("Shearing Machine") : null;
   const heroTitleLines = bendingHeroTitleLines ?? (shearingHeroTitleParts
     ? [
@@ -248,7 +254,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
       <section id="core-advantages" className={sectionClass}>
         <Backdrop src={background} />
         <div className="mx-auto max-w-[1440px]">
-          <SectionHeading eyebrow={sections["core-advantages"].eyebrow} title={coreAdvantagesTitle} highlight={coreAdvantagesHighlight} description={sections["core-advantages"].description || HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS["core-advantages"]} />
+          <SectionHeading eyebrow={sections["core-advantages"].eyebrow} title={coreAdvantagesTitle} highlight={coreAdvantagesHighlight} description={isBendingPage ? sections["core-advantages"].description : sections["core-advantages"].description || HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS["core-advantages"]} />
           <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{sections["core-advantages"].items.map((item, index) => {
             const Icon = shearingFeatureIcons[item.title] ?? advantageIcons[index] ?? Settings;
             return <article key={item.id} className="relative min-h-[270px] overflow-hidden rounded-2xl border border-[#D3D9DE] bg-white/85 p-8 shadow-[0_12px_28px_rgba(60,70,78,0.07)]"><span className="absolute left-0 top-0 rounded-br-2xl bg-[#ECF7DC] px-6 py-3 text-2xl font-bold text-[#3E444D]">{String(index + 1).padStart(2, "0")}</span>{item.image ? <div className="relative ml-auto h-20 w-28"><Image unoptimized={isCmsMedia(item.image)} src={item.image} alt={item.imageAlt} fill sizes="112px" className="object-contain" /></div> : <Icon aria-hidden="true" className="ml-auto size-16 text-[#70B500]" strokeWidth={1.6} />}<h3 className="mt-6 text-2xl font-bold">{item.title}</h3><span aria-hidden="true" className="mt-4 block h-1 w-14 bg-[#80C900]" /><p className="mt-4 leading-7 text-[#4C545C]">{item.description}</p></article>;
@@ -259,7 +265,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
       <section id="material-versatility" className={sectionClass}>
         <Backdrop src={background} />
         <div className="mx-auto max-w-[1440px]">
-          <SectionHeading eyebrow={sections["material-versatility"].eyebrow} title={sections["material-versatility"].title} description={sections["material-versatility"].description || HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS["material-versatility"]} />
+          <SectionHeading eyebrow={sections["material-versatility"].eyebrow} title={sections["material-versatility"].title} description={isBendingPage ? sections["material-versatility"].description : sections["material-versatility"].description || HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS["material-versatility"]} />
           <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{sections["material-versatility"].items.map((item) => <article key={item.id} className="grid min-h-[190px] overflow-hidden rounded-2xl border border-[#D4D9DE] bg-white/90 shadow-sm sm:grid-cols-[42%_58%]">{item.image ? <div className="relative min-h-44 bg-[#F4F6F7]"><Image unoptimized={isCmsMedia(item.image)} src={item.image} alt={item.imageAlt} fill sizes="(min-width: 1280px) 14vw, (min-width: 640px) 21vw, 100vw" className="object-cover" /></div> : null}<div className="p-6"><div className="flex items-start justify-between gap-3"><h3 className="text-xl font-bold">{item.material}</h3>{item.verified ? <span className="inline-flex items-center gap-1 rounded-full bg-[#EFF8E2] px-2 py-1 text-xs font-bold text-[#5F9500]"><CheckCircle2 className="size-4" />Verified</span> : null}</div><span aria-hidden="true" className="mt-4 block h-1 w-10 bg-[#80C900]" /><p className="mt-4 text-sm leading-6 text-[#4D555D]">{item.capability}</p></div></article>)}</div>
           <p className="mt-8 rounded-xl border border-[#A7D566] bg-white/80 px-6 py-5 text-sm font-semibold leading-6 text-[#454C54]">{sections["material-versatility"].note}</p>
         </div>
@@ -310,7 +316,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
       <section id="industry-applications" className={sectionClass}>
         <Backdrop src={background} />
         <div className="mx-auto max-w-[1440px]">
-          <SectionHeading eyebrow={sections["industry-applications"].eyebrow} title={sections["industry-applications"].title} highlight="Add Value" description={sections["industry-applications"].description || HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS["industry-applications"]} />
+          <SectionHeading eyebrow={sections["industry-applications"].eyebrow} title={sections["industry-applications"].title} highlight="Add Value" description={isBendingPage ? sections["industry-applications"].description : sections["industry-applications"].description || HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS["industry-applications"]} />
           <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{sections["industry-applications"].items.map((item, index) => <Link key={item.id} href={item.href} className="group overflow-hidden rounded-2xl border border-[#D6DBDF] bg-white/90 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#80C900]">{item.image ? <div className="relative aspect-[1.9/1] bg-[#F4F6F7]"><Image unoptimized={isCmsMedia(item.image)} src={item.image} alt={item.imageAlt} fill sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover transition duration-300 group-hover:scale-[1.03]" /></div> : null}<article className="p-6"><div className="flex items-start gap-4"><span className="rounded-md bg-[#70B500] px-4 py-2 font-bold text-white">{String(index + 1).padStart(2, "0")}</span><h3 className="text-xl font-bold leading-tight">{item.title}</h3></div><p className="mt-4 text-sm leading-6 text-[#4D555D]">{item.description}</p></article></Link>)}</div>
         </div>
       </section>
