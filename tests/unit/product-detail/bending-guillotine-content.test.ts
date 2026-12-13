@@ -37,6 +37,7 @@ describe("cloneGuillotineContentForBendingMachine", () => {
       target.sections["technical-specifications"] = {
         ...target.sections["technical-specifications"],
         title: `${targetConfig.name} Technical Parameters`,
+        description: "Keep target description only until the exact visual sync runs.",
         columns: [{ key: "model", label: "Model", unit: "" }],
         rows: [{ id: "target-row", cells: { model: `${targetConfig.name} model` } }],
         note: "Keep target parameters.",
@@ -53,7 +54,11 @@ describe("cloneGuillotineContentForBendingMachine", () => {
       expect(result.hero.image).toBe(source.hero.image);
       expect(result.sections.overview.image).toEqual(source.sections.overview.image);
       expect(result.sections["product-details"]).toEqual(source.sections["product-details"]);
-      expect(result.sections["technical-specifications"]).toEqual(target.sections["technical-specifications"]);
+      expect(result.sections["technical-specifications"]).toEqual({
+        ...source.sections["technical-specifications"],
+        columns: target.sections["technical-specifications"].columns,
+        rows: target.sections["technical-specifications"].rows,
+      });
       expect(result.seo).toMatchObject({
         title: targetConfig.seoTitle,
         description: targetConfig.seoDescription,
@@ -62,6 +67,9 @@ describe("cloneGuillotineContentForBendingMachine", () => {
       expect(metadata.title).toBe(targetConfig.seoTitle);
       expect(metadata.description).toBe(targetConfig.seoDescription);
       expect(metadata.alternates?.canonical).toBe(`https://www.zyroncnc.com/products/${targetConfig.slug}`);
+      expect(BENDING_PRODUCT_DETAIL_RELEASE_FINGERPRINT).toBe(
+        "bending-seven-guillotine-exact-sync-2026-12-13",
+      );
       expect(result.sourceFingerprint).toBe(BENDING_PRODUCT_DETAIL_RELEASE_FINGERPRINT);
       expect(productDetailPageContentSchema.safeParse(result).success).toBe(true);
       expect(source).toEqual(sourceBefore);
