@@ -32,6 +32,7 @@ describe("bending product detail presentation scope", () => {
       "data-product-detail-page",
       slug,
     );
+    expect(container.querySelectorAll("[data-hydraulic-hero-title-line]")).toHaveLength(2);
   });
 
   it("does not change unrelated product pages", () => {
