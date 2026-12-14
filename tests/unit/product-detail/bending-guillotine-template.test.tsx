@@ -38,6 +38,43 @@ describe("bending product detail presentation scope", () => {
     expect(container.querySelector("script[data-webpage-schema]")).not.toBeInTheDocument();
   });
 
+  it.each(BENDING_GUILLOTINE_TARGETS)(
+    "stacks each Material Versatility image above its existing copy for $slug",
+    ({ slug, name }) => {
+      const page = content(slug, name);
+      page.sections["material-versatility"].items = [{
+        id: "mild-steel",
+        material: "Mild Steel",
+        capability: "Existing material capability copy.",
+        limitations: "Existing material limitation copy.",
+        verified: true,
+        image: "/api/media/mild-steel",
+        imageAlt: "Mild steel sheet",
+      }];
+
+      const { container } = render(<ProductDetailPageTemplate content={page} />);
+      const materialSection = container.querySelector("#material-versatility");
+      const cards = materialSection?.querySelectorAll("[data-material-versatility-card]") ?? [];
+
+      expect(cards.length).toBeGreaterThan(0);
+      expect(
+        [...cards].every((card) =>
+          card.getAttribute("data-material-layout") === "image-above-copy",
+        ),
+      ).toBe(true);
+      expect(
+        [...cards].every((card) =>
+          card.querySelector("[data-material-image]")?.className.includes("aspect-square"),
+        ),
+      ).toBe(true);
+      expect(
+        [...cards].every((card) =>
+          card.querySelector("[data-material-copy]")?.className.includes("p-6"),
+        ),
+      ).toBe(true);
+    },
+  );
+
   it("does not change unrelated product pages", () => {
     const { container } = render(<ProductDetailPageTemplate content={content("unrelated-product", "Unrelated Product")} />);
 
