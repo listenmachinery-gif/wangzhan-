@@ -323,7 +323,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
                   <div
                     data-material-image
                     className={isBendingPage
-                      ? "relative aspect-square w-full bg-[#F4F6F7]"
+                      ? "relative aspect-[1.45/1] w-full bg-[#F4F6F7]"
                       : "relative min-h-44 bg-[#F4F6F7]"}
                   >
                     <Image
