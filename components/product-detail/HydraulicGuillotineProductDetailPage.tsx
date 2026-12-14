@@ -309,7 +309,46 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
         <Backdrop src={background} />
         <div className="mx-auto max-w-[1440px]">
           <SectionHeading eyebrow={sections["material-versatility"].eyebrow} title={sections["material-versatility"].title} description={isBendingPage ? sections["material-versatility"].description : sections["material-versatility"].description || HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS["material-versatility"]} />
-          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{sections["material-versatility"].items.map((item) => <article key={item.id} className="grid min-h-[190px] overflow-hidden rounded-2xl border border-[#D4D9DE] bg-white/90 shadow-sm sm:grid-cols-[42%_58%]">{item.image ? <div className="relative min-h-44 bg-[#F4F6F7]"><Image unoptimized={isCmsMedia(item.image)} src={item.image} alt={resolveShearingImageAlt({ slug: content.slug, kind: "material", label: item.material, currentAlt: item.imageAlt })} fill sizes="(min-width: 1280px) 14vw, (min-width: 640px) 21vw, 100vw" className="object-cover" /></div> : null}<div className="p-6"><div className="flex items-start justify-between gap-3"><h3 className="text-xl font-bold">{item.material}</h3>{item.verified ? <span className="inline-flex items-center gap-1 rounded-full bg-[#EFF8E2] px-2 py-1 text-xs font-bold text-[#5F9500]"><CheckCircle2 className="size-4" />Verified</span> : null}</div><span aria-hidden="true" className="mt-4 block h-1 w-10 bg-[#80C900]" /><p className="mt-4 text-sm leading-6 text-[#4D555D]">{item.capability}</p></div></article>)}</div>
+          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {sections["material-versatility"].items.map((item) => (
+              <article
+                key={item.id}
+                data-material-versatility-card
+                data-material-layout={isBendingPage ? "image-above-copy" : "image-beside-copy"}
+                className={isBendingPage
+                  ? "overflow-hidden rounded-2xl border border-[#D4D9DE] bg-white/90 shadow-sm"
+                  : "grid min-h-[190px] overflow-hidden rounded-2xl border border-[#D4D9DE] bg-white/90 shadow-sm sm:grid-cols-[42%_58%]"}
+              >
+                {item.image ? (
+                  <div
+                    data-material-image
+                    className={isBendingPage
+                      ? "relative aspect-square w-full bg-[#F4F6F7]"
+                      : "relative min-h-44 bg-[#F4F6F7]"}
+                  >
+                    <Image
+                      unoptimized={isCmsMedia(item.image)}
+                      src={item.image}
+                      alt={resolveShearingImageAlt({ slug: content.slug, kind: "material", label: item.material, currentAlt: item.imageAlt })}
+                      fill
+                      sizes={isBendingPage
+                        ? "(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
+                        : "(min-width: 1280px) 14vw, (min-width: 640px) 21vw, 100vw"}
+                      className="object-cover"
+                    />
+                  </div>
+                ) : null}
+                <div data-material-copy className="p-6">
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="text-xl font-bold">{item.material}</h3>
+                    {item.verified ? <span className="inline-flex items-center gap-1 rounded-full bg-[#EFF8E2] px-2 py-1 text-xs font-bold text-[#5F9500]"><CheckCircle2 className="size-4" />Verified</span> : null}
+                  </div>
+                  <span aria-hidden="true" className="mt-4 block h-1 w-10 bg-[#80C900]" />
+                  <p className="mt-4 text-sm leading-6 text-[#4D555D]">{item.capability}</p>
+                </div>
+              </article>
+            ))}
+          </div>
           <p className="mt-8 rounded-xl border border-[#A7D566] bg-white/80 px-6 py-5 text-sm font-semibold leading-6 text-[#454C54]">{sections["material-versatility"].note}</p>
         </div>
       </section>
