@@ -64,7 +64,7 @@ describe("bending product detail presentation scope", () => {
       ).toBe(true);
       expect(
         [...cards].every((card) =>
-          card.querySelector("[data-material-image]")?.className.includes("aspect-square"),
+          card.querySelector("[data-material-image]")?.className.includes("aspect-[1.45/1]"),
         ),
       ).toBe(true);
       expect(
