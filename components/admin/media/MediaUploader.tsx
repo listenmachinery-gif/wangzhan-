@@ -30,7 +30,7 @@ export function MediaUploader({ onUploaded }: { onUploaded: (asset: MediaLibrary
     <form onSubmit={submit} className="grid gap-4 rounded-xl border border-neutral-200 bg-white p-5 lg:grid-cols-[1.2fr_1fr_1fr_auto] lg:items-end">
       <label className="grid gap-2 text-sm font-medium">
         选择媒体文件
-        <input name="file" type="file" required accept="image/jpeg,image/png,image/webp,application/pdf,video/mp4,video/webm" className="block w-full rounded-lg border border-neutral-300 p-2 text-sm" />
+        <input name="file" type="file" required accept="image/jpeg,image/png,image/webp,image/svg+xml,.svg,application/pdf,video/mp4,video/webm" className="block w-full rounded-lg border border-neutral-300 p-2 text-sm" />
       </label>
       <label className="grid gap-2 text-sm font-medium">
         替代文本
