@@ -64,6 +64,50 @@ describe("public media route", () => {
     expect(response.headers.get("content-type")).toBe("image/png");
   });
 
+  it("serves SVG with a restrictive document policy", async () => {
+    const svg = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><path d="M0 0h10v10H0z" /></svg>');
+    mocks.findFirst.mockResolvedValue({
+      id: "svg-id",
+      objectKey: "media/diagram.svg",
+      mimeType: "image/svg+xml",
+      checksum: "svg-checksum",
+      derivatives: [],
+    });
+    mocks.get.mockResolvedValue({ body: svg, contentType: "image/svg+xml" });
+
+    const response = await GET(
+      new NextRequest("https://www.zyroncnc.com/api/media/svg-id"),
+      { params: Promise.resolve({ id: "svg-id" }) },
+    );
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-type")).toBe("image/svg+xml");
+    expect(response.headers.get("content-security-policy")).toContain("sandbox");
+    expect(response.headers.get("x-content-type-options")).toBe("nosniff");
+  });
+
+  it("does not redirect legacy SVG assets to object storage", async () => {
+    const svg = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" />');
+    mocks.findFirst
+      .mockRejectedValueOnce(Object.assign(new Error("MediaDerivative table does not exist"), { code: "P2021" }))
+      .mockResolvedValueOnce({
+        id: "svg-id",
+        objectKey: "media/diagram.svg",
+        mimeType: "image/svg+xml",
+        checksum: "svg-checksum",
+      });
+    mocks.get.mockResolvedValue({ body: svg, contentType: "image/svg+xml" });
+
+    const response = await GET(
+      new NextRequest("https://www.zyroncnc.com/api/media/svg-id"),
+      { params: Promise.resolve({ id: "svg-id" }) },
+    );
+
+    expect(mocks.getSignedUrl).not.toHaveBeenCalled();
+    expect(mocks.get).toHaveBeenCalledWith("media/diagram.svg");
+    expect(response.status).toBe(200);
+  });
+
   it("optimizes and persists a legacy transparent asset before sending it to the browser", async () => {
     const source = await sharp({
       create: { width: 900, height: 700, channels: 4, background: { r: 80, g: 90, b: 100, alpha: 0.4 } },
