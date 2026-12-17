@@ -67,6 +67,7 @@ const TYPE_BY_EXTENSION: Record<string, string> = {
   ".jpeg": "image/jpeg",
   ".png": "image/png",
   ".webp": "image/webp",
+  ".svg": "image/svg+xml",
   ".pdf": "application/pdf",
   ".mp4": "video/mp4",
   ".webm": "video/webm",
@@ -74,6 +75,67 @@ const TYPE_BY_EXTENSION: Record<string, string> = {
 
 function startsWith(bytes: Uint8Array, signature: number[]) {
   return signature.every((value, index) => bytes[index] === value);
+}
+
+function decodeUtf8(bytes: Uint8Array) {
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch {
+    return null;
+  }
+}
+
+function looksLikeSvg(bytes: Uint8Array) {
+  const text = decodeUtf8(bytes);
+  if (!text) return false;
+  const start = text.replace(/^\uFEFF/, "").trimStart();
+  return /^(?:(?:<\?xml[\s\S]*?\?>|<!DOCTYPE(?:[^>]|\[[\s\S]*?\])*>?)\s*)?(?:<!--[\s\S]*?-->\s*)*<svg(?:\s|>)/i.test(start);
+}
+
+function decodeXmlReferences(value: string) {
+  return value
+    .replace(/&#x([0-9a-f]+);/gi, (_, code: string) => String.fromCodePoint(Number.parseInt(code, 16)))
+    .replace(/&#([0-9]+);/g, (_, code: string) => String.fromCodePoint(Number.parseInt(code, 10)))
+    .replace(/&colon;/gi, ":")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&apos;/gi, "'")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">");
+}
+
+function isSafeEmbeddedImageReference(value: string) {
+  return /^data:image\/(?:png|jpe?g|webp);base64,[a-z0-9+/=\s]+$/i.test(value);
+}
+
+function validateSvgSafety(bytes: Uint8Array) {
+  const decoded = decodeUtf8(bytes);
+  if (!decoded || decoded.includes("\0")) return false;
+  const text = decodeXmlReferences(decoded.replace(/^\uFEFF/, ""));
+  const withoutDeclaration = text.replace(/^\s*<\?xml[\s\S]*?\?>/, "");
+
+  if (!/^\s*(?:<!--[\s\S]*?-->\s*)*<svg(?:\s|>)/.test(withoutDeclaration)) return false;
+  if (/<\s*!(?:DOCTYPE|ENTITY)\b/i.test(text) || /<\?(?!xml\b)/i.test(text)) return false;
+  if (
+    /<\s*\/?\s*(?:[a-z_][\w.-]*:)?(?:script|foreignObject|iframe|object|embed|audio|video|canvas|link|animate|animateMotion|animateTransform|set|discard)\b/i.test(text)
+  ) return false;
+  if (/(?:^|[\s<])(?:[a-z_][\w.-]*:)?on[a-z][\w.-]*\s*=/i.test(text)) return false;
+  if (/\bxml:base\s*=/i.test(text)) return false;
+  if (/javascript\s*:|data\s*:\s*(?:text\/html|image\/svg\+xml)|@import\b|expression\s*\(|-moz-binding\s*:/i.test(text)) return false;
+
+  const hrefPattern = /(?:^|[\s<])(?:[a-z_][\w.-]*:)?href\s*=\s*(["'])([\s\S]*?)\1/gi;
+  for (const match of text.matchAll(hrefPattern)) {
+    const value = match[2].trim();
+    if (!value.startsWith("#") && !isSafeEmbeddedImageReference(value)) return false;
+  }
+
+  const cssUrlPattern = /url\s*\(\s*([^)]*?)\s*\)/gi;
+  for (const match of text.matchAll(cssUrlPattern)) {
+    const value = match[1].trim().replace(/^(["'])([\s\S]*)\1$/, "$2").trim();
+    if (!value.startsWith("#") && !isSafeEmbeddedImageReference(value)) return false;
+  }
+
+  return true;
 }
 
 function detectMime(bytes: Uint8Array): string | null {
@@ -88,6 +150,7 @@ function detectMime(bytes: Uint8Array): string | null {
   if (Buffer.from(bytes.slice(0, 5)).toString("ascii") === "%PDF-") return "application/pdf";
   if (Buffer.from(bytes.slice(4, 8)).toString("ascii") === "ftyp") return "video/mp4";
   if (startsWith(bytes, [0x1a, 0x45, 0xdf, 0xa3])) return "video/webm";
+  if (looksLikeSvg(bytes)) return "image/svg+xml";
 
   return null;
 }
@@ -108,6 +171,9 @@ export async function inspectMediaUpload(input: MediaInspectionInput): Promise<M
   }
   if (extensionMime !== input.declaredMime || detectedMime !== input.declaredMime) {
     throw new MediaPolicyError("SIGNATURE_MISMATCH", "File extension, MIME type, and content do not match.");
+  }
+  if (detectedMime === "image/svg+xml" && !validateSvgSafety(input.bytes)) {
+    throw new MediaPolicyError("UNSAFE_SVG", "SVG contains scripts, external resources, or other unsafe content.");
   }
 
   const limits = input.limits ?? DEFAULT_LIMITS;
