@@ -11,6 +11,8 @@ import { getStorageAdapter } from "@/lib/storage";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+const SVG_CONTENT_SECURITY_POLICY = "default-src 'none'; img-src data:; style-src 'unsafe-inline'; sandbox";
+
 async function signedOriginalResponse(objectKey: string) {
   const url = await getStorageAdapter().getSignedUrl(objectKey);
   const local = /^data:([^;,]+);base64,([A-Za-z0-9+/=]+)$/.exec(url);
@@ -51,7 +53,9 @@ export async function GET(request: NextRequest, context: { params: Promise<{ id:
       return legacyAsset ? { ...legacyAsset, derivatives: [] } : null;
     });
     if (!asset) return NextResponse.json({ code: "NOT_FOUND" }, { status: 404 });
-    if (!derivativeSchemaAvailable && !thumbnailRequested) return signedOriginalResponse(asset.objectKey);
+    if (!derivativeSchemaAvailable && !thumbnailRequested && asset.mimeType !== "image/svg+xml") {
+      return signedOriginalResponse(asset.objectKey);
+    }
 
     const storage = getStorageAdapter();
     let selected = asset.derivatives[0] ?? asset;
@@ -103,14 +107,18 @@ export async function GET(request: NextRequest, context: { params: Promise<{ id:
 
     const body = new Uint8Array(stored.body.byteLength);
     body.set(stored.body);
-    return new NextResponse(body.buffer, {
-      headers: {
+    const headers: Record<string, string> = {
         "content-type": selected.mimeType || stored.contentType,
         "cache-control": "public, max-age=31536000, s-maxage=31536000, immutable",
         etag: `"${selected.checksum}"`,
         vary: "Accept-Encoding",
         "x-content-type-options": "nosniff",
-      },
+    };
+    if ((selected.mimeType || stored.contentType) === "image/svg+xml") {
+      headers["content-security-policy"] = SVG_CONTENT_SECURITY_POLICY;
+    }
+    return new NextResponse(body.buffer, {
+      headers,
     });
   } catch {
     return NextResponse.json({ code: "MEDIA_UNAVAILABLE" }, { status: 503 });
