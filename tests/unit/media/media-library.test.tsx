@@ -25,6 +25,21 @@ function mediaItem(id: string, originalName: string): MediaLibraryItem {
 }
 
 describe("MediaLibrary", () => {
+  it("allows SVG files to be selected for upload", () => {
+    render(
+      <MediaLibrary
+        initialItems={[]}
+        initialNextCursor={null}
+        canDelete={false}
+      />,
+    );
+
+    expect(screen.getByLabelText("选择媒体文件")).toHaveAttribute(
+      "accept",
+      expect.stringContaining("image/svg+xml"),
+    );
+  });
+
   it("loads older pages so every uploaded media asset can be viewed", async () => {
     const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(JSON.stringify({
       items: [mediaItem("older", "older-machine.webp")],
