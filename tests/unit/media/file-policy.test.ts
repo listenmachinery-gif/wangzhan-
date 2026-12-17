@@ -52,13 +52,35 @@ describe("media upload file policy", () => {
     ).rejects.toMatchObject({ code: "FILE_TOO_LARGE" } satisfies Partial<MediaPolicyError>);
   });
 
+  it("accepts a safe SVG and reads its dimensions", async () => {
+    const svg = Buffer.from(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180"><defs><linearGradient id="brand"><stop offset="0" stop-color="#80C900" /></linearGradient></defs><path fill="url(#brand)" d="M0 0h320v180H0z" /></svg>',
+    );
+
+    const result = await inspectMediaUpload({
+      filename: "diagram.svg",
+      declaredMime: "image/svg+xml",
+      bytes: svg,
+      altText: "Machine diagram",
+      usage: "EDITORIAL_IMAGE",
+    });
+
+    expect(result).toMatchObject({
+      detectedMime: "image/svg+xml",
+      extension: ".svg",
+      width: 320,
+      height: 180,
+    });
+  });
+
   it.each([
-    '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0" /></svg>',
     '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>',
     '<svg xmlns="http://www.w3.org/2000/svg"><image href="https://evil.example/pixel" /></svg>',
     '<svg xmlns="http://www.w3.org/2000/svg"><path onload="alert(1)" /></svg>',
     '<svg xmlns="http://www.w3.org/2000/svg"><a href="java&#x73;cript:alert(1)">x</a></svg>',
-  ])("rejects SVG content rather than serving active XML", async (svg) => {
+    '<!DOCTYPE svg [<!ENTITY payload SYSTEM "file:///etc/passwd">]><svg xmlns="http://www.w3.org/2000/svg"><text>&payload;</text></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg"><style>@import url(https://evil.example/style.css);</style></svg>',
+  ])("rejects unsafe SVG content", async (svg) => {
     await expect(
       inspectMediaUpload({
         filename: "diagram.svg",
@@ -67,7 +89,7 @@ describe("media upload file policy", () => {
         altText: "Machine diagram",
         usage: "EDITORIAL_IMAGE",
       }),
-    ).rejects.toMatchObject({ code: "UNSUPPORTED_FILE_TYPE" } satisfies Partial<MediaPolicyError>);
+    ).rejects.toMatchObject({ code: "UNSAFE_SVG" } satisfies Partial<MediaPolicyError>);
   });
 
   it("rejects truncated images even when the leading magic bytes match", async () => {
