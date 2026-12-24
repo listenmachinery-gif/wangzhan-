@@ -20,6 +20,7 @@ vi.mock("@/lib/applications/public-repository", async (importOriginal) => ({
 vi.mock("@/lib/repositories/category-repository", () => ({ listPublishedCategories: mocks.categories }));
 vi.mock("@/lib/repositories/seo-repository", () => ({ listNoindexSeoPaths: mocks.noindex }));
 vi.mock("@/lib/repositories/shipping-highlight-repository", () => ({ listPublishedShippingHighlights: mocks.shipping }));
+vi.mock("@/lib/news/repository", () => ({ listNewsSitemapRecords: async () => [] }));
 
 import ApplicationsPage, { generateMetadata as applicationsMetadata } from "@/app/(site)/applications/page";
 import IndustriesPage from "@/app/(site)/applications/industries/page";

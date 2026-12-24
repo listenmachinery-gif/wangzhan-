@@ -3,6 +3,7 @@ import { productCategories, products } from "@/data/products";
 import type { NavigationSnapshot } from "@/lib/navigation/schema";
 import { DEFAULT_NAVIGATION } from "@/lib/navigation/default-navigation";
 import { buildMachinesMenuView, hydrateMachinesNavigation, type MachinesMenuView } from "@/lib/navigation/machines-menu";
+import { hydrateNewsNavigation } from "@/lib/navigation/news-navigation";
 import { listPublishedCategories } from "@/lib/repositories/category-repository";
 import { resolvePublicNavigation } from "@/lib/repositories/navigation-repository";
 import { buildPublicCatalogueView } from "@/lib/repositories/public-catalogue-view";
@@ -28,7 +29,7 @@ export async function getSiteNavigationView(): Promise<SiteNavigationView> {
     publishedNavigation = DEFAULT_NAVIGATION;
     publishedCategories = [];
   }
-  const navigation = hydrateMachinesNavigation(publishedNavigation);
+  const navigation = hydrateNewsNavigation(hydrateMachinesNavigation(publishedNavigation));
 
   if (publishedCategories.length === 0) {
     return { navigation, categories: productCategories, products, machinesMenu: buildMachinesMenuView(navigation.machines, productCategories, products) };

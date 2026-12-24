@@ -7,6 +7,7 @@ import { ArrowDown, ArrowUp, ChevronDown, History, Plus, RotateCcw, Save, Send, 
 import { MachinesMenuEditor } from "@/components/admin/navigation/MachinesMenuEditor";
 import type { Product, ProductCategory } from "@/data/products";
 import { hydrateMachinesNavigation } from "@/lib/navigation/machines-menu";
+import { hydrateNewsNavigation } from "@/lib/navigation/news-navigation";
 import type { NavigationNode, NavigationSnapshot } from "@/lib/navigation/schema";
 
 type NavigationVersion = {
@@ -76,7 +77,7 @@ export function NavigationEditor({
   products = [],
 }: NavigationEditorProps) {
   const router = useRouter();
-  const initialHydratedDocument = useRef(hydrateMachinesNavigation(initialDocument));
+  const initialHydratedDocument = useRef(hydrateNewsNavigation(hydrateMachinesNavigation(initialDocument)));
   const lastSavedDocument = useRef(initialHydratedDocument.current);
   const [document, setDocument] = useState(() => initialHydratedDocument.current);
   const [version, setVersion] = useState(initialVersion);
@@ -221,7 +222,7 @@ export function NavigationEditor({
   function applyResult(updated: RequestResult) {
     setVersion(updated.version);
     setStatus(updated.status);
-    const hydratedDocument = hydrateMachinesNavigation(updated.draftContent);
+    const hydratedDocument = hydrateNewsNavigation(hydrateMachinesNavigation(updated.draftContent));
     lastSavedDocument.current = hydratedDocument;
     setDocument(hydratedDocument);
   }

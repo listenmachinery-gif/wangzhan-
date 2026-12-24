@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { createNewsArticleDocument, newsArticleContentSchema } from "@/lib/news/schema";
 
 import { homepageRedesignDocument } from "@/lib/homepage/homepage-content";
 import { aboutZyronDocument } from "@/lib/page-builder/about-zyron-content";
@@ -92,6 +93,23 @@ export const componentRegistry: ComponentDefinition[] = [
   define({ type: "SPACER", label: "留白", group: "基础", description: "受控高度留白", defaultContent: { size: 48 }, contentSchema: z.object({ size: z.number().int().min(8).max(240) }).strict(), editorFields: [{ key: "size", label: "高度", kind: "number" }] }),
   define({ type: "ICON", label: "图标", group: "基础", description: "预设业务图标", defaultContent: { name: "factory", label: "Factory" }, contentSchema: z.object({ name: z.enum(["factory", "settings", "support", "product"]), label: shortText }).strict(), editorFields: [{ key: "name", label: "图标名称", kind: "text" }, { key: "label", label: "说明", kind: "text" }] }),
   define({ type: "RICH_TEXT", label: "富文本", group: "基础", description: "安全的结构化段落，不接受 HTML", defaultContent: { blocks: ["Precision machinery configured around your production needs."] }, contentSchema: z.object({ blocks: z.array(text).min(1).max(30) }).strict(), editorFields: [{ key: "blocks", label: "段落", kind: "list" }] }),
+  define({
+    type: "NEWS_ARTICLE",
+    label: "新闻文章",
+    group: "外贸业务",
+    description: "新闻分类、文章正文、封面与 SEO 信息",
+    defaultContent: newsArticleContentSchema.parse(createNewsArticleDocument({
+      title: "New ZYRON Article", slug: "new-zyron-article", category: "MACHINE_EXPERTISE",
+    }).nodes[0].content),
+    contentSchema: newsArticleContentSchema,
+    editorFields: [
+      { key: "title", label: "文章标题", kind: "text" },
+      { key: "excerpt", label: "文章摘要", kind: "textarea" },
+      { key: "coverImage", label: "封面图片", kind: "url" },
+      { key: "blocks", label: "正文内容", kind: "json" },
+      { key: "seo", label: "SEO", kind: "json" },
+    ],
+  }),
   define({ type: "SECTION", label: "区块容器", group: "布局", description: "页面区块容器", defaultContent: { label: "Content section" }, contentSchema: z.object({ label: shortText }).strict(), editorFields: [{ key: "label", label: "区块名称", kind: "text" }] }),
   define({ type: "ROW", label: "横向布局", group: "布局", description: "横向排列子组件", defaultContent: { label: "Row" }, contentSchema: z.object({ label: shortText }).strict(), editorFields: [{ key: "label", label: "布局名称", kind: "text" }] }),
   define({ type: "COLUMNS", label: "多栏布局", group: "布局", description: "可响应的多栏容器", defaultContent: { label: "Columns", columns: 2 }, contentSchema: z.object({ label: shortText, columns: z.number().int().min(2).max(6) }).strict(), editorFields: [{ key: "label", label: "布局名称", kind: "text" }, { key: "columns", label: "列数", kind: "number" }] }),

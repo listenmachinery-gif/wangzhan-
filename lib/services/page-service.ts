@@ -11,6 +11,7 @@ import { getComponentDefinition } from "@/lib/page-builder/registry";
 import { pageDocumentSchema, type PageDocument, type PageNode } from "@/lib/page-builder/schema";
 import { productDetailPublicationIssues } from "@/lib/product-detail/publishing";
 import { productPublicPath } from "@/lib/products/public-product-url";
+import { NEWS_CATEGORY_PATHS, newsArticleContentSchema, newsPublicPathForPageSlug } from "@/lib/news/schema";
 
 type Revalidate = (path: string) => void | Promise<void>;
 
@@ -86,6 +87,19 @@ function validateDocumentForPageType(pageType: string, pageSlug: string, documen
     const issues = productDetailPublicationIssues(document, pageSlug);
     if (issues.length) throw new PageValidationError(issues.join(" "));
   }
+  if (pageType === "NEWS" && pageSlug.startsWith("news-")) {
+    const articleNodes = document.nodes.filter((node) => node.type === "NEWS_ARTICLE");
+    if (document.nodes.length !== 1 || articleNodes.length !== 1 || articleNodes[0].children?.length) {
+      throw new PageValidationError("A news article requires exactly one NEWS_ARTICLE component.");
+    }
+    const article = newsArticleContentSchema.safeParse(articleNodes[0].content);
+    if (!article.success) throw new PageValidationError(`Invalid news article: ${article.error.message}`);
+    if (`news-${article.data.slug}` !== pageSlug) throw new PageValidationError("The news page slug must match the article slug.");
+    if (forPublication && (
+      article.data.excerpt.startsWith("Add a concise summary for this ") ||
+      article.data.blocks.some((block) => block.type === "paragraph" && block.text === "Write the article introduction here.")
+    )) throw new PageValidationError("请填写正式摘要和正文后再发布。");
+  }
 }
 
 function json(document: PageDocument) {
@@ -152,6 +166,9 @@ export function publicPathsForPageSlug(slug: string) {
   }
   if (slug.startsWith("series-") && slug.length > "series-".length) {
     return [`/products/series/${slug.slice("series-".length)}`, "/products"];
+  }
+  if (slug.startsWith("news-") && slug.length > "news-".length) {
+    return [newsPublicPathForPageSlug(slug), "/news", ...Object.values(NEWS_CATEGORY_PATHS), "/sitemap.xml"];
   }
   return [`/${slug}`];
 }

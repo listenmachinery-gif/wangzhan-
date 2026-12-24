@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import type { ComponentType } from "react";
 import {
   Blocks, Building2, ChartNoAxesCombined, FileImage, FilePenLine, Gauge, Grid2X2, House, Images, KeyRound,
-  MessageSquareText, PackageSearch, PanelTop, SearchCheck, Settings, Ship, SlidersHorizontal, Tags, Users,
+  MessageSquareText, Newspaper, PackageSearch, PanelTop, SearchCheck, Settings, Ship, SlidersHorizontal, Tags, Users,
 } from "lucide-react";
 
 import { can, type Permission, type Principal } from "@/lib/auth/permissions";
@@ -49,6 +49,7 @@ const navigationGroups: NavigationGroup[] = [
       { href: "/admin/applications", label: "应用与解决方案", icon: Blocks, permission: "page.read" },
       { href: "/admin/category-pages", label: "产品类目页面", icon: Grid2X2, permission: "page.read" },
       { href: "/admin/pages", label: "页面设计", icon: FilePenLine, permission: "page.read" },
+      { href: "/admin/news", label: "新闻管理", icon: Newspaper, permission: "page.read" },
       { href: "/admin/navigation", label: "导航管理", icon: PanelTop, permission: "navigation.read" },
       { href: "/admin/shipping-highlights", label: "发货集锦", icon: Ship, permission: "shipping.read" },
       { href: "/admin/banners", label: "Banner 管理", icon: FileImage, permission: "banner.read" },

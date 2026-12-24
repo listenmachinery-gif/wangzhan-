@@ -43,9 +43,9 @@ describe("NavigationEditor", () => {
     expect(within(screen.getAllByTestId("primary-navigation-item")[1]).getByDisplayValue("START")).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "新增一级链接" }));
-    expect(screen.getAllByTestId("primary-navigation-item")).toHaveLength(7);
+    expect(screen.getAllByTestId("primary-navigation-item")).toHaveLength(8);
     await user.click(screen.getByRole("button", { name: "删除 新菜单" }));
-    expect(screen.getAllByTestId("primary-navigation-item")).toHaveLength(6);
+    expect(screen.getAllByTestId("primary-navigation-item")).toHaveLength(7);
 
     await user.click(screen.getByRole("button", { name: "为 SUPPORT 新增子项" }));
     expect(screen.getByRole("textbox", { name: "SUPPORT 子菜单 4 名称" })).toBeInTheDocument();

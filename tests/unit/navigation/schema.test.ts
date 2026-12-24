@@ -47,6 +47,7 @@ describe("managed navigation schema", () => {
       "PRODUCTS",
       "SUPPORT",
       "APPLICATIONS",
+      "NEWS",
       "CONTACT",
     ]);
     const support = DEFAULT_NAVIGATION.primary.find((item) => item.label === "SUPPORT");

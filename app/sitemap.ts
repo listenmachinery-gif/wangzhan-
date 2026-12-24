@@ -5,6 +5,7 @@ import { listNoindexSeoPaths } from "@/lib/repositories/seo-repository";
 import { listPublishedShippingHighlights } from "@/lib/repositories/shipping-highlight-repository";
 import { listApplicationSitemapRecords } from "@/lib/applications/public-repository";
 import { productPublicUrl } from "@/lib/products/public-product-url";
+import { listNewsSitemapRecords } from "@/lib/news/repository";
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +17,8 @@ const staticRoutes = [
   { path: "/factory", changeFrequency: "monthly", priority: 0.7 },
   { path: "/cases", changeFrequency: "monthly", priority: 0.7 },
   { path: "/news", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/news/product-shipment", changeFrequency: "weekly", priority: 0.7 },
+  { path: "/news/machine-expertise", changeFrequency: "weekly", priority: 0.7 },
   { path: "/shipping-highlights", changeFrequency: "weekly", priority: 0.75 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.7 },
 ] as const;
@@ -25,6 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const categories = await listPublishedCategories();
   const noindex = await listNoindexSeoPaths();
   const applications = await listApplicationSitemapRecords();
+  const newsArticles = await listNewsSitemapRecords();
   const shippingHighlights = [];
   let shippingCursor: string | undefined;
   do {
@@ -55,6 +59,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...shippingHighlights.map((highlight) => ({
       url: `${siteUrl}/shipping-highlights/${highlight.slug}`,
       lastModified: highlight.updatedAt,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    ...newsArticles.map((article) => ({
+      url: `${siteUrl}${article.href}`,
+      lastModified: article.updatedAt,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),

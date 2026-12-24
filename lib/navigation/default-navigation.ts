@@ -1,4 +1,5 @@
 import type { NavigationSnapshot } from "@/lib/navigation/schema";
+import { NEWS_NAVIGATION_NODE } from "@/lib/navigation/news-navigation";
 
 function deepFreeze<T>(value: T): T {
   if (value && typeof value === "object" && !Object.isFrozen(value)) {
@@ -27,6 +28,7 @@ export const DEFAULT_NAVIGATION = deepFreeze<NavigationSnapshot>({
       ],
     },
     { id: "applications", kind: "LINK", label: "APPLICATIONS", href: "/applications", visible: true },
+    NEWS_NAVIGATION_NODE,
     { id: "contact", kind: "LINK", label: "CONTACT", href: "/contact", visible: true },
   ],
   machines: {
