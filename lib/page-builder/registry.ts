@@ -389,7 +389,7 @@ const homepageNewsSchema = z.object({
   category: shortText.min(1),
   title: shortText.min(1),
   excerpt: text,
-  image: mediaUrl,
+  image: optionalMediaUrl,
   imageAlt: shortText.min(1),
   href: optionalUrl,
   status: z.enum(["draft", "published"]),

@@ -11,7 +11,8 @@ import { getComponentDefinition } from "@/lib/page-builder/registry";
 import { pageDocumentSchema, type PageDocument, type PageNode } from "@/lib/page-builder/schema";
 import { productDetailPublicationIssues } from "@/lib/product-detail/publishing";
 import { productPublicPath } from "@/lib/products/public-product-url";
-import { NEWS_CATEGORY_PATHS, newsArticleContentSchema, newsPublicPathForPageSlug } from "@/lib/news/schema";
+import { NEWS_CATEGORY_PATHS, newsArticleContentSchema, newsPageSlug, newsPublicPathForPageSlug, readNewsArticleDocument } from "@/lib/news/schema";
+import { richText } from "@/lib/news/rich-content";
 
 type Revalidate = (path: string) => void | Promise<void>;
 
@@ -94,12 +95,24 @@ function validateDocumentForPageType(pageType: string, pageSlug: string, documen
     }
     const article = newsArticleContentSchema.safeParse(articleNodes[0].content);
     if (!article.success) throw new PageValidationError(`Invalid news article: ${article.error.message}`);
-    if (`news-${article.data.slug}` !== pageSlug) throw new PageValidationError("The news page slug must match the article slug.");
     if (forPublication && (
       article.data.excerpt.startsWith("Add a concise summary for this ") ||
-      article.data.blocks.some((block) => block.type === "paragraph" && block.text === "Write the article introduction here.")
+      (article.data.body ? !richText(article.data.body.document).trim() : article.data.blocks.some((block) =>
+        block.type === "paragraph" && block.text === "Write the article introduction here."
+      ))
     )) throw new PageValidationError("请填写正式摘要和正文后再发布。");
   }
+}
+
+async function assertAvailableNewsSlug(transaction: Prisma.TransactionClient, slug: string, exceptId?: string) {
+  const rows = await transaction.sitePage.findMany({
+    where: { pageType: "NEWS", slug: { startsWith: "news-" }, id: exceptId ? { not: exceptId } : undefined },
+    select: { slug: true, draftContent: true, publishedContent: true },
+  });
+  if (rows.some((row) => row.slug === newsPageSlug(slug) || [row.draftContent, row.publishedContent].some((snapshot) => {
+    const article = readNewsArticleDocument(snapshot);
+    return article?.slug === slug || article?.slugHistory?.includes(slug);
+  }))) throw new PageValidationError("此新闻网址已被现有文章或历史链接占用。");
 }
 
 function json(document: PageDocument) {
@@ -128,7 +141,7 @@ function pageMediaPointers(value: unknown, path: Array<string | number> = []): P
 async function syncPageMediaReferences(
   transaction: Prisma.TransactionClient,
   pageId: string,
-  snapshots: Array<{ scope: "draft" | "published"; document: PageDocument }>,
+  snapshots: Array<{ scope: "draft" | "published" | "scheduled"; document: PageDocument }>,
 ) {
   const pointers = snapshots.flatMap(({ scope, document }) => pageMediaPointers(document).map((pointer) => ({
     ...pointer,
@@ -157,6 +170,17 @@ async function syncPageMediaReferences(
   }
 }
 
+async function latestPendingNewsSchedule(transaction: Prisma.TransactionClient, page: {
+  id: string; pageType: string; publishedAt: Date | null; publishedVersion: number | null;
+}) {
+  if (page.pageType !== "NEWS" || !page.publishedAt) return null;
+  return transaction.pageVersion.findFirst({
+    where: { pageId: page.id, action: "SCHEDULE", version: { gt: page.publishedVersion ?? 0 }, publishedAt: { not: null } },
+    orderBy: { version: "desc" },
+    select: { version: true, snapshot: true, publishedAt: true },
+  });
+}
+
 export function publicPathsForPageSlug(slug: string) {
   if (slug === "home") return ["/"];
   if (slug === "products") return ["/products"];
@@ -168,7 +192,7 @@ export function publicPathsForPageSlug(slug: string) {
     return [`/products/series/${slug.slice("series-".length)}`, "/products"];
   }
   if (slug.startsWith("news-") && slug.length > "news-".length) {
-    return [newsPublicPathForPageSlug(slug), "/news", ...Object.values(NEWS_CATEGORY_PATHS), "/sitemap.xml"];
+    return [newsPublicPathForPageSlug(slug), "/", "/news", ...Object.values(NEWS_CATEGORY_PATHS), "/sitemap.xml"];
   }
   return [`/${slug}`];
 }
@@ -223,6 +247,11 @@ export class PageService {
     validateDocumentForPageType(input.pageType, input.slug, document);
     try {
       return await this.database.$transaction(async (transaction) => {
+        if (input.pageType === "NEWS" && input.slug.startsWith("news-")) {
+          const article = readNewsArticleDocument(document);
+          if (!article || newsPageSlug(article.slug) !== input.slug) throw new PageValidationError("新闻地址与草稿地址不一致。");
+          await assertAvailableNewsSlug(transaction, article.slug);
+        }
         const page = await transaction.sitePage.create({
           data: { name: input.name, slug: input.slug, pageType: input.pageType, draftContent: json(document) },
         });
@@ -230,7 +259,7 @@ export class PageService {
         await transaction.pageVersion.create({ data: { pageId: page.id, version: 1, snapshot: json(document), action: "CREATE", createdById: principal.id } });
         await transaction.auditLog.create({ data: { actorId: principal.id, action: "page.create", entityType: "SitePage", entityId: page.id, after: { slug: page.slug, version: page.version } } });
         return page;
-      });
+      }, input.pageType === "NEWS" ? { isolationLevel: Prisma.TransactionIsolationLevel.Serializable } : {});
     } catch (error) {
       if (uniqueError(error)) throw new PageValidationError("A page with this slug already exists.");
       throw error;
@@ -245,16 +274,21 @@ export class PageService {
       return await this.database.$transaction(async (transaction) => {
       const current = await transaction.sitePage.findUnique({ where: { id } });
       if (!current) throw new PageNotFoundError("Page was not found.");
+      if (current.pageType === "NEWS" && current.status === "ARCHIVED") throw new PageValidationError("请先将新闻从回收站恢复。");
       validateDocumentForPageType(current.pageType, current.slug, document);
+      const article = current.pageType === "NEWS" ? readNewsArticleDocument(document) : null;
+      if (article && newsPageSlug(article.slug) !== current.slug) await assertAvailableNewsSlug(transaction, article.slug, id);
       const nextVersion = current.version + 1;
       const changed = await transaction.sitePage.updateMany({
         where: { id, version: input.version },
         data: { name: input.name, draftContent: json(document), status: "DRAFT", version: { increment: 1 } },
       });
       if (changed.count !== 1) throw new PageConflictError("Page changed. Reload before saving.");
+      const scheduled = await latestPendingNewsSchedule(transaction, current);
       await syncPageMediaReferences(transaction, id, [
         { scope: "draft", document },
         ...(current.publishedContent ? [{ scope: "published" as const, document: parsePageDocument(current.publishedContent) }] : []),
+        ...(scheduled ? [{ scope: "scheduled" as const, document: parsePageDocument(scheduled.snapshot) }] : []),
       ]);
       await transaction.pageVersion.create({ data: { pageId: id, version: nextVersion, snapshot: json(document), action: "SAVE", createdById: principal.id } });
       const updated = await transaction.sitePage.findUniqueOrThrow({ where: { id } });
@@ -274,20 +308,51 @@ export class PageService {
       page = await this.database.$transaction(async (transaction) => {
       const current = await transaction.sitePage.findUnique({ where: { id } });
       if (!current) throw new PageNotFoundError("Page was not found.");
-      const document = parsePageDocument(current.draftContent);
+      if (current.pageType === "NEWS" && current.status === "ARCHIVED") throw new PageValidationError("请先将新闻从回收站恢复。");
+      let document = parsePageDocument(current.draftContent);
       validateDocumentForPageType(current.pageType, current.slug, document, true);
+      const article = current.pageType === "NEWS" ? readNewsArticleDocument(document) : null;
+      let publicSlug = current.slug;
+      let keepPublished: { document: PageDocument; version: number | null; publishedAt: Date } | null = null;
+      let scheduledFor: Date | null = null;
+      if (article) {
+        publicSlug = newsPageSlug(article.slug);
+        await assertAvailableNewsSlug(transaction, article.slug, id);
+        const existingSchedule = await latestPendingNewsSchedule(transaction, current);
+        const activated = existingSchedule?.publishedAt && existingSchedule.publishedAt <= new Date() ? existingSchedule : null;
+        const existingSnapshot = activated?.snapshot ?? current.publishedContent;
+        const published = readNewsArticleDocument(existingSnapshot);
+        if (published && current.publishedAt && article.scheduledAt && Date.parse(article.scheduledAt) > Date.now()) {
+          if (publicSlug !== current.slug) throw new PageValidationError("定时更新时请保留当前网址，改址可单独发布。");
+          keepPublished = {
+            document: parsePageDocument(existingSnapshot),
+            version: activated?.version ?? current.publishedVersion,
+            publishedAt: activated?.publishedAt ?? current.publishedAt,
+          };
+          scheduledFor = new Date(article.scheduledAt);
+        }
+        const slugHistory = [...new Set([...(published?.slugHistory ?? []), ...(published ? [published.slug] : [])])]
+          .filter((slug) => slug !== article.slug);
+        document = parsePageDocument({ ...document, nodes: [{ ...document.nodes[0], content: { ...article, slugHistory } }] });
+      }
       const nextVersion = current.version + 1;
       const publishedAt = new Date();
       const changed = await transaction.sitePage.updateMany({
         where: { id, version: input.version },
-        data: { status: "PUBLISHED", publishedContent: json(document), publishedVersion: nextVersion, publishedAt, version: { increment: 1 } },
+        data: {
+          status: "PUBLISHED", publishedContent: json(keepPublished?.document ?? document),
+          publishedVersion: keepPublished ? keepPublished.version : nextVersion,
+          publishedAt: keepPublished?.publishedAt ?? publishedAt, version: { increment: 1 },
+          ...(article ? { slug: publicSlug, draftContent: json(document) } : {}),
+        },
       });
       if (changed.count !== 1) throw new PageConflictError("Page changed. Reload before publishing.");
       await syncPageMediaReferences(transaction, id, [
         { scope: "draft", document },
-        { scope: "published", document },
+        { scope: "published", document: keepPublished?.document ?? document },
+        ...(scheduledFor ? [{ scope: "scheduled" as const, document }] : []),
       ]);
-      await transaction.pageVersion.create({ data: { pageId: id, version: nextVersion, snapshot: json(document), action: "PUBLISH", createdById: principal.id, publishedAt } });
+      await transaction.pageVersion.create({ data: { pageId: id, version: nextVersion, snapshot: json(document), action: scheduledFor ? "SCHEDULE" : "PUBLISH", createdById: principal.id, publishedAt: scheduledFor ?? publishedAt } });
       const updated = await transaction.sitePage.findUniqueOrThrow({ where: { id } });
       await transaction.auditLog.create({ data: { actorId: principal.id, action: "page.publish", entityType: "SitePage", entityId: id, before: { status: current.status, version: current.version }, after: { status: updated.status, version: updated.version, publishedVersion: updated.publishedVersion } } });
       return updated;
@@ -324,6 +389,7 @@ export class PageService {
         transaction.pageVersion.findUnique({ where: { pageId_version: { pageId: id, version: input.targetVersion } } }),
       ]);
       if (!current || !target) throw new PageNotFoundError("Page or target version was not found.");
+      if (current.pageType === "NEWS" && current.status === "ARCHIVED") throw new PageValidationError("请先将新闻从回收站恢复。");
       const document = parsePageDocument(target.snapshot);
       validateDocumentForPageType(current.pageType, current.slug, document);
       const nextVersion = current.version + 1;
@@ -332,9 +398,11 @@ export class PageService {
         data: { draftContent: json(document), status: "DRAFT", version: { increment: 1 } },
       });
       if (changed.count !== 1) throw new PageConflictError("Page changed. Reload before rolling back.");
+      const scheduled = await latestPendingNewsSchedule(transaction, current);
       await syncPageMediaReferences(transaction, id, [
         { scope: "draft", document },
         ...(current.publishedContent ? [{ scope: "published" as const, document: parsePageDocument(current.publishedContent) }] : []),
+        ...(scheduled ? [{ scope: "scheduled" as const, document: parsePageDocument(scheduled.snapshot) }] : []),
       ]);
       await transaction.pageVersion.create({ data: { pageId: id, version: nextVersion, snapshot: json(document), action: "ROLLBACK", createdById: principal.id } });
       const updated = await transaction.sitePage.findUniqueOrThrow({ where: { id } });

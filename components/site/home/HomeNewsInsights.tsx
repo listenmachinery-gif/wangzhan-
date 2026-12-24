@@ -26,7 +26,8 @@ function ArticleCard({ item, featured = false }: { item: HomeNewsItem; featured?
   return (
     <Link href={item.href} aria-label={`${item.title} — Read Article`} className={`group grid overflow-hidden rounded-xl bg-white ${featured ? "h-full" : "sm:grid-cols-[42%_1fr]"}`}>
       <div className={`relative overflow-hidden bg-neutral-100 ${featured ? "aspect-[16/9]" : "aspect-[16/9] sm:aspect-auto sm:min-h-52"}`}>
-        <Image src={item.image} alt={item.imageAlt} fill sizes={featured ? "(max-width: 1023px) 100vw, 58vw" : "(max-width: 1023px) 100vw, 20vw"} className="object-contain transition-transform duration-500 group-hover:scale-[1.02]" />
+        {item.image ? <Image src={item.image} alt={item.imageAlt} fill sizes={featured ? "(max-width: 1023px) 100vw, 58vw" : "(max-width: 1023px) 100vw, 20vw"} className="object-contain transition-transform duration-500 group-hover:scale-[1.02]" />
+          : <div className="absolute inset-0 grid place-items-center font-bold tracking-[0.16em] text-[#595E66]" aria-hidden>ZYRON</div>}
       </div>
       <div className="p-6 sm:p-7">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#699F08]">{item.category}</p>

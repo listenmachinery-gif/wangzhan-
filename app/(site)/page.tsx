@@ -11,6 +11,7 @@ import { LatestShippingHighlights } from "@/components/site/LatestShippingHighli
 import { companyVerificationHighlights } from "@/data/company";
 import { getCategoryHref, productCategories } from "@/data/products";
 import { isHomepageRedesign } from "@/lib/page-builder/default-homepage";
+import { connectHomepageNews } from "@/lib/news/homepage";
 import { listActiveBanners } from "@/lib/repositories/banner-repository";
 import { getPublishedPageBySlug } from "@/lib/repositories/page-repository";
 import { listLatestPublishedShippingHighlights } from "@/lib/repositories/shipping-highlight-repository";
@@ -48,11 +49,12 @@ function usesProductCutout(image: string) {
 }
 
 export default async function Home() {
-  const [banners, publishedPage, shippingHighlights] = await Promise.all([
+  const [banners, homeSnapshot, shippingHighlights] = await Promise.all([
     listActiveBanners(),
     getPublishedPageBySlug("home"),
     listLatestPublishedShippingHighlights(3),
   ]);
+  const publishedPage = homeSnapshot ? await connectHomepageNews(homeSnapshot) : homeSnapshot;
   // Full CMS takeover is opt-in. The legacy HERO behavior remains compatible,
   // while the redesign requires its explicit HOME_HERO + REPLACE_LEGACY marker.
   if (publishedPage && (isHomepageRedesign(publishedPage) || publishedPage.nodes.some((node) => node.type === "HERO"))) {

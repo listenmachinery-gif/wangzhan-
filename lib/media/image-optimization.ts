@@ -29,7 +29,7 @@ export type ImageOptimizationResult = {
   profile: string;
 };
 
-const SUPPORTED_MIME_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+const SUPPORTED_MIME_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/avif"]);
 const MIN_SAVINGS_RATIO = 0.1;
 
 function longEdgeLimit(role: ImageOptimizationRole) {

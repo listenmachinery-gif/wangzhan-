@@ -67,6 +67,7 @@ const TYPE_BY_EXTENSION: Record<string, string> = {
   ".jpeg": "image/jpeg",
   ".png": "image/png",
   ".webp": "image/webp",
+  ".avif": "image/avif",
   ".svg": "image/svg+xml",
   ".pdf": "application/pdf",
   ".mp4": "video/mp4",
@@ -148,7 +149,19 @@ function detectMime(bytes: Uint8Array): string | null {
     return "image/webp";
   }
   if (Buffer.from(bytes.slice(0, 5)).toString("ascii") === "%PDF-") return "application/pdf";
-  if (Buffer.from(bytes.slice(4, 8)).toString("ascii") === "ftyp") return "video/mp4";
+  if (bytes.byteLength >= 16 && Buffer.from(bytes.slice(4, 8)).toString("ascii") === "ftyp") {
+    const box = Buffer.from(bytes);
+    const size = box.readUInt32BE(0);
+    if (size >= 16 && size <= bytes.byteLength) {
+      const major = box.toString("ascii", 8, 12);
+      if (major === "avif" || major === "avis") return "image/avif";
+      for (let offset = 16; offset + 4 <= Math.min(size, 4096); offset += 4) {
+        const brand = box.toString("ascii", offset, offset + 4);
+        if (brand === "avif" || brand === "avis") return "image/avif";
+      }
+    }
+    return "video/mp4";
+  }
   if (startsWith(bytes, [0x1a, 0x45, 0xdf, 0xa3])) return "video/webm";
   if (looksLikeSvg(bytes)) return "image/svg+xml";
 

@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import { NewsIndexPage } from "@/components/news/NewsIndexPage";
-import { listPublishedNewsArticles } from "@/lib/news/repository";
+import { getNewsIndex, newsCanonical } from "@/lib/news/index-view";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Machine Expertise | ZYRON", description: "Read practical ZYRON machine expertise for equipment selection, operation and sheet metal production planning.", alternates: { canonical: "/news/machine-expertise" } };
-export default async function MachineExpertiseNewsPage() { return <NewsIndexPage articles={await listPublishedNewsArticles("MACHINE_EXPERTISE")} activeCategory="MACHINE_EXPERTISE" />; }
+const metadata: Metadata = { title: "Machine Expertise | ZYRON", description: "Read practical ZYRON machine expertise for equipment selection, operation and sheet metal production planning.", alternates: { canonical: "/news/machine-expertise" } };
+type Props = { searchParams: Promise<{ page?: string | string[] }> };
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  return { ...metadata, alternates: { canonical: newsCanonical("/news/machine-expertise", (await searchParams).page) } };
+}
+export default async function MachineExpertiseNewsPage({ searchParams }: Props) {
+  return <NewsIndexPage {...await getNewsIndex({ group: "MACHINE_EXPERTISE", requestedPage: (await searchParams).page })} />;
+}

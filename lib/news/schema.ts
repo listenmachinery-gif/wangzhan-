@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import type { PageDocument } from "@/lib/page-builder/schema";
+import { newsRichBodySchema } from "@/lib/news/rich-content";
 
 export const NEWS_CATEGORIES = ["PRODUCT_SHIPMENT", "MACHINE_EXPERTISE"] as const;
 export type NewsCategory = (typeof NEWS_CATEGORIES)[number];
@@ -63,6 +64,33 @@ export const newsArticleContentSchema = z.object({
   featured: z.boolean(),
   keyTakeaways: z.array(plainText(1_000)).max(12),
   blocks: z.array(newsArticleBlockSchema).min(1).max(100),
+  body: newsRichBodySchema.optional(),
+  display: z.object({
+    cover: z.boolean().optional(),
+    toc: z.boolean().optional(),
+    tocH4: z.boolean().optional(),
+    takeaways: z.boolean().optional(),
+    takeawaysTitle: z.string().trim().max(120).optional(),
+    author: z.boolean().optional(),
+    readingTime: z.boolean().optional(),
+    related: z.boolean().optional(),
+    products: z.boolean().optional(),
+    cta: z.boolean().optional(),
+    coverRatio: z.enum(["16:9", "3:2", "original"]).optional(),
+    coverFocusX: z.number().int().min(0).max(100).optional(),
+    coverFocusY: z.number().int().min(0).max(100).optional(),
+  }).strict().optional(),
+  featuredOrder: z.number().int().min(0).max(9999).optional(),
+  homeOrder: z.number().int().min(0).max(9999).optional(),
+  scheduledAt: z.iso.datetime().optional(),
+  slugHistory: z.array(articleSlugSchema).max(50).optional(),
+  relatedProductIds: z.array(z.string().min(1).max(160)).max(20).optional(),
+  relatedArticleIds: z.array(z.string().min(1).max(160)).max(20).optional(),
+  authorAvatar: mediaPath.optional(),
+  authorId: z.string().max(160).optional(),
+  primaryCategoryId: z.string().max(160).optional(),
+  categoryIds: z.array(z.string().max(160)).max(20).optional(),
+  tagIds: z.array(z.string().max(160)).max(25).optional(),
   seo: z.object({
     title: plainText(120),
     description: plainText(320),
@@ -70,6 +98,8 @@ export const newsArticleContentSchema = z.object({
     robotsIndex: z.boolean(),
     openGraphImage: mediaPath,
     openGraphImageAlt: z.string().trim().max(240).default(""),
+    openGraphTitle: z.string().trim().max(120).optional(),
+    openGraphDescription: z.string().trim().max(320).optional(),
   }).strict(),
 }).strict().superRefine((article, ctx) => {
   if (article.seo.canonical !== `/news/${article.slug}`) {
@@ -81,6 +111,13 @@ export const newsArticleContentSchema = z.object({
 });
 
 export type NewsArticleContent = z.infer<typeof newsArticleContentSchema>;
+
+export function readNewsArticleDocument(document: unknown) {
+  const nodes = (document as { nodes?: unknown } | null)?.nodes;
+  if (!Array.isArray(nodes)) return null;
+  const parsed = newsArticleContentSchema.safeParse(nodes.find((node) => node?.type === "NEWS_ARTICLE")?.content);
+  return parsed.success ? parsed.data : null;
+}
 
 export function newsPageSlug(publicSlug: string) {
   return `news-${articleSlugSchema.parse(publicSlug)}`;
@@ -94,15 +131,15 @@ export function createNewsArticleDocument(input: { title: string; slug: string; 
   const slug = articleSlugSchema.parse(input.slug);
   const today = new Date().toISOString().slice(0, 10);
   const categoryLabel = NEWS_CATEGORY_LABELS[input.category];
-  const content: NewsArticleContent = {
+  const content = {
     slug,
     category: input.category,
     title: input.title.trim(),
     excerpt: `Add a concise summary for this ${categoryLabel.toLowerCase()} article.`,
     coverImage: "",
     coverAlt: "",
-    authorName: "ZYRON Editorial Team",
-    authorRole: "Sheet Metal Machinery Specialists",
+    authorName: "ZYRON Technical Team",
+    authorRole: "",
     publishDate: today,
     readTimeMinutes: 5,
     featured: false,
@@ -116,7 +153,7 @@ export function createNewsArticleDocument(input: { title: string; slug: string; 
       openGraphImage: "",
       openGraphImageAlt: "",
     },
-  };
+  } satisfies NewsArticleContent;
   return {
     schemaVersion: 1,
     renderMode: "REPLACE_LEGACY",
