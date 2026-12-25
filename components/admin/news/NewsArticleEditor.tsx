@@ -37,7 +37,8 @@ async function mutate(url: string, method: string, payload: unknown) {
 
 const displayLabels = {
   cover: "详情封面", toc: "目录", tocH4: "目录包含 H4", takeaways: "关键要点",
-  author: "作者简介", readingTime: "阅读时间", related: "相关文章", products: "相关设备", cta: "询盘按钮",
+  author: "作者简介", readingTime: "阅读时间", related: "相关文章", products: "相关设备", cta: "正文底部询盘按钮",
+  sidebarInquiry: "右侧悬浮询盘入口",
 } as const;
 
 export function NewsArticleEditor({ initialPage, mayPublish, products, articles, settings }: Props) {

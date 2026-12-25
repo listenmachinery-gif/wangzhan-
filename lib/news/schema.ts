@@ -76,6 +76,7 @@ export const newsArticleContentSchema = z.object({
     related: z.boolean().optional(),
     products: z.boolean().optional(),
     cta: z.boolean().optional(),
+    sidebarInquiry: z.boolean().optional(),
     coverRatio: z.enum(["16:9", "3:2", "original"]).optional(),
     coverFocusX: z.number().int().min(0).max(100).optional(),
     coverFocusY: z.number().int().min(0).max(100).optional(),

@@ -22,6 +22,10 @@ export function NewsArticlePage({
     : article.blocks.flatMap((block) => block.type === "heading2" || block.type === "heading3"
       ? [{ id: block.id, text: block.text, level: block.type === "heading2" ? 2 : 3 }] : []);
   const productCards = products.filter((item) => article.relatedProductIds?.includes(item.id));
+  const showSidebarInquiry = display.sidebarInquiry !== false;
+  const articleColumns = headings.length
+    ? `max-w-7xl lg:grid-cols-[250px_minmax(0,820px)] lg:justify-center ${showSidebarInquiry ? "xl:grid-cols-[210px_minmax(0,820px)_200px] xl:gap-8 2xl:max-w-[1440px]" : ""}`
+    : `max-w-[884px] ${showSidebarInquiry ? "xl:max-w-[1140px] xl:grid-cols-[minmax(0,820px)_200px] xl:gap-8" : ""}`;
   const dateModified = article.publishedAt.toISOString().slice(0, 10);
   const coverRatio = display.coverRatio ?? "16:9";
   const categoryLabel = article.categoryView?.label ?? NEWS_CATEGORY_LABELS[article.category];
@@ -51,7 +55,7 @@ export function NewsArticlePage({
         <Image src={article.coverImage} alt={article.coverAlt || article.title} fill priority sizes="(max-width: 1280px) 100vw, 1280px" className="object-cover" style={{ objectPosition: `${display.coverFocusX ?? 50}% ${display.coverFocusY ?? 50}%` }} />
       </div>}
     </div> : null}
-    <div className={`mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:px-8 lg:gap-14 lg:py-16 ${headings.length ? "lg:grid-cols-[250px_minmax(0,820px)] lg:justify-center" : "max-w-[884px]"}`}>
+    <div className={`mx-auto grid gap-8 px-5 py-12 sm:px-8 lg:gap-14 lg:py-16 ${articleColumns}`}>
       {headings.length ? <ArticleContents headings={headings} /> : null}
       <article className="min-w-0">
         {article.keyTakeaways.length && display.takeaways !== false ? <section className="mb-10 rounded-2xl border-l-4 border-[#80C900] bg-[#F7F8FA] p-6"><h2 className="text-xl font-bold">{display.takeawaysTitle || "Key Takeaways"}</h2><ul className="mt-4 space-y-2 pl-5 text-[#595E66] marker:text-[#80C900]">{article.keyTakeaways.map((item) => <li key={item} className="list-disc leading-7">{item}</li>)}</ul></section> : null}
@@ -83,6 +87,15 @@ export function NewsArticlePage({
           {next ? <Link href={next.href} className="font-semibold text-[#426600] sm:text-right">Next Article →<span className="mt-1 block text-[#30353c]">{next.title}</span></Link> : null}
         </nav> : null}
       </article>
+      {showSidebarInquiry ? (
+        <aside aria-label="Article inquiry" className={display.cta === false ? "min-w-0" : "hidden min-w-0 xl:block"}>
+          <div className="rounded-lg border border-zinc-200 border-t-4 border-t-[#80C900] bg-[#F7F8FA] p-4 xl:sticky xl:top-28">
+            <Link href="/contact" className="inline-flex w-full items-center justify-between gap-2 rounded bg-[#80C900] px-3 py-2.5 text-sm font-semibold text-[#202900] hover:bg-[#73b500] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#426600]">
+              Request a Quote <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </aside>
+      ) : null}
     </div>
     {relatedArticles.length && display.related !== false ? <section className="border-t border-zinc-200 bg-[#F7F8FA] px-5 py-14 sm:px-8"><div className="mx-auto max-w-7xl"><h2 className="text-3xl font-black">Related Articles</h2><div className="mt-7 grid gap-5 md:grid-cols-3">{relatedArticles.slice(0, 3).map((item) => <Link key={item.id} href={item.href} className="rounded-2xl border border-zinc-200 bg-white p-6 font-bold hover:border-[#80C900]">{item.title}<span className="mt-3 block text-sm font-normal text-[#426600]">Read article →</span></Link>)}</div></div></section> : null}
   </Wrapper>;
