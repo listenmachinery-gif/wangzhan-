@@ -8,7 +8,7 @@ import { RichNewsEditor, legacyToRich, type NewsProductOption } from "@/componen
 import { newsArticleContentSchema, type NewsArticleContent, type NewsCategory } from "@/lib/news/schema";
 import type { NewsSettings } from "@/lib/news/settings";
 
-type EditablePage = { id: string; name: string; slug: string; status: string; version: number; draftContent: unknown };
+type EditablePage = { id: string; name: string; slug: string; status: string; version: number; draftContent: unknown; publishedAt: string | null };
 type Props = {
   initialPage: EditablePage;
   mayPublish: boolean;
@@ -54,6 +54,10 @@ export function NewsArticleEditor({ initialPage, mayPublish, products, articles,
   const lastSaved = useRef(JSON.stringify(draft));
   const blocked = useRef(false);
   const route = `/api/admin/pages/${page.id}`;
+  const hasPublishedVersion = Boolean(page.publishedAt) && page.status !== "ARCHIVED";
+  const statusLabel = page.status === "ARCHIVED" ? "回收站" : hasPublishedVersion
+    ? page.status === "DRAFT" ? "已发布 · 有待发布修改" : "已发布 / 定时发布"
+    : "草稿";
 
   function updatePage(value: EditablePage) {
     version.current = value.version;
@@ -70,7 +74,7 @@ export function NewsArticleEditor({ initialPage, mayPublish, products, articles,
   }
 
   useEffect(() => {
-    if (busy || uploading || blocked.current || JSON.stringify(draft) === lastSaved.current || draft.body === undefined && page.status === "ARCHIVED") return;
+    if (busy || uploading || blocked.current || JSON.stringify(draft) === lastSaved.current || page.status === "ARCHIVED") return;
     const parsed = newsArticleContentSchema.safeParse(draft);
     if (!parsed.success) return;
     const timer = setTimeout(async () => {
@@ -104,7 +108,7 @@ export function NewsArticleEditor({ initialPage, mayPublish, products, articles,
         const released = await mutate(`${route}/publish`, "POST", { version: saved.version });
         updatePage(released);
       }
-      setMessage(publish ? (draft.scheduledAt && Date.parse(draft.scheduledAt) > Date.now() ? "已安排定时发布。" : "文章已发布。") : "草稿已保存。");
+      setMessage(publish ? (draft.scheduledAt && Date.parse(draft.scheduledAt) > Date.now() ? "已安排定时发布。" : hasPublishedVersion ? "文章更新已发布。" : "文章已发布。") : "草稿已保存。");
     } catch (error) {
       blocked.current = true;
       setMessage(error instanceof Error ? error.message : "保存失败。");
@@ -141,12 +145,17 @@ export function NewsArticleEditor({ initialPage, mayPublish, products, articles,
 
   return <div className="space-y-6">
     <header className="flex flex-wrap items-end justify-between gap-4">
-      <div><Link href="/admin/news" className="text-sm font-semibold text-[#426600]">← 新闻管理</Link><h1 className="mt-2 max-w-3xl break-words text-3xl font-semibold">{draft.title}</h1><p className="mt-2 text-sm text-neutral-500">{page.status} · /news/{draft.slug}</p></div>
+      <div>
+        <Link href="/admin/news" className="text-sm font-semibold text-[#426600]">← 新闻管理</Link>
+        <h1 className="mt-2 max-w-3xl break-words text-3xl font-semibold">{draft.title}</h1>
+        <p className="mt-2 text-sm text-neutral-500">{statusLabel} · /news/{draft.slug}</p>
+        {hasPublishedVersion ? <p className="mt-2 text-sm text-neutral-600">可以直接编辑。保存草稿后，前台继续显示上一次发布的内容。</p> : null}
+      </div>
       <div className="flex flex-wrap gap-2">
         <Link href={`/admin/news/${page.id}/preview`} target="_blank" className={button}>预览已保存草稿</Link>
         {page.status !== "ARCHIVED" ? <>
           <button type="button" className={button} disabled={busy || uploading} onClick={() => void save()}>保存草稿</button>
-          {mayPublish ? <button type="button" className={`${button} bg-[#80C900] text-[#263000]`} disabled={busy || uploading} onClick={() => void save(true)}>保存并发布</button> : null}
+          {mayPublish ? <button type="button" className={`${button} bg-[#80C900] text-[#263000]`} disabled={busy || uploading} onClick={() => void save(true)}>{hasPublishedVersion ? "更新发布" : "保存并发布"}</button> : null}
         </> : null}
       </div>
     </header>

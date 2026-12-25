@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Prisma } from "@prisma/client";
 
 import { ArticleList } from "@/components/admin/news/ArticleList";
 import { requirePermission } from "@/lib/auth/guards";
@@ -16,9 +17,12 @@ export default async function AdminNewsPage({ searchParams }: { searchParams: Pr
   const filters = await searchParams;
   const query = typeof filters.q === "string" ? filters.q.trim().slice(0, 120) : "";
   const status = filters.status === "PUBLISHED" || filters.status === "DRAFT" || filters.status === "ARCHIVED" ? filters.status : undefined;
+  const publicationFilter: Prisma.SitePageWhereInput = status === "PUBLISHED"
+    ? { status: { not: "ARCHIVED" }, publishedAt: { not: null } }
+    : status === "DRAFT" ? { status, publishedAt: null } : { status };
   const [pages, { value: settings }] = await Promise.all([
     db.sitePage.findMany({
-      where: { pageType: "NEWS", slug: { startsWith: "news-" }, status, name: query ? { contains: query, mode: "insensitive" } : undefined },
+      where: { pageType: "NEWS", slug: { startsWith: "news-" }, ...publicationFilter, name: query ? { contains: query, mode: "insensitive" } : undefined },
       select: { id: true, name: true, version: true, status: true, publishedAt: true, updatedAt: true, draftContent: true },
       orderBy: filters.order === "title" ? [{ name: "asc" }, { id: "asc" }] : [{ updatedAt: "desc" }, { id: "asc" }],
     }), getNewsSettings(),
@@ -33,7 +37,7 @@ export default async function AdminNewsPage({ searchParams }: { searchParams: Pr
       id: page.id, version: page.version, title: article?.title ?? page.name, cover: article?.coverImage ?? "",
       category: category?.label ?? (article ? NEWS_CATEGORY_LABELS[article.category] : "内容需修复"),
       author: settings.authors.find((item) => item.id === article?.authorId)?.name ?? article?.authorName ?? "",
-      state: scheduled ? "定时发布" : page.status === "ARCHIVED" ? "回收站" : page.status === "PUBLISHED" ? "已发布" : page.publishedAt ? "有未发布修改" : "草稿",
+      state: scheduled ? "定时发布" : page.status === "ARCHIVED" ? "回收站" : page.status === "PUBLISHED" ? "已发布" : page.publishedAt ? "已发布 · 有待发布修改" : "草稿",
       date: article?.publishDate ?? "", updated: page.updatedAt.toISOString().slice(0, 10),
       readMinutes: readMinutes(bodyText), featured: article?.featured ?? false,
     }];

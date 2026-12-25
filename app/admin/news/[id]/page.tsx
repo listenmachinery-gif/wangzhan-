@@ -17,5 +17,5 @@ export default async function EditNewsArticlePage({ params }: { params: Promise<
     products={products.map(({ id, name }) => ({ id, name }))}
     articles={articles.filter((article) => article.id !== page.id).map(({ id, title }) => ({ id, title }))}
     settings={settings.value}
-    initialPage={{ id: page.id, name: page.name, slug: page.slug, status: page.status, version: page.version, draftContent: page.draftContent }} />;
+    initialPage={{ id: page.id, name: page.name, slug: page.slug, status: page.status, version: page.version, draftContent: page.draftContent, publishedAt: page.publishedAt?.toISOString() ?? null }} />;
 }
