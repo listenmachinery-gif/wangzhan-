@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 
+import { materializePremiumShearDocument } from "@/lib/product-detail/premium-shear-content";
+
 import { PageBuilder } from "@/components/admin/pages/PageBuilder";
 import { requirePermission } from "@/lib/auth/guards";
 import { can } from "@/lib/auth/permissions";
@@ -51,7 +53,7 @@ export default async function PageEditorPage({
         imageAlt: product.name,
       };
     }));
-    const parsedDocument = parsePageDocument(page.draftContent);
+    const parsedDocument = materializePremiumShearDocument(parsePageDocument(page.draftContent));
     const storedDocument = {
       ...parsedDocument,
       nodes: parsedDocument.nodes.map((node) => {

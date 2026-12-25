@@ -4,6 +4,8 @@ import { ArrowRight, BadgeCheck, Crosshair, Layers3 } from "lucide-react";
 
 import { ProductDetailInquiry } from "@/components/product-detail/ProductDetailInquiry";
 import { HydraulicGuillotineProductDetailPage } from "@/components/product-detail/HydraulicGuillotineProductDetailPage";
+import { Qc11kPage } from "@/components/product-detail/qc11k/Qc11kPage";
+import { isPremiumShear } from "@/lib/product-detail/premium-shear-content";
 import { ProductDetailStickyNav } from "@/components/product-detail/ProductDetailStickyNav";
 import { isBendingGuillotineTarget } from "@/lib/product-detail/bending-guillotine-content";
 import { PRODUCT_DETAIL_HERO_BACKGROUND, type ProductDetailPageContent } from "@/lib/product-detail/schema";
@@ -31,6 +33,9 @@ const removedHydraulicGuillotineOverviewLabels = new Set([
 ]);
 
 export function ProductDetailPageTemplate({ content }: { content: ProductDetailPageContent }) {
+  if (content.premiumShear && isPremiumShear(content.slug)) {
+    return <Qc11kPage content={content} productName={content.hero.title} email="" />;
+  }
   if (content.slug === "hydraulic-guillotine-shear") {
     return <HydraulicGuillotineProductDetailPage content={content} />;
   }

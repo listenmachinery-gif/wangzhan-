@@ -55,6 +55,7 @@ const image = z.object({
 
 export const productDetailPageContentSchema = z.object({
   schemaVersion: z.literal(1),
+  premiumShear: z.literal(true).optional(),
   productId: z.string().trim().min(1).max(128),
   slug: z.string().trim().min(1).max(160).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   migrationStatus: z.enum(["ready", "needs-review"]),
@@ -139,6 +140,7 @@ export const productDetailPageContentSchema = z.object({
         image: optionalMediaUrl,
         imageAlt: optionalShortText,
         compatibleModels: z.array(shortText).max(100),
+        premiumHidden: z.boolean().optional(),
         availability: z.enum(["standard", "optional", "custom"]),
       }).strict()).min(1).max(40),
     }).strict(),

@@ -128,7 +128,10 @@
 .qc11k .qc-material-pair small { color: var(--qc-text); font-size: 13px; }
 .qc11k .qc-material-image { aspect-ratio: 1; position: relative; margin-bottom: 12px; background: var(--qc-light); }
 .qc11k .qc-material-check { margin-top: 40px; }
-.qc11k .qc-material-check > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-bottom: 26px; }
+.qc11k .qc-material-check[open] > .qc-checklist-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-bottom: 26px; }
+.qc11k .qc-checklist-grid article { min-width: 0; overflow-wrap: anywhere; }
+.qc11k .qc-reading-note { margin-top: 28px; padding-top: 16px; border-top: 1px solid #cdd3d7; font-size: 14px; }
+.qc11k .qc-reading-note p { margin: 4px 0 0; }
 .qc11k .qc-material-check h3 { font-size: 21px; }
 .qc11k .qc-material-mini { position: relative; aspect-ratio: 1.6; margin-bottom: 10px; }
 .qc11k .qc-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 22px; }
@@ -218,7 +221,7 @@
   .qc11k .qc-matrix { display: none; }
   .qc11k .qc-mobile-selects { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-bottom: 14px; }
   .qc11k .qc-engineering, .qc11k .qc-material, .qc11k .qc-faq, .qc11k .qc-quote-grid { grid-template-columns: minmax(0,1fr); gap: 25px; }
-  .qc11k .qc-material-check > div { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px; }
+  .qc11k .qc-material-check[open] > .qc-checklist-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
   .qc11k .qc-options { grid-template-columns: minmax(0,1fr); gap: 24px; }
   .qc11k .qc-case-rail { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 46px; }
   .qc11k .qc-cases::before { background: linear-gradient(90deg,#10161bee,#10161b78),linear-gradient(0deg,#0d1217,#0d121700 65%); }
@@ -244,4 +247,8 @@
 @media print {
   .qc-print-sheet .qc-print-machine { height: 48mm; position: relative; }
   .qc-print-sheet .qc-print-machine img { object-fit: contain; }
+}
+
+@media (max-width: 520px) {
+  .qc11k .qc-material-check[open] > .qc-checklist-grid { grid-template-columns: minmax(0, 1fr); }
 }

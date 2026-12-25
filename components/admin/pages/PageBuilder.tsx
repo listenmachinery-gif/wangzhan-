@@ -1,5 +1,7 @@
 "use client";
 
+import { materializePremiumShearDocument } from "@/lib/product-detail/premium-shear-content";
+
 import {
   draggable,
   dropTargetForElements,
@@ -599,7 +601,7 @@ export function PageBuilder({
         const latestDocument = clone(
           isCategoryPage
             ? parsed.data
-            : ensureSixAboutDeliveryProcesses(parsed.data),
+            : ensureSixAboutDeliveryProcesses(materializePremiumShearDocument(parsed.data)),
         );
 
         operationEpochRef.current += 1;

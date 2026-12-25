@@ -17,7 +17,7 @@ const positive = (value: string | undefined) => {
   return Number.isFinite(number) && number > 0 ? number : null;
 };
 
-export function qc12yModels(specs: Specs): Qc12yModel[] {
+export function qc12yModels(specs: Specs, { singleBackgaugeDistance = false } = {}): Qc12yModel[] {
   const models = new Map<string, Qc12yModel>();
   for (const { cells } of specs.rows) {
     const thickness = positive(cells.cuttingthickness);
@@ -26,16 +26,17 @@ export function qc12yModels(specs: Specs): Qc12yModel[] {
     const strokeRate = positive(cells.cuttingtimes);
     const angle = cells.cuttingangle?.trim().replace(/\s*deg\s*/gi, "°").replace(/\s*min\s*/gi, "′").replaceAll("'", "′");
     const range = cells.backgaugetravel?.trim().match(/^(\d+)\s*[-–]\s*(\d+)$/);
-    if (thickness === null || length === null || power === null || strokeRate === null || !angle || !range || Number(range[1]) >= Number(range[2])) continue;
+    const gaugeRange = singleBackgaugeDistance ? positive(cells.backgaugetravel)?.toString() : range && Number(range[1]) < Number(range[2]) ? `${range[1]}–${range[2]}` : null;
+    if (thickness === null || length === null || power === null || strokeRate === null || !angle || !gaugeRange) continue;
     const dims = cells.overall_dimensionsl_x_w_x_h?.split(/\s*[x×]\s*/i).map(positive);
     const dimensions: Qc12yModel["dimensions"] = dims?.length === 3 && dims[0] && dims[0] >= length && dims[1] && dims[2] ? [dims[0], dims[1], dims[2]] : null;
     const key = modelKey(thickness, length);
-    if (!models.has(key)) models.set(key, { key, thickness, length, power, strokeRate, angle, gaugeRange: `${range[1]}–${range[2]}`, dimensions });
+    if (!models.has(key)) models.set(key, { key, thickness, length, power, strokeRate, angle, gaugeRange, dimensions });
   }
   return [...models.values()].sort((a, b) => a.thickness - b.thickness || a.length - b.length);
 }
 
-export const needsEngineeringReview = (model: PremiumShearModel) => "strokeRate" in model && model.length > 6000;
+export const needsEngineeringReview = (model: PremiumShearModel) => "strokeRate" in model && !("electric" in model) && model.length > 6000;
 
 export function qc12yValues(model: Qc12yModel, formatted = true) {
   const num = (value: number) => formatted ? formatNumber(value) : String(value);
