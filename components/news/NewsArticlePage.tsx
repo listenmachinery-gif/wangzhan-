@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { NEWS_CATEGORY_LABELS, NEWS_CATEGORY_PATHS } from "@/lib/news/schema";
 import { ArticleContents } from "@/components/news/ArticleContents";
+import { ArticleInquiryForm } from "@/components/news/ArticleInquiryForm";
 import { ArticleProduct, RichArticleBody, richHeadings, type NewsProductCard } from "@/components/news/RichArticleBody";
 import type { PublishedNewsArticle } from "@/lib/news/view";
 
@@ -24,8 +25,8 @@ export function NewsArticlePage({
   const productCards = products.filter((item) => article.relatedProductIds?.includes(item.id));
   const showSidebarInquiry = display.sidebarInquiry !== false;
   const articleColumns = headings.length
-    ? `max-w-7xl lg:grid-cols-[250px_minmax(0,820px)] lg:justify-center ${showSidebarInquiry ? "xl:grid-cols-[210px_minmax(0,820px)_200px] xl:gap-8 2xl:max-w-[1440px]" : ""}`
-    : `max-w-[884px] ${showSidebarInquiry ? "xl:max-w-[1140px] xl:grid-cols-[minmax(0,820px)_200px] xl:gap-8" : ""}`;
+    ? `max-w-7xl lg:grid-cols-[250px_minmax(0,820px)] lg:justify-center ${showSidebarInquiry ? "xl:grid-cols-[210px_minmax(0,820px)_272px] xl:gap-8 2xl:max-w-[1440px]" : ""}`
+    : `max-w-[884px] ${showSidebarInquiry ? "xl:max-w-[1220px] xl:grid-cols-[minmax(0,820px)_272px] xl:gap-8" : ""}`;
   const dateModified = article.publishedAt.toISOString().slice(0, 10);
   const coverRatio = display.coverRatio ?? "16:9";
   const categoryLabel = article.categoryView?.label ?? NEWS_CATEGORY_LABELS[article.category];
@@ -80,7 +81,7 @@ export function NewsArticlePage({
           <Link href={relatedArticles[0].href} className="mt-2 inline-block font-semibold text-[#426600] hover:underline">{relatedArticles[0].title} →</Link>
         </section> : null}
         {display.cta !== false ? <section className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-lg border-l-4 border-[#80C900] bg-[#F7F8FA] p-5">
-          <h2 className="text-xl font-bold">Discuss Your Application</h2><Link className="rounded bg-[#80C900] px-4 py-2 font-semibold text-[#202900]" href="/contact">Talk to an Engineer →</Link>
+          <h2 className="text-xl font-bold">Discuss Your Application</h2><Link className="rounded bg-[#80C900] px-4 py-2 font-semibold text-[#202900]" href={showSidebarInquiry ? "#article-inquiry" : "/contact"}>Talk to an Engineer →</Link>
         </section> : null}
         {previous || next ? <nav aria-label="Article navigation" className="mt-10 grid gap-3 border-t pt-6 sm:grid-cols-2">
           {previous ? <Link href={previous.href} className="font-semibold text-[#426600]">← Previous Article<span className="mt-1 block text-[#30353c]">{previous.title}</span></Link> : <span />}
@@ -88,12 +89,8 @@ export function NewsArticlePage({
         </nav> : null}
       </article>
       {showSidebarInquiry ? (
-        <aside aria-label="Article inquiry" className={display.cta === false ? "min-w-0" : "hidden min-w-0 xl:block"}>
-          <div className="rounded-lg border border-zinc-200 border-t-4 border-t-[#80C900] bg-[#F7F8FA] p-4 xl:sticky xl:top-28">
-            <Link href="/contact" className="inline-flex w-full items-center justify-between gap-2 rounded bg-[#80C900] px-3 py-2.5 text-sm font-semibold text-[#202900] hover:bg-[#73b500] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#426600]">
-              Request a Quote <span aria-hidden="true">→</span>
-            </Link>
-          </div>
+        <aside aria-label="Article inquiry" className="min-w-0 lg:max-xl:col-start-2">
+          <ArticleInquiryForm sourcePage={article.href} preview={preview} />
         </aside>
       ) : null}
     </div>
