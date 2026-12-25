@@ -189,7 +189,7 @@ export const pneumaticFoldingMachinePageContent: PneumaticFoldingMachinePageCont
   ],
   materials: [
     { title: "Galvanized Sheet", text: "Common for rectangular HVAC duct panels and general ventilation work." },
-    { title: "Mild Steel Sheet", text: "Suitable when thickness, strength and folding length match the selected QS model." },
+    { title: "Mild Steel Sheet", text: "Suitable when thickness, strength and folding length match the selected QWS model." },
     { title: "Stainless Steel Sheet", text: "Requires confirmation because higher material strength reduces workable thickness." },
     { title: "Aluminum Sheet", text: "Useful for light forming after alloy, thickness and bend requirement are reviewed." },
     { title: "Color Steel Sheet", text: "Relevant to selected enclosure, architectural trim and ventilation applications." },

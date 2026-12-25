@@ -1,3 +1,4 @@
+import { FOLDING_V2_FINGERPRINT, isFoldingMachine } from "@/lib/product-detail/folding";
 import {
   productDetailPageContentSchema,
   type ProductDetailPageContent,
@@ -87,7 +88,8 @@ export function bendingGuillotineHeroTitleLines(
 }
 
 export function isBendingProductDetailReleaseApplied(content: ProductDetailPageContent) {
-  return content.sourceFingerprint === BENDING_PRODUCT_DETAIL_RELEASE_FINGERPRINT;
+  return content.sourceFingerprint === BENDING_PRODUCT_DETAIL_RELEASE_FINGERPRINT
+    || (isFoldingMachine(content.slug) && content.sourceFingerprint === FOLDING_V2_FINGERPRINT);
 }
 
 export function cloneGuillotineContentForBendingMachine(

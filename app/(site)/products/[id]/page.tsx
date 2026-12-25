@@ -4,10 +4,11 @@ import { cache } from "react";
 
 import { ProductViewTracker } from "@/components/analytics/ProductViewTracker";
 import { PageRenderer } from "@/components/page-builder/PageRenderer";
+import { isFoldingMachine } from "@/lib/product-detail/folding";
 import { productDetailMetadata, resolvePublishedProductDetail } from "@/lib/product-detail/publication";
-import { productDataSlugForPublicSlug } from "@/lib/products/public-product-url";
+import { productDataSlugForPublicSlug, productPublicPath } from "@/lib/products/public-product-url";
 import { getPublishedPageBySlug } from "@/lib/repositories/page-repository";
-import { getPublishedProductBySlug } from "@/lib/repositories/product-repository";
+import { getPublishedProductBySlug, listPublishedProductSlugs } from "@/lib/repositories/product-repository";
 
 export const dynamic = "force-dynamic";
 
@@ -38,6 +39,21 @@ export default async function ProductDetailPage({ params }: ProductDetailProps) 
   const page = await loadUnifiedProductPage(id);
   if (!page) notFound();
 
+  const related = page.content.sections["related-products"];
+  let document = page.document;
+  if (isFoldingMachine(page.content.slug) && related) {
+    const visible = new Set((await listPublishedProductSlugs()).filter(isFoldingMachine).map(productPublicPath));
+    visible.delete(productPublicPath(page.content.slug));
+    const items = related.items.filter(({ href }) => visible.has(href));
+    const sections = { ...page.content.sections, "related-products": items.length ? { ...related, items } : undefined };
+    document = {
+      ...document,
+      nodes: document.nodes.map((node) => node.type === "PRODUCT_DETAIL_PAGE" ? {
+        ...node, content: { ...page.content, sections },
+      } : node),
+    };
+  }
+
   return (
     <>
       <ProductViewTracker
@@ -46,7 +62,7 @@ export default async function ProductDetailPage({ params }: ProductDetailProps) 
         productName={page.product.name}
         productCategory={page.product.categoryName}
       />
-      <PageRenderer document={page.document} />
+      <PageRenderer document={document} />
     </>
   );
 }

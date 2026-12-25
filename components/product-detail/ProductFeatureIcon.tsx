@@ -1,3 +1,4 @@
+import type { FoldingIcon } from "@/lib/product-detail/folding";
 import {
   AlignVerticalJustifyCenter, BadgeCheck, DraftingCompass, Gauge, History, Layers,
   Link, Link2, ListOrdered, MonitorCog, Move, MoveHorizontal, MoveVertical,
@@ -52,4 +53,11 @@ export function PressBrakeQuoteIcon({ serviceId }: { serviceId: string }) {
   const [glyph, name] = Object.hasOwn(quoteIcons, serviceId)
     ? quoteIcons[serviceId as keyof typeof quoteIcons] : [Wrench, "Wrench"];
   return <ProductFeatureIcon glyph={glyph} slot="quote" name={name} />;
+}
+
+export function FoldingFeatureIcon({ icon, slot }: { icon: FoldingIcon; slot: "overview" | "advantage" | "quote" }) {
+  const size = { overview: 32, advantage: 64, quote: 28 }[slot];
+  // Bundled SVGs carry the exact size, line width and colors of the approved artwork.
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={`/icons/folding-v2/${icon}.svg`} alt="" aria-hidden="true" loading="lazy" width={size} height={size} className={`block ${variants[slot].className}`} data-folding-icon={slot} />;
 }

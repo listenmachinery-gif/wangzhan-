@@ -1,3 +1,4 @@
+import { normalizePneumaticModel } from "@/lib/product-detail/folding";
 import { z } from "zod";
 
 const shortText = z.string().max(240);
@@ -239,6 +240,7 @@ export function buildProductSearchIndex(
   categories: ProductSearchCategorySource[],
   publicProducts: ProductSearchPublicProduct[],
   content: ProductSearchContent,
+  pneumaticModels: string[] = [],
 ): ProductSearchIndexItem[] {
   const publicBySlug = new Map(publicProducts.map((product) => [product.id, product]));
   const aliasesByProductId = new Map<string, string[]>();
@@ -253,6 +255,10 @@ export function buildProductSearchIndex(
     const publicProduct = publicBySlug.get(product.slug);
     if (!publicProduct) return [];
     const modelNames = product.models.flatMap((model) => [model.name, ...(model.sku ? [model.sku] : [])]);
+    const pneumatic = product.slug === "pneumatic-sheet-metal-folding-machine";
+    const displayModels = pneumatic ? [...modelNames, ...pneumaticModels, "QWS"].map(normalizePneumaticModel) : modelNames;
+    const aliases = aliasesByProductId.get(product.id) ?? [];
+    const legacyAliases = pneumatic ? ["QS", ...displayModels.filter((name) => /^QWS\b/.test(name)).map((name) => name.replace(/^QWS/, "QS"))] : [];
     return [{
       id: product.id,
       slug: product.slug,
@@ -262,8 +268,8 @@ export function buildProductSearchIndex(
       categorySlug: category.slug,
       image: publicProduct.image,
       imageAlt: product.name,
-      models: Array.from(new Set(modelNames)),
-      aliases: Array.from(new Set(aliasesByProductId.get(product.id) ?? [])),
+      models: Array.from(new Set(displayModels)),
+      aliases: Array.from(new Set([...aliases, ...legacyAliases])),
     }];
   }));
 }

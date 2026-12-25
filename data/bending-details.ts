@@ -79,7 +79,7 @@ export const bendingProductDetails: Partial<Record<string, ProductDetailContent>
       ],
       "rows": [
         [
-          "QS-1.5 x 1000",
+          "QWS-1.5 x 1000",
           "60 deg",
           "0.3-1.5 mm",
           "1000 mm",
@@ -87,7 +87,7 @@ export const bendingProductDetails: Partial<Record<string, ProductDetailContent>
           "1650 x 680 x 1350mm"
         ],
         [
-          "QS-1.5 x 1300",
+          "QWS-1.5 x 1300",
           "60 deg",
           "0.3-1.5 mm",
           "1300 mm",
@@ -95,7 +95,7 @@ export const bendingProductDetails: Partial<Record<string, ProductDetailContent>
           "1980 x 800 x 1350mm"
         ],
         [
-          "QS-1.5 x 1500",
+          "QWS-1.5 x 1500",
           "60 deg",
           "0.3-1.5 mm",
           "1500 mm",
@@ -103,7 +103,7 @@ export const bendingProductDetails: Partial<Record<string, ProductDetailContent>
           "2180 x 800 x 1350mm"
         ],
         [
-          "QS-1.5 x 2000",
+          "QWS-1.5 x 2000",
           "60 deg",
           "0.3-1.5 mm",
           "2000 mm",
@@ -111,7 +111,7 @@ export const bendingProductDetails: Partial<Record<string, ProductDetailContent>
           "2680 x 800 x 1350mm"
         ],
         [
-          "QS-1.5 x 2500",
+          "QWS-1.5 x 2500",
           "60 deg",
           "0.3-1.5 mm",
           "2500 mm",

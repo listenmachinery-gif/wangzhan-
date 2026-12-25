@@ -82,7 +82,7 @@ export const BENDING_COMPARISON_TABLES = [
           "1,300 / 1,500 / 2,000 / 2,500 mm",
         ],
         ["Published sheet rating at 2,500 mm", "0.1-4mm", "0.1-1.5 mm", "0.1-1.5 mm", "0.1-1.5 mm"],
-        ["Corresponding 2,500 mm model", "HWS-4 × 2500", "DWS-1.5 × 2500", "QS-1.5 × 2500", "WS-1.5X2500B"],
+        ["Corresponding 2,500 mm model", "HWS-4 × 2500", "DWS-1.5 × 2500", "QWS-1.5 × 2500", "WS-1.5X2500B"],
       ],
     },
   },

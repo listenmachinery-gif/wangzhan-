@@ -1,3 +1,4 @@
+import { isFoldingMachine } from "@/lib/product-detail/folding";
 import { hydraulicPressBrakeCopy, isHydraulicPressBrake } from "@/lib/product-detail/hydraulic-press-brake-copy";
 import type { ProductDetailPageContent } from "@/lib/product-detail/schema";
 import { resolveProductDetailSeo } from "@/lib/product-detail/seo";
@@ -25,6 +26,7 @@ export function ProductDetailStructuredData({
   const pageUrl = productPublicUrl(content.slug);
   const breadcrumbId = `${pageUrl}#breadcrumb`;
   const seo = resolveProductDetailSeo(content);
+  const folding = isFoldingMachine(content.slug);
   const isShearingProduct = isShearingProductDetail(content.slug);
   const brake = isHydraulicPressBrake(content.slug) ? hydraulicPressBrakeCopy[content.slug] : null;
   const table = content.sections["technical-specifications"];
@@ -67,14 +69,19 @@ export function ProductDetailStructuredData({
         name: "Shearing Machines",
         item: `${SITE_URL}/products/series/shearing-machines`,
       }] : []),
-      ...(brake ? [{ "@type": "ListItem", position: 3, name: "Bending Machines", item: `${SITE_URL}/products/series/bending-machines` }] : []),
-      { "@type": "ListItem", position: isShearingProduct || brake ? 4 : 3, name: pageName, item: pageUrl },
+      ...(brake || folding ? [{ "@type": "ListItem", position: 3, name: "Bending Machines", item: `${SITE_URL}/products/series/bending-machines` }] : []),
+      { "@type": "ListItem", position: isShearingProduct || brake || folding ? 4 : 3, name: pageName, item: pageUrl },
     ],
   };
 
   return <>
     <script data-organization-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: serialize(organizationSchema) }} />
     <script data-webpage-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: serialize(webpageSchema) }} />
+    {folding ? <script data-product-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: serialize({
+      "@context": "https://schema.org", "@type": "Product", "@id": `${pageUrl}#product`,
+      name: pageName, description: seo.description, url: pageUrl, image: absoluteUrl(content.hero.image),
+      brand: { "@type": "Brand", name: "ZYRON" },
+    }) }} /> : null}
     {brake ? <script data-model-list-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: serialize({
       "@context": "https://schema.org", "@type": "ItemList", "@id": `${pageUrl}#models`,
       name: `${brake.model} listed press brake models`,

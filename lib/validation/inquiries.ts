@@ -63,6 +63,7 @@ const standardInquirySchema = z.object({
   productId: optionalText(200),
   productSlug: optionalSlug,
   productName: optionalText(200),
+  modelSeries: optionalText(20),
   material: optionalText(200),
   thicknessRange: optionalText(100),
   workingLength: optionalText(100),

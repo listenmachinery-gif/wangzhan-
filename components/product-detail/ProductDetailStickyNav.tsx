@@ -18,7 +18,7 @@ const labels: Record<ProductDetailAnchor, string> = {
   "request-a-quote": "Request a Quote",
 };
 
-export function ProductDetailStickyNav({ anchors = PRODUCT_DETAIL_ANCHORS, preserveHash = false }: { anchors?: readonly ProductDetailAnchor[]; preserveHash?: boolean }) {
+export function ProductDetailStickyNav({ anchors = PRODUCT_DETAIL_ANCHORS, preserveHash = false, foldedParts = false }: { anchors?: readonly ProductDetailAnchor[]; preserveHash?: boolean; foldedParts?: boolean }) {
   const [active, setActive] = useState<ProductDetailAnchor>(anchors[0] ?? "overview");
 
   useEffect(() => {
@@ -48,7 +48,7 @@ export function ProductDetailStickyNav({ anchors = PRODUCT_DETAIL_ANCHORS, prese
               aria-current={active === anchor ? "location" : undefined}
               className={`shrink-0 border-b-2 py-1 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#80C900] ${active === anchor ? "border-[#80C900] text-[#20242A]" : "border-transparent text-neutral-600 hover:text-[#5F9500]"}`}
             >
-              {labels[anchor]}
+              {foldedParts && anchor === "material-versatility" ? "Folded Parts" : labels[anchor]}
             </Link>
           ))}
         </nav>

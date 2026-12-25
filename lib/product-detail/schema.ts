@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { foldingIcons, isFoldingMachine } from "@/lib/product-detail/folding";
 import { pressBrakeIconKeys } from "@/lib/product-detail/press-brake-icons";
 
 export const PRODUCT_DETAIL_ANCHORS = [
@@ -77,7 +78,7 @@ export const productDetailPageContentSchema = z.object({
   sections: z.object({
     overview: sectionHeading.extend({
       paragraphs: z.array(text).min(1).max(6),
-      highlights: z.array(z.object({ label: shortText, value: shortText, ...cardMedia, iconKey: z.enum(pressBrakeIconKeys).optional() }).strict()).max(8),
+      highlights: z.array(z.object({ label: shortText, value: shortText, ...cardMedia, iconKey: z.enum(pressBrakeIconKeys).optional(), foldingIcon: z.enum(foldingIcons).optional() }).strict()).max(8),
       image: image,
     }).strict(),
     "core-advantages": sectionHeading.extend({
@@ -88,14 +89,16 @@ export const productDetailPageContentSchema = z.object({
         image: optionalMediaUrl,
         imageAlt: optionalShortText,
         iconKey: z.enum(pressBrakeIconKeys).optional(),
+        foldingIcon: z.enum(foldingIcons).optional(),
       }).strict()).min(1).max(12),
     }).strict(),
     "product-details": sectionHeading.extend({
       links: z.array(editorialLink).max(6).optional(),
+      machineFigure: image.optional(),
       items: z.array(z.object({
         id,
-        image: mediaUrl,
-        alt: shortText,
+        image: optionalMediaUrl,
+        alt: optionalShortText,
         caption: optionalShortText,
         componentName: shortText,
         technicalDescription: text,
@@ -166,7 +169,7 @@ export const productDetailPageContentSchema = z.object({
       }).strict()).min(1).max(12),
     }).strict().optional(),
     "request-a-quote": sectionHeading.extend({
-      services: z.array(z.object({ id, number: shortText, title: shortText, description: text, ...cardMedia }).strict()).min(1).max(8),
+      services: z.array(z.object({ id, number: shortText, title: shortText, description: text, ...cardMedia, foldingIcon: z.enum(foldingIcons).optional() }).strict()).min(1).max(8),
       formHeading: shortText,
       formDescription: text,
       submitLabel: shortText,
@@ -190,7 +193,13 @@ export const productDetailPageContentSchema = z.object({
     robotsIndex: z.boolean(),
     targetKeyword: optionalShortText.optional(),
   }).strict(),
-}).strict();
+}).strict().superRefine((content, context) => {
+  const details = content.sections["product-details"];
+  if (isFoldingMachine(content.slug) && details.machineFigure) return;
+  details.items.forEach((item, index) => {
+    if (!item.image || !item.alt) context.addIssue({ code: "custom", path: ["sections", "product-details", "items", index], message: "Detail photos require a URL and alt text." });
+  });
+});
 
 export type ProductDetailPageContent = z.infer<typeof productDetailPageContentSchema>;
 

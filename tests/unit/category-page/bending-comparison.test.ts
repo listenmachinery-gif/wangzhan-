@@ -55,7 +55,7 @@ describe("bending comparison", () => {
       "Corresponding 2,500 mm model",
       "HWS-4 × 2500",
       "DWS-1.5 × 2500",
-      "QS-1.5 × 2500",
+      "QWS-1.5 × 2500",
       "WS-1.5X2500B",
     ]);
   });

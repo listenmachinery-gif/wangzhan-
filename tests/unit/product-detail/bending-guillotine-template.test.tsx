@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 
+import { isFoldingMachine } from "@/lib/product-detail/folding";
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -33,13 +34,21 @@ describe("bending product detail presentation scope", () => {
       "data-product-detail-page",
       slug,
     );
-    expect(container.querySelectorAll("[data-hydraulic-hero-title-line]")).toHaveLength(2);
+    expect(container.querySelectorAll("[data-hydraulic-hero-title-line]")).toHaveLength(isFoldingMachine(slug) ? 0 : 2);
     expect(container.querySelector("script[data-product-schema]")?.textContent).toContain('"@type":"Product"');
-    expect(container.querySelector("script[data-webpage-schema]")).not.toBeInTheDocument();
+    if (isFoldingMachine(slug)) {
+      expect(container.querySelector("script[data-webpage-schema]")).toBeInTheDocument();
+      const breadcrumb = JSON.parse(container.querySelector("script[data-breadcrumb-schema]")!.textContent!);
+      expect(breadcrumb.itemListElement).toHaveLength(4);
+      expect(container.querySelector("#optional-configurations")).not.toBeInTheDocument();
+      expect(container.querySelector('a[href="#optional-configurations"]')).not.toBeInTheDocument();
+    } else {
+      expect(container.querySelector("script[data-webpage-schema]")).not.toBeInTheDocument();
+    }
   });
 
   it.each(BENDING_GUILLOTINE_TARGETS)(
-    "stacks each Material Versatility image above its existing copy for $slug",
+    "renders authorized material images only for $slug",
     ({ slug, name }) => {
       const page = content(slug, name);
       page.sections["material-versatility"].items = [{
@@ -64,7 +73,9 @@ describe("bending product detail presentation scope", () => {
       ).toBe(true);
       expect(
         [...cards].every((card) =>
-          card.querySelector("[data-material-image]")?.className.includes("aspect-[1.45/1]"),
+          isFoldingMachine(slug)
+            ? !card.querySelector("[data-material-image]")
+            : card.querySelector("[data-material-image]")?.className.includes("aspect-[1.45/1]"),
         ),
       ).toBe(true);
       expect(

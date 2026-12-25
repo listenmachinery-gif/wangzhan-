@@ -1,5 +1,6 @@
 "use client";
 
+import { foldingSeriesCodes, isFoldingMachine } from "@/lib/product-detail/folding";
 import { isHydraulicPressBrake } from "@/lib/product-detail/hydraulic-press-brake-copy";
 import { ArrowRight } from "lucide-react";
 import { useState, type FormEvent } from "react";
@@ -20,11 +21,13 @@ export function ProductDetailInquiry({ content, productName, productId, slug }: 
   const [message, setMessage] = useState("");
   const publicSlug = productPublicSlug(slug);
   const publicPath = productPublicPath(slug);
+  const modelSeries = isFoldingMachine(slug) ? foldingSeriesCodes[slug] : undefined;
+  const verifyIdentity = Boolean(modelSeries) || isHydraulicPressBrake(slug);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (state === "sending") return;
-    if (isHydraulicPressBrake(slug) && !productId) {
+    if (verifyIdentity && !productId) {
       setState("error");
       setMessage("Select your machine again before sending the inquiry.");
       return;
@@ -48,6 +51,7 @@ export function ProductDetailInquiry({ content, productName, productId, slug }: 
           productId,
           productSlug: publicSlug,
           productName,
+          ...(modelSeries ? { modelSeries } : {}),
           requirement: value(data, "requirement"),
           sourcePage: publicPath,
           website: value(data, "website"),
@@ -66,8 +70,9 @@ export function ProductDetailInquiry({ content, productName, productId, slug }: 
 
   const fields = content.fields;
   return (
-    <form aria-label={`Request a quote for ${productName}`} onSubmit={submit} noValidate={!isHydraulicPressBrake(slug)} className="bg-white p-6 text-[#22262B] shadow-[0_24px_70px_rgba(10,18,24,0.18)] sm:p-8 lg:p-10">
-      {isHydraulicPressBrake(slug) ? <><input type="hidden" name="productId" value={productId} /><input type="hidden" name="productSlug" value={publicSlug} /><input type="hidden" name="productName" value={productName} /></> : null}
+    <form aria-label={`Request a quote for ${productName}`} onSubmit={submit} noValidate={!verifyIdentity} className="bg-white p-6 text-[#22262B] shadow-[0_24px_70px_rgba(10,18,24,0.18)] sm:p-8 lg:p-10">
+      {verifyIdentity ? <><input type="hidden" name="productId" value={productId} /><input type="hidden" name="productSlug" value={publicSlug} /><input type="hidden" name="productName" value={productName} /></> : null}
+      {modelSeries ? <input type="hidden" name="modelSeries" value={modelSeries} /> : null}
       <input className="sr-only" readOnly name="productInterest" value={productName} />
       <input className="sr-only" readOnly name="sourcePage" value={publicPath} />
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5F9500]">Request a Quote</p>

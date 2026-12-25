@@ -666,7 +666,7 @@ export default function PneumaticFoldingMachineSolutionPage({
               Send Your Pneumatic Folding Requirement
             </h3>
             <p className="mt-5 text-sm leading-7 text-zinc-400">
-              Share the sheet, folding length, angle, daily quantity and available compressor information. An engineer can then compare the QS models against the application.
+              Share the sheet, folding length, angle, daily quantity and available compressor information. An engineer can then compare the QWS models against the application.
             </p>
             <Link
               href="/contact"
@@ -702,7 +702,7 @@ export default function PneumaticFoldingMachineSolutionPage({
           <SectionIntro
             label="Verified Data"
             title="Technical Specifications"
-            text="The original QS model parameters are shown without changing their stored values."
+            text="The original QWS model parameters are shown without changing their stored values."
           />
           <div className="mt-12 max-w-full overflow-x-auto border border-neutral-200 bg-white shadow-[0_18px_55px_rgba(15,23,42,0.05)]">
             <table className="min-w-[980px] w-full border-collapse text-center text-sm">

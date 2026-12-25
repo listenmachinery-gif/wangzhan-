@@ -1,3 +1,4 @@
+import { isFoldingMachine } from "@/lib/product-detail/folding";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -64,7 +65,7 @@ describe("cloneGuillotineContentForBendingMachine", () => {
         description: targetConfig.seoDescription,
         canonical: `/products/${targetConfig.slug}`,
       });
-      expect(metadata.title).toBe(targetConfig.seoTitle);
+      expect(metadata.title).toEqual(isFoldingMachine(targetConfig.slug) ? { absolute: targetConfig.seoTitle } : targetConfig.seoTitle);
       expect(metadata.description).toBe(targetConfig.seoDescription);
       expect(metadata.alternates?.canonical).toBe(`https://www.zyroncnc.com/products/${targetConfig.slug}`);
       expect(BENDING_PRODUCT_DETAIL_RELEASE_FINGERPRINT).toBe(

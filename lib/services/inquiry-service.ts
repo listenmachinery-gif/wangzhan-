@@ -3,6 +3,7 @@ import "server-only";
 import { randomBytes, randomUUID } from "node:crypto";
 import { Prisma, type Lead, type PrismaClient } from "@prisma/client";
 
+import { foldingSeriesCodes, isFoldingMachine } from "@/lib/product-detail/folding";
 import { isHydraulicPressBrake } from "@/lib/product-detail/hydraulic-press-brake-copy";
 import { getPublishedProductBySlug } from "@/lib/repositories/product-repository";
 import { db } from "@/lib/db/client";
@@ -75,10 +76,11 @@ export class InquiryService {
     if (hasInquiryHoneypot(rawPayload)) return receipt(null);
     const input = parseInquiryPayload(rawPayload);
 
+    let modelSeries: string | undefined;
     if (input.kind === "STANDARD") {
       const fromProduct = input.sourcePage?.split(/[?#]/)[0].match(/^\/products\/([^/]+)$/)?.[1];
-      const slug = fromProduct && isHydraulicPressBrake(fromProduct) ? fromProduct : input.productSlug;
-      if (slug && isHydraulicPressBrake(slug)) {
+      const slug = fromProduct && (isHydraulicPressBrake(fromProduct) || isFoldingMachine(fromProduct)) ? fromProduct : input.productSlug;
+      if (slug && (isHydraulicPressBrake(slug) || isFoldingMachine(slug))) {
         const product = await getPublishedProductBySlug(slug, { database: this.database });
         if (product?.source !== "database" || input.productId !== product.id || input.productSlug !== slug) {
           throw new InquiryProductSelectionError("Select your machine again before sending the inquiry.");
@@ -87,6 +89,7 @@ export class InquiryService {
         input.productName = name;
         input.productInterest = name;
         input.productSlug = slug;
+        if (isFoldingMachine(slug)) modelSeries = foldingSeriesCodes[slug];
       }
     }
 
@@ -97,6 +100,7 @@ export class InquiryService {
       input.productInterest ? `Product interest: ${input.productInterest}` : null,
       input.productName ? `Product name: ${input.productName}` : null,
       input.productId ? `Product ID: ${input.productId}` : null,
+      modelSeries ? `Model series: ${modelSeries}` : null,
       input.productSlug ? `Product slug: ${input.productSlug}` : null,
     ].filter((line): line is string => Boolean(line)) : [];
     const message = contextLines.length ? `${contextLines.join("\n")}\n\n${input.message}` : input.message;
