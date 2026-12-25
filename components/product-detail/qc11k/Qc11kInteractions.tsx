@@ -25,7 +25,7 @@ function Thumbnail({ item, cover = false }: { item: Qc11kImage; cover?: boolean 
 export function Qc11kImageView({ item, priority, cover = false }: { item: Qc11kImage; priority?: boolean; cover?: boolean }) {
   const cms = item.src.startsWith("/api/media/");
   return <picture>
-    {cms ? <source media="(max-width: 760px)" srcSet={`${item.src}?variant=thumbnail`} /> : null}
+    {cms ? <source media="(max-width: 760px), (max-resolution: 1dppx) and (max-width: 1920px)" srcSet={`${item.src}?variant=thumbnail`} /> : null}
     <Image unoptimized={cms} src={item.src} alt={item.alt} fill sizes="(min-width: 1024px) 55vw, 100vw"
       loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} className={cover ? "qc-cover" : ""} />
   </picture>;
