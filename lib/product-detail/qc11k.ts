@@ -40,7 +40,7 @@ export function qc11kModels(specs: Specifications): Qc11kModel[] {
 }
 
 export const modelName = (model: Pick<Qc11kModel, "thickness" | "length">) => `${model.thickness} × ${model.length}`;
-export const dimensionText = (model: Qc11kModel, formatted = true) => model.dimensions?.map((number) => formatted ? formatNumber(number) : number).join(" × ") ?? DIMENSIONS_PENDING;
+export const dimensionText = (model: Pick<Qc11kModel, "dimensions">, formatted = true) => model.dimensions?.map((number) => formatted ? formatNumber(number) : number).join(" × ") ?? DIMENSIONS_PENDING;
 
 export const specHeaders = ["Model (mm)", "Listed thickness (mm)", "Cutting length (mm)", "Rake angle", "Backgauge stroke (mm)", "Motor power (kW)", "L × W × H (mm)"];
 export function specValues(model: Qc11kModel, formatted = true) {
@@ -54,7 +54,7 @@ export function qc11kCsv(models: Qc11kModel[]) {
     .join("\r\n");
 }
 
-export function defaultComparison(models: Qc11kModel[], selected: Qc11kModel): [string, string] {
+export function defaultComparison(models: Pick<Qc11kModel, "key" | "length" | "thickness">[], selected: Pick<Qc11kModel, "key" | "length" | "thickness">): [string, string] {
   const alternative = models.filter((model) => model.key !== selected.key)
     .sort((a, b) => Math.abs(a.length - selected.length) - Math.abs(b.length - selected.length)
       || Math.abs(a.thickness - selected.thickness) - Math.abs(b.thickness - selected.thickness))[0];
@@ -62,9 +62,10 @@ export function defaultComparison(models: Qc11kModel[], selected: Qc11kModel): [
   return alternative.thickness <= selected.thickness ? [alternative.key, selected.key] : [selected.key, alternative.key];
 }
 
-export function quoteRequirement(requirement: string, model: string | null, options: string[], request?: { thickness: number; length: number }) {
+export function quoteRequirement(requirement: string, model: string | null, options: string[], request?: { thickness: number; length: number }, family = "QC11K", engineeringReview = false) {
   const summary = [
-    model ? `Model for review: QC11K ${model} mm` : request ? `Capacity review requested: ${request.thickness} mm plate over a ${formatNumber(request.length)} mm cut` : null,
+    model ? `Model for review: ${family} ${model} mm` : request ? `Capacity review requested: ${request.thickness} mm plate over a ${formatNumber(request.length)} mm cut` : null,
+    engineeringReview ? "Engineering review required for cutting lengths over 6,000 mm." : null,
     options.length ? `Options for compatibility review: ${options.join("; ")}` : null,
   ].filter(Boolean);
   return summary.length ? `${summary.join("\n")}\n\n${requirement}` : requirement;

@@ -1,3 +1,4 @@
+import { qc12yDescription, qc12yModels, QC12Y_NAME, QC12Y_SLUG, QC12Y_TITLE } from "@/lib/product-detail/qc12y";
 import { qc11kDescription, qc11kModels, QC11K_NAME, QC11K_SLUG, QC11K_TITLE } from "@/lib/product-detail/qc11k";
 import { isFoldingMachine } from "@/lib/product-detail/folding";
 import { hydraulicPressBrakeCopy, isHydraulicPressBrake } from "@/lib/product-detail/hydraulic-press-brake-copy";
@@ -44,21 +45,25 @@ export function ProductDetailStructuredData({
     url: `${SITE_URL}/`,
   };
   const qc11k = premiumQc11k && content.slug === QC11K_SLUG;
+  const qc12y = premiumQc11k && content.slug === QC12Y_SLUG;
+  const premiumAbout = qc12y
+    ? { "@type": "Thing", name: `ZYRON QC12Y ${QC12Y_NAME}`, alternateName: "QC12Y Hydraulic Swing Beam Shearing Machine" }
+    : { "@type": "Thing", name: `ZYRON QC11K ${QC11K_NAME}`, alternateName: "QC11K Hydraulic Guillotine Shearing Machine" };
   const webpageSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "@id": `${pageUrl}#webpage`,
     url: pageUrl,
-    name: qc11k ? QC11K_TITLE : pageName,
-    description: qc11k ? qc11kDescription(qc11kModels(table).length) : seo.description,
+    name: qc12y ? QC12Y_TITLE : qc11k ? QC11K_TITLE : pageName,
+    description: qc12y ? qc12yDescription(qc12yModels(table).length) : qc11k ? qc11kDescription(qc11kModels(table).length) : seo.description,
     primaryImageOfPage: {
       "@type": "ImageObject",
       url: absoluteUrl(content.hero.image),
     },
     publisher: { "@id": ORGANIZATION_ID },
     breadcrumb: { "@id": breadcrumbId },
-    about: qc11k ? { "@type": "Thing", name: `ZYRON QC11K ${QC11K_NAME}`, alternateName: "QC11K Hydraulic Guillotine Shearing Machine" } : { "@type": "Thing", name: pageName },
-    ...(qc11k ? { inLanguage: "en" } : {}),
+    about: qc11k || qc12y ? premiumAbout : { "@type": "Thing", name: pageName },
+    ...(qc11k || qc12y ? { inLanguage: "en" } : {}),
     ...(brake ? { mainEntity: { "@id": `${pageUrl}#models` } } : {}),
   };
   const breadcrumbSchema = {

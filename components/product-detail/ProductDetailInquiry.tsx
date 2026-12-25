@@ -19,7 +19,7 @@ function value(form: FormData, key: string) {
   return typeof item === "string" ? item.trim() : "";
 }
 
-type Qc11kSelection = { model: string | null; options: string[]; requestedSize?: { thickness: number; length: number } };
+type Qc11kSelection = { family?: "QC11K" | "QC12Y"; engineeringReview?: boolean; model: string | null; options: string[]; requestedSize?: { thickness: number; length: number } };
 
 export function ProductDetailInquiry({ content, productName, productId, slug, qc11k }: { content: QuoteContent; productName: string; productId: string; slug: string; qc11k?: Qc11kSelection }) {
   const [state, setState] = useState<SubmitState>("idle");
@@ -27,7 +27,7 @@ export function ProductDetailInquiry({ content, productName, productId, slug, qc
   const publicSlug = productPublicSlug(slug);
   const publicPath = productPublicPath(slug);
   const modelSeries = isFoldingMachine(slug) ? foldingSeriesCodes[slug] : undefined;
-  const tracking = useInquiryTracking("qc11k-product-detail", slug);
+  const tracking = useInquiryTracking(qc11k?.family === "QC12Y" ? "qc12y-product-detail" : "qc11k-product-detail", slug);
   const verifyIdentity = Boolean(qc11k || modelSeries) || isHydraulicPressBrake(slug);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -58,7 +58,7 @@ export function ProductDetailInquiry({ content, productName, productId, slug, qc
           productSlug: publicSlug,
           productName,
           ...(modelSeries ? { modelSeries } : {}),
-          requirement: qc11k ? quoteRequirement(String(data.get("requirement") ?? ""), qc11k.model, qc11k.options, qc11k.requestedSize) : value(data, "requirement"),
+          requirement: qc11k ? quoteRequirement(String(data.get("requirement") ?? ""), qc11k.model, qc11k.options, qc11k.requestedSize, qc11k.family, qc11k.engineeringReview) : value(data, "requirement"),
           sourcePage: publicPath,
           website: value(data, "website"),
         }),

@@ -1,0 +1,248 @@
+{
+  "hero": [
+    {
+      "key": "swing-beam-front-left",
+      "src": "/api/media/cmwvz3s7b000807kwtkp8nac7",
+      "alt": "ZYRON hydraulic swing beam shear with NC controls, sheet guard and foot pedal"
+    },
+    {
+      "key": "swing-beam-front-right",
+      "src": "/api/media/cmxgwxsi8004w07lbqh7606oy",
+      "alt": "Right side of the ZYRON swing beam shear showing the worktable and blade clearance controls"
+    }
+  ],
+  "faq": [
+    {
+      "title": "Which swing beam shears can make a 4 m cut?",
+      "description": "ZYRON lists seven QC12Y models with a 4,000 mm cutting length. Their nominal thicknesses are 4, 6, 8, 10, 12, 16 and 20 mm. Confirm the material grade and tensile strength before choosing a model."
+    },
+    {
+      "title": "How do the 6 × 3200 and 8 × 3200 models compare?",
+      "description": "At a 3,200 mm cutting length, the ZYRON 6 × 3200 lists 12 strokes per minute and a 7.5 kW motor. The 8 × 3200 lists 8 strokes per minute and an 11 kW motor. Both specify a 20–600 mm backgauge range and a 1°30′ cutting angle."
+    },
+    {
+      "title": "Which QC12Y models offer an 8 m cut?",
+      "description": "ZYRON lists 12 × 8000 and 16 × 8000 for an 8,000 mm cut. Both require engineering review. The 40 mm models are listed at 2,500 and 3,200 mm. No listed model combines 40 mm with 8,000 mm."
+    },
+    {
+      "title": "Can a 6 mm swing beam shear cut 6 mm stainless steel?",
+      "description": "A nominal 6 mm rating alone cannot establish stainless steel capacity. Send the exact grade, tensile strength, thickness and cut length so ZYRON can verify the combination."
+    },
+    {
+      "title": "How does a swing beam shear differ from a guillotine shear?",
+      "description": "On a hydraulic swing beam shear, the upper blade follows an arc around the beam pivots. A guillotine shear guides the blade along a nearly straight path. Compare both designs for the required material, cut length and changeover needs."
+    },
+    {
+      "title": "Is blade clearance adjustable?",
+      "description": "Yes. Blade clearance is the gap between the cutting edges. The QC12Y offers clearance adjustment, with a motorized option on compatible configurations. The cutting angle in the table is a separate specification for each model."
+    },
+    {
+      "title": "Do 12 strokes per minute mean 12 finished blanks?",
+      "description": "The listed stroke rate describes machine motion. To estimate finished parts per shift, include loading, positioning, discharge, changes in blank size and the number of cuts per part."
+    },
+    {
+      "title": "What information do I need for a quotation?",
+      "description": "Include the material grade, tensile strength, maximum thickness, longest cut, blank depth and target quantity per shift. Add controller preferences, feeding and support requirements, site power and delivery destination for a model-specific quotation."
+    }
+  ],
+  "engineering": [
+    {
+      "key": "e21s",
+      "src": "/api/media/cmxgz0keo000a08l8mlwhizha",
+      "alt": "ESTUN E21S NC controller with push buttons and selector switches",
+      "cmsId": "hydraulic-drive-system",
+      "title": "NC control · Set the blank width",
+      "description": "Enter the required width on the ESTUN E21S. The controller positions the backgauge so the operator can run a batch of matching panels without measuring each blank by hand."
+    },
+    {
+      "key": "sheet-hold-downs",
+      "src": "/api/media/cmxgz1wup000c08l8gfqnvomk",
+      "alt": "Sheet hold-downs along the front of the swing beam shear",
+      "cmsId": "guillotine-cutting-structure",
+      "title": "Hold-downs · Keep the sheet in position",
+      "description": "The hold-downs secure the sheet before the upper blade swings through its cutting arc. For coated panels, tell us which face will remain visible after forming."
+    },
+    {
+      "key": "motor-and-pump",
+      "src": "/api/media/cmxgz3oyk000e08l8tgrz3d7c",
+      "alt": "Electric motor and pump on the hydraulic power unit",
+      "cmsId": "hold-down-device",
+      "title": "Motor and pump · Match the drive to the job",
+      "description": "The motor drives the hydraulic pump that powers the cutting stroke. Compare the motor ratings for your sheet size and confirm site voltage and frequency before ordering."
+    },
+    {
+      "key": "valve-assembly",
+      "src": "/api/media/cmxgz4n6k000g08l8e3bhzjhb",
+      "alt": "Hydraulic valve assembly with pressure gauge and adjustment knob",
+      "cmsId": "back-gauge-positioning",
+      "title": "Hydraulics · Power the swing beam",
+      "description": "The valve assembly directs oil to the hydraulic cylinders. The upper beam pivots around its supports, moving the blade progressively across the sheet."
+    },
+    {
+      "key": "electrical-cabinet",
+      "src": "/api/media/cmxgz5mrw000i08l8bn0z9may",
+      "alt": "Electrical cabinet with circuit breakers, contactors and terminal blocks",
+      "cmsId": "front-support-arms",
+      "title": "Electrical cabinet · Plan the electrical connection",
+      "description": "The cabinet houses switching devices, circuit protection and terminal blocks. Request the electrical drawing for the selected controller, drive and feeding equipment."
+    },
+    {
+      "key": "backgauge",
+      "src": "/api/media/cmxgz6feg000k08l8mxg2d2fz",
+      "alt": "Motor-driven backgauge behind the QC12Y shear table",
+      "cmsId": "blade-clearance-adjustment",
+      "title": "Backgauge · Check the depth of each blank",
+      "description": "The motorized backgauge locates the far edge of the sheet. On the 6 × 3200 model, its listed range is 20–600 mm. The 3,200 mm dimension is the length of the cut."
+    }
+  ],
+  "options": [
+    {
+      "key": "front-feeding",
+      "src": "/api/media/cmxh941e8000b07jvejgijhr7",
+      "alt": "Front feeding table with brush supports and transfer balls",
+      "cmsId": "cnc-control-system",
+      "title": "CNC front feeding",
+      "description": "Feed sheets to successive cut positions from the front. Specify sheet size, blank sequence and the space available for loading."
+    },
+    {
+      "key": "delem-dac-310t",
+      "src": "/api/media/cmxh9l8zy000408l03l2ydla4",
+      "alt": "Delem DAC-310T touchscreen controller with an emergency stop button",
+      "cmsId": "automatic-blade-gap",
+      "title": "Delem DAC-310T",
+      "description": "Set backgauge positions on a touchscreen. Confirm the functions and axes offered with the selected machine."
+    },
+    {
+      "key": "guarding",
+      "src": "/api/media/cmxg1umc5000408l2rqrhk56f",
+      "alt": "Perforated green front guard and vertical sensor at the cutting area",
+      "cmsId": "automatic-rake-angle",
+      "title": "Cutting area protection",
+      "description": "Review the front guard and sensor arrangement for your feeding method. Confirm the protective equipment included in the quotation."
+    },
+    {
+      "key": "motorized-blade-gap",
+      "src": "/api/media/cmxhdc7ey000008kzjdu0n3xu",
+      "alt": "Motor and gearbox for powered blade clearance adjustment",
+      "cmsId": "servo-backgauge",
+      "title": "Motorized blade gap",
+      "description": "Adjust the blade clearance under power when changing sheet thickness. Confirm compatibility with the selected controller."
+    },
+    {
+      "key": "pneumatic-support",
+      "src": "/api/media/cmxhctsnt000007l7seeqdlim",
+      "alt": "Rear sheet support assembly and green discharge chutes",
+      "cmsId": "extended-backgauge",
+      "title": "Pneumatic sheet support",
+      "description": "Support thin sheets as they reach the backgauge. Specify blank depth and how the cut pieces will be collected."
+    },
+    {
+      "key": "backgauge-drive",
+      "src": "/api/media/cmxg1vi91000608l2rre36e3y",
+      "alt": "Backgauge drive motor with its electrical connections",
+      "cmsId": "pneumatic-sheet-support",
+      "title": "Backgauge drive",
+      "description": "Match the drive to the travel range and the changes in blank width between cuts. Confirm the proposed motor and control package."
+    }
+  ],
+  "applications": [
+    {
+      "key": "electrical-enclosures",
+      "src": "/api/media/cmxkf80v9000008jw9pui27gs",
+      "alt": "Assembly floor for electrical control cabinets and switchgear",
+      "cmsId": "sheet-metal-workshops",
+      "title": "Electrical enclosures",
+      "description": "Cut blanks for cabinet doors, side panels and mounting plates. Repeated backgauge settings keep panel sizes consistent before punching and bending."
+    },
+    {
+      "key": "hvac-ductwork",
+      "src": "/api/media/cmxkfb37u000208jwm8y8es62",
+      "alt": "Galvanized rectangular duct sections on a fabrication floor",
+      "cmsId": "hvac-duct",
+      "title": "HVAC ductwork",
+      "description": "Cut galvanized sheets to size for rectangular ducts, ventilation housings and air handling panels before seam forming and folding."
+    },
+    {
+      "key": "commercial-kitchens",
+      "src": "/api/media/cmxkfbt2e000408jw8wkhzaga",
+      "alt": "Stainless steel commercial kitchen equipment on an assembly line",
+      "cmsId": "electrical-cabinet",
+      "title": "Commercial kitchens",
+      "description": "Prepare stainless steel blanks for worktops, shelves and extraction hoods. Specify the visible face and surface finish when requesting sheet support."
+    },
+    {
+      "key": "appliance-factory",
+      "src": "/api/media/cmxkfcg9l000608jwo4ilo0x9",
+      "alt": "Washing machine housings and components on an assembly line",
+      "cmsId": "stainless-kitchen",
+      "title": "Home appliances",
+      "description": "Cut blanks for washing machine housings, refrigerator sides and oven casings before punching and forming."
+    },
+    {
+      "key": "metal-furniture",
+      "src": "/api/media/cmxkffffg000008jhhy61vu47",
+      "alt": "Metal storage cabinets in a furniture manufacturing plant",
+      "cmsId": "metal-doors-windows",
+      "title": "Metal furniture",
+      "description": "Prepare repeated sizes for locker doors, filing cabinets and shelf panels. Group similar widths to reduce backgauge changes between batches."
+    },
+    {
+      "key": "architectural-panels",
+      "src": "/api/media/cmxkfg2f1000208jhb4o02wgc",
+      "alt": "Perforated architectural panels suspended in a finishing workshop",
+      "cmsId": "steel-structure",
+      "title": "Architectural panels",
+      "description": "Size flat sheets and strips for cladding, door skins and flashing before perforating, folding or finishing. Specify coating and surface requirements."
+    }
+  ],
+  "materials": [
+    {
+      "key": "mild-steel",
+      "src": "/api/media/cmxfh0nuw000u07jq2xynj7xu",
+      "alt": "Stack of uncoated mild steel sheets",
+      "cmsId": "mild-steel",
+      "title": "Mild steel",
+      "description": "Confirm steel grade, tensile strength and the full cut length."
+    },
+    {
+      "key": "galvanized-steel",
+      "src": "/api/media/cmxfh2l9e001i07jmousy0par",
+      "alt": "Galvanized sheets with a zinc coating",
+      "cmsId": "stainless-steel",
+      "title": "Galvanized steel",
+      "description": "Identify the base steel, thickness and coating requirements."
+    },
+    {
+      "key": "stainless-steel",
+      "src": "/api/media/cmxfh4fym000o08l36nbcxwwr",
+      "alt": "Brushed stainless steel sheets",
+      "cmsId": "galvanized-sheet",
+      "title": "Stainless steel",
+      "description": "Supply the stainless grade and tensile strength for an independent capacity check."
+    },
+    {
+      "key": "aluminum",
+      "src": "/api/media/cmxfh3lpd000m08l336tbmded",
+      "alt": "Stack of aluminum sheets",
+      "cmsId": "aluminum-plate",
+      "title": "Aluminum",
+      "description": "Include alloy, temper and the permitted surface finish."
+    },
+    {
+      "key": "copper",
+      "src": "/api/media/cmxfh58lf001k07jmy7k3w2c1",
+      "alt": "Copper sheet with a reflective finish",
+      "cmsId": "copper-plate",
+      "title": "Copper",
+      "description": "Tell us the temper and any edge finish requirements."
+    },
+    {
+      "key": "prepainted-steel",
+      "src": "/api/media/cmxfh1m1z001g07jmnjv3c0eg",
+      "alt": "Steel sheets with a green prepainted surface",
+      "cmsId": "brass-sheet",
+      "title": "Prepainted steel",
+      "description": "Identify the coating and the visible face of each blank."
+    }
+  ]
+}

@@ -235,3 +235,13 @@
   .qc-print-sheet .qc-comparison-table { margin-block: 22px; }
   .qc-print-sheet h3 { font-size: 21px; margin-top: 24px; }
 }
+.qc-swing-beam h1 { font-size: clamp(35px, 4.65vw, 76px); }
+.qc-swing-beam .qc-review-note { margin-top: 14px; font-size: 14px; }
+.qc-swing-beam .qc-table-scroll :is(th,td):first-child { position: sticky; left: 0; background: white; }
+.qc-swing-beam .qc-table-scroll thead th:first-child { background: #1e252b; }
+.qc-swing-beam .qc-table-scroll tbody tr:nth-child(even) th:first-child { background: #f2f4f5; }
+.qc-swing-beam .qc-faq h3 { font-size: inherit; line-height: inherit; letter-spacing: normal; }
+@media print {
+  .qc-print-sheet .qc-print-machine { height: 48mm; position: relative; }
+  .qc-print-sheet .qc-print-machine img { object-fit: contain; }
+}

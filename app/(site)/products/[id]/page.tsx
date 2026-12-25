@@ -4,6 +4,7 @@ import { cache } from "react";
 
 import { ProductViewTracker } from "@/components/analytics/ProductViewTracker";
 import { Qc11kPage } from "@/components/product-detail/qc11k/Qc11kPage";
+import { QC12Y_SLUG } from "@/lib/product-detail/qc12y";
 import { QC11K_SLUG } from "@/lib/product-detail/qc11k";
 import { DEFAULT_NAVIGATION } from "@/lib/navigation/default-navigation";
 import { getSiteNavigationView } from "@/lib/repositories/site-navigation-view";
@@ -35,7 +36,7 @@ const loadUnifiedProductPage = cache(async (slug: string) => {
 export async function generateMetadata({ params }: ProductDetailProps): Promise<Metadata> {
   const { id } = await params;
   const page = await loadUnifiedProductPage(id);
-  return page ? productDetailMetadata(page.content, page.content.slug === QC11K_SLUG) : {};
+  return page ? productDetailMetadata(page.content, (page.content.slug === QC11K_SLUG || page.content.slug === QC12Y_SLUG)) : {};
 }
 
 export default async function ProductDetailPage({ params }: ProductDetailProps) {
@@ -60,8 +61,8 @@ export default async function ProductDetailPage({ params }: ProductDetailProps) 
     };
   }
 
-  const qc11k = page.content.slug === QC11K_SLUG;
-  const email = qc11k ? (await getSiteNavigationView()).navigation.footer?.email ?? DEFAULT_NAVIGATION.footer?.email ?? "" : "";
+  const premiumShear = page.content.slug === QC11K_SLUG || page.content.slug === QC12Y_SLUG;
+  const email = premiumShear ? (await getSiteNavigationView()).navigation.footer?.email ?? DEFAULT_NAVIGATION.footer?.email ?? "" : "";
   return (
     <>
       <ProductViewTracker
@@ -70,7 +71,7 @@ export default async function ProductDetailPage({ params }: ProductDetailProps) 
         productName={page.product.name}
         productCategory={page.product.categoryName}
       />
-      {qc11k ? <Qc11kPage content={page.content} productName={page.product.name} email={email} /> : <PageRenderer document={document} />}
+      {premiumShear ? <Qc11kPage content={page.content} productName={page.product.name} email={email} /> : <PageRenderer document={document} />}
     </>
   );
 }
