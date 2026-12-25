@@ -45,7 +45,9 @@ export default async function ProductDetailPage({ params }: ProductDetailProps) 
     const visible = new Set((await listPublishedProductSlugs()).filter(isFoldingMachine).map(productPublicPath));
     visible.delete(productPublicPath(page.content.slug));
     const items = related.items.filter(({ href }) => visible.has(href));
-    const sections = { ...page.content.sections, "related-products": items.length ? { ...related, items } : undefined };
+    const sections = { ...page.content.sections };
+    if (items.length) sections["related-products"] = { ...related, items };
+    else delete sections["related-products"];
     document = {
       ...document,
       nodes: document.nodes.map((node) => node.type === "PRODUCT_DETAIL_PAGE" ? {
