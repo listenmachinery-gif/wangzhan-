@@ -1,3 +1,5 @@
+import { PressBrakeFeatureIcon, PressBrakeQuoteIcon, ProductFeatureIcon } from "@/components/product-detail/ProductFeatureIcon";
+import { pressBrakeIconFor, pressBrakeIcons } from "@/lib/product-detail/press-brake-icons";
 import { isHydraulicPressBrake } from "@/lib/product-detail/hydraulic-press-brake-copy";
 import Image from "next/image";
 import Link from "next/link";
@@ -191,6 +193,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
   const isFootShear = content.slug === "foot-shear";
   const isBendingPage = isBendingGuillotineTarget(content.slug);
   const isHydraulicBrake = isHydraulicPressBrake(content.slug) && Boolean(sections.faq);
+  const brakeIcons = isHydraulicPressBrake(content.slug) ? pressBrakeIcons[content.slug] : undefined;
   const faqSection = sections.faq ?? (isBendingPage ? null : shearingFaqForProduct(content.slug));
   const relatedSection = sections["related-products"] ?? (isBendingPage ? null : shearingRelatedProductsForProduct(content.slug));
   const sectionOrder: readonly ProductDetailAnchor[] = isBendingPage
@@ -277,8 +280,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
           <div className="mt-7 space-y-4 text-base leading-7 text-[#3E444D] sm:text-lg sm:leading-8">{content.hero.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
           <ul className="mt-8 grid gap-3 sm:grid-cols-3">{content.hero.highlights.map((highlight, index) => {
             const Icon = shearingFeatureIcons[highlight] ?? heroIcons[index] ?? BadgeCheck;
-            const media = isHydraulicBrake ? overviewHighlights[index] : null;
-            return <li key={highlight} className="flex items-center gap-3 rounded-xl border border-[#D8DDE2] bg-white/80 p-4 shadow-sm backdrop-blur">{media?.image ? <CardImage src={media.image} alt="" size={48} /> : <Icon aria-hidden="true" className="size-8 shrink-0 text-[#70B500]" strokeWidth={1.8} />}<span className="text-sm font-bold leading-tight">{highlight}</span></li>;
+            return <li key={highlight} className="flex items-center gap-3 rounded-xl border border-[#D8DDE2] bg-white/80 p-4 shadow-sm backdrop-blur">{brakeIcons ? <PressBrakeFeatureIcon slot="hero" iconKey={pressBrakeIconFor(brakeIcons.hero, highlight, "sliders")} /> : <ProductFeatureIcon glyph={Icon} slot="hero" />}<span className="text-sm font-bold leading-tight">{highlight}</span></li>;
           })}</ul>
           <div className="mt-9 flex flex-wrap gap-4">
             <Link href={content.hero.primaryCta.href} className="inline-flex min-h-14 items-center gap-4 rounded-lg bg-[#80C900] px-8 font-bold text-white shadow-[0_10px_22px_rgba(100,165,0,0.2)] transition hover:bg-[#6FB500] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#80C900] focus-visible:ring-offset-2">{content.hero.primaryCta.label}<ArrowRight className="size-5" /></Link>
@@ -304,7 +306,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
             <figure className="relative mx-auto aspect-[1.55/1] w-full self-center"><MachineImage src={sections.overview.image.src} alt={sections.overview.image.alt} /></figure>
             <div className="grid gap-4 sm:grid-cols-3">{overviewHighlights.map((item, index) => {
               const Icon = shearingFeatureIcons[item.label] ?? overviewIcons[index] ?? BadgeCheck;
-              return <article key={item.label} className="rounded-xl border border-[#D9DEE3] bg-white/85 p-5 shadow-sm"><div className="flex items-center gap-3">{item.image ? <CardImage src={item.image} alt={item.imageAlt ?? ""} size={56} /> : <Icon className="size-8 shrink-0 text-[#70B500]" />}<h3 className="font-bold leading-tight">{item.label}</h3></div><p className="mt-3 text-sm leading-6 text-[#555D65]">{item.value}</p></article>;
+              return <article key={item.label} className="rounded-xl border border-[#D9DEE3] bg-white/85 p-5 shadow-sm"><div className="flex items-center gap-3">{brakeIcons ? <PressBrakeFeatureIcon slot="overview" iconKey={item.iconKey ?? pressBrakeIconFor(brakeIcons.overview, item.label, "sliders")} /> : item.image ? <CardImage src={item.image} alt={item.imageAlt ?? ""} size={56} /> : <ProductFeatureIcon glyph={Icon} slot="overview" />}<h3 className="font-bold leading-tight">{item.label}</h3></div><p className="mt-3 text-sm leading-6 text-[#555D65]">{item.value}</p></article>;
             })}</div>
           </div>
         </div>
@@ -318,7 +320,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
           <SectionHeading eyebrow={sections["core-advantages"].eyebrow} title={coreAdvantagesTitle} highlight={coreAdvantagesHighlight} description={isBendingPage ? sections["core-advantages"].description : sections["core-advantages"].description || HYDRAULIC_GUILLOTINE_SECTION_DESCRIPTIONS["core-advantages"]} />
           <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{sections["core-advantages"].items.map((item, index) => {
             const Icon = shearingFeatureIcons[item.title] ?? advantageIcons[index] ?? Settings;
-            return <article key={item.id} className="relative min-h-[270px] overflow-hidden rounded-2xl border border-[#D3D9DE] bg-white/85 p-8 shadow-[0_12px_28px_rgba(60,70,78,0.07)]"><span className="absolute left-0 top-0 rounded-br-2xl bg-[#ECF7DC] px-6 py-3 text-2xl font-bold text-[#3E444D]">{String(index + 1).padStart(2, "0")}</span>{item.image ? <div className="relative ml-auto h-20 w-28"><Image unoptimized={isCmsMedia(item.image)} src={isHydraulicBrake ? thumbnail(item.image) : item.image} alt={item.imageAlt} fill sizes="112px" className="object-contain" /></div> : <Icon aria-hidden="true" className="ml-auto size-16 text-[#70B500]" strokeWidth={1.6} />}<h3 className="mt-6 text-2xl font-bold">{item.title}</h3><span aria-hidden="true" className="mt-4 block h-1 w-14 bg-[#80C900]" /><p className="mt-4 leading-7 text-[#4C545C]">{item.description}</p></article>;
+            return <article key={item.id} className="relative min-h-[270px] overflow-hidden rounded-2xl border border-[#D3D9DE] bg-white/85 p-8 shadow-[0_12px_28px_rgba(60,70,78,0.07)]"><span className="absolute left-0 top-0 rounded-br-2xl bg-[#ECF7DC] px-6 py-3 text-2xl font-bold text-[#3E444D]">{String(index + 1).padStart(2, "0")}</span>{brakeIcons ? <PressBrakeFeatureIcon slot="advantage" iconKey={item.iconKey ?? pressBrakeIconFor(brakeIcons.advantages, item.title, "wrench")} /> : item.image ? <div className="relative ml-auto h-20 w-28"><Image unoptimized={isCmsMedia(item.image)} src={item.image} alt={item.imageAlt} fill sizes="112px" className="object-contain" /></div> : <ProductFeatureIcon glyph={Icon} slot="advantage" />}<h3 className="mt-6 text-2xl font-bold">{item.title}</h3><span aria-hidden="true" className="mt-4 block h-1 w-14 bg-[#80C900]" /><p className="mt-4 leading-7 text-[#4C545C]">{item.description}</p></article>;
           })}</div>
         </div>
       </section>
@@ -440,7 +442,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
         <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
           <div><SectionHeading eyebrow={sections["request-a-quote"].eyebrow} title={sections["request-a-quote"].title} highlight="Solution for Your Workshop?" description={sections["request-a-quote"].description} /><div className="mt-10 grid gap-4">{sections["request-a-quote"].services.map((service, index) => {
             const Icon = [Gauge, Layers3, Settings, BadgeCheck][index] ?? Wrench;
-            return <article key={service.id} className="grid grid-cols-[82px_48px_1fr] items-center overflow-hidden rounded-xl border border-[#D5DADF] bg-white/90 shadow-sm"><span className="flex h-full min-h-24 items-center justify-center bg-[#80C900] text-3xl font-bold text-white">{service.number}</span>{service.image ? <div className="mx-auto"><CardImage src={service.image} alt={service.imageAlt ?? ""} size={44} /></div> : <Icon className="mx-auto size-7 text-[#4A525A]" />}<div className="border-l border-[#CBD1D6] p-4"><h3 className="text-lg font-bold">{service.title}</h3><p className="mt-1 text-sm leading-5 text-[#555D65]">{service.description}</p></div></article>;
+            return <article key={service.id} className="grid grid-cols-[82px_48px_1fr] items-center overflow-hidden rounded-xl border border-[#D5DADF] bg-white/90 shadow-sm"><span className="flex h-full min-h-24 items-center justify-center bg-[#80C900] text-3xl font-bold text-white">{service.number}</span>{brakeIcons ? <PressBrakeQuoteIcon serviceId={service.id} /> : service.image ? <div className="mx-auto"><CardImage src={service.image} alt={service.imageAlt ?? ""} size={44} /></div> : <ProductFeatureIcon glyph={Icon} slot="quote" />}<div className="border-l border-[#CBD1D6] p-4"><h3 className="text-lg font-bold">{service.title}</h3><p className="mt-1 text-sm leading-5 text-[#555D65]">{service.description}</p></div></article>;
           })}</div></div>
           <ProductDetailInquiry content={inquiryContent} productName={inquiryProductName} productId={content.productId} slug={content.slug} />
         </div>

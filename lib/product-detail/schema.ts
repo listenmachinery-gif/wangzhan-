@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { pressBrakeIconKeys } from "@/lib/product-detail/press-brake-icons";
+
 export const PRODUCT_DETAIL_ANCHORS = [
   "overview",
   "core-advantages",
@@ -75,7 +77,7 @@ export const productDetailPageContentSchema = z.object({
   sections: z.object({
     overview: sectionHeading.extend({
       paragraphs: z.array(text).min(1).max(6),
-      highlights: z.array(z.object({ label: shortText, value: shortText, ...cardMedia }).strict()).max(8),
+      highlights: z.array(z.object({ label: shortText, value: shortText, ...cardMedia, iconKey: z.enum(pressBrakeIconKeys).optional() }).strict()).max(8),
       image: image,
     }).strict(),
     "core-advantages": sectionHeading.extend({
@@ -85,6 +87,7 @@ export const productDetailPageContentSchema = z.object({
         description: text,
         image: optionalMediaUrl,
         imageAlt: optionalShortText,
+        iconKey: z.enum(pressBrakeIconKeys).optional(),
       }).strict()).min(1).max(12),
     }).strict(),
     "product-details": sectionHeading.extend({
