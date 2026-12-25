@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="110" viewBox="0 0 160 110" role="img" aria-label="Sheet thickness and V-die opening">
+  <title>Sheet thickness and V-die opening</title>
+  <rect x="1" y="1" width="158" height="108" rx="9" fill="#f7f8fa" stroke="#dde3e8"/>
+  <g fill="none" stroke="#595e66" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <style>text{fill:#30353c;stroke:none;font:9px system-ui,sans-serif} path:first-child{stroke:#599500}</style>
+    <path d="M25 46h110m-110 5h110M25 66h25l30 25 30-25h25M50 61h60m-53-5-7 5 7 5m46-10 7 5-7 5"/><text x="72" y="74">V</text><text x="81" y="40">Sheet</text>
+  </g>
+</svg>

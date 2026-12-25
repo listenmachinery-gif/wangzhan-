@@ -42,6 +42,8 @@ const sectionHeading = z.object({
   title: shortText,
   description: z.string().trim().max(5_000),
 }).strict();
+const cardMedia = { image: optionalMediaUrl.optional(), imageAlt: optionalShortText.optional() };
+const editorialLink = z.object({ label: shortText, href: link }).strict();
 const image = z.object({
   src: mediaUrl,
   alt: shortText,
@@ -73,7 +75,7 @@ export const productDetailPageContentSchema = z.object({
   sections: z.object({
     overview: sectionHeading.extend({
       paragraphs: z.array(text).min(1).max(6),
-      highlights: z.array(z.object({ label: shortText, value: shortText }).strict()).max(8),
+      highlights: z.array(z.object({ label: shortText, value: shortText, ...cardMedia }).strict()).max(8),
       image: image,
     }).strict(),
     "core-advantages": sectionHeading.extend({
@@ -86,6 +88,7 @@ export const productDetailPageContentSchema = z.object({
       }).strict()).min(1).max(12),
     }).strict(),
     "product-details": sectionHeading.extend({
+      links: z.array(editorialLink).max(6).optional(),
       items: z.array(z.object({
         id,
         image: mediaUrl,
@@ -108,6 +111,7 @@ export const productDetailPageContentSchema = z.object({
       note: text,
     }).strict(),
     "technical-specifications": sectionHeading.extend({
+      links: z.array(editorialLink).max(6).optional(),
       columns: z.array(z.object({ key: id, label: shortText, unit: optionalShortText }).strict()).max(30),
       rows: z.array(z.object({ id, cells: z.record(id, z.string().max(5_000)) }).strict()).max(1_000),
       note: z.string().trim().max(5_000),
@@ -138,11 +142,15 @@ export const productDetailPageContentSchema = z.object({
         title: shortText,
         description: text,
         productOrPart: shortText,
+        linkLabel: optionalShortText.optional(),
         image: optionalMediaUrl,
         imageAlt: optionalShortText,
-        href: link,
+        href: z.union([link, z.literal("")]),
       }).strict()).min(1).max(40),
     }).strict(),
+    faq: sectionHeading.extend({
+      items: z.array(z.object({ id, question: shortText, answer: text }).strict()).min(1).max(12),
+    }).strict().optional(),
     "related-products": sectionHeading.extend({
       items: z.array(z.object({
         id,
@@ -155,7 +163,7 @@ export const productDetailPageContentSchema = z.object({
       }).strict()).min(1).max(12),
     }).strict().optional(),
     "request-a-quote": sectionHeading.extend({
-      services: z.array(z.object({ id, number: shortText, title: shortText, description: text }).strict()).min(1).max(8),
+      services: z.array(z.object({ id, number: shortText, title: shortText, description: text, ...cardMedia }).strict()).min(1).max(8),
       formHeading: shortText,
       formDescription: text,
       submitLabel: shortText,
@@ -177,6 +185,7 @@ export const productDetailPageContentSchema = z.object({
     openGraphImage: mediaUrl,
     openGraphImageAlt: shortText,
     robotsIndex: z.boolean(),
+    targetKeyword: optionalShortText.optional(),
   }).strict(),
 }).strict();
 

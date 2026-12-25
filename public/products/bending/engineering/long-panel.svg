@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="110" viewBox="0 0 160 110" role="img" aria-label="Bend length measured along a supported panel">
+  <title>Bend length measured along a supported panel</title>
+  <rect x="1" y="1" width="158" height="108" rx="9" fill="#f7f8fa" stroke="#dde3e8"/>
+  <g fill="none" stroke="#595e66" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <style>text{fill:#30353c;stroke:none;font:9px system-ui,sans-serif} path:first-child{stroke:#599500}</style>
+    <path d="M26 43h104v22H26zM26 83h104m-97-6-7 6 7 6m90-12 7 6-7 6M38 65v8m80-8v8"/><text x="51" y="33">Bend length</text>
+  </g>
+</svg>

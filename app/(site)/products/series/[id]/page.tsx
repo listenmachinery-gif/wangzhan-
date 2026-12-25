@@ -5,6 +5,7 @@ import { CategoryPageTemplate } from "@/components/category-page/CategoryPageTem
 import { getCategoryHref } from "@/data/products";
 import { createDefaultCategoryPageDocument } from "@/lib/category-page/defaults";
 import { getCategoryPageRenderContext } from "@/lib/category-page/context";
+import { bendingSeriesSeo } from "@/lib/category-page/hydraulic-press-brake-series";
 import { SHEARING_SERIES_METADATA } from "@/lib/category-page/shearing-metadata";
 import type { CategoryPageCategory, CategoryPageProduct } from "@/lib/category-page/types";
 import { getPublishedCategoryBySlug, listPublishedCategories } from "@/lib/repositories/category-repository";
@@ -24,21 +25,21 @@ export async function generateMetadata({ params }: ProductSeriesPageProps): Prom
   const publishedCategory = await getPublishedCategoryBySlug(id);
   if (!publishedCategory) return {};
   const category = toPublicCategory(publishedCategory);
-  const shearingMetadata = id === "shearing-machines" ? SHEARING_SERIES_METADATA : null;
+  const seriesMetadata = id === "shearing-machines" ? SHEARING_SERIES_METADATA : id === "bending-machines" ? bendingSeriesSeo : null;
   const fallback: Metadata = {
-    title: shearingMetadata?.title ?? `${category.name} | ZYRON Heavy Industry`,
-    description: shearingMetadata?.description ?? category.description,
+    title: seriesMetadata?.title ?? `${category.name} | ZYRON Heavy Industry`,
+    description: seriesMetadata?.description ?? category.description,
     alternates: { canonical: getCategoryHref(category.id) },
     openGraph: {
-      title: shearingMetadata?.title ?? `${category.name} | ZYRON Heavy Industry`,
-      description: shearingMetadata?.description ?? category.description,
+      title: seriesMetadata?.title ?? `${category.name} | ZYRON Heavy Industry`,
+      description: seriesMetadata?.description ?? category.description,
       url: getCategoryHref(category.id),
       images: [{ url: category.heroImage, alt: category.name }],
     },
     twitter: {
       card: "summary_large_image",
-      title: shearingMetadata?.title ?? `${category.name} | ZYRON Heavy Industry`,
-      description: shearingMetadata?.description ?? category.description,
+      title: seriesMetadata?.title ?? `${category.name} | ZYRON Heavy Industry`,
+      description: seriesMetadata?.description ?? category.description,
       images: [category.heroImage],
     },
   };
@@ -67,8 +68,8 @@ export default async function ProductSeriesPage({ params }: ProductSeriesPagePro
     heroImage: publicCategory.heroImage,
     capability: publicCategory.capability,
   };
-  const products: CategoryPageProduct[] = publicProducts.map((product) => ({
-    id: product.id,
+  const products: CategoryPageProduct[] = publicProducts.map((product, index) => ({
+    id: id === "bending-machines" ? publishedCategory.products[index].id : product.id,
     slug: product.id,
     name: product.name,
     summary: product.tagline,

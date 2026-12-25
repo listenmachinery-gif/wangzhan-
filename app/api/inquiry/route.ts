@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 
-import { InquiryService } from "@/lib/services/inquiry-service";
+import { InquiryProductSelectionError, InquiryService } from "@/lib/services/inquiry-service";
 import {
   decodeInquiryJson,
   InquiryPayloadTooLargeError,
@@ -48,6 +48,9 @@ export async function POST(request: Request) {
       reference: result.reference,
     }, { status: 202 });
   } catch (error) {
+    if (error instanceof InquiryProductSelectionError) {
+      return NextResponse.json({ message: error.message }, { status: 400 });
+    }
     if (error instanceof InquiryPayloadTooLargeError) {
       return NextResponse.json({ message: error.message }, { status: 413 });
     }

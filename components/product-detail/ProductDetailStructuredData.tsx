@@ -1,3 +1,4 @@
+import { hydraulicPressBrakeCopy, isHydraulicPressBrake } from "@/lib/product-detail/hydraulic-press-brake-copy";
 import type { ProductDetailPageContent } from "@/lib/product-detail/schema";
 import { resolveProductDetailSeo } from "@/lib/product-detail/seo";
 import { isShearingProductDetail } from "@/lib/product-detail/shearing-public-content";
@@ -25,6 +26,10 @@ export function ProductDetailStructuredData({
   const breadcrumbId = `${pageUrl}#breadcrumb`;
   const seo = resolveProductDetailSeo(content);
   const isShearingProduct = isShearingProductDetail(content.slug);
+  const brake = isHydraulicPressBrake(content.slug) ? hydraulicPressBrakeCopy[content.slug] : null;
+  const table = content.sections["technical-specifications"];
+  const modelColumn = table.columns[0]?.key;
+  const modelNames = modelColumn ? [...new Set(table.rows.map((row) => row.cells[modelColumn]).filter(Boolean))] : [];
 
   const organizationSchema = {
     "@context": "https://schema.org",
@@ -47,6 +52,7 @@ export function ProductDetailStructuredData({
     publisher: { "@id": ORGANIZATION_ID },
     breadcrumb: { "@id": breadcrumbId },
     about: { "@type": "Thing", name: pageName },
+    ...(brake ? { mainEntity: { "@id": `${pageUrl}#models` } } : {}),
   };
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -61,13 +67,19 @@ export function ProductDetailStructuredData({
         name: "Shearing Machines",
         item: `${SITE_URL}/products/series/shearing-machines`,
       }] : []),
-      { "@type": "ListItem", position: isShearingProduct ? 4 : 3, name: pageName, item: pageUrl },
+      ...(brake ? [{ "@type": "ListItem", position: 3, name: "Bending Machines", item: `${SITE_URL}/products/series/bending-machines` }] : []),
+      { "@type": "ListItem", position: isShearingProduct || brake ? 4 : 3, name: pageName, item: pageUrl },
     ],
   };
 
   return <>
     <script data-organization-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: serialize(organizationSchema) }} />
     <script data-webpage-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: serialize(webpageSchema) }} />
+    {brake ? <script data-model-list-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: serialize({
+      "@context": "https://schema.org", "@type": "ItemList", "@id": `${pageUrl}#models`,
+      name: `${brake.model} listed press brake models`,
+      itemListElement: modelNames.map((name, index) => ({ "@type": "ListItem", position: index + 1, name })),
+    }) }} /> : null}
     <script data-breadcrumb-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: serialize(breadcrumbSchema) }} />
   </>;
 }

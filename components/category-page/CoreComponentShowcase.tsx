@@ -65,7 +65,7 @@ export function CoreComponentShowcase({
           </div>
         </div>
 
-        <ul className="categoryCoreComponentsPoints" aria-label="Shearing blade characteristics">
+        <ul className="categoryCoreComponentsPoints" aria-label={content.titleLineTwo.includes("Press Brake") ? "Press brake tooling selection" : "Shearing blade characteristics"}>
           {content.points.map((point) => (
             <li key={point.id} data-core-component-point>
               <strong>{point.title}</strong>

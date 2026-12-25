@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="110" viewBox="0 0 160 110" role="img" aria-label="Machine and tooling scope checklist">
+  <title>Machine and tooling scope checklist</title>
+  <rect x="1" y="1" width="158" height="108" rx="9" fill="#f7f8fa" stroke="#dde3e8"/>
+  <g fill="none" stroke="#595e66" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <style>text{fill:#30353c;stroke:none;font:9px system-ui,sans-serif} path:first-child{stroke:#599500}</style>
+    <path d="M25 24h110v66H25zM34 43l4 4 8-9m-12 25 4 4 8-9m12-15h65M58 64h65"/><text x="58" y="38">Machine</text><text x="58" y="59">Tooling</text>
+  </g>
+</svg>

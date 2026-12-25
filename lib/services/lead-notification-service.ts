@@ -1,5 +1,6 @@
 import "server-only";
 
+import { hydraulicPressBrakeCopy, isHydraulicPressBrake } from "@/lib/product-detail/hydraulic-press-brake-copy";
 import type { Lead } from "@prisma/client";
 import nodemailer from "nodemailer";
 
@@ -44,12 +45,19 @@ export class LeadNotificationService {
       ["Target Output", lead.quantity ?? "-"],
       ["Requirement", lead.message],
     ];
+    const context = lead.message.split("\n\n", 1)[0];
+    const slug = /^Product slug: ([a-z0-9-]+)$/m.exec(context)?.[1];
+    const pressBrake = slug && context.startsWith("Product interest: ") && isHydraulicPressBrake(slug)
+      ? hydraulicPressBrakeCopy[slug] : null;
+    const subject = pressBrake
+      ? `New ZYRON inquiry — ${pressBrake.model} ${pressBrake.name}`
+      : `New ZYRON inquiry — ${lead.name ?? lead.email}`;
     const transporter = nodemailer.createTransport(configuration);
     await transporter.sendMail({
       from: process.env.SMTP_FROM || configuration.auth.user,
       to: process.env.INQUIRY_TO_EMAIL || "info@zyroncnc.com",
       replyTo: lead.email,
-      subject: `New ZYRON inquiry — ${lead.name ?? lead.email}`,
+      subject,
       text: rows.map(([label, value]) => `${label}: ${value}`).join("\n"),
       html: `<div style="font-family:Arial,sans-serif;color:#111827"><h2>New ZYRON Website Inquiry</h2><table style="border-collapse:collapse;width:100%;max-width:760px;font-size:14px">${rows.map(([label, value]) => `<tr><th style="text-align:left;padding:10px 12px;border:1px solid #e5e7eb;background:#f8fafc;width:190px">${escapeHtml(label)}</th><td style="padding:10px 12px;border:1px solid #e5e7eb">${escapeHtml(value).replaceAll("\n", "<br />")}</td></tr>`).join("")}</table></div>`,
     });

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="110" viewBox="0 0 160 110" role="img" aria-label="Independent Y1 and Y2 ram positions">
+  <title>Independent Y1 and Y2 ram positions</title>
+  <rect x="1" y="1" width="158" height="108" rx="9" fill="#f7f8fa" stroke="#dde3e8"/>
+  <g fill="none" stroke="#595e66" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <style>text{fill:#30353c;stroke:none;font:9px system-ui,sans-serif} path:first-child{stroke:#599500}</style>
+    <path d="M25 54h110M30 81h100M35 31v20m90-20v20M25 37l10-9 10 9m70 0 10-9 10 9" /><text x="25" y="22">Y1</text><text x="112" y="22">Y2</text>
+  </g>
+</svg>

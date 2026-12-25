@@ -27,7 +27,7 @@ export function buildCategoryStructuredData({ category, products, document }: { 
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
         { "@type": "ListItem", position: 2, name: "Products", item: `${siteUrl}/products` },
-        { "@type": "ListItem", position: 3, name: category.name, item: categoryUrl },
+        { "@type": "ListItem", position: 3, name: category.slug === "bending-machines" ? "Bending Machines" : category.name, item: categoryUrl },
       ],
     },
     {

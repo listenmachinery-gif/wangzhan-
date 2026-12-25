@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="110" viewBox="0 0 160 110" role="img" aria-label="Distance from the bend line to the sheet edge">
+  <title>Distance from the bend line to the sheet edge</title>
+  <rect x="1" y="1" width="158" height="108" rx="9" fill="#f7f8fa" stroke="#dde3e8"/>
+  <g fill="none" stroke="#595e66" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <style>text{fill:#30353c;stroke:none;font:9px system-ui,sans-serif} path:first-child{stroke:#599500}</style>
+    <path d="M30 56h96v-13m-94 13v22m94-22v22M30 76h96m-88-5-8 5 8 5m80-10 8 5-8 5"/><text x="48" y="69">Flange</text>
+  </g>
+</svg>

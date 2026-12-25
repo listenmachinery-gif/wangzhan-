@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="110" viewBox="0 0 160 110" role="img" aria-label="Approach, forming and return phases">
+  <title>Approach, forming and return phases</title>
+  <rect x="1" y="1" width="158" height="108" rx="9" fill="#f7f8fa" stroke="#dde3e8"/>
+  <g fill="none" stroke="#595e66" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <style>text{fill:#30353c;stroke:none;font:9px system-ui,sans-serif} path:first-child{stroke:#599500}</style>
+    <path d="M32 27h47l-23 27zM24 78h20l12 13 12-13h20M106 25v42m-6-7 6 7 6-7m22 9V26m-6 7 6-7 6 7"/><text x="87" y="84">Travel</text>
+  </g>
+</svg>

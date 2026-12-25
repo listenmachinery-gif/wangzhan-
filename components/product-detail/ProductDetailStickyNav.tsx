@@ -18,7 +18,7 @@ const labels: Record<ProductDetailAnchor, string> = {
   "request-a-quote": "Request a Quote",
 };
 
-export function ProductDetailStickyNav({ anchors = PRODUCT_DETAIL_ANCHORS }: { anchors?: readonly ProductDetailAnchor[] }) {
+export function ProductDetailStickyNav({ anchors = PRODUCT_DETAIL_ANCHORS, preserveHash = false }: { anchors?: readonly ProductDetailAnchor[]; preserveHash?: boolean }) {
   const [active, setActive] = useState<ProductDetailAnchor>(anchors[0] ?? "overview");
 
   useEffect(() => {
@@ -28,14 +28,14 @@ export function ProductDetailStickyNav({ anchors = PRODUCT_DETAIL_ANCHORS }: { a
       const visible = entries.filter((entry) => entry.isIntersecting).sort((left, right) => right.intersectionRatio - left.intersectionRatio)[0];
       if (visible && anchors.includes(visible.target.id as ProductDetailAnchor)) {
         setActive(visible.target.id as ProductDetailAnchor);
-        if (window.location.hash && window.location.hash !== `#${visible.target.id}`) {
+        if (!preserveHash && window.location.hash && window.location.hash !== `#${visible.target.id}`) {
           window.history.replaceState(null, "", `#${visible.target.id}`);
         }
       }
     }, { rootMargin: "-145px 0px -62% 0px", threshold: [0, 0.1, 0.35] });
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, [anchors]);
+  }, [anchors, preserveHash]);
 
   return (
     <div className="sticky top-16 z-40 border-y border-neutral-200 bg-white/95 backdrop-blur-md">

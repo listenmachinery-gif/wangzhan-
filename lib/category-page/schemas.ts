@@ -559,7 +559,7 @@ export const categoryResourcesContentSchema = moduleBase.extend({
 
 export const categoryInquiryContentSchema = moduleBase.extend({
   ...sectionHeading,
-  services: z.array(textItemSchema).max(8),
+  services: z.array(textItemSchema.extend({ image: mediaPath.optional(), imageAlt: shortText.optional() }).strict()).max(8),
   submitLabel: requiredShortText,
   successMessage: requiredShortText,
   fallbackHref: safeUrl,

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="110" viewBox="0 0 160 110" role="img" aria-label="Two bends forming unequal channel flanges">
+  <title>Two bends forming unequal channel flanges</title>
+  <rect x="1" y="1" width="158" height="108" rx="9" fill="#f7f8fa" stroke="#dde3e8"/>
+  <g fill="none" stroke="#595e66" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <style>text{fill:#30353c;stroke:none;font:9px system-ui,sans-serif} path:first-child{stroke:#599500}</style>
+    <path d="M18 72V55m0 17h45m34-28v28h44V53M70 58h16m-5-5 5 5-5 5"/><text x="31" y="48">1</text><text x="112" y="38">2</text>
+  </g>
+</svg>

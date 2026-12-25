@@ -9,6 +9,7 @@ import type { ProductCategory } from "@/data/products";
 type InquiryFormProps = {
   productCategories: ProductCategory[];
   productOptions?: string[];
+  selectableProducts?: { id: string; slug: string; name: string }[];
   eyebrow?: string;
   heading?: string;
   description?: string;
@@ -67,6 +68,7 @@ function buildMailto(formData: FormData) {
 export function InquiryForm({
   productCategories,
   productOptions,
+  selectableProducts,
   eyebrow = "Inquiry Form",
   heading = "Tell us what you need.",
   description,
@@ -84,7 +86,7 @@ export function InquiryForm({
   const homepage = variant === "homepage";
   const Heading = headingLevel;
   const options = productOptions ?? productCategories.map((category) => category.name);
-  const defaultProductName = inquiryContext?.productName || (homepage ? "" : options[0] || "");
+  const defaultProductName = inquiryContext?.productName || (homepage || selectableProducts ? "" : options[0] || "");
   const [selectedProduct, setSelectedProduct] = useState({
     id: inquiryContext?.productId || "",
     slug: inquiryContext?.productSlug || "",
@@ -96,11 +98,13 @@ export function InquiryForm({
     const handleQuote = (event: Event) => {
       const detail = (event as CustomEvent<CategoryQuoteDetail>).detail;
       if (!detail || detail.categorySlug !== inquiryContext.categorySlug) return;
-      setSelectedProduct({ id: detail.productId, slug: detail.productSlug, name: detail.productName });
+      const current = selectableProducts?.find((product) => product.slug === detail.productSlug);
+      if (selectableProducts && !current) return;
+      setSelectedProduct(current ?? { id: detail.productId, slug: detail.productSlug, name: detail.productName });
     };
     window.addEventListener(CATEGORY_QUOTE_EVENT, handleQuote);
     return () => window.removeEventListener(CATEGORY_QUOTE_EVENT, handleQuote);
-  }, [inquiryContext]);
+  }, [inquiryContext, selectableProducts]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -123,6 +127,11 @@ export function InquiryForm({
       });
       const result = (await response.json()) as { message?: string };
 
+      if (selectableProducts && response.status === 400) {
+        setSubmitState("error");
+        setMessage(result.message || "Check the selected machine and try again.");
+        return;
+      }
       if (!response.ok) {
         throw new Error(result.message || "Inquiry could not be sent.");
       }
@@ -131,7 +140,7 @@ export function InquiryForm({
       setMessage(result.message || "Inquiry sent successfully. Our team will reply soon.");
       trackSuccessfulSubmit(honeypot);
       form.reset();
-      setSelectedProduct({ id: "", slug: "", name: homepage ? "" : options[0] || "" });
+      setSelectedProduct({ id: "", slug: "", name: homepage || selectableProducts ? "" : options[0] || "" });
     } catch {
       setSubmitState("error");
       setMessage(
@@ -190,10 +199,18 @@ export function InquiryForm({
             name="productInterest"
             required={homepage}
             value={selectedProduct.name}
-            onChange={(event) => setSelectedProduct((current) => ({ ...current, name: event.target.value }))}
+            onChange={(event) => {
+              const name = event.target.value;
+              if (!selectableProducts) {
+                setSelectedProduct((current) => ({ ...current, name }));
+                return;
+              }
+              const product = selectableProducts.find((item) => item.name === name);
+              setSelectedProduct(product ?? { name, id: "", slug: "" });
+            }}
             className="h-11 rounded-sm border border-neutral-200 px-3 font-normal outline-none transition focus:border-ignition"
           >
-            {homepage ? <option value="" disabled>Select a machine category</option> : null}
+            {homepage || selectableProducts ? <option value="" disabled={homepage}>{homepage ? "Select a machine category" : "Select a machine (optional)"}</option> : null}
             {options.map((option) => <option key={option} value={option}>{option}</option>)}
           </select>
         </label>

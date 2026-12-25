@@ -3,6 +3,8 @@ import "server-only";
 import { randomBytes, randomUUID } from "node:crypto";
 import { Prisma, type Lead, type PrismaClient } from "@prisma/client";
 
+import { isHydraulicPressBrake } from "@/lib/product-detail/hydraulic-press-brake-copy";
+import { getPublishedProductBySlug } from "@/lib/repositories/product-repository";
 import { db } from "@/lib/db/client";
 import { InquiryRateLimiter } from "@/lib/services/inquiry-rate-limit";
 import { LeadNotificationService } from "@/lib/services/lead-notification-service";
@@ -57,6 +59,8 @@ async function runSerializableWithRetry<T>(
   throw new Error("Serializable inquiry transaction exhausted retries.");
 }
 
+export class InquiryProductSelectionError extends Error {}
+
 export class InquiryService {
   constructor(
     private readonly database: PrismaClient = db,
@@ -70,6 +74,21 @@ export class InquiryService {
   ): Promise<InquiryReceipt> {
     if (hasInquiryHoneypot(rawPayload)) return receipt(null);
     const input = parseInquiryPayload(rawPayload);
+
+    if (input.kind === "STANDARD") {
+      const fromProduct = input.sourcePage?.split(/[?#]/)[0].match(/^\/products\/([^/]+)$/)?.[1];
+      const slug = fromProduct && isHydraulicPressBrake(fromProduct) ? fromProduct : input.productSlug;
+      if (slug && isHydraulicPressBrake(slug)) {
+        const product = await getPublishedProductBySlug(slug, { database: this.database });
+        if (product?.source !== "database" || input.productId !== product.id || input.productSlug !== slug) {
+          throw new InquiryProductSelectionError("Select your machine again before sending the inquiry.");
+        }
+        const name = product.name;
+        input.productName = name;
+        input.productInterest = name;
+        input.productSlug = slug;
+      }
+    }
 
     const now = context.now ?? new Date();
     if ((await this.rateLimit.consume(context.networkKey, now)).limited) return receipt(null);

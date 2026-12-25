@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="110" viewBox="0 0 160 110" role="img" aria-label="Angle between the formed sheet flanges">
+  <title>Angle between the formed sheet flanges</title>
+  <rect x="1" y="1" width="158" height="108" rx="9" fill="#f7f8fa" stroke="#dde3e8"/>
+  <g fill="none" stroke="#595e66" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <style>text{fill:#30353c;stroke:none;font:9px system-ui,sans-serif} path:first-child{stroke:#599500}</style>
+    <path d="M58 28h44L80 51zM30 50l50 30 50-30M26 72h28l26 21 26-21h28M59 66a24 24 0 0 1 42 0"/><text x="64" y="43">α</text>
+  </g>
+</svg>

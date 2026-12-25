@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="110" viewBox="0 0 160 110" role="img" aria-label="Punch depth over a V die">
+  <title>Punch depth over a V die</title>
+  <rect x="1" y="1" width="158" height="108" rx="9" fill="#f7f8fa" stroke="#dde3e8"/>
+  <g fill="none" stroke="#595e66" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <style>text{fill:#30353c;stroke:none;font:9px system-ui,sans-serif} path:first-child{stroke:#599500}</style>
+    <path d="M57 27h46L80 54zM23 70h26l31 24 31-24h26M40 51l40 29 40-29M131 29v31m-6-6 6 6 6-6"/><text x="113" y="24">Depth</text>
+  </g>
+</svg>
