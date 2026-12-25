@@ -1,0 +1,248 @@
+{
+  "hero": [
+    {
+      "key": "front-left",
+      "src": "/api/media/cmwvz4lf8000a07kwxzfa89jv",
+      "alt": "Front-left view of the ZYRON hydraulic guillotine shear with foot pedal and control panel"
+    },
+    {
+      "key": "front-right",
+      "src": "/api/media/cmxe8chmw002s07lh09126lg7",
+      "alt": "Front-right view of the ZYRON hydraulic guillotine shear showing the blade guard and side frame"
+    }
+  ],
+  "engineering": [
+    {
+      "key": "backgauge",
+      "src": "/api/media/cmxeukjrq000608jx2lapwwzr",
+      "alt": "Backgauge stops behind the shear table",
+      "cmsId": "front-support-arms",
+      "title": "Backgauge · Repeat the same blank width",
+      "description": "The backgauge locates the sheet relative to the blade. Its stroke sets the available positioning travel. Check the blank depth separately from the length of the cut."
+    },
+    {
+      "key": "blade-clearance",
+      "src": "/api/media/cmxeuqqtm000008kz26yd3sis",
+      "alt": "Blade clearance handwheel and dial indicator",
+      "cmsId": "guillotine-cutting-structure",
+      "title": "Blade clearance · Match the gap to the sheet",
+      "description": "The handwheel and dial let the operator adjust the blade gap for the material and thickness. Clearance affects the sheared edge and the burr left on the blank."
+    },
+    {
+      "key": "e21s",
+      "src": "/api/media/cmxeujq0c000208l7106iory4",
+      "alt": "ESTUN E21S NC controller and operator switches",
+      "cmsId": "hydraulic-drive-system",
+      "title": "NC control · Program successive cut sizes",
+      "description": "The ESTUN E21S controls backgauge positioning for repeat cuts. Specify the blank sizes and sequence when comparing the E21S with other control options."
+    },
+    {
+      "key": "valve-assembly",
+      "src": "/api/media/cmxeumw1n000a08jx10dhv54j",
+      "alt": "Hydraulic valve block, pressure gauge and hoses",
+      "cmsId": "hold-down-device",
+      "title": "Hydraulics · Guide the cutting stroke",
+      "description": "The valve assembly directs oil through the hydraulic circuit. Hold-downs steady the plate while the upper blade travels along its vertical guides."
+    },
+    {
+      "key": "motor-and-pump",
+      "src": "/api/media/cmxeuiiwa000408jxmi4x7nvt",
+      "alt": "Electric motor coupled to the hydraulic gear pump",
+      "cmsId": "back-gauge-positioning",
+      "title": "Motor and pump · Plan the power supply",
+      "description": "The motor drives the gear pump that supplies the hydraulic circuit. Check the motor rating in the model table and confirm the available voltage and frequency."
+    },
+    {
+      "key": "electrical-cabinet",
+      "src": "/api/media/cmxeul8jr000808jxh46ubg82",
+      "alt": "Circuit breakers, relays and wiring inside the electrical cabinet",
+      "cmsId": "blade-clearance-adjustment",
+      "title": "Electrical cabinet · Check the electrical layout",
+      "description": "The cabinet groups switching devices, circuit protection and terminal connections. Confirm the electrical specification for the destination site when ordering."
+    }
+  ],
+  "materials": [
+    {
+      "key": "mild-steel",
+      "src": "/api/media/cmxfh0nuw000u07jq2xynj7xu",
+      "alt": "Mild steel plates",
+      "cmsId": "mild-steel",
+      "title": "Mild steel",
+      "description": "Confirm steel grade, tensile strength and the full cut length."
+    },
+    {
+      "key": "galvanized-steel",
+      "src": "/api/media/cmxfh2l9e001i07jmousy0par",
+      "alt": "Galvanized sheet with a zinc coating",
+      "cmsId": "stainless-steel",
+      "title": "Galvanized steel",
+      "description": "Identify the base steel, thickness and coating requirements."
+    },
+    {
+      "key": "stainless-steel",
+      "src": "/api/media/cmxfh4fym000o08l36nbcxwwr",
+      "alt": "Brushed stainless steel sheets",
+      "cmsId": "galvanized-sheet",
+      "title": "Stainless steel",
+      "description": "Supply the stainless grade and tensile strength for an independent capacity check."
+    },
+    {
+      "key": "aluminum",
+      "src": "/api/media/cmxfh3lpd000m08l336tbmded",
+      "alt": "Aluminum sheets",
+      "cmsId": "aluminum-plate",
+      "title": "Aluminum",
+      "description": "Include alloy, temper and the permitted surface finish."
+    },
+    {
+      "key": "copper",
+      "src": "/api/media/cmxfh58lf001k07jmy7k3w2c1",
+      "alt": "Copper sheets",
+      "cmsId": "copper-plate",
+      "title": "Copper",
+      "description": "Tell us the temper and any edge finish requirements."
+    },
+    {
+      "key": "prepainted-steel",
+      "src": "/api/media/cmxfh1m1z001g07jmnjv3c0eg",
+      "alt": "Green prepainted steel sheets",
+      "cmsId": "brass-sheet",
+      "title": "Prepainted steel",
+      "description": "Identify the coating and the visible face of each blank."
+    }
+  ],
+  "options": [
+    {
+      "key": "front-feeding",
+      "src": "/api/media/cmxh94q69000d07jvnw8y4hw3",
+      "alt": "Front feeding table with brush supports and ball transfers",
+      "cmsId": "cnc-control-system",
+      "title": "CNC front feeding",
+      "description": "Position large sheets from the front for a sequence of programmed cuts. Confirm sheet size and the loading layout."
+    },
+    {
+      "key": "elgo-p40",
+      "src": "/api/media/cmxg1ifvg000008lcmz02zh2i",
+      "alt": "ELGO P40 controller on a ZYRON shear",
+      "cmsId": "automatic-blade-gap",
+      "title": "ELGO P40 control",
+      "description": "Review the required positioning functions and cut sequence against the controller and axes in your quotation."
+    },
+    {
+      "key": "pneumatic-support",
+      "src": "/api/media/cmxg1tq8x000208l2zmii8hpu",
+      "alt": "Pneumatic sheet supports at the rear of the shear",
+      "cmsId": "extended-backgauge",
+      "title": "Pneumatic sheet support",
+      "description": "Support thin sheet as it reaches the backgauge to help keep the leading edge from sagging."
+    },
+    {
+      "key": "motorized-gap",
+      "src": "/api/media/cmxg1s6ew000008l278w0lta9",
+      "alt": "Motor and gearbox for blade gap adjustment",
+      "cmsId": "servo-backgauge",
+      "title": "Motorized blade gap",
+      "description": "Use powered clearance adjustment when changing sheet thickness frequently. Check compatibility with the controller."
+    },
+    {
+      "key": "backgauge-drive",
+      "src": "/api/media/cmxg1vi91000608l2rre36e3y",
+      "alt": "Backgauge drive motor and cable connections",
+      "cmsId": "pneumatic-sheet-support",
+      "title": "Backgauge drive",
+      "description": "Specify the required positioning travel, repetition rate and blank dimensions when comparing drive options."
+    },
+    {
+      "key": "guarding",
+      "src": "/api/media/cmxg1umc5000408l2rqrhk56f",
+      "alt": "Perforated blade guard and side sensor",
+      "cmsId": "automatic-rake-angle",
+      "title": "Additional guarding",
+      "description": "Confirm the base protections and any additional guarding required for the proposed feeding and discharge layout."
+    }
+  ],
+  "applications": [
+    {
+      "key": "shipbuilding",
+      "src": "/api/media/cmxgagub4000c08l7gaxjcavv",
+      "alt": "Ship hull under construction in a fabrication hall",
+      "cmsId": "stainless-kitchen",
+      "title": "Shipbuilding",
+      "description": "Cut straight blanks for deck sections, bulkheads and hull stiffeners. Specify the marine steel grade and the longest cut."
+    },
+    {
+      "key": "steel-processing",
+      "src": "/api/media/cmxgador6000008jvw47r6i68",
+      "alt": "Stacks of steel plate under overhead cranes",
+      "cmsId": "sheet-metal-workshops",
+      "title": "Steel service centers",
+      "description": "Cut stock plate to rectangular sizes for downstream forming and fabrication. Check the range of incoming sheet widths."
+    },
+    {
+      "key": "structural-steel",
+      "src": "/api/media/cmxgahu4d000e08l7ibfd1ieo",
+      "alt": "Structural steel beams on a workshop floor",
+      "cmsId": "hvac-duct",
+      "title": "Structural steelwork",
+      "description": "Prepare base plate and stiffener blanks before drilling or welding. Confirm the plate strength against the shear rating."
+    },
+    {
+      "key": "heavy-machinery",
+      "src": "/api/media/cmxgaeror000208jvvuwko9ft",
+      "alt": "Excavator assembly in a production hall",
+      "cmsId": "electrical-cabinet",
+      "title": "Heavy machinery",
+      "description": "Cut mounting plates and frame reinforcement blanks before machining and assembly."
+    },
+    {
+      "key": "tank-fabrication",
+      "src": "/api/media/cmxgafpuy000a08l7g78ixsxz",
+      "alt": "Cylindrical steel shell in a tank fabrication workshop",
+      "cmsId": "metal-doors-windows",
+      "title": "Tanks and vessels",
+      "description": "Prepare rectangular shell blanks for rolling and welding. State the grade and the edge condition required for joint preparation."
+    },
+    {
+      "key": "transport",
+      "src": "/api/media/cmxgaimj3000g08l7gqqzkqhs",
+      "alt": "Trailer chassis in a transport equipment factory",
+      "cmsId": "steel-structure",
+      "title": "Transport equipment",
+      "description": "Size sheet and plate blanks for chassis reinforcement, trailer rails and support brackets."
+    }
+  ],
+  "faq": [
+    {
+      "title": "Which models are available for a 4 m cut?",
+      "description": "ZYRON lists six QC11K hydraulic guillotine shears with a 4,000 mm cutting length. Their listed thicknesses are 6, 8, 10, 12, 16 and 20 mm. Confirm the steel grade and tensile strength before selecting a model."
+    },
+    {
+      "title": "How do the 10 × 4000 and 12 × 4000 shears differ?",
+      "description": "The QC11K-10×4000 has 750 mm of backgauge travel and a 15 kW motor. The QC11K-12×4000 provides 1,000 mm of travel and an 18.5 kW motor. Both list a 1–3° rake angle."
+    },
+    {
+      "title": "Can I cut 40 mm plate over 10 metres?",
+      "description": "No current QC11K model lists that combination. The 40 × 2500 pairs 40 mm with 2,500 mm. The 12 × 10000 pairs 12 mm with 10,000 mm. The material strength still needs to be checked."
+    },
+    {
+      "title": "How much space does a 12 × 4000 shear need?",
+      "description": "The QC11K-12×4000 measures 4,850 × 1,830 × 2,390 mm (length × width × height). Request a layout that also allows room for feeding, discharge and service access."
+    },
+    {
+      "title": "How does a hydraulic guillotine shearing machine work?",
+      "description": "A backgauge positions the plate and hold-downs keep it steady. The hydraulically driven upper blade travels vertically along guides to shear against the lower blade. A swing beam shear moves its upper blade on an arc."
+    },
+    {
+      "title": "What changes when I adjust the rake angle?",
+      "description": "Rake angle changes how progressively the upper blade engages the plate. It influences cutting force and distortion. Blade clearance is the separate gap between the cutting edges. The model and configuration determine the adjustment range and method."
+    },
+    {
+      "title": "Should I request NC or CNC control?",
+      "description": "The E21S NC controller supports backgauge positioning. If your application needs coordinated feeding or other powered adjustments, ask which functions the proposed CNC package controls. Confirm the actual axes in the quotation."
+    },
+    {
+      "title": "What determines the price of a hydraulic guillotine shear?",
+      "description": "Plate thickness and cut length determine the model to review. The controller, sheet handling, guarding and freight destination affect the quote. Provide the material grade, blank dimensions and daily quantity for a model-specific price."
+    }
+  ]
+}

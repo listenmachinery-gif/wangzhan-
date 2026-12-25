@@ -1,3 +1,4 @@
+import { qc11kDescription, qc11kModels, QC11K_NAME, QC11K_SLUG, QC11K_TITLE } from "@/lib/product-detail/qc11k";
 import { isFoldingMachine } from "@/lib/product-detail/folding";
 import { hydraulicPressBrakeCopy, isHydraulicPressBrake } from "@/lib/product-detail/hydraulic-press-brake-copy";
 import type { ProductDetailPageContent } from "@/lib/product-detail/schema";
@@ -19,9 +20,11 @@ function absoluteUrl(value: string) {
 export function ProductDetailStructuredData({
   content,
   pageName = content.hero.title,
+  premiumQc11k = false,
 }: {
   content: ProductDetailPageContent;
   pageName?: string;
+  premiumQc11k?: boolean;
 }) {
   const pageUrl = productPublicUrl(content.slug);
   const breadcrumbId = `${pageUrl}#breadcrumb`;
@@ -40,20 +43,22 @@ export function ProductDetailStructuredData({
     name: "ZYRON",
     url: `${SITE_URL}/`,
   };
+  const qc11k = premiumQc11k && content.slug === QC11K_SLUG;
   const webpageSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "@id": `${pageUrl}#webpage`,
     url: pageUrl,
-    name: pageName,
-    description: seo.description,
+    name: qc11k ? QC11K_TITLE : pageName,
+    description: qc11k ? qc11kDescription(qc11kModels(table).length) : seo.description,
     primaryImageOfPage: {
       "@type": "ImageObject",
       url: absoluteUrl(content.hero.image),
     },
     publisher: { "@id": ORGANIZATION_ID },
     breadcrumb: { "@id": breadcrumbId },
-    about: { "@type": "Thing", name: pageName },
+    about: qc11k ? { "@type": "Thing", name: `ZYRON QC11K ${QC11K_NAME}`, alternateName: "QC11K Hydraulic Guillotine Shearing Machine" } : { "@type": "Thing", name: pageName },
+    ...(qc11k ? { inLanguage: "en" } : {}),
     ...(brake ? { mainEntity: { "@id": `${pageUrl}#models` } } : {}),
   };
   const breadcrumbSchema = {

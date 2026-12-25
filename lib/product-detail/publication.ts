@@ -1,3 +1,4 @@
+import { qc11kDescription, qc11kPageData, QC11K_PATH, QC11K_SLUG, QC11K_TITLE } from "@/lib/product-detail/qc11k";
 import { isFoldingMachine } from "@/lib/product-detail/folding";
 import type { Metadata } from "next";
 
@@ -18,8 +19,20 @@ export function resolvePublishedProductDetail(
   return parsed.data;
 }
 
-export function productDetailMetadata(content: ProductDetailPageContent): Metadata {
+export function productDetailMetadata(content: ProductDetailPageContent, premiumQc11k = false): Metadata {
   const seo = resolveProductDetailSeo(content);
+  if (premiumQc11k && content.slug === QC11K_SLUG) {
+    const { models, views } = qc11kPageData(content);
+    const description = qc11kDescription(models.length);
+    const url = new URL(QC11K_PATH, "https://www.zyroncnc.com").href;
+    const image = { url: new URL(views[0].src, url).href, alt: views[0].alt };
+    return {
+      title: { absolute: QC11K_TITLE }, description, alternates: { canonical: url },
+      robots: { index: seo.robotsIndex, follow: seo.robotsIndex },
+      openGraph: { type: "website", siteName: "ZYRON", title: QC11K_TITLE, description, url, images: [image] },
+      twitter: { card: "summary_large_image", title: QC11K_TITLE, description, images: [image] },
+    };
+  }
   const folding = isFoldingMachine(content.slug);
   const socialImage = folding ? new URL(seo.openGraphImage, "https://www.zyroncnc.com").href : seo.openGraphImage;
   return {
