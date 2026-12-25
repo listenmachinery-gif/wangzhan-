@@ -36,7 +36,7 @@ function renderCategoryNode(node: PageNode, context: CategoryPageRenderContext) 
   switch (node.type as CategoryPageComponentType) {
     case "CATEGORY_HERO": {
       const content = categoryHeroContentSchema.safeParse(node.content);
-      return content.success ? <CategoryHeroSection key={node.id} node={node} content={content.data} /> : null;
+      return content.success ? <CategoryHeroSection key={node.id} node={node} content={content.data} responsiveMedia={context.category.slug === "bending-machines"} /> : null;
     }
     case "CATEGORY_STICKY_NAV":
       return null;

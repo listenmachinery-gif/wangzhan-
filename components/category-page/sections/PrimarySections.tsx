@@ -9,7 +9,7 @@ import type { PageNode } from "@/lib/page-builder/schema";
 import type { CategoryHeroContent, CategoryOverviewContent, CategoryProductSeriesContent } from "@/lib/category-page/types";
 import { normalizeProductHref, productPublicPath } from "@/lib/products/public-product-url";
 
-export function CategoryHeroSection({ node, content }: { node: PageNode; content: CategoryHeroContent }) {
+export function CategoryHeroSection({ node, content, responsiveMedia = false }: { node: PageNode; content: CategoryHeroContent; responsiveMedia?: boolean }) {
   const isShearingShowcase = content.layout === "MACHINE_SHOWCASE"
     || (content.categoryLabel === "SHEET METAL CUTTING SOLUTIONS"
       && content.title === "Industrial Shearing Machines"
@@ -22,6 +22,7 @@ export function CategoryHeroSection({ node, content }: { node: PageNode; content
   ].includes(content.image)
     ? "/_optimized/products/shearing/hydraulic-guillotine-shearing-machine-hero.webp"
     : heroImage;
+  const mobileHero = responsiveMedia && /^\/api\/media\/[a-z0-9_-]+$/i.test(shearingHeroImage) ? `${shearingHeroImage}?variant=thumbnail` : null;
   if (isShearingShowcase) {
     return <CategorySection node={node} anchorId={content.anchorId} heroVariant="shearing-showcase" className={`categoryHeroShowcase${isFiberLaserShowcase ? " categoryHeroShowcaseFiberLaser" : ""}`}>
       <Image src="/_optimized/products/explorer/industrial-studio-background.webp" alt="" fill priority sizes="100vw" className="categoryHeroShowcaseBackground" />
@@ -45,7 +46,10 @@ export function CategoryHeroSection({ node, content }: { node: PageNode; content
           {content.emphasis ? <p className="categoryHeroShowcaseEmphasis">{content.emphasis}</p> : null}
         </div>
         <div data-category-hero-machine-stage className="categoryHeroShowcaseMachineStage">
-          {shearingHeroImage ? <Image src={shearingHeroImage} alt={content.imageAlt} fill priority sizes="(min-width: 1024px) 60vw, 100vw" className="categoryHeroShowcaseMachine" /> : null}
+          {mobileHero ? <picture>
+            <source media="(max-width: 767px)" srcSet={mobileHero} />
+            <Image src={shearingHeroImage} alt={content.imageAlt} fill fetchPriority="high" loading="eager" sizes="(min-width: 1024px) 60vw, 100vw" className="categoryHeroShowcaseMachine" />
+          </picture> : shearingHeroImage ? <Image src={shearingHeroImage} alt={content.imageAlt} fill priority sizes="(min-width: 1024px) 60vw, 100vw" className="categoryHeroShowcaseMachine" /> : null}
         </div>
       </div>
     </CategorySection>;

@@ -167,8 +167,21 @@ function SectionHeading({ eyebrow, title, description, highlight }: { eyebrow: s
   </header>;
 }
 
-function MachineImage({ src, alt, priority = false, optimize = false, className = "" }: { src: string; alt: string; priority?: boolean; optimize?: boolean; className?: string }) {
-  return <Image unoptimized={isCmsMedia(src) && !optimize} src={src} alt={alt} fill priority={priority} sizes={optimize ? "(min-width: 1536px) 780px, (min-width: 1024px) 54vw, 100vw" : "(min-width: 1024px) 55vw, 100vw"} className={`object-contain drop-shadow-[0_26px_34px_rgba(48,57,65,0.18)] ${className}`} />;
+function MachineImage({ src, alt, priority = false, responsive = false, className = "" }: { src: string; alt: string; priority?: boolean; responsive?: boolean; className?: string }) {
+  const mobileImage = responsive ? thumbnail(src) : src;
+  const responsiveMedia = mobileImage !== src;
+  const image = <Image
+    unoptimized={isCmsMedia(src)}
+    src={src}
+    alt={alt}
+    fill
+    priority={priority && !responsiveMedia}
+    loading={responsiveMedia ? "eager" : undefined}
+    fetchPriority={priority && responsiveMedia ? "high" : undefined}
+    sizes="(min-width: 1024px) 55vw, 100vw"
+    className={`object-contain drop-shadow-[0_26px_34px_rgba(48,57,65,0.18)] ${className}`}
+  />;
+  return responsiveMedia ? <picture><source media="(max-width: 767px)" srcSet={mobileImage} />{image}</picture> : image;
 }
 
 export function HydraulicGuillotineProductDetailPage({ content }: { content: ProductDetailPageContent }) {
@@ -272,7 +285,7 @@ export function HydraulicGuillotineProductDetailPage({ content }: { content: Pro
             <Link href={content.hero.secondaryCta.href} className="inline-flex min-h-14 items-center gap-4 rounded-lg border-2 border-[#59616A] bg-white/80 px-8 font-bold transition hover:border-[#80C900] hover:text-[#5F9500] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#80C900] focus-visible:ring-offset-2">{content.hero.secondaryCta.label}<ArrowRight className="size-5" /></Link>
           </div>
         </div>
-        <figure className="relative mx-auto aspect-[1.25/1] w-full max-w-[820px] lg:translate-y-8"><MachineImage src={content.hero.image} alt={content.hero.imageAlt} priority optimize={isHydraulicBrake} className="scale-[1.08]" /></figure>
+        <figure className="relative mx-auto aspect-[1.25/1] w-full max-w-[820px] lg:translate-y-8"><MachineImage src={content.hero.image} alt={content.hero.imageAlt} priority responsive={isHydraulicBrake} className="scale-[1.08]" /></figure>
       </div>
     </header>
 
