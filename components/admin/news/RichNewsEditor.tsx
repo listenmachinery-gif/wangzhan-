@@ -72,7 +72,33 @@ function WidgetView({ node, updateAttributes, deleteNode, getPos, editor }: Node
       {widget.layout.startsWith("image-") ? <label className="text-xs">图旁文字<textarea className={field} value={widget.text ?? ""} onChange={(e) => change({ ...widget, text: e.target.value })} /></label> : null}
       {widget.images.map((image, index) => <div key={index}>
         <ImageFields image={image} change={(value) => change({ ...widget, images: widget.images.map((item, i) => i === index ? value : item) })} replace={(value) => change({ ...widget, images: widget.images.map((item, i) => i === index ? patchImage(item, value) : item) })} />
-        <button type="button" className={button} onClick={() => change({ ...widget, images: widget.images.filter((_, i) => i !== index) })}>移除该图</button>
+        <div className="mt-1 flex flex-wrap gap-2">
+          <button type="button" className={button} disabled={index === 0} onClick={() => change(moveGalleryImage(widget, index, -1))}>上移该图</button>
+          <button type="button" className={button} disabled={index === widget.images.length - 1} onClick={() => change(moveGalleryImage(widget, index, 1))}>下移该图</button>
+          <button type="button" className={button} disabled={(widget.images.length > 1 || Boolean(widget.text)) && editor.state.doc.childCount >= 100} onClick={() => {
+            const pos = getPos();
+            if (pos === undefined) return;
+            const images = widget.images.filter((_, i) => i !== index);
+            const standalone = node.type.create({ widget: { kind: "image", image } });
+            const remaining = images.length
+              ? node.type.create({ widget: { ...widget, images } })
+              : widget.text ? editor.schema.nodes.paragraph.create(null, editor.schema.text(widget.text)) : null;
+            const replacement = remaining ? [remaining, standalone] : standalone;
+            editor.view.dispatch(editor.state.tr.replaceWith(pos, pos + node.nodeSize, replacement));
+          }}>移出图组</button>
+          <button type="button" className={button} onClick={() => {
+            if (widget.images.length > 1) {
+              change({ ...widget, images: widget.images.filter((_, i) => i !== index) });
+            } else if (widget.text) {
+              const pos = getPos();
+              if (pos !== undefined) editor.view.dispatch(editor.state.tr.replaceWith(
+                pos, pos + node.nodeSize, editor.schema.nodes.paragraph.create(null, editor.schema.text(widget.text)),
+              ));
+            } else {
+              deleteNode();
+            }
+          }}>移除该图</button>
+        </div>
       </div>)}
       {widget.images.length < 12 ? <MediaAssetPicker kind="image" label="添加组内图片" onSelect={(asset) => change({ ...widget, images: [...widget.images, imageFromAsset(asset)] })} /> : null}
     </div> : null}
@@ -92,6 +118,13 @@ function WidgetView({ node, updateAttributes, deleteNode, getPos, editor }: Node
       <option value="">请选择产品</option>{editor.storage.newsWidget.products.map((product) => <option key={product.id} value={product.id}>{product.name}</option>)}
     </select></label> : null}
   </NodeViewWrapper>;
+}
+
+function moveGalleryImage(widget: Extract<NewsWidget, { kind: "gallery" }>, index: number, direction: -1 | 1) {
+  const images = [...widget.images];
+  const destination = index + direction;
+  [images[index], images[destination]] = [images[destination], images[index]];
+  return { ...widget, images };
 }
 
 function widgetExtension(products: NewsProductOption[]) {
