@@ -1,4 +1,4 @@
-import { formatNumber, modelKey } from "./qc11k";
+import { formatNumber, modelKey, specificationCsv } from "./qc11k";
 import type { ProductDetailPageContent } from "./schema";
 import { parseBendDimension } from "./worktable-brake-specs";
 
@@ -73,6 +73,5 @@ export function dwsSummary(model: DwsModel) {
 }
 
 export function dwsCsv(models: DwsModel[], headers: string[]) {
-  return "\uFEFF" + [headers, ...models.map(({ values }) => values)]
-    .map((row) => row.map((value) => `"${value.replaceAll('"', '""')}"`).join(",")).join("\r\n");
+  return specificationCsv(headers, models.map(({ values }) => values));
 }

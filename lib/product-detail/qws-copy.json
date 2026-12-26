@@ -1,0 +1,226 @@
+{
+  "engineering": [
+    {
+      "title": "Air preparation · Condition the air supply",
+      "description": "The air preparation unit filters the incoming air, regulates pressure and supplies lubrication. For a capacity check, share the pressure and airflow available where the folder will be installed.",
+      "cmsTitle": "Air Preparation Unit",
+      "alt": "Air preparation unit with a pressure gauge, filter bowls and red air lines",
+      "file": "air-preparation-unit.webp"
+    },
+    {
+      "title": "Clamping tools · Hold the fold line",
+      "description": "The upper tooling clamps the sheet against the bed along the fold line. For a duct panel with existing returns, show the flange heights so we can check clearance around the tools.",
+      "cmsTitle": "Clamping Tooling",
+      "alt": "Upper steel clamping tools and recessed bolts along the QWS worktable",
+      "file": "clamping-tooling.webp"
+    },
+    {
+      "title": "Bending cylinder · Drive the folding beam",
+      "description": "One pair of air cylinders moves the folding beam. As the beam rotates, it lifts the projecting flange while the main face of the panel stays on the bed.",
+      "cmsTitle": "Bending Cylinder",
+      "alt": "Close-up of a pneumatic cylinder and red air lines on the QWS folding machine",
+      "file": "pneumatic-cylinder-drive.webp"
+    },
+    {
+      "title": "Beam pivot · Guide the beam through the fold",
+      "description": "The pivot supports the folding beam as it rotates. The mounting assembly allows alignment along the working length, which matters when a long panel edge must meet a mating flange.",
+      "cmsTitle": "Folding Beam Pivot Assembly",
+      "alt": "Folding beam pivot with its side mounting plate and adjustment bolts",
+      "file": "folding-beam-pivot.webp"
+    },
+    {
+      "title": "Foot pedal valves · Control each movement by foot",
+      "description": "Separate pedal valves control clamping and folding. This leaves both hands available to support a panel. Confirm the pedal sequence for your selected model and production setup.",
+      "cmsTitle": "Dual Foot Pedal Valves",
+      "alt": "Pair of guarded pneumatic foot pedal valves connected to red air lines",
+      "file": "dual-foot-pedal-valves.webp"
+    },
+    {
+      "title": "Lifting cylinder · Move the upper clamp",
+      "description": "The lifting cylinders act through the side linkage to lower the clamping beam and release the finished edge. Check the profile of any earlier folds against the available opening.",
+      "cmsTitle": "Lifting Cylinder",
+      "alt": "Side linkage, cylinder and red pneumatic tubing on the QWS folding machine",
+      "file": "lifting-cylinder-linkage.webp"
+    }
+  ],
+  "parts": [
+    {
+      "title": "Long Aluminum Mounting Rail",
+      "description": "Long flanges stiffen the rail. Mark where the cutout interrupts the edge and how much material remains beside it.",
+      "alt": "Long aluminum rail with narrow folded flanges, mounting holes and a central cutout.",
+      "file": "long-aluminum-mounting-rail.webp"
+    },
+    {
+      "title": "Galvanized Steel Angle Flashing",
+      "description": "One lengthwise fold forms the two faces of the flashing. Specify both leg widths and the finished angle.",
+      "alt": "Galvanized steel flashing with a single lengthwise fold forming two flat faces.",
+      "file": "galvanized-steel-angle-flashing.webp"
+    },
+    {
+      "title": "Rectangular HVAC Duct Section",
+      "description": "Long corner folds shape the duct walls. Show the panel length and distinguish the corner folds from the end connections.",
+      "alt": "Rectangular metal duct with long corner folds and flanges around both open ends.",
+      "file": "rectangular-hvac-duct-section.webp"
+    },
+    {
+      "title": "Folded Stainless Steel Channel",
+      "description": "Two parallel folds raise the sides. Give the inside width and both flange heights to check clearance for the second fold.",
+      "alt": "Stainless steel U-channel with a flat base and two parallel upright sides.",
+      "file": "folded-stainless-steel-channel.webp"
+    },
+    {
+      "title": "Sheet Metal Shield Cover",
+      "description": "Short offsets place the mounting tabs below the main face. Dimension the offset depth and keep the rib locations visible.",
+      "alt": "Formed steel shield cover with raised ribs, a rectangular opening and offset mounting tabs.",
+      "file": "sheet-metal-shield-cover.webp"
+    },
+    {
+      "title": "Slotted Sensor Mounting Bracket",
+      "description": "The step raises the mounting face above the base. Show the distance from the slots to the fold and the available clamping area.",
+      "alt": "Small stainless steel sensor bracket with two elongated slots, a stepped bend and an upright tab.",
+      "file": "slotted-sensor-mounting-bracket.webp"
+    }
+  ],
+  "drawing": [
+    {
+      "title": "Sheet grade",
+      "description": "Specify the grade or alloy, thickness and finish. Include strength data if available."
+    },
+    {
+      "title": "Fold length",
+      "description": "Mark the longest continuous fold. Measure along the fold line, not across the flange."
+    },
+    {
+      "title": "Target angle",
+      "description": "Show the finished angle, inside radius and tolerance. Indicate how you measure the angle on the part."
+    },
+    {
+      "title": "Flange dimensions",
+      "description": "Mark each flange height, return depth and inside width. Show which edges are formed first."
+    },
+    {
+      "title": "Batch and cycle rate",
+      "description": "Share the number of pieces per batch, folds per part and expected cycles per minute."
+    },
+    {
+      "title": "Compressed air",
+      "description": "Give the pressure and delivered airflow at the machine. Include other equipment that shares the air line."
+    }
+  ],
+  "applications": [
+    {
+      "title": "HVAC Duct Fabrication",
+      "description": "Fold galvanized sheet along the corner lines of rectangular ducts. The QWS also forms straight flanges on end caps and plenum panels before assembly.",
+      "linkLabel": "Explore rectangular ductwork",
+      "href": "/applications/products/rectangular-duct",
+      "alt": "Rectangular metal ducts with offset sections and elbows in a building ventilation plant room",
+      "shortTitle": "Ductwork",
+      "publishedImage": "/api/media/cmy4jjiio00am08la0wbx4d66"
+    },
+    {
+      "title": "Ventilation Equipment",
+      "description": "Fold narrow returns along fan covers and air handling unit access panels. The folded edges stiffen the sheet and provide a flat surface for fastening each panel to its frame.",
+      "linkLabel": "Explore air handling unit housings",
+      "href": "/applications/products/ahu-housing",
+      "alt": "Rooftop air handling unit with a row of metal access panels and a duct transition",
+      "shortTitle": "Ventilation",
+      "publishedImage": "/api/media/cmy4jkx2y00aw08jthpausj40"
+    },
+    {
+      "title": "Electrical Enclosures",
+      "description": "Form inward returns on control cabinet doors and mounting flanges on removable covers. These folds give hinges, seals and fasteners a flat surface inside the enclosure.",
+      "linkLabel": "Explore control cabinets",
+      "href": "/applications/products/machine-control-cabinet",
+      "alt": "Row of closed light gray electrical control cabinets in an assembly workshop",
+      "shortTitle": "Enclosures",
+      "publishedImage": "/api/media/cmy4jlzx6000208icxbfc3e52"
+    },
+    {
+      "title": "Metal Furniture & Storage",
+      "description": "A downturned front lip stiffens a steel shelf. The QWS also folds the top and bottom edges of drawer fronts for modular tool cabinets.",
+      "linkLabel": "Explore tool cabinets",
+      "href": "/applications/products/tool-cabinet",
+      "alt": "Metal workshop cabinets with stacked tool drawers and a stainless steel worktop",
+      "shortTitle": "Furniture",
+      "publishedImage": "/api/media/cmy4jmv1d000508ic1xnkixms"
+    },
+    {
+      "title": "Commercial Kitchen Ventilation",
+      "description": "Fold stainless steel infill panels and trim strips around extraction hoods. Straight returns help close the gaps between the canopy, adjacent panels and the ceiling.",
+      "linkLabel": "Explore kitchen exhaust hoods",
+      "href": "/applications/products/kitchen-exhaust-hood",
+      "alt": "Stainless steel extraction canopy above a cooking island in a bright commercial kitchen",
+      "shortTitle": "Kitchens",
+      "publishedImage": "/api/media/cmy4jnwt000ap08lanrans7ad"
+    },
+    {
+      "title": "Appliance Manufacturing",
+      "description": "Fold mounting flanges on refrigerator compressor covers and rear access panels. The flanges provide a flat surface for securing removable covers to the appliance chassis.",
+      "linkLabel": "Explore refrigerator cabinets",
+      "href": "/applications/products/refrigerator-cabinet",
+      "alt": "Rows of silver refrigerators on a conveyor at the Gorenje appliance factory",
+      "shortTitle": "Appliances",
+      "publishedImage": "/api/media/cmy4joziq00az08jtrywe5so9"
+    }
+  ],
+  "faq": [
+    {
+      "title": "Which QWS model fits a 1,200 mm fold?",
+      "description": "QWS-1.5 x 1300 is the shortest listed model that covers a 1,200 mm fold. Its working width is 1,300 mm. Check the sheet grade and thickness before confirming the model."
+    },
+    {
+      "title": "What thickness can the pneumatic folder handle?",
+      "description": "All five QWS models list 0.3–1.5 mm sheet. Neither a shorter fold nor a wider machine changes that published range. Send the material grade and inside radius for a part-specific check."
+    },
+    {
+      "title": "How long can a single fold be?",
+      "description": "QWS-1.5 x 2500 has the longest listed working width at 2,500 mm. Measure each continuous fold separately. For a panel with several returns, the longest individual fold determines the width you need."
+    },
+    {
+      "title": "How many cylinders operate the QWS?",
+      "description": "Four cylinders perform two jobs. One pair operates the clamp through the lifting linkage. The other pair moves the folding beam to form the edge."
+    },
+    {
+      "title": "What do the two foot pedals control?",
+      "description": "The foot valves give separate control of clamping and bending. Confirm the clamping, folding and release sequence for the machine and part you plan to run."
+    },
+    {
+      "title": "What size air compressor do I need?",
+      "description": "Compressor size depends on the air demand at your planned cycle rate. The model table does not specify pressure or flow. Send the pressure and delivered airflow at the machine, cycles per minute and any shared air loads."
+    },
+    {
+      "title": "Does the 60° rating guarantee the finished angle?",
+      "description": "No. The table lists 60° as the minimum bending angle. Confirm the angle convention, material and inside radius on the drawing, then check the finished angle after springback on a sample."
+    },
+    {
+      "title": "What changes between the 2,000 and 2,500 mm models?",
+      "description": "QWS-1.5 x 2000 weighs 620 kg and measures 2,680 mm long. QWS-1.5 x 2500 weighs 700 kg and measures 3,180 mm long. Both machines are 800 mm wide and 1,350 mm high."
+    }
+  ],
+  "advantages": [
+    {
+      "title": "Foot-operated cycle",
+      "description": "Separate pedals let the operator control the clamp and folding beam while supporting the panel."
+    },
+    {
+      "title": "Powered clamping",
+      "description": "Two cylinders move the upper clamp through a linkage to secure the sheet along the fold."
+    },
+    {
+      "title": "Air-driven beam",
+      "description": "A second cylinder pair turns the folding beam and lifts the exposed edge."
+    },
+    {
+      "title": "Workshop air supply",
+      "description": "Check the pressure and flow at the machine while other equipment on the line is running."
+    },
+    {
+      "title": "Five working widths",
+      "description": "Choose the shortest bed that accommodates the longest single fold on your drawing."
+    },
+    {
+      "title": "Thin panel support",
+      "description": "The bed supports the broad face of the sheet as the flange turns, helping the operator manage long duct panels."
+    }
+  ]
+}

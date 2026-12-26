@@ -48,6 +48,11 @@ export function specValues(model: Qc11kModel, formatted = true) {
   return [modelName(model), num(model.thickness), num(model.length), model.angle, num(model.stroke), num(model.power), dimensionText(model, formatted)];
 }
 
+export function specificationCsv(headers: string[], values: string[][]) {
+  return "\uFEFF" + [headers, ...values].map((row) =>
+    row.map((cell) => `"${cell.replaceAll('"', '""')}"`).join(",")).join("\r\n");
+}
+
 export function qc11kCsv(models: Qc11kModel[]) {
   return "\uFEFF" + [specHeaders, ...models.map((model) => specValues(model, false))]
     .map((row) => row.map((cell) => `"${cell.replaceAll('"', '""')}"`).join(","))
@@ -78,13 +83,13 @@ export function parseShearDimension(value: string, allowGrouping = false) {
 
 export function quoteRequirement(requirement: string, model: string | null, options: string[], request?: { thickness: number; length: number }, family = "QC11K", engineeringReview = false, alternativeBackgauges = false, smallShear = false, outsideRating = false) {
   const brake = family === "WE67K" || family === "WC67K" || family === "WC67Y";
-  const folder = family === "HWS" || family === "DWS";
+  const folder = family === "HWS" || family === "DWS" || family === "QWS";
   const summary = [
     folder && model ? `Model for review: ${model}` : brake && model ? `Model for review: ${family} ${model}` : model ? `Model for review: ${family} ${model} mm` : request && !smallShear && !brake && !folder ? `Capacity review requested: ${request.thickness} mm plate over a ${formatNumber(request.length)} mm cut` : null,
     brake && request ? `Required bending force: ${request.thickness} kN. Longest bend: ${request.length} mm.` : null,
     folder && request ? `Sheet thickness: ${request.thickness} mm. Longest continuous fold: ${request.length} mm.` : null,
     smallShear && request ? `Required cut: ${request.thickness} mm sheet × ${formatNumber(request.length)} mm width` : null,
-    outsideRating ? (folder ? "The required thickness or fold length exceeds the selected model’s listed rating. Review an alternative." : brake ? "The selected model is below the requested bending force or length. Review an alternative." : "Requested cut exceeds the selected model’s listed rating. Review an alternative.") : null,
+    outsideRating ? (family === "QWS" ? "The requested thickness or fold length is outside the selected model’s listed rating. Review an alternative." : folder ? "The required thickness or fold length exceeds the selected model’s listed rating. Review an alternative." : brake ? "The selected model is below the requested bending force or length. Review an alternative." : "Requested cut exceeds the selected model’s listed rating. Review an alternative.") : null,
     engineeringReview ? "Engineering review required for cutting lengths over 6,000 mm." : null,
     options.length ? `${folder ? "Drawing review items" : "Options for compatibility review"}: ${options.join("; ")}` : null,
     alternativeBackgauges ? "Review the manual and servo backgauges as alternative configurations." : null,

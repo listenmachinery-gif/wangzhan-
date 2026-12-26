@@ -71,6 +71,7 @@ export const productDetailPageContentSchema = z.object({
     image: mediaUrl,
     imageAlt: shortText,
     imageCaption: optionalShortText,
+    hideSecondaryView: z.boolean().optional(),
     imagePosition: z.enum(["center", "top", "bottom", "left", "right"]),
     imageScale: z.number().min(0.5).max(1.5),
     primaryCta: z.object({ label: shortText, href: link }).strict(),

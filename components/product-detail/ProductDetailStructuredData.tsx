@@ -1,3 +1,4 @@
+import { QWS_SLUG, qwsModels } from "@/lib/product-detail/qws-specs";
 import { DWS_SLUG, dwsModels } from "@/lib/product-detail/dws-specs";
 import { HWS_SLUG, hwsModels } from "@/lib/product-detail/hws-specs";
 import { WC67K_SLUG, WC67Y_SLUG, worktableModels } from "@/lib/product-detail/worktable-brake-specs";
@@ -46,7 +47,8 @@ export function ProductDetailStructuredData({
   const wc67y = premiumQc11k && content.slug === WC67Y_SLUG;
   const hws = premiumQc11k && content.slug === HWS_SLUG;
   const dws = premiumQc11k && content.slug === DWS_SLUG;
-  const modelNames = dws ? dwsModels(table).map(({ name }) => name) : hws ? hwsModels(table).map(({ name }) => name) : wc67k || wc67y ? worktableModels(table, wc67y).map(({ name }) => name) : we67k ? we67kModels(table).map(({ name }) => name) : modelColumn ? [...new Set(table.rows.map((row) => row.cells[modelColumn]).filter(Boolean))] : [];
+  const qws = premiumQc11k && content.slug === QWS_SLUG;
+  const modelNames = qws ? qwsModels(table).map(({ name }) => name) : dws ? dwsModels(table).map(({ name }) => name) : hws ? hwsModels(table).map(({ name }) => name) : wc67k || wc67y ? worktableModels(table, wc67y).map(({ name }) => name) : we67k ? we67kModels(table).map(({ name }) => name) : modelColumn ? [...new Set(table.rows.map((row) => row.cells[modelColumn]).filter(Boolean))] : [];
 
   const organizationSchema = {
     "@context": "https://schema.org",
@@ -58,7 +60,7 @@ export function ProductDetailStructuredData({
   const premium = premiumQc11k && isPremiumShear(content.slug);
   const small = content.slug === SMALL_ELECTRIC_PRODUCT_DATA_SLUG;
   const foot = content.slug === FOOT_SHEAR_SLUG;
-  const family = dws ? "DWS" : hws ? "HWS" : wc67y ? "WC67Y" : wc67k ? "WC67K" : we67k ? "WE67K" : foot ? "Q11" : content.slug === QC12Y_SLUG ? "QC12Y" : (content.slug === ENERGY_SHEAR_SLUG || small) ? "Q11G" : "QC11K";
+  const family = qws ? "QWS" : dws ? "DWS" : hws ? "HWS" : wc67y ? "WC67Y" : wc67k ? "WC67K" : we67k ? "WE67K" : foot ? "Q11" : content.slug === QC12Y_SLUG ? "QC12Y" : (content.slug === ENERGY_SHEAR_SLUG || small) ? "Q11G" : "QC11K";
   const webpageSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -72,9 +74,9 @@ export function ProductDetailStructuredData({
     },
     publisher: { "@id": ORGANIZATION_ID },
     breadcrumb: { "@id": breadcrumbId },
-    about: premium ? { "@type": "Thing", name: dws || hws || small || foot || we67k || wc67k || wc67y ? pageName : `ZYRON ${family} ${pageName}`, alternateName: wc67y ? "ZYRON WC67Y NC Hydraulic Press Brake" : wc67k ? "ZYRON WC67K Torsion Bar Press Brake" : we67k ? "ZYRON WE67K CNC Press Brake" : foot ? "ZYRON Q11 Manual Foot Shear" : small ? "ZYRON Q11G Small Electric Shear" : content.seo.title.replace(/\s*\|\s*ZYRON$/i, "") } : { "@type": "Thing", name: pageName },
+    about: qws ? { "@id": `${pageUrl}#product` } : premium ? { "@type": "Thing", name: dws || hws || small || foot || we67k || wc67k || wc67y ? pageName : `ZYRON ${family} ${pageName}`, alternateName: wc67y ? "ZYRON WC67Y NC Hydraulic Press Brake" : wc67k ? "ZYRON WC67K Torsion Bar Press Brake" : we67k ? "ZYRON WE67K CNC Press Brake" : foot ? "ZYRON Q11 Manual Foot Shear" : small ? "ZYRON Q11G Small Electric Shear" : content.seo.title.replace(/\s*\|\s*ZYRON$/i, "") } : { "@type": "Thing", name: pageName },
     ...(premium ? { inLanguage: "en" } : {}),
-    ...(hws || dws ? { mainEntity: { "@id": `${pageUrl}#product` }, mentions: { "@id": `${pageUrl}#models` } } : {}),
+    ...(hws || dws || qws ? { mainEntity: { "@id": `${pageUrl}#product` }, mentions: { "@id": `${pageUrl}#models` } } : {}),
     ...(brake ? { mainEntity: { "@id": `${pageUrl}#models` } } : {}),
   };
   const breadcrumbSchema = {
@@ -100,13 +102,16 @@ export function ProductDetailStructuredData({
     <script data-webpage-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: serialize(webpageSchema) }} />
     {folding ? <script data-product-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: serialize({
       "@context": "https://schema.org", "@type": "Product", "@id": `${pageUrl}#product`,
-      name: pageName, description: hws || dws ? content.seo.description : seo.description, url: pageUrl, image: absoluteUrl(content.hero.image),
+      name: pageName, description: hws || dws || qws ? content.seo.description : seo.description, url: pageUrl, image: qws
+        ? [...new Set([content.hero.image, content.hero.hideSecondaryView ? "" : content.sections.overview.image.src].filter(Boolean))].map(absoluteUrl)
+        : absoluteUrl(content.hero.image),
+      ...(qws ? { model: "QWS", alternateName: `ZYRON QWS ${pageName}`, mainEntityOfPage: { "@id": `${pageUrl}#webpage` } } : {}),
       brand: { "@type": "Brand", name: "ZYRON" },
     }) }} /> : null}
-    {brake || hws || dws ? <script data-model-list-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: serialize({
+    {brake || hws || dws || qws ? <script data-model-list-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: serialize({
       "@context": "https://schema.org", "@type": "ItemList", "@id": `${pageUrl}#models`,
-      name: dws ? "DWS electric folder models" : hws ? "HWS hydraulic folder models" : `${brake?.model} listed press brake models`,
-      ...(hws || dws ? { numberOfItems: modelNames.length } : {}),
+      name: qws ? "QWS pneumatic sheet metal folder models" : dws ? "DWS electric folder models" : hws ? "HWS hydraulic folder models" : `${brake?.model} listed press brake models`,
+      ...(hws || dws || qws ? { numberOfItems: modelNames.length } : {}),
       itemListElement: modelNames.map((name, index) => ({ "@type": "ListItem", position: index + 1, name })),
     }) }} /> : null}
     <script data-breadcrumb-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: serialize(breadcrumbSchema) }} />
