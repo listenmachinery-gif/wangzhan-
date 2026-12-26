@@ -2,7 +2,6 @@ import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 
 import {
-  DuplicateMediaError,
   MediaPolicyError,
   inspectMediaUpload,
 } from "@/lib/storage/file-signatures";
@@ -104,7 +103,7 @@ describe("media upload file policy", () => {
     ).rejects.toMatchObject({ code: "MALFORMED_MEDIA" } satisfies Partial<MediaPolicyError>);
   });
 
-  it("rejects a checksum already present in the media library", async () => {
+  it("computes the content checksum independently of the filename", async () => {
     const checksum = createHash("sha256").update(png).digest("hex");
 
     await expect(
@@ -114,9 +113,8 @@ describe("media upload file policy", () => {
         bytes: png,
         altText: "Machine",
         usage: "EDITORIAL_IMAGE",
-        existingChecksums: new Set([checksum]),
       }),
-    ).rejects.toBeInstanceOf(DuplicateMediaError);
+    ).resolves.toMatchObject({ checksum });
   });
 
   it("requires meaningful alt text for editorial images", async () => {

@@ -8,7 +8,6 @@ import { db } from "@/lib/db/client";
 import { mediaDerivativeSchemaAvailable } from "@/lib/media/derivative-schema";
 import { createOptimizedImageDerivative } from "@/lib/media/image-optimization";
 import {
-  DuplicateMediaError,
   inspectMediaUpload,
   type MediaUsage,
 } from "@/lib/storage/file-signatures";
@@ -61,10 +60,6 @@ function objectKeyFor(filename: string) {
   return `media/${date}/${randomUUID()}${extension}`;
 }
 
-function releasedDeletedChecksum(checksum: string, mediaId: string) {
-  return `${checksum}:deleted:${mediaId}`;
-}
-
 function optimizedObjectKey(objectKey: string) {
   const extension = path.extname(objectKey);
   return `${objectKey.slice(0, -extension.length)}.optimized.webp`;
@@ -79,13 +74,6 @@ export class MediaService {
   async createUpload(principal: Principal, input: MediaUploadInput): Promise<MediaAsset> {
     assertPermission(principal, "media.write");
     const inspection = await inspectMediaUpload(input);
-    const duplicate = await this.database.mediaAsset.findUnique({
-      where: { checksum: inspection.checksum },
-      select: { id: true, lifecycleStatus: true },
-    });
-    if (duplicate?.lifecycleStatus === "ACTIVE") {
-      throw new DuplicateMediaError(inspection.checksum);
-    }
     const objectKey = objectKeyFor(input.filename);
     const canPersistDerivative = inspection.detectedMime.startsWith("image/")
       ? await mediaDerivativeSchemaAvailable(this.database)
@@ -121,16 +109,6 @@ export class MediaService {
 
     try {
       return await this.database.$transaction(async (transaction) => {
-        if (duplicate && duplicate.lifecycleStatus !== "ACTIVE") {
-          await transaction.mediaAsset.updateMany({
-            where: {
-              id: duplicate.id,
-              checksum: inspection.checksum,
-              lifecycleStatus: duplicate.lifecycleStatus,
-            },
-            data: { checksum: releasedDeletedChecksum(inspection.checksum, duplicate.id) },
-          });
-        }
         const asset = await transaction.mediaAsset.create({
           data: {
             objectKey,
@@ -180,9 +158,6 @@ export class MediaService {
     } catch (error) {
       await this.storage.delete(objectKey).catch(() => undefined);
       if (derivativeKey) await this.storage.delete(derivativeKey).catch(() => undefined);
-      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
-        throw new DuplicateMediaError(inspection.checksum);
-      }
       throw error;
     }
   }

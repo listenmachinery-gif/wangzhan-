@@ -894,7 +894,7 @@ model MediaAsset {
   originalName             String
   mimeType                 String
   byteSize                 Int
-  checksum                 String                       @unique
+  checksum                 String
   usage                    String
   altText                  String?
   category                 String?

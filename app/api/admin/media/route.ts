@@ -13,7 +13,7 @@ import {
   MediaService,
   MediaServicePermissionError,
 } from "@/lib/services/media-service";
-import { DuplicateMediaError, MediaPolicyError } from "@/lib/storage/file-signatures";
+import { MediaPolicyError } from "@/lib/storage/file-signatures";
 import { getStorageAdapter } from "@/lib/storage";
 import { mediaListQuerySchema, mediaMetadataSchema } from "@/lib/validation/media";
 
@@ -27,9 +27,6 @@ function errorResponse(error: unknown) {
   if (error instanceof UntrustedOriginError) return NextResponse.json({ code: "UNTRUSTED_ORIGIN" }, { status: 403 });
   if (error instanceof PayloadTooLargeError) return NextResponse.json({ code: "PAYLOAD_TOO_LARGE" }, { status: 413 });
   if (error instanceof ContentLengthRequiredError) return NextResponse.json({ code: "LENGTH_REQUIRED" }, { status: 411 });
-  if (error instanceof DuplicateMediaError) {
-    return NextResponse.json({ code: error.code, message: error.message }, { status: 409 });
-  }
   if (error instanceof MediaPolicyError || error instanceof ZodError) {
     return NextResponse.json(
       { code: error instanceof MediaPolicyError ? error.code : "INVALID_MEDIA", message: error.message },

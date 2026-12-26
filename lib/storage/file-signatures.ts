@@ -16,7 +16,6 @@ export type MediaInspectionInput = {
   bytes: Uint8Array;
   altText?: string | null;
   usage: MediaUsage;
-  existingChecksums?: ReadonlySet<string>;
   limits?: MediaByteLimits;
 };
 
@@ -36,7 +35,6 @@ export type MediaPolicyCode =
   | "UNSAFE_SVG"
   | "MALFORMED_MEDIA"
   | "USAGE_MISMATCH"
-  | "DUPLICATE_MEDIA"
   | "ALT_TEXT_REQUIRED";
 
 export class MediaPolicyError extends Error {
@@ -46,13 +44,6 @@ export class MediaPolicyError extends Error {
   ) {
     super(message);
     this.name = "MediaPolicyError";
-  }
-}
-
-export class DuplicateMediaError extends MediaPolicyError {
-  constructor(public readonly checksum: string) {
-    super("DUPLICATE_MEDIA", "An identical media asset already exists.");
-    this.name = "DuplicateMediaError";
   }
 }
 
@@ -217,7 +208,6 @@ export async function inspectMediaUpload(input: MediaInspectionInput): Promise<M
   }
 
   const checksum = createHash("sha256").update(input.bytes).digest("hex");
-  if (input.existingChecksums?.has(checksum)) throw new DuplicateMediaError(checksum);
 
   return { detectedMime, extension, checksum, byteSize: input.bytes.byteLength, width, height };
 }

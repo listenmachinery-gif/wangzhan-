@@ -159,25 +159,35 @@ describe("MediaService", () => {
     await expect(db.auditLog.count()).resolves.toBe(0);
   });
 
-  it("enforces duplicate checks under concurrent uploads", async () => {
-    const input = {
-      filename: "duplicate.png",
-      declaredMime: "image/png",
-      bytes: png,
-      altText: "Machine",
-      usage: "EDITORIAL_IMAGE" as const,
-    };
-
-    const results = await Promise.allSettled([
-      service.createUpload(administrator, input),
-      service.createUpload(administrator, input),
+  it("stores concurrent uploads of identical bytes as independent assets", async () => {
+    const shared = { declaredMime: "image/png", bytes: png, usage: "EDITORIAL_IMAGE" as const };
+    const [first, second] = await Promise.all([
+      service.createUpload(administrator, {
+        ...shared, filename: "machine.png", altText: "Machine view", category: "catalogue",
+      }),
+      service.createUpload(administrator, {
+        ...shared, filename: "machine-detail.png", altText: "Machine detail", category: "details",
+      }),
     ]);
 
-    expect(results.filter((result) => result.status === "fulfilled")).toHaveLength(1);
-    expect(results.filter((result) => result.status === "rejected")).toHaveLength(1);
-    await expect(db.mediaAsset.count()).resolves.toBe(1);
-    const derivativeCount = await db.mediaDerivative.count();
-    expect(storage.objects.size).toBe(1 + derivativeCount);
+    expect(first.id).not.toBe(second.id);
+    expect(first.objectKey).not.toBe(second.objectKey);
+    expect(second.checksum).toBe(first.checksum);
+    await expect(db.mediaAsset.findMany({ where: { checksum: first.checksum }, orderBy: { category: "asc" } }))
+      .resolves.toMatchObject([
+        { id: first.id, originalName: "machine.png", altText: "Machine view", category: "catalogue" },
+        { id: second.id, originalName: "machine-detail.png", altText: "Machine detail", category: "details" },
+      ]);
+    expect(storage.objects.get(first.objectKey)?.body).toEqual(png);
+    expect(storage.objects.get(second.objectKey)?.body).toEqual(png);
+    await expect(db.auditLog.count({ where: { action: "media.upload" } })).resolves.toBe(2);
+
+    await service.deleteUnreferenced(administrator, first.id);
+
+    expect(storage.objects.has(first.objectKey)).toBe(false);
+    expect(storage.objects.get(second.objectKey)?.body).toEqual(png);
+    await expect(db.mediaAsset.findUniqueOrThrow({ where: { id: second.id } }))
+      .resolves.toMatchObject({ lifecycleStatus: "ACTIVE" });
   });
 
   it("creates an immutable object and replacement asset instead of overwriting the old key", async () => {
@@ -295,7 +305,7 @@ describe("MediaService", () => {
     expect(storage.objects.has(second.objectKey)).toBe(true);
     await expect(db.mediaAsset.findUniqueOrThrow({ where: { id: first.id } })).resolves.toMatchObject({
       lifecycleStatus: "DELETED",
-      checksum: expect.not.stringMatching(new RegExp(`^${first.checksum}$`)),
+      checksum: first.checksum,
     });
   });
 
@@ -331,7 +341,7 @@ describe("MediaService", () => {
     });
     await expect(db.mediaAsset.findUniqueOrThrow({ where: { id: first.id } })).resolves.toMatchObject({
       lifecycleStatus: "TOMBSTONED",
-      checksum: expect.not.stringMatching(new RegExp(`^${first.checksum}$`)),
+      checksum: first.checksum,
     });
   });
 
