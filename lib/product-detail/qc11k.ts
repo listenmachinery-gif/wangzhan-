@@ -62,9 +62,11 @@ export function defaultComparison(models: Pick<Qc11kModel, "key" | "length" | "t
   return alternative.thickness <= selected.thickness ? [alternative.key, selected.key] : [selected.key, alternative.key];
 }
 
-export function quoteRequirement(requirement: string, model: string | null, options: string[], request?: { thickness: number; length: number }, family = "QC11K", engineeringReview = false, alternativeBackgauges = false) {
+export function quoteRequirement(requirement: string, model: string | null, options: string[], request?: { thickness: number; length: number }, family = "QC11K", engineeringReview = false, alternativeBackgauges = false, smallShear = false, outsideRating = false) {
   const summary = [
-    model ? `Model for review: ${family} ${model} mm` : request ? `Capacity review requested: ${request.thickness} mm plate over a ${formatNumber(request.length)} mm cut` : null,
+    model ? `Model for review: ${family} ${model} mm` : request && !smallShear ? `Capacity review requested: ${request.thickness} mm plate over a ${formatNumber(request.length)} mm cut` : null,
+    smallShear && request ? `Required cut: ${request.thickness} mm sheet × ${formatNumber(request.length)} mm width` : null,
+    outsideRating ? "Requested cut exceeds the selected model’s listed rating. Review an alternative." : null,
     engineeringReview ? "Engineering review required for cutting lengths over 6,000 mm." : null,
     options.length ? `Options for compatibility review: ${options.join("; ")}` : null,
     alternativeBackgauges ? "Review the manual and servo backgauges as alternative configurations." : null,

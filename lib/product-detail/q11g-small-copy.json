@@ -1,0 +1,224 @@
+{
+  "hero": [
+    {
+      "key": "small-electric-shear-front",
+      "src": "/api/media/cmxh5kjln000408l28a1zlkk1",
+      "alt": "ZYRON Q11G small electric shearing machine with a green blade guard and yellow foot pedal"
+    },
+    {
+      "key": "small-electric-shear-control-side",
+      "src": "/api/media/cmxifycoh000808jhra5dvytq",
+      "alt": "Control side of the compact Q11G shear showing the electrical cabinet and foot pedal"
+    }
+  ],
+  "engineering": [
+    {
+      "key": "geared-electric-drive",
+      "src": "/api/media/cmxihcwsl000208l8nw5gde7c",
+      "alt": "Electric motor and reduction gearbox mounted inside the small electric shear",
+      "title": "Electric drive · A powered cut in a compact frame",
+      "description": "A 3 kW motor drives the blade through a reduction gearbox. The foot pedal starts the cutting cycle. This gives small workshops powered cutting for repeated batches without a hydraulic power unit."
+    },
+    {
+      "key": "sheet-hold-downs",
+      "src": "/api/media/cmxihdolp000408l87pt7wn3d",
+      "alt": "Yellow hold-down pads beneath the green front guard",
+      "title": "Hold-downs · Keep the sheet in position",
+      "description": "A row of hold-down pads steadies the sheet as the blade enters it. For painted parts, identify the visible face and agree on acceptable contact marks before a trial cut."
+    },
+    {
+      "key": "ball-transfers",
+      "src": "/api/media/cmxihed6h000608l88j7rctgs",
+      "alt": "Ball transfer units on the sheet support table",
+      "title": "Ball transfers · Position a wide blank",
+      "description": "Ball transfers support the sheet as it moves across the table. The operator can turn a panel and align its edge for the next cut with less sliding contact."
+    },
+    {
+      "key": "shear-blade",
+      "src": "/api/media/cmxihc5jv000008l8ffs6ijxi",
+      "alt": "High-alloy shear blade and recessed mounting bolts beneath the hold-downs",
+      "title": "Shear blade · Specify the finished edge",
+      "description": "The moving blade passes the fixed blade to make a straight cut. Include the material grade, thickness and any limits on burrs in your sample request."
+    },
+    {
+      "key": "adjustable-backgauge",
+      "src": "/api/media/cmxihfp3p000a08l81bvckaaz",
+      "alt": "Backgauge stops mounted on round guide rods behind the cutting line",
+      "title": "Backgauge · Repeat the same blank depth",
+      "description": "The rear stop sets the distance from the cutting line to the sheet edge. All eight models list 500 mm of backgauge travel. Specify the blank depth separately from the length of the cut."
+    },
+    {
+      "key": "control-cabinet",
+      "src": "/api/media/cmxihezqu000808l89q0nr4k6",
+      "alt": "Open electrical cabinet with contactor, terminals and control wiring",
+      "title": "Control cabinet · Plan the electrical connection",
+      "description": "The cabinet houses the motor contactor and control wiring. Provide your supply voltage, phase and frequency so the electrical configuration can be checked for your workshop."
+    }
+  ],
+  "materials": [
+    {
+      "key": "mild-steel",
+      "src": "/api/media/cmxfh0nuw000u07jq2xynj7xu",
+      "alt": "Uncoated mild steel sheets stacked on a light background",
+      "title": "Mild steel",
+      "description": "Give the steel grade, tensile strength and longest straight cut."
+    },
+    {
+      "key": "galvanized-steel",
+      "src": "/api/media/cmxfh2l9e001i07jmousy0par",
+      "alt": "Zinc coating on a stack of galvanized steel sheets",
+      "title": "Galvanized steel",
+      "description": "Include the base steel grade, zinc coating and overall thickness."
+    },
+    {
+      "key": "stainless-steel",
+      "src": "/api/media/cmxfh4fym000o08l36nbcxwwr",
+      "alt": "Stainless steel sheets with a brushed finish",
+      "title": "Stainless steel",
+      "description": "Provide the grade and strength for a separate thickness check."
+    },
+    {
+      "key": "aluminum",
+      "src": "/api/media/cmxfh3lpd000m08l336tbmded",
+      "alt": "Stack of silver aluminum sheets",
+      "title": "Aluminum",
+      "description": "Specify alloy, temper and the surface finish of the panel."
+    },
+    {
+      "key": "copper",
+      "src": "/api/media/cmxfh58lf001k07jmy7k3w2c1",
+      "alt": "Copper sheets with a reflective finish",
+      "title": "Copper",
+      "description": "Include the temper and the edge finish needed before forming."
+    },
+    {
+      "key": "prepainted-steel",
+      "src": "/api/media/cmxfh1m1z001g07jmnjv3c0eg",
+      "alt": "Green prepainted sheet steel with exposed edges",
+      "title": "Prepainted steel",
+      "description": "Identify the base metal, coating and visible face of the finished part."
+    }
+  ],
+  "options": [
+    {
+      "key": "roller-feeding",
+      "src": "/api/media/cmxik1956000908l6c9s0merg",
+      "alt": "Feed roller, handwheel and motor assembly for automatic sheet feeding",
+      "title": "Automatic roller feeding",
+      "description": "Feed sheet in measured steps for repeat cuts. Send the stock size, feed direction and sequence of blank depths for a compatibility check."
+    },
+    {
+      "key": "md11-controller",
+      "src": "/api/media/cmxijz1zz000508l6yxyxpn88",
+      "alt": "MD11 series controller with keypad and adjacent control switches",
+      "title": "MD11 controller",
+      "description": "Use a numerical control panel to set positions for repeated parts. Confirm the backgauge drive and control functions included in your quotation."
+    },
+    {
+      "key": "photoelectric-guard",
+      "src": "/api/media/cmxik0ijc000708l6qs29anit",
+      "alt": "Yellow photoelectric sensor beside the cutting area",
+      "title": "Photoelectric guarding",
+      "description": "Ask us to review sensor placement against the loading method, access points and proposed machine layout."
+    },
+    {
+      "key": "handwheel-backgauge",
+      "src": "/api/media/cmxik32uw000d08l6i075rup4",
+      "alt": "Manual backgauge with a handwheel and a mechanical position indicator",
+      "title": "Manual backgauge",
+      "description": "A handwheel sets the rear stop for a batch of equal blanks. Check which adjustment hardware comes with the selected model."
+    },
+    {
+      "key": "pneumatic-sheet-support",
+      "src": "/api/media/cmxik2140000b08l6xa9v7sul",
+      "alt": "Rear sheet support platform and pneumatic cylinder",
+      "title": "Pneumatic sheet support",
+      "description": "Support thin sheet behind the cutting line during positioning. Confirm the available air supply and the space for collecting parts."
+    },
+    {
+      "key": "backgauge-servo",
+      "src": "/api/media/cmxik47vv000f08l6ma0n9ut7",
+      "alt": "Servo motor and reduction gearbox on the backgauge assembly",
+      "title": "Servo backgauge",
+      "description": "Move the rear stop between programmed positions for jobs with several blank depths. Confirm controller compatibility for the chosen width."
+    }
+  ],
+  "applications": [
+    {
+      "key": "metal-signage",
+      "src": "/api/media/cmxki2gik000308jqhyavzl9k",
+      "alt": "Workers assembling large metal sign letters in a sign shop",
+      "title": "Metal signage",
+      "description": "Cut aluminum or coated steel into rectangular sign backs, display panels and strips for letter returns. The blanks are ready for separate forming or profile cutting."
+    },
+    {
+      "key": "hvac-ductwork",
+      "src": "/api/media/cmxkfb37u000208jwm8y8es62",
+      "alt": "Rectangular galvanized duct sections on the workshop floor",
+      "title": "HVAC ductwork",
+      "description": "Prepare galvanized blanks for access doors, duct sections and ventilation fittings. Group parts by blank depth before folding and seam forming."
+    },
+    {
+      "key": "electrical-enclosures",
+      "src": "/api/media/cmxki34pj000508jqyf8o0iiz",
+      "alt": "Technicians wiring electrical enclosures on an assembly line",
+      "title": "Electrical enclosures",
+      "description": "Size thin steel sheet for junction box covers, panel doors and instrument housings before punching and bending."
+    },
+    {
+      "key": "roofing-trim",
+      "src": "/api/media/cmxkgujhe000907l4hwc2gpnt",
+      "alt": "Roof panel production line with stacks of formed sheet",
+      "title": "Roofing and trim",
+      "description": "Cut prepainted strips for drip edges, flashings and ridge caps. Match the longest cut to the relevant thickness rating before folding."
+    },
+    {
+      "key": "light-sheet-fabrication",
+      "src": "/api/media/cmxki3vgx000708jqjkwhcal5",
+      "alt": "Formed sheet metal components stacked in racks",
+      "title": "Light sheet fabrication",
+      "description": "Prepare repeat batches of access panels, light guards and covers. Record the stop setting for each blank depth on the cut list."
+    },
+    {
+      "key": "workshop-repairs",
+      "src": "/api/media/cmxki4o5z000908jq4xr84pel",
+      "alt": "Technician holding a removable machine cover in a workshop",
+      "title": "Workshop repairs",
+      "description": "Make replacement blanks for inspection panels and equipment covers. A drawing with the existing part dimensions helps identify the right cutting width."
+    }
+  ],
+  "faq": [
+    {
+      "title": "How wide can I cut 2 mm sheet?",
+      "description": "The small Q11G range has six models rated at 2 mm, with cutting widths of 600, 800, 1,000, 1,300, 1,500 and 1,600 mm. Confirm the grade and tensile strength of your sheet before ordering."
+    },
+    {
+      "title": "Can the 2,500 mm model cut 2 mm sheet?",
+      "description": "The Q11G-1.2 × 2500 is rated at 1.2 mm across 2,500 mm. For a 2 mm cut across that width, compare the ZYRON energy-saving electric shear and request a grade-specific capacity check."
+    },
+    {
+      "title": "How much workshop space will I need?",
+      "description": "The listed machines are 640 mm wide and 1,100 mm high. Overall length ranges from 1,200 to 3,100 mm. Allow extra space for the full sheet, loading, rear discharge, service access and any optional equipment."
+    },
+    {
+      "title": "Does 500 mm of backgauge travel limit the cut width?",
+      "description": "The two measurements run in different directions. Cutting width is the span across the blade. Backgauge travel describes how far the rear stop can move to set blank depth."
+    },
+    {
+      "title": "What is the difference between an electric and a foot shear?",
+      "description": "The small electric shear uses a motor and gearbox to move the blade. Its pedal starts the cycle. On a manual foot shear, the operator supplies the cutting force through a mechanical linkage."
+    },
+    {
+      "title": "Can I use the same rating for stainless steel and aluminum?",
+      "description": "Capacity varies with grade, strength and temper. Send the material specification, thickness and required cut width so ZYRON can check the appropriate model."
+    },
+    {
+      "title": "How many finished blanks can I make per minute?",
+      "description": "The listed rate is 30 strokes per minute. Actual output also includes the time needed to load, align and collect each blank. Share the cut sequence and batch size to review feeding options."
+    },
+    {
+      "title": "What do I need for a quotation?",
+      "description": "Include your sheet grade, thickness, longest cut, blank depth and quantity per batch. Add the workshop voltage, phase, frequency and destination country. A part drawing helps us check the layout."
+    }
+  ]
+}

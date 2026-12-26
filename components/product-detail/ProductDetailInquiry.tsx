@@ -9,7 +9,7 @@ import { ArrowRight } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
 import type { ProductDetailPageContent } from "@/lib/product-detail/schema";
-import { productPublicPath, productPublicSlug } from "@/lib/products/public-product-url";
+import { SMALL_ELECTRIC_PRODUCT_DATA_SLUG, productPublicPath, productPublicSlug } from "@/lib/products/public-product-url";
 
 type QuoteContent = ProductDetailPageContent["sections"]["request-a-quote"];
 type SubmitState = "idle" | "sending" | "success" | "error";
@@ -19,7 +19,7 @@ function value(form: FormData, key: string) {
   return typeof item === "string" ? item.trim() : "";
 }
 
-type Qc11kSelection = { family?: "QC11K" | "QC12Y" | "Q11G"; alternativeBackgauges?: boolean; engineeringReview?: boolean; model: string | null; options: string[]; requestedSize?: { thickness: number; length: number } };
+type Qc11kSelection = { family?: "QC11K" | "QC12Y" | "Q11G"; alternativeBackgauges?: boolean; outsideRating?: boolean; engineeringReview?: boolean; model: string | null; options: string[]; requestedSize?: { thickness: number; length: number } };
 
 export function ProductDetailInquiry({ content, productName, productId, slug, qc11k }: { content: QuoteContent; productName: string; productId: string; slug: string; qc11k?: Qc11kSelection }) {
   const [state, setState] = useState<SubmitState>("idle");
@@ -27,7 +27,8 @@ export function ProductDetailInquiry({ content, productName, productId, slug, qc
   const publicSlug = productPublicSlug(slug);
   const publicPath = productPublicPath(slug);
   const modelSeries = isFoldingMachine(slug) ? foldingSeriesCodes[slug] : undefined;
-  const tracking = useInquiryTracking(qc11k?.family === "Q11G" ? "q11g-energy-product-detail" : qc11k?.family === "QC12Y" ? "qc12y-product-detail" : "qc11k-product-detail", slug);
+  const smallShear = Boolean(qc11k && slug === SMALL_ELECTRIC_PRODUCT_DATA_SLUG);
+  const tracking = useInquiryTracking(smallShear ? "q11g-small-product-detail" : qc11k?.family === "Q11G" ? "q11g-energy-product-detail" : qc11k?.family === "QC12Y" ? "qc12y-product-detail" : "qc11k-product-detail", slug);
   const verifyIdentity = Boolean(qc11k || modelSeries) || isHydraulicPressBrake(slug);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -58,7 +59,7 @@ export function ProductDetailInquiry({ content, productName, productId, slug, qc
           productSlug: publicSlug,
           productName,
           ...(modelSeries ? { modelSeries } : {}),
-          requirement: qc11k ? quoteRequirement(String(data.get("requirement") ?? ""), qc11k.model, qc11k.options, qc11k.requestedSize, qc11k.family, qc11k.engineeringReview, qc11k.alternativeBackgauges) : value(data, "requirement"),
+          requirement: qc11k ? quoteRequirement(String(data.get("requirement") ?? ""), qc11k.model, qc11k.options, qc11k.requestedSize, qc11k.family, qc11k.engineeringReview, qc11k.alternativeBackgauges, smallShear, qc11k.outsideRating) : value(data, "requirement"),
           sourcePage: publicPath,
           website: value(data, "website"),
         }),

@@ -1,5 +1,6 @@
 import { isPremiumShear, materializePremiumShear } from "@/lib/product-detail/premium-shear-content";
 import { isFoldingMachine } from "@/lib/product-detail/folding";
+import { productPublicUrl } from "@/lib/products/public-product-url";
 import type { Metadata } from "next";
 
 import type { PageDocument } from "@/lib/page-builder/schema";
@@ -23,7 +24,7 @@ export function productDetailMetadata(content: ProductDetailPageContent, premium
   const seo = resolveProductDetailSeo(content);
   if (premiumQc11k && isPremiumShear(content.slug)) {
     const { title, description, openGraphImage, openGraphImageAlt, targetKeyword } = materializePremiumShear(content).seo;
-    const url = new URL(`/products/${content.slug}`, "https://www.zyroncnc.com").href;
+    const url = productPublicUrl(content.slug);
     const image = { url: new URL(openGraphImage, url).href, alt: openGraphImageAlt };
     return {
       title: { absolute: title }, description, ...(targetKeyword ? { keywords: targetKeyword } : {}), alternates: { canonical: url },
