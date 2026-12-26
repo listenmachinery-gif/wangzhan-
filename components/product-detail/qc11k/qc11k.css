@@ -273,3 +273,11 @@
   .qc11k .qc-fit-heading span { display: none; }
   .qc11k .qc-fit-fields { grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(88px, .9fr); gap: 8px; }
 }
+
+/* Match the visible machine height across the stock hero angles. */
+.qc11k[data-product-detail-page="small-electric-shearing-machine"] .qc-machine:has(img[src="/api/media/cmxifycoh000808jhra5dvytq"]) {
+  overflow: hidden;
+}
+.qc11k[data-product-detail-page="small-electric-shearing-machine"] .qc-machine img[src="/api/media/cmxifycoh000808jhra5dvytq"] {
+  scale: 1.23;
+}
