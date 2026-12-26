@@ -58,51 +58,45 @@
   "profiles": [
     {
       "key": "eave-drip-edge",
-      "src": "",
+      "src": "/products/hws-profiles/01-eave-drip-edge.webp",
       "alt": "Dark gray eave flashing with a downturned edge and a narrow return lip",
       "title": "Eave Drip Edge",
-      "description": "Show the drop from the roof edge and the depth of the short return beneath it.",
-      "previewSrc": "/api/media/hws-local-8"
+      "description": "Show the drop from the roof edge and the depth of the short return beneath it."
     },
     {
       "key": "gable-verge-flashing",
-      "src": "",
+      "src": "/products/hws-profiles/02-gable-verge-flashing.webp",
       "alt": "Gable flashing with a raised fold and an angled outer flange",
       "title": "Gable Verge Flashing",
-      "description": "Mark the height of the raised edge and the angle of the outer flange.",
-      "previewSrc": "/api/media/hws-local-9"
+      "description": "Mark the height of the raised edge and the angle of the outer flange."
     },
     {
       "key": "roof-side-flashing",
-      "src": "",
+      "src": "/products/hws-profiles/03-roof-side-flashing.webp",
       "alt": "Roof side flashing with a tall upright face and narrow folds along both edges",
       "title": "Roof Side Flashing",
-      "description": "Dimension the upright face and the narrow folds at the top and foot of the section.",
-      "previewSrc": "/api/media/hws-local-10"
+      "description": "Dimension the upright face and the narrow folds at the top and foot of the section."
     },
     {
       "key": "wall-abutment-flashing",
-      "src": "",
+      "src": "/products/hws-profiles/04-wall-abutment-flashing.webp",
       "alt": "Wall abutment flashing with a wide base and a narrow return at the top",
       "title": "Wall Abutment Flashing",
-      "description": "Give the width of the base, the height against the wall and the depth of the top lip.",
-      "previewSrc": "/api/media/hws-local-11"
+      "description": "Give the width of the base, the height against the wall and the depth of the top lip."
     },
     {
       "key": "folded-ridge-cap",
-      "src": "",
+      "src": "/products/hws-profiles/05-folded-ridge-cap.webp",
       "alt": "Dark gray ridge cap with two sloping faces meeting along a central fold",
       "title": "Roof Ridge Cap",
-      "description": "Specify the angle at the ridge and the width of each sloping face.",
-      "previewSrc": "/api/media/hws-local-12"
+      "description": "Specify the angle at the ridge and the width of each sloping face."
     },
     {
       "key": "roof-valley-flashing",
-      "src": "",
+      "src": "/products/hws-profiles/06-roof-valley-flashing.webp",
       "alt": "Shallow V-shaped roof valley flashing with upturned edges on both sides",
       "title": "Roof Valley Flashing",
-      "description": "Mark the valley angle and the height of the upturned edges on both sides.",
-      "previewSrc": "/api/media/hws-local-13"
+      "description": "Mark the valley angle and the height of the upturned edges on both sides."
     }
   ],
   "applications": [

@@ -6,12 +6,7 @@ export function hwsLocalPreview() {
   return !process.env.VERCEL_ENV && process.env.ZYRON_HWS_PREVIEW === "1";
 }
 
-export function hwsProfileImage(item: { id: string; image: string; approvedImage?: string }) {
-  if (hwsLocalPreview()) return item.image || copy.profiles.find(({ key }) => key === item.id)?.previewSrc || "";
-  return item.approvedImage === item.image ? item.image : "";
-}
-
-export function hwsApplicationImage(item: { image: string; approvedImage?: string }) {
+export function hwsPublishedImage(item: { image: string; approvedImage?: string }) {
   return hwsLocalPreview() || item.approvedImage === item.image ? item.image : "";
 }
 
@@ -63,7 +58,7 @@ export function materializeHws(content: ProductDetailPageContent): ProductDetail
         links: [{ label: "Explore flashing and trim", href: "/applications/products/flashing-trim" }],
         items: copy.profiles.map((item) => ({
           id: item.key, material: item.title, capability: item.description, limitations: item.description,
-          verified: false, image: item.src, imageAlt: item.alt,
+          verified: false, ...picture(item), approvedImage: item.src,
         })),
       },
       "optional-configurations": {
@@ -77,7 +72,7 @@ export function materializeHws(content: ProductDetailPageContent): ProductDetail
         ...heading("Sheet metal applications", "Sheet metal applications"),
         items: copy.applications.map((item) => ({
           id: item.key, title: item.title, description: item.description, productOrPart: item.title,
-          href: item.href, linkLabel: item.linkLabel, ...picture(item),
+          href: item.href, linkLabel: item.linkLabel, ...picture(item), approvedImage: item.src,
         })),
       },
       faq: {

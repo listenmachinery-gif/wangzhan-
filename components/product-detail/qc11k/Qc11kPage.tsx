@@ -7,7 +7,7 @@ import { energyShearModels, energySpecHeaders, energyValues, ENERGY_SHEAR_SLUG, 
 import { FOOT_SHEAR_NAME, FOOT_SHEAR_SLUG, footHeaders, footShearModels, footValues, isFootModel } from "@/lib/product-detail/q11-foot";
 import { WC67K_SLUG, WC67Y_SLUG, WC67Y_NAME, isWorktableBrakeModel, worktableHeaders, worktableModels, worktableValues } from "@/lib/product-detail/worktable-brake-specs";
 import { HWS_NAME, HWS_SLUG, hwsHeaders, hwsModels, hwsValues, isHwsModel } from "@/lib/product-detail/hws-specs";
-import { hwsApplicationImage, hwsProfileImage } from "@/lib/product-detail/hws-content";
+import { hwsPublishedImage } from "@/lib/product-detail/hws-content";
 import { BENDING_SERIES, isWE67KModel, WE67K_SLUG, we67kHeaders, we67kModels, we67kValues } from "@/lib/product-detail/we67k";
 import { smallShearModels, SMALL_SHEAR_NAME } from "@/lib/product-detail/q11g-small";
 import { materializePremiumShear } from "@/lib/product-detail/premium-shear-content";
@@ -77,7 +77,7 @@ export function Qc11kPage({ content: source, productName, email }: { content: Pr
       ]}
       engineering={machine.items.map((item) => ({ key: item.id, title: item.caption ? `${item.caption} · ${item.componentName}` : item.componentName, description: item.technicalDescription, src: item.image, alt: item.alt }))}
       options={foot ? [] : options.items.filter((item) => !item.premiumHidden).map(card)}
-      applications={applications.items.map((item) => card(hws ? { ...item, image: hwsApplicationImage(item) } : item))}
+      applications={applications.items.map((item) => card(hws ? { ...item, image: hwsPublishedImage(item) } : item))}
       advantages={nc || hws ? <details className="qc-material-check qc-nc-advantages">
         <summary>{sections["core-advantages"].title}</summary>
         {sections["core-advantages"].description ? <p>{sections["core-advantages"].description}</p> : null}
@@ -106,7 +106,7 @@ export function Qc11kPage({ content: source, productName, email }: { content: Pr
           <p>{materials.description}</p>
         </div>
         <div className="qc-options">{materials.items.map((item) => {
-          const src = hwsProfileImage(item);
+          const src = hwsPublishedImage(item);
           return <article key={item.id}>
             {src ? <div className="qc-material-image"><Qc11kZoomableImage title={item.material} item={{ key: item.id, src, alt: item.imageAlt }} /></div> : null}
             <h3>{item.material}</h3><p>{item.capability}</p>
