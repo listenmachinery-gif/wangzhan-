@@ -1,0 +1,262 @@
+{
+  "hero": [
+    {
+      "key": "wc67y-nc-hydraulic-press-brake",
+      "src": "/api/media/cmxh5nrur000a08l2cha0sk11",
+      "alt": "ZYRON WC67Y NC hydraulic press brake with E21 control, segmented punch clamps and foot pedal"
+    },
+    {
+      "key": "wc67y-nc-press-brake-left-view",
+      "src": "/api/media/cmxoa6zj8000108jgp58inet0",
+      "alt": "WC67Y press brake viewed from the left with the E21 panel on the right and foot pedal in front"
+    }
+  ],
+  "engineering": [
+    {
+      "key": "e21-nc-controller",
+      "src": "/api/media/cmxoac5w2000d08jgu87l4e1b",
+      "alt": "E21 display and keypad for setting the backgauge position and depth stop",
+      "title": "E21 control · Save both bends",
+      "description": "A channel with unequal sides needs two backgauge positions. Save the X position and Y depth stop for each bend in one E21 program. Recall the settings when the same part comes back."
+    },
+    {
+      "key": "nc-press-brake-tooling",
+      "src": "/api/media/cmxoabfah000b08jgcq9w7il2",
+      "alt": "Upper punch, segmented tool holders and lower die on the NC press brake",
+      "title": "Punch and die · Leave room for the return",
+      "description": "When you form the second leg of a channel, the first leg moves toward the punch. A section drawing lets us check the punch profile, die opening and inside radius together."
+    },
+    {
+      "key": "main-motor-hydraulic-pump",
+      "src": "/api/media/cmxoa88pk000308jg7lraf5dq",
+      "alt": "Main electric motor connected to the hydraulic pump",
+      "title": "Motor and pump · Match the shop supply",
+      "description": "The main motor drives the hydraulic pump. Compare motor power for the models on your shortlist, then include your supply voltage, frequency and phase in the request for a quote."
+    },
+    {
+      "key": "hydraulic-valve-block",
+      "src": "/api/media/cmxoa94t4000508jgffub3q3p",
+      "alt": "Hydraulic valve assembly with a pressure gauge and blue adjustment knob",
+      "title": "Hydraulic valves · Control the forming stroke",
+      "description": "The valve block regulates oil flow and pressure during the stroke. The required bending force depends on material strength, sheet thickness, bend length and the die opening."
+    },
+    {
+      "key": "motorized-x-axis-backgauge",
+      "src": "/api/media/cmxoa9wex000708jg2p5fd0j9",
+      "alt": "Motorized backgauge with a chain drive and two adjustable stop fingers",
+      "title": "Backgauge · Locate each flange",
+      "description": "The motorized X axis moves the backgauge fingers to the position saved for each bend. Identify the sheet edge that will contact the fingers after the first flange has been formed."
+    },
+    {
+      "key": "electrical-control-cabinet",
+      "src": "/api/media/cmxoaapeo000908jgt6bz6b8d",
+      "alt": "Open electrical cabinet showing contactors, circuit breakers and wiring",
+      "title": "Electrical cabinet · Plan the installation",
+      "description": "The cabinet houses the contactors, relays and circuit protection. Share the site layout so the quotation can account for the power connection and clearance for service access."
+    }
+  ],
+  "materials": [
+    {
+      "key": "u-shaped-metal-channel",
+      "src": "/api/media/cmxoft2bu000408l1kx12twqc",
+      "alt": "Sheet metal channel with two upright flanges",
+      "title": "U-channels",
+      "description": "Show both leg heights and the inside width. The first leg must clear the punch when the second leg is formed."
+    },
+    {
+      "key": "bent-metal-brackets",
+      "src": "/api/media/cmxoftxrp000608l19fz6sgc4",
+      "alt": "Formed mounting brackets with holes and return flanges",
+      "title": "Mounting brackets",
+      "description": "Dimension each flange from the edge used for gauging. Give the distance from mounting holes to the bend line."
+    },
+    {
+      "key": "z-shaped-profile",
+      "src": "/api/media/cmxofw0hx000808l1tko24xyr",
+      "alt": "Long Z-profile with two opposing folds",
+      "title": "Z-profiles",
+      "description": "Show the offset and inside radii. The gap between the two opposing bends affects die selection and the order of forming."
+    },
+    {
+      "key": "long-metal-angles",
+      "src": "/api/media/cmxofwzk1000a08l1mnc5bdx3",
+      "alt": "Three long steel angle sections with straight bend lines",
+      "title": "Long angles",
+      "description": "Specify the bend length and permitted angle variation from end to end. Ask about manual crowning for long sections."
+    },
+    {
+      "key": "formed-metal-chassis",
+      "src": "/api/media/cmxpk44bi000008jpkih3var6",
+      "alt": "Formed sheet metal chassis with sidewalls, ventilation slots and mounting studs",
+      "title": "Equipment chassis",
+      "description": "Mark the locations of studs, slots and vents. The order of the bends determines whether the last wall clears the tooling."
+    },
+    {
+      "key": "multi-angle-sheet-metal-parts",
+      "src": "/api/media/cmxpk5hyy000208jpnvf1zlc1",
+      "alt": "Bent sheet metal panels with multiple flange angles and openings",
+      "title": "Multi-angle parts",
+      "description": "List the target angle and gauging edge for each step. Save the checked X and Y settings for repeat batches."
+    }
+  ],
+  "options": [
+    {
+      "key": "quick-release-tool-clamps",
+      "src": "/api/media/cmxoadogy000f08jgycp0c7ss",
+      "alt": "Segmented punch clamps with red quick-release handles",
+      "title": "Quick-release clamps",
+      "description": "Change upper punches with manual locking handles. Check the shank of your existing punches against the clamp profile."
+    },
+    {
+      "key": "adjustable-front-support-arms",
+      "src": "/api/media/cmxoaeh8i000h08jgen3bled1",
+      "alt": "Sliding front support arms with blue strips and adjustable hand levers",
+      "title": "Adjustable front supports",
+      "description": "Position the support arms to suit the blank width and working height. Include your largest sheet size in the inquiry."
+    },
+    {
+      "key": "guided-backgauge",
+      "src": "/api/media/cmxoafbyd000j08jg1qkz4q5x",
+      "alt": "Upgraded backgauge with linear guides and adjustable fingers",
+      "title": "Upgraded backgauge",
+      "description": "Linear guides and adjustable fingers support repeated X-axis positioning. Show where the fingers need to contact your part."
+    },
+    {
+      "key": "laser-safeguarding",
+      "src": "/api/media/cmxoafz8w000l08jguu1fnn5w",
+      "alt": "Laser guarding sensor mounted beside the press brake tools",
+      "title": "Laser safeguarding",
+      "description": "Ask us to review the laser protection system with your proposed tooling, machine configuration and site requirements."
+    },
+    {
+      "key": "manual-crowning",
+      "src": "/api/media/cmxoagoau000n08jg98m41jhw",
+      "alt": "Hand crank and position indicator on the manual crowning adjustment",
+      "title": "Manual crowning",
+      "description": "Adjust compensation along the bed to reduce angle variation between the center and ends of long bends."
+    },
+    {
+      "key": "custom-press-brake-tooling",
+      "src": "/api/media/cmxoahfqi000p08jg6vfj71k5",
+      "alt": "Punch and die profiles for different bend radii and clearances",
+      "title": "Custom punches and dies",
+      "description": "For a narrow channel or a specified radius, send a section drawing so we can match the punch shape and die opening."
+    }
+  ],
+  "applications": [
+    {
+      "key": "sheet-metal-fabrication",
+      "src": "/api/media/cmxwngexq000008jn2j0a8ral",
+      "alt": "Sheet metal panel production line in an appliance factory",
+      "title": "Sheet metal fabrication",
+      "description": "Form brackets, U-channels and Z-sections for equipment mounts and panel supports. Save the two flange settings together for repeat orders.",
+      "href": "/applications/industries/sheet-metal-job-shops",
+      "linkLabel": "Explore sheet metal fabrication"
+    },
+    {
+      "key": "electrical-enclosures",
+      "src": "/api/media/cmxwnigkn000108jgeka64nfq",
+      "alt": "Rows of equipment cabinets in a data center",
+      "title": "Electrical enclosures",
+      "description": "Bend cabinet doors, side panels and top covers. Use the frame dimensions to specify the return flanges and the position of each mounting hole.",
+      "href": "/applications/industries/electrical-equipment",
+      "linkLabel": "Explore electrical enclosures"
+    },
+    {
+      "key": "hvac-equipment",
+      "src": "/api/media/cmxwnlfcb000308jg61elvosk",
+      "alt": "Outdoor heat pump with a formed metal casing beside a house",
+      "title": "HVAC equipment",
+      "description": "Form removable service covers, side panels and mounting brackets for heat pumps. Check the corner reliefs and the depth of each return against the casing.",
+      "href": "/applications/industries/hvac-ventilation",
+      "linkLabel": "Explore HVAC equipment"
+    },
+    {
+      "key": "industrial-machinery",
+      "src": "/api/media/cmxwnml2s000508jga56qmxmr",
+      "alt": "Industrial robots and machinery on an automotive assembly line",
+      "title": "Industrial machinery",
+      "description": "Bend machine guards, coupling covers and shallow drip trays. Mark the mounting edges and check clearance for the last side of the tray.",
+      "href": "/applications/industries/industrial-machinery-automation",
+      "linkLabel": "Explore industrial machinery"
+    },
+    {
+      "key": "metal-roofing-trim",
+      "src": "/api/media/cmxwnotcg000708jgqpdckept",
+      "alt": "Metal porch roof and eave trim on a white house",
+      "title": "Metal roofing and trim",
+      "description": "Form ridge caps, eave trim and flashing to suit the roof pitch. Specify the longest fold, the finished angle and which coated face will be visible.",
+      "href": "/applications/products/flashing-trim",
+      "linkLabel": "Explore metal roofing and trim"
+    },
+    {
+      "key": "agricultural-machinery",
+      "src": "/api/media/cmxwnpzf1000908jgym1q3pli",
+      "alt": "Combine harvester with sheet metal side panels in a grain field",
+      "title": "Agricultural machinery",
+      "description": "Form hopper panels, protective covers and mounting brackets for harvesting equipment. Check plate grade and thickness before selecting the machine and tooling.",
+      "href": "/applications/industries/agricultural-machinery",
+      "linkLabel": "Explore agricultural machinery"
+    }
+  ],
+  "advantages": [
+    {
+      "title": "Repeatable flange lengths",
+      "description": "Use the saved X position to locate the same edge on each blank."
+    },
+    {
+      "title": "Bend depth adjustment",
+      "description": "Fine-tune the Y depth stop after checking the first part against the drawing."
+    },
+    {
+      "title": "Two-step channel programs",
+      "description": "Store a separate backgauge position for each leg of an unequal channel."
+    },
+    {
+      "title": "Repeat orders",
+      "description": "Recall the settings for the next batch and check the first bend with the current material."
+    },
+    {
+      "title": "Tooling clearance",
+      "description": "Match the punch profile and die opening to the return flange and inside radius."
+    },
+    {
+      "title": "Long bends",
+      "description": "Ask about optional manual crowning when the center and ends of a part need angle correction."
+    }
+  ],
+  "faq": [
+    {
+      "title": "What does the E21 control on the WC67Y?",
+      "description": "The E21 sets the motorized X-axis backgauge position and the Y-axis depth stop. X locates the sheet for flange length. Y limits punch travel. Check the first bend against the drawing before saving the settings for the batch."
+    },
+    {
+      "title": "Can I save a channel with two different flange lengths?",
+      "description": "Yes. Store each flange as a separate step in the same E21 program. Check the inside width and leg heights against the punch profile so the first bend clears the tooling on the second stroke."
+    },
+    {
+      "title": "How do I choose between the WC67Y and the WC67K?",
+      "description": "The WC67Y suits jobs where you set the backgauge and depth stop directly on the E21. For touchscreen angle programming, compare the WC67K with its TP10S controller. Use the same part drawing for both quotations."
+    },
+    {
+      "title": "How do 100T/3200 and 125T/3200 differ?",
+      "description": "Both have a 3,200 mm worktable and 2,600 mm between columns. The 100T/3200 delivers 1,000 kN with a 7.5 kW motor. The 125T/3200 is rated at 1,250 kN and has an 11 kW motor."
+    },
+    {
+      "title": "Can I use the entire worktable for every bend?",
+      "description": "It depends on the part and tooling. The 100T/3200 has a 3,200 mm table, 2,600 mm between columns and a 320 mm throat. Check how far the part enters the frame, the fitted tool length and the load rating."
+    },
+    {
+      "title": "Can the WC67Y bend stainless steel?",
+      "description": "Yes, if the machine and tooling are rated for the job. Send the stainless grade, thickness, longest bend, required inside radius and die opening so we can check the forming force."
+    },
+    {
+      "title": "When is manual crowning useful?",
+      "description": "Consider this option when the angle at the center of a long bend differs from the angles at the ends. Send the bend length, material and allowable angle variation so we can review the compensation you need."
+    },
+    {
+      "title": "What determines the price of an NC hydraulic press brake?",
+      "description": "Force, table length, tooling, backgauge configuration and other options affect the quotation. Include a dimensioned drawing, batch size, workshop power supply and destination so we can itemize the machine and accessories."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import copy from "./wc67k-copy.json";
 import type { ProductDetailPageContent } from "./schema";
-import { WC67K_NAME, WC67K_SLUG } from "./wc67k-specs";
+import { WC67K_NAME, WC67K_SLUG } from "./worktable-brake-specs";
 
 const WC67K_TITLE = "WC67K Torsion Bar CNC Press Brake with TP10S | ZYRON";
 const WC67K_DESCRIPTION = "Compare 37 ZYRON WC67K torsion bar CNC press brakes with standard TP10S control. Check nominal force, table length, tooling and backgauge options for your parts.";

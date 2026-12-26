@@ -77,7 +77,7 @@ export function parseShearDimension(value: string, allowGrouping = false) {
 }
 
 export function quoteRequirement(requirement: string, model: string | null, options: string[], request?: { thickness: number; length: number }, family = "QC11K", engineeringReview = false, alternativeBackgauges = false, smallShear = false, outsideRating = false) {
-  const brake = family === "WE67K" || family === "WC67K";
+  const brake = family === "WE67K" || family === "WC67K" || family === "WC67Y";
   const summary = [
     brake && model ? `Model for review: ${family} ${model}` : model ? `Model for review: ${family} ${model} mm` : request && !smallShear && !brake ? `Capacity review requested: ${request.thickness} mm plate over a ${formatNumber(request.length)} mm cut` : null,
     brake && request ? `Required bending force: ${request.thickness} kN. Longest bend: ${request.length} mm.` : null,

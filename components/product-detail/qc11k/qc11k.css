@@ -356,18 +356,27 @@
   font-family: "WE67K Inter", Inter, Arial, sans-serif;
 }
 
-.qc11k[data-product-detail-page="torsion-bar-cnc-press-brake"] {
+.qc11k:is([data-product-detail-page="torsion-bar-cnc-press-brake"],[data-product-detail-page="nc-hydraulic-press-brake"]) {
   font-family: "WE67K Inter", Inter, Arial, sans-serif;
 }
-.qc11k[data-product-detail-page="torsion-bar-cnc-press-brake"] .qc-matrix button,
-.qc11k[data-product-detail-page="torsion-bar-cnc-press-brake"] .qc-matrix td > span { min-height: 34px; height: 34px; }
-.qc11k[data-product-detail-page="torsion-bar-cnc-press-brake"] .qc-tp10s { margin-top: 24px; font-size: 15px; }
-.qc11k[data-product-detail-page="torsion-bar-cnc-press-brake"] .qc-tp10s p { margin-top: 8px; font-size: 14px; }
-.qc11k[data-product-detail-page="torsion-bar-cnc-press-brake"] .qc-we67k-copy-links { display: grid; justify-items: start; }
-.qc11k[data-product-detail-page="torsion-bar-cnc-press-brake"] .qc-brake-industry-link { margin-top: 10px; color: white; text-decoration: underline; text-underline-offset: 4px; }
-.qc11k[data-product-detail-page="torsion-bar-cnc-press-brake"] .qc-material-image { aspect-ratio: 4 / 3; }
-.qc11k[data-product-detail-page="torsion-bar-cnc-press-brake"] .qc-workpiece-zoom { display: block; width: 100%; height: 100%; cursor: zoom-in; }
+.qc11k:is([data-product-detail-page="torsion-bar-cnc-press-brake"],[data-product-detail-page="nc-hydraulic-press-brake"]) .qc-matrix button,
+.qc11k:is([data-product-detail-page="torsion-bar-cnc-press-brake"],[data-product-detail-page="nc-hydraulic-press-brake"]) .qc-matrix td > span { min-height: 34px; height: 34px; }
+.qc11k:is([data-product-detail-page="torsion-bar-cnc-press-brake"],[data-product-detail-page="nc-hydraulic-press-brake"]) .qc-tp10s { margin-top: 24px; font-size: 15px; }
+.qc11k:is([data-product-detail-page="torsion-bar-cnc-press-brake"],[data-product-detail-page="nc-hydraulic-press-brake"]) .qc-tp10s p { margin-top: 8px; font-size: 14px; }
+.qc11k:is([data-product-detail-page="torsion-bar-cnc-press-brake"],[data-product-detail-page="nc-hydraulic-press-brake"]) .qc-we67k-copy-links { display: grid; justify-items: start; }
+.qc11k:is([data-product-detail-page="torsion-bar-cnc-press-brake"],[data-product-detail-page="nc-hydraulic-press-brake"]) .qc-brake-industry-link { margin-top: 10px; color: white; text-decoration: underline; text-underline-offset: 4px; }
+.qc11k:is([data-product-detail-page="torsion-bar-cnc-press-brake"],[data-product-detail-page="nc-hydraulic-press-brake"]) .qc-material-image { aspect-ratio: 4 / 3; }
+.qc11k:is([data-product-detail-page="torsion-bar-cnc-press-brake"],[data-product-detail-page="nc-hydraulic-press-brake"]) .qc-workpiece-zoom { display: block; width: 100%; height: 100%; cursor: zoom-in; }
 
 @media (max-width: 760px) {
-  .qc11k[data-product-detail-page="torsion-bar-cnc-press-brake"] .qc-hero h1 { font-size: clamp(34px, 9.7vw, 52px); }
+  .qc11k:is([data-product-detail-page="torsion-bar-cnc-press-brake"],[data-product-detail-page="nc-hydraulic-press-brake"]) .qc-hero h1 { font-size: clamp(34px, 9.7vw, 52px); }
+}
+
+.qc11k[data-product-detail-page="nc-hydraulic-press-brake"] .qc-nc-advantages { margin-top: 35px; }
+.qc11k[data-product-detail-page="nc-hydraulic-press-brake"] .qc-spec-table th a { text-decoration: underline; text-underline-offset: 3px; }
+.qc11k[data-product-detail-page="nc-hydraulic-press-brake"] .qc-material-image { background: #000; }
+.qc11k[data-product-detail-page="nc-hydraulic-press-brake"] .qc-nc-specs-tools { position: relative; margin-top: 34px; }
+@media (min-width: 761px) {
+  .qc11k[data-product-detail-page="nc-hydraulic-press-brake"] .qc-nc-specs-tools summary { padding-inline-end: 200px; }
+  .qc11k[data-product-detail-page="nc-hydraulic-press-brake"] .qc-nc-specs-tools .qc-download { position: absolute; inset: 9px 0 auto auto; margin: 0; }
 }

@@ -2,9 +2,12 @@ import { formatNumber, modelKey } from "./qc11k";
 import type { ProductDetailPageContent } from "./schema";
 
 export const WC67K_SLUG = "torsion-bar-cnc-press-brake";
+export const WC67Y_SLUG = "nc-hydraulic-press-brake";
+export const WC67Y_NAME = "NC Hydraulic Press Brake";
+export const WC67Y_REVIEW = "Worktable length is an initial check. Confirm the usable tool length, bending force and clearance for the part, especially when a flange must pass between the columns.";
 export const WC67K_NAME = "Torsion Bar CNC Press Brake";
-export const WC67K_DEFAULT_MODEL = "100T/3200";
-export const WC67K_COMPARE_MODEL = "125T/3200";
+export const WORKTABLE_DEFAULT_MODEL = "100T/3200";
+export const WORKTABLE_COMPARE_MODEL = "125T/3200";
 export const WC67K_REVIEW = "Table length is a first check. Confirm the usable tool length, required force and part clearance for your material, die opening and bend sequence.";
 
 const columns = [
@@ -20,12 +23,21 @@ const columns = [
 ] as const;
 
 const comparisonLabels = ["Model ID", "Nominal force (kN)", "Table length (mm)", "Upright gap (mm)", "Throat depth (mm)", "Ram stroke (mm)", "Max. opening (mm)", "Motor (kW)", "L × W × H (mm)"];
-export const wc67kHeaders = columns.map(([, header]) => header);
-export const wc67kComparisonHeaders = comparisonLabels;
+export function worktableHeaders(nc: boolean) {
+  return columns.map(([key, header]) => {
+    if (nc && key === "model_type") return "Model";
+    if (nc && key === "distance_between_uprights") return "Distance Between Columns (mm)";
+    return header;
+  });
+}
+export function worktableComparisonHeaders(nc: boolean) {
+  return nc ? comparisonLabels.map((label) => label === "Upright gap (mm)" ? "Column gap (mm)" : label) : comparisonLabels;
+}
 
 type ColumnKey = typeof columns[number][0];
-export type WC67KModel = {
-  wc67k: true;
+export type WorktableBrakeModel = {
+  worktableBrake: true;
+  nc: boolean;
   key: string;
   name: string;
   force: number;
@@ -33,19 +45,21 @@ export type WC67KModel = {
   values: Record<ColumnKey, string>;
 };
 
-export function isWC67KModel<T extends object>(model: T): model is T & WC67KModel {
-  return "wc67k" in model && model.wc67k === true;
+export function isWorktableBrakeModel<T extends object>(model: T): model is T & WorktableBrakeModel {
+  return "worktableBrake" in model && model.worktableBrake === true;
 }
 
-export function wc67kModels(specs: ProductDetailPageContent["sections"]["technical-specifications"]): WC67KModel[] {
-  const catalog = new Map<string, WC67KModel>();
+export function worktableModels(specs: ProductDetailPageContent["sections"]["technical-specifications"], nc: boolean): WorktableBrakeModel[] {
+  const catalog = new Map<string, WorktableBrakeModel>();
   for (const { cells } of specs.rows) {
-    const values = Object.fromEntries(columns.map(([key]) => [key, cells[key]?.trim() ?? ""])) as WC67KModel["values"];
+    // WC67Y stores its own model and column-gap fields in the CMS.
+    const row = nc ? { ...cells, model_type: cells.model, distance_between_uprights: cells.distance_between_columns } : cells;
+    const values = Object.fromEntries(columns.map(([key]) => [key, row[key]?.trim() ?? ""])) as WorktableBrakeModel["values"];
     const force = parseBendDimension(values.nominal_force);
     const tableLength = parseBendDimension(values.worktable_length);
     if (!values.model_type || force === null || tableLength === null) continue;
     const key = modelKey(force, tableLength);
-    if (!catalog.has(key)) catalog.set(key, { wc67k: true, key, name: values.model_type, force, bendingWidth: tableLength, values });
+    if (!catalog.has(key)) catalog.set(key, { worktableBrake: true, nc, key, name: values.model_type, force, bendingWidth: tableLength, values });
   }
   return [...catalog.values()];
 }
@@ -62,21 +76,21 @@ function formatSpec(value: string) {
     .replace(/\s+[xX×]\s+/g, " × ");
 }
 
-export function wc67kValues(model: WC67KModel, formatted = true) {
+export function worktableValues(model: WorktableBrakeModel, formatted = true) {
   return columns.map(([key]) => formatted && key !== "model_type" ? formatSpec(model.values[key]) : model.values[key]);
 }
 
-export function wc67kCsv(models: WC67KModel[]) {
-  return "\uFEFF" + [wc67kHeaders, ...models.map((model) => wc67kValues(model, false))]
+export function worktableCsv(models: WorktableBrakeModel[], nc: boolean) {
+  return "\uFEFF" + [worktableHeaders(nc), ...models.map((model) => worktableValues(model, false))]
     .map((row) => row.map((value) => `"${value.replaceAll('"', '""')}"`).join(",")).join("\r\n");
 }
 
-export function wc67kSummary(model: WC67KModel) {
+export function worktableSummary(model: WorktableBrakeModel) {
   const value = (key: ColumnKey, unit?: string) => model.values[key] ? [formatSpec(model.values[key]), unit].filter(Boolean).join(" ") : "Confirm with ZYRON";
   return [
     ["Nominal force", value("nominal_force", "kN")],
     ["Worktable length", value("worktable_length", "mm")],
-    ["Between uprights", value("distance_between_uprights", "mm")],
+    [model.nc ? "Between columns" : "Between uprights", value("distance_between_uprights", "mm")],
     ["Throat depth", value("throat_depth", "mm")],
     ["Ram stroke", value("ram_stroke", "mm")],
     ["Max. opening height", value("max_opening_height", "mm")],

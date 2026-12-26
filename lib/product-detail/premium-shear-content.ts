@@ -1,7 +1,8 @@
 import { ENERGY_SHEAR_NAME, ENERGY_SHEAR_SLUG, ENERGY_SHEAR_TITLE, energyCopy, energyDescription, energyShearModels } from "./q11g-energy";
 import { capacityNote, qc11kDescription, qc11kFaq, qc11kPageData, QC11K_NAME, QC11K_SLUG, QC11K_TITLE } from "./qc11k";
 import { qc12yDescription, qc12yFaq, qc12yPageData, QC12Y_NAME, QC12Y_SLUG, QC12Y_TITLE } from "./qc12y";
-import { WC67K_SLUG } from "./wc67k-specs";
+import { WC67K_SLUG, WC67Y_SLUG } from "./worktable-brake-specs";
+import { materializeWC67Y } from "./wc67y-content";
 import { materializeWC67K } from "./wc67k-content";
 import { WE67K_SLUG, materializeWE67K } from "./we67k";
 import { FOOT_SHEAR_SLUG, materializeFootShear } from "./q11-foot";
@@ -11,7 +12,7 @@ import type { PageDocument } from "@/lib/page-builder/schema";
 import { productDetailPageContentSchema, type ProductDetailPageContent } from "./schema";
 
 export function isPremiumShear(slug: string) {
-  return slug === WC67K_SLUG || slug === WE67K_SLUG || slug === QC11K_SLUG || slug === QC12Y_SLUG || slug === ENERGY_SHEAR_SLUG || slug === SMALL_ELECTRIC_PRODUCT_DATA_SLUG || slug === FOOT_SHEAR_SLUG;
+  return slug === WC67Y_SLUG || slug === WC67K_SLUG || slug === WE67K_SLUG || slug === QC11K_SLUG || slug === QC12Y_SLUG || slug === ENERGY_SHEAR_SLUG || slug === SMALL_ELECTRIC_PRODUCT_DATA_SLUG || slug === FOOT_SHEAR_SLUG;
 }
 
 export function materializePremiumShearDocument(document: PageDocument): PageDocument {
@@ -26,6 +27,7 @@ export function materializePremiumShearDocument(document: PageDocument): PageDoc
 
 export function materializePremiumShear(content: ProductDetailPageContent): ProductDetailPageContent {
   if (!isPremiumShear(content.slug) || content.premiumShear) return content;
+  if (content.slug === WC67Y_SLUG) return materializeWC67Y(content);
   if (content.slug === WC67K_SLUG) return materializeWC67K(content);
   if (content.slug === WE67K_SLUG) return materializeWE67K(content);
   if (content.slug === FOOT_SHEAR_SLUG) return materializeFootShear(content);
