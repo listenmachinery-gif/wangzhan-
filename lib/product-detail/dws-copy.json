@@ -1,0 +1,226 @@
+{
+  "engineering": [
+    {
+      "key": "clamping-tooling",
+      "title": "Clamping tools · Hold the fold line",
+      "description": "The upper tooling holds the sheet against the bed while the beam turns the exposed edge. Mark any existing returns on your drawing so we can check the space around the clamp.",
+      "alt": "Steel clamping tools with recessed bolts along the folding bed",
+      "cmsTitle": "Clamping Tooling"
+    },
+    {
+      "key": "folding-motor-gear-reducer",
+      "title": "Folding drive · Turn the folding beam",
+      "description": "The folding motor drives the beam through a reduction gearbox. The beam lifts the projecting flange while the main panel stays supported on the bed.",
+      "alt": "Folding motor and reduction gearbox at the end of the beam",
+      "cmsTitle": "Folding Motor and Gear Reducer"
+    },
+    {
+      "key": "adjustable-angle-limit",
+      "title": "Angle limit · Set the beam travel",
+      "description": "The adjustable stop and limit switches control how far the beam turns. Check the first finished angle after the sheet springs back, especially when the grade or thickness changes.",
+      "alt": "Adjustable angle stop with two limit switches on the folding mechanism",
+      "cmsTitle": "Adjustable Angle Limit"
+    },
+    {
+      "key": "lifting-motor-gear-reducer",
+      "title": "Lifting drive · Raise and lower the clamp",
+      "description": "A second geared motor moves the clamping assembly independently of the folding beam. Once the clamp releases, the panel can be repositioned for the next edge.",
+      "alt": "Lifting motor and gearbox mounted on the clamping drive",
+      "cmsTitle": "Lifting Motor and Gear Reducer"
+    },
+    {
+      "key": "foot-pedal-controls",
+      "title": "Foot controls · Control the cycle by foot",
+      "description": "The guarded pedals provide separate inputs for the powered movements. Include the loading direction and operator position when planning space for long panels.",
+      "alt": "Foot controls with protective yellow guards and ribbed pedals",
+      "cmsTitle": "Foot Pedal Controls"
+    },
+    {
+      "key": "electrical-control-cabinet",
+      "title": "Electrical cabinet · Plan the power supply",
+      "description": "The cabinet houses circuit protection, contactors and motor wiring. Send your supply voltage, frequency and phase with the selected model so the electrical requirements can be checked.",
+      "alt": "Electrical cabinet with circuit breakers, contactors and motor wiring",
+      "cmsTitle": "Electrical Control Cabinet"
+    }
+  ],
+  "parts": [
+    {
+      "key": "long-stainless-steel-chute",
+      "title": "Long Stainless Steel Chute",
+      "description": "The upright wall follows one long fold. Mark the continuous fold length and the distance from the openings to the bend.",
+      "alt": "Long stainless steel chute with a full-length upright flange and rectangular cutouts along its base",
+      "image": "/products/dws-folded-parts/long-stainless-steel-chute.webp"
+    },
+    {
+      "key": "slotted-stainless-steel-cover",
+      "title": "Slotted Stainless Steel Cover",
+      "description": "Long flanges set the cover depth. Show the slot position and the clearance needed for the folded ends.",
+      "alt": "Brushed stainless steel cover with a long side slot, a smaller rectangular opening and folded ends",
+      "image": "/products/dws-folded-parts/slotted-stainless-steel-cover.webp"
+    },
+    {
+      "key": "slotted-steel-chip-guard",
+      "title": "Slotted Steel Chip Guard",
+      "description": "Edge flanges stiffen the slotted guard. Dimension the solid strip between each slot and the fold line.",
+      "alt": "Steel chip guard with two groups of elongated slots and a raised flange with mounting holes",
+      "image": "/products/dws-folded-parts/slotted-steel-chip-guard.webp"
+    },
+    {
+      "key": "stainless-steel-glove-box-holder",
+      "title": "Stainless Steel Glove Box Holder",
+      "description": "Two dividers project from the back panel. Show the tab widths and the space available to form each one.",
+      "alt": "Stainless steel glove box holder with two folded dividers, an open front and keyhole slots in the back",
+      "image": "/products/dws-folded-parts/stainless-steel-glove-box-holder.webp"
+    },
+    {
+      "key": "aluminum-z-mounting-bracket",
+      "title": "Aluminum Z-Mounting Bracket",
+      "description": "Opposing bends create the offset. Specify the step height and the distance between the two fold lines.",
+      "alt": "Aluminum Z-bracket with three round holes on the upper flange and two slots in the base",
+      "image": "/products/dws-folded-parts/aluminum-z-mounting-bracket.webp"
+    },
+    {
+      "key": "stainless-steel-saddle-bracket",
+      "title": "Stainless Steel Saddle Bracket",
+      "description": "Four bends form a raised bridge with two mounting feet. Mark the inside width and the height above the base.",
+      "alt": "Stainless steel saddle bracket with a central opening in the raised bridge and a hole in each mounting foot",
+      "image": "/products/dws-folded-parts/stainless-steel-saddle-bracket.webp"
+    }
+  ],
+  "applications": [
+    {
+      "key": "washing-machine-assembly-line",
+      "title": "Home Appliance Manufacturing",
+      "description": "Fold the rear edges of washing machine side panels and the mounting flanges on service covers. A shared angle setting helps keep these folds consistent across a production run.",
+      "alt": "White front-loading washing machines on a factory assembly line",
+      "href": "/applications/products/washing-machine-cabinet",
+      "linkLabel": "Explore washing machine cabinets"
+    },
+    {
+      "key": "commercial-kitchen-stainless-steel-workstations",
+      "title": "Commercial Kitchen Equipment",
+      "description": "Fold the rear edge of a stainless steel worktop upward to form a splashback and the front edge downward to create a clean fascia above the cabinets.",
+      "alt": "Stainless steel workstations and overhead extraction canopies in a hotel kitchen",
+      "href": "/applications/products/stainless-worktable",
+      "linkLabel": "Explore stainless worktables"
+    },
+    {
+      "key": "steel-lockers-and-storage-cabinets",
+      "title": "Metal Furniture & Storage",
+      "description": "A downturned front lip stiffens a steel shelf. The same folding process forms narrow returns along locker doors and the side edges of cabinet panels.",
+      "alt": "Row of steel lockers with white vented doors beside a wooden bench",
+      "href": "/applications/products/metal-locker",
+      "linkLabel": "Explore metal lockers"
+    },
+    {
+      "key": "electrical-enclosures-and-switchgear",
+      "title": "Electrical Enclosures & Switchgear",
+      "description": "Form inward returns on switchgear doors and mounting flanges on removable covers. These folds provide flat surfaces for fitting door seals and fastening covers to the enclosure.",
+      "alt": "Rows of white switchgear cabinets with blue trim in an electrical equipment room",
+      "href": "/applications/products/mv-hv-switchgear-cabinet",
+      "linkLabel": "Explore switchgear cabinets"
+    },
+    {
+      "key": "hvac-air-handling-units-and-ductwork",
+      "title": "HVAC & Air Handling",
+      "description": "Fold galvanized sheet into connection flanges on rectangular duct panels and edge returns on air handling unit access covers. Matching flange angles help adjoining sections fit together.",
+      "alt": "Rooftop air handling units connected to rectangular metal ducts at a manufacturing facility",
+      "href": "/applications/products/ahu-housing",
+      "linkLabel": "Explore air handling unit housings"
+    },
+    {
+      "key": "architectural-aluminum-cladding-and-trim",
+      "title": "Architectural Cladding & Trim",
+      "description": "Form straight returns on aluminum infill panels, window surrounds and corner trims. The folded edges provide fixing surfaces behind the visible face of the façade.",
+      "alt": "Folded aluminum façade panels framing the windows of the Darius Milhaud Conservatory in Aix-en-Provence",
+      "href": "/applications/products/aluminum-facade-panel",
+      "linkLabel": "Explore facade panels"
+    }
+  ],
+  "advantages": [
+    {
+      "title": "Geared folding drive",
+      "description": "The folding motor turns the beam through a reduction gearbox."
+    },
+    {
+      "title": "Separate lifting drive",
+      "description": "A second motor raises and lowers the clamp between panels."
+    },
+    {
+      "title": "Adjustable stop",
+      "description": "Set the travel limit for a fold, then check the angle on the first part."
+    },
+    {
+      "title": "Pedal inputs",
+      "description": "The guarded pedals let the operator control the powered movements by foot."
+    },
+    {
+      "title": "Consistent setup across a batch",
+      "description": "Reuse the verified travel setting for panels with the same grade, thickness and target angle."
+    },
+    {
+      "title": "Four working lengths",
+      "description": "Choose a 1,300, 1,500, 2,000 or 2,500 mm working width to suit the longest edge on your drawing."
+    }
+  ],
+  "drawing": [
+    {
+      "title": "Sheet grade",
+      "description": "Specify the material, thickness and finish. Include the grade or alloy so we can check bending capacity."
+    },
+    {
+      "title": "Fold length",
+      "description": "Mark the longest edge that needs to be folded in a single pass. Measure along the fold line."
+    },
+    {
+      "title": "Target angle",
+      "description": "Show the required finished angle, inside radius and tolerance. Allow for springback when checking a sample."
+    },
+    {
+      "title": "Flange dimensions",
+      "description": "Mark the height of each flange, the return depth and the distance between bends. Include any corner reliefs."
+    },
+    {
+      "title": "Batch size",
+      "description": "List the number of parts per run and how often the angle, thickness or profile changes."
+    },
+    {
+      "title": "Site requirements",
+      "description": "Share the access width, available floor space, loading direction and supply voltage, frequency and phase."
+    }
+  ],
+  "faq": [
+    {
+      "title": "Which DWS model fits a 1,850 mm fold?",
+      "description": "DWS-1.5 x 2000 is the shortest listed model that covers 1,850 mm. Its folding width is 2,000 mm and its listed thickness is 1.5 mm. Confirm the sheet grade and section before ordering."
+    },
+    {
+      "title": "Can I fold 2 mm sheet on a shorter bed?",
+      "description": "All four DWS models list 1.5 mm sheet thickness. A shorter fold alone does not establish a 2 mm rating. Send the grade and drawing for a capacity review."
+    },
+    {
+      "title": "What is the longest fold in the DWS range?",
+      "description": "DWS-1.5 x 2500 has a listed folding width of 2,500 mm. Measure the longest continuous fold on your drawing. A 2,900 mm edge exceeds every listed DWS width."
+    },
+    {
+      "title": "What does the 55° minimum bending angle mean?",
+      "description": "The DWS table lists a minimum bending angle of 55° for every model. The adjustable stop sets beam travel. To verify the finished angle, show the angle convention on your drawing and check a sample after springback."
+    },
+    {
+      "title": "What does each geared motor do?",
+      "description": "One drive turns the folding beam. The other raises and lowers the clamping assembly. Separate drives let the clamp hold the panel while the beam forms its edge."
+    },
+    {
+      "title": "How do the 2,000 and 2,500 mm machines compare?",
+      "description": "DWS-1.5 x 2000 lists a 2.2 kW main motor and weighs 600 kg. DWS-1.5 x 2500 lists a 3 kW main motor and weighs 700 kg. Both list a 0.75 kW auxiliary motor."
+    },
+    {
+      "title": "Can the DWS form a four-sided tray?",
+      "description": "The tray needs a clearance check. Send a section with wall heights, corner reliefs, return lips and inside radii. The sequence determines whether the final side clears the clamp."
+    },
+    {
+      "title": "What should I send for a quotation?",
+      "description": "Send a dimensioned drawing, sheet grade, thickness, longest fold, finished angle and batch size. Include your electrical supply and destination country so the quotation can cover the project requirements."
+    }
+  ]
+}

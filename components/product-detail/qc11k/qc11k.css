@@ -381,33 +381,41 @@
   .qc11k[data-product-detail-page="nc-hydraulic-press-brake"] .qc-nc-specs-tools .qc-download { position: absolute; inset: 9px 0 auto auto; margin: 0; }
 }
 
-.qc11k[data-product-detail-page="hydraulic-sheet-metal-folding-machine"] {
+.qc11k:is([data-product-detail-page="hydraulic-sheet-metal-folding-machine"],[data-product-detail-page="electric-sheet-metal-folding-machine"]) {
   font-family: "WE67K Inter", Inter, Arial, sans-serif;
 }
-.qc11k[data-product-detail-page="hydraulic-sheet-metal-folding-machine"] .qc-figures > p { white-space: pre-line; }
-.qc11k[data-product-detail-page="hydraulic-sheet-metal-folding-machine"] .qc-material-image { aspect-ratio: 1.6; background: var(--qc-light); }
-.qc11k[data-product-detail-page="hydraulic-sheet-metal-folding-machine"] .qc-workpiece-zoom { width: 100%; height: 100%; }
-.qc11k[data-product-detail-page="hydraulic-sheet-metal-folding-machine"] .qc-hws-zoom-icon { position: absolute; bottom: 12px; right: 12px; }
-.qc11k[data-product-detail-page="hydraulic-sheet-metal-folding-machine"] .qc-hws-profiles h3 { font-size: clamp(17px, 1.7vw, 26px); margin: 15px 0 7px; }
-.qc11k[data-product-detail-page="hydraulic-sheet-metal-folding-machine"] .qc-hws-profiles h3 + p { margin-top: 0; }
-.qc11k[data-product-detail-page="hydraulic-sheet-metal-folding-machine"] .qc-hws-profiles .qc-options-foot > div { display: flex; flex-wrap: wrap; gap: 0 20px; }
-.qc11k[data-product-detail-page="hydraulic-sheet-metal-folding-machine"] #drawing-review .qc-options article {
+.qc11k:is([data-product-detail-page="hydraulic-sheet-metal-folding-machine"],[data-product-detail-page="electric-sheet-metal-folding-machine"]) .qc-figures > p { white-space: pre-line; }
+.qc11k:is([data-product-detail-page="hydraulic-sheet-metal-folding-machine"],[data-product-detail-page="electric-sheet-metal-folding-machine"]) .qc-material-image { aspect-ratio: 1.6; background: var(--qc-light); }
+.qc11k:is([data-product-detail-page="hydraulic-sheet-metal-folding-machine"],[data-product-detail-page="electric-sheet-metal-folding-machine"]) .qc-workpiece-zoom { width: 100%; height: 100%; }
+.qc11k:is([data-product-detail-page="hydraulic-sheet-metal-folding-machine"],[data-product-detail-page="electric-sheet-metal-folding-machine"]) .qc-hws-zoom-icon { position: absolute; bottom: 12px; right: 12px; }
+.qc11k:is([data-product-detail-page="hydraulic-sheet-metal-folding-machine"],[data-product-detail-page="electric-sheet-metal-folding-machine"]) .qc-hws-profiles h3 { font-size: clamp(17px, 1.7vw, 26px); margin: 15px 0 7px; }
+.qc11k:is([data-product-detail-page="hydraulic-sheet-metal-folding-machine"],[data-product-detail-page="electric-sheet-metal-folding-machine"]) .qc-hws-profiles h3 + p { margin-top: 0; }
+.qc11k:is([data-product-detail-page="hydraulic-sheet-metal-folding-machine"],[data-product-detail-page="electric-sheet-metal-folding-machine"]) .qc-hws-profiles .qc-options-foot > div { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.qc11k:is([data-product-detail-page="hydraulic-sheet-metal-folding-machine"],[data-product-detail-page="electric-sheet-metal-folding-machine"]) #drawing-review .qc-options article {
   position: relative;
   border-top: 1px solid var(--qc-line);
   padding-top: 18px;
 }
-.qc11k[data-product-detail-page="hydraulic-sheet-metal-folding-machine"] #drawing-review .qc-overline { margin-bottom: 8px; }
-.qc11k[data-product-detail-page="hydraulic-sheet-metal-folding-machine"] .qc-tp10s { margin-top: 20px; }
-.qc11k[data-product-detail-page="hydraulic-sheet-metal-folding-machine"] .qc-brake-industry-link { color: white; border-bottom: 1px solid var(--qc-green); }
-.qc11k[data-product-detail-page="hydraulic-sheet-metal-folding-machine"] .qc-nc-advantages { margin-top: 35px; }
-.qc11k[data-product-detail-page="hydraulic-sheet-metal-folding-machine"] .qc-nc-specs-tools { position: relative; margin-top: 34px; }
-.qc11k[data-product-detail-page="hydraulic-sheet-metal-folding-machine"] .qc-spec-table th a { text-decoration: underline; }
+.qc11k:is([data-product-detail-page="hydraulic-sheet-metal-folding-machine"],[data-product-detail-page="electric-sheet-metal-folding-machine"]) #drawing-review .qc-overline { margin-bottom: 8px; }
+.qc11k:is([data-product-detail-page="hydraulic-sheet-metal-folding-machine"],[data-product-detail-page="electric-sheet-metal-folding-machine"]) .qc-tp10s { margin-top: 20px; }
+.qc11k:is([data-product-detail-page="hydraulic-sheet-metal-folding-machine"],[data-product-detail-page="electric-sheet-metal-folding-machine"]) .qc-brake-industry-link { color: white; border-bottom: 1px solid var(--qc-green); }
+.qc11k:is([data-product-detail-page="hydraulic-sheet-metal-folding-machine"],[data-product-detail-page="electric-sheet-metal-folding-machine"]) .qc-nc-advantages { margin-top: 35px; }
+.qc11k:is([data-product-detail-page="hydraulic-sheet-metal-folding-machine"],[data-product-detail-page="electric-sheet-metal-folding-machine"]) .qc-nc-specs-tools { position: relative; margin-top: 34px; }
+.qc11k:is([data-product-detail-page="hydraulic-sheet-metal-folding-machine"],[data-product-detail-page="electric-sheet-metal-folding-machine"]) .qc-spec-table th a { text-decoration: underline; }
 @media (min-width: 761px) {
-  .qc11k[data-product-detail-page="hydraulic-sheet-metal-folding-machine"] .qc-nc-specs-tools summary { padding-inline-end: 200px; }
-  .qc11k[data-product-detail-page="hydraulic-sheet-metal-folding-machine"] .qc-nc-specs-tools .qc-download { position: absolute; inset: 9px 0 auto auto; margin: 0; }
+  .qc11k:is([data-product-detail-page="hydraulic-sheet-metal-folding-machine"],[data-product-detail-page="electric-sheet-metal-folding-machine"]) .qc-nc-specs-tools summary { padding-inline-end: 200px; }
+  .qc11k:is([data-product-detail-page="hydraulic-sheet-metal-folding-machine"],[data-product-detail-page="electric-sheet-metal-folding-machine"]) .qc-nc-specs-tools .qc-download { position: absolute; inset: 9px 0 auto auto; margin: 0; }
 }
 @media (max-width: 760px) {
-  .qc11k[data-product-detail-page="hydraulic-sheet-metal-folding-machine"] .qc-hero h1 { font-size: clamp(31px, 8.9vw, 50px); }
-  .qc11k[data-product-detail-page="hydraulic-sheet-metal-folding-machine"] .qc-hws-profiles .qc-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
-  .qc11k[data-product-detail-page="hydraulic-sheet-metal-folding-machine"] .qc-hws-profiles article p { font-size: 13px; }
+  .qc11k:is([data-product-detail-page="hydraulic-sheet-metal-folding-machine"],[data-product-detail-page="electric-sheet-metal-folding-machine"]) .qc-hero h1 { font-size: clamp(31px, 8.9vw, 50px); }
+  .qc11k:is([data-product-detail-page="hydraulic-sheet-metal-folding-machine"],[data-product-detail-page="electric-sheet-metal-folding-machine"]) .qc-hws-profiles .qc-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  .qc11k:is([data-product-detail-page="hydraulic-sheet-metal-folding-machine"],[data-product-detail-page="electric-sheet-metal-folding-machine"]) .qc-hws-profiles article p { font-size: 13px; }
+}
+
+.qc11k[data-product-detail-page="electric-sheet-metal-folding-machine"] .qc-hws-profiles .qc-material-image {
+  background: #000;
+  color: #fff;
+}
+.qc11k[data-product-detail-page="electric-sheet-metal-folding-machine"] .qc-matrix td.qc-axis-active {
+  background: #f0f7e7;
 }

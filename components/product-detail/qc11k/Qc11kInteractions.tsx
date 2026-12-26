@@ -18,7 +18,7 @@ import { needsEngineeringReview, qc12yCsv, qc12yHeaders, qc12yValues, QC12Y_REVI
 import { energyComparisonPair, energyCsv, energySpecHeaders, energyValues, ENERGY_SHEAR_SLUG, isElectricModel, type EnergyShearModel } from "@/lib/product-detail/q11g-energy";
 
 type BrakeSelectorModel = (WE67KModel | WorktableBrakeModel) & { thickness: number; length: number };
-type Model = HwsModel | PremiumShearModel | EnergyShearModel | FootShearModel | BrakeSelectorModel;
+type Model = DwsModel | HwsModel | PremiumShearModel | EnergyShearModel | FootShearModel | BrakeSelectorModel;
 type ApplicationStory = Qc11kStory & { href?: string; linkLabel?: string };
 
 function isBrakeModel(model: Model): model is BrakeSelectorModel {
@@ -26,7 +26,7 @@ function isBrakeModel(model: Model): model is BrakeSelectorModel {
 }
 
 function displayModelName(model: Model) {
-  return isHwsModel(model) || isBrakeModel(model) ? model.name : modelName(model);
+  return isDwsModel(model) || isHwsModel(model) || isBrakeModel(model) ? model.name : modelName(model);
 }
 type SectionCopy = { eyebrow: string; title: string; description: string };
 type Editorial = {
@@ -47,6 +47,7 @@ import { bendingGuide, findBrakeFit, isWE67KModel, WE67K_SLUG, we67kCsv, we67kHe
 
 import { WC67K_SLUG, WC67K_NAME, WC67Y_SLUG, WC67Y_NAME, WC67Y_REVIEW, WORKTABLE_DEFAULT_MODEL, WORKTABLE_COMPARE_MODEL, WC67K_REVIEW, isWorktableBrakeModel, parseBendDimension, worktableComparisonHeaders, worktableCsv, worktableSummary, worktableValues, type WorktableBrakeModel } from "@/lib/product-detail/worktable-brake-specs";
 
+import { DWS_NAME, DWS_SLUG, dwsComparisonHeaders, dwsComparisonValues, dwsCsv, dwsSummary, findDwsFit, isDwsModel, type DwsModel } from "@/lib/product-detail/dws-specs";
 import { HWS_NAME, HWS_SLUG, findHwsFit, hwsComparisonHeaders, hwsCsv, hwsSummary, hwsValues, isHwsModel, type HwsModel } from "@/lib/product-detail/hws-specs";
 
 const sections = [
@@ -130,19 +131,20 @@ type CmsQuote = ProductDetailPageContent["sections"]["request-a-quote"];
 type Size = { thickness: number; length: number };
 
 function needsModelReview(model: Model) {
-  return !isHwsModel(model) && !isFootModel(model) && !isBrakeModel(model) && needsEngineeringReview(model);
+  return !isDwsModel(model) && !isHwsModel(model) && !isFootModel(model) && !isBrakeModel(model) && needsEngineeringReview(model);
 }
 
-export function Qc11kInteractions({ children, modelTable, materials, faq, advantages, engineering, options, views, applications, models, quote, productId, productName, email, editorial, swingBeam = false, electric = false, small = false, foot = false, brake = false, torsion = false, nc = false, hws = false, workshop }: {
+export function Qc11kInteractions({ children, modelTable, materials, faq, advantages, engineering, options, views, applications, models, quote, productId, productName, email, editorial, swingBeam = false, electric = false, small = false, foot = false, brake = false, torsion = false, nc = false, hws = false, dws = false, dwsCsvHeaders, workshop }: {
   children: ReactNode; modelTable: ReactNode; materials: ReactNode; faq: ReactNode; advantages?: ReactNode; engineering: Qc11kStory[]; options: Qc11kStory[];
-  views: Qc11kImage[]; applications: ApplicationStory[]; models: Model[]; quote: CmsQuote; productId: string; productName: string; email: string; editorial: Editorial; swingBeam?: boolean; electric?: boolean; small?: boolean; foot?: boolean; brake?: boolean; torsion?: boolean; nc?: boolean; hws?: boolean; workshop?: ProductDetailPageContent["sections"]["workshop-fit"];
+  views: Qc11kImage[]; applications: ApplicationStory[]; models: Model[]; quote: CmsQuote; productId: string; productName: string; email: string; editorial: Editorial; swingBeam?: boolean; electric?: boolean; small?: boolean; foot?: boolean; brake?: boolean; torsion?: boolean; nc?: boolean; hws?: boolean; dws?: boolean; dwsCsvHeaders?: string[]; workshop?: ProductDetailPageContent["sections"]["workshop-fit"];
 }) {
   const worktableBrake = torsion || nc;
-  const keepsRequest = worktableBrake || hws;
-  const navigation = hws ? sections.map(([id, label]) => id === "material-versatility" ? [id, "Profiles"] : id === "optional-configurations" ? ["drawing-review", "Drawing review"] : [id, label]) : brake ? sections.map(([id, label]) => [id, id === "material-versatility" ? "Workpieces" : label]) : foot ? sections.map(([id, label]) => id === "optional-configurations" ? ["workshop-fit", "Workshop fit"] : [id, label]) : sections;
-  const hasSheetFit = small || foot || brake || hws;
+  const folder = hws || dws;
+  const keepsRequest = worktableBrake || folder;
+  const navigation = folder ? sections.map(([id, label]) => id === "material-versatility" ? [id, dws ? "Folded parts" : "Profiles"] : id === "optional-configurations" ? ["drawing-review", "Drawing review"] : [id, label]) : brake ? sections.map(([id, label]) => [id, id === "material-versatility" ? "Workpieces" : label]) : foot ? sections.map(([id, label]) => id === "optional-configurations" ? ["workshop-fit", "Workshop fit"] : [id, label]) : sections;
+  const hasSheetFit = small || foot || brake || folder;
   const initial = (brake ? models.find((model) => isBrakeModel(model) && model.name === (worktableBrake ? WORKTABLE_DEFAULT_MODEL : "135T3200"))
-    : models.find(({ key }) => key === (hws ? "2x2000" : foot ? "1x1300" : small ? "2x1600" : electric ? "4x2500" : swingBeam ? "6x3200" : "12x4000"))) ?? models[0];
+    : models.find(({ key }) => key === (dws ? "1.5x2000" : hws ? "2x2000" : foot ? "1x1300" : small ? "2x1600" : electric ? "4x2500" : swingBeam ? "6x3200" : "12x4000"))) ?? models[0];
   const [size, setSize] = useState<Size>({ thickness: initial?.thickness ?? 0, length: initial?.length ?? 0 });
   const [sheet, setSheet] = useState({ thickness: "", width: "" });
   const [fit, setFit] = useState<{ size: Size; model: Model | null }>();
@@ -173,13 +175,13 @@ export function Qc11kInteractions({ children, modelTable, materials, faq, advant
   const activePart = engineering[part], activeApplication = applications[application];
 
   useEffect(() => {
-    const ids = sections.map(([id]) => id === "optional-configurations" ? hws ? "drawing-review" : foot ? "workshop-fit" : id : id);
+    const ids = sections.map(([id]) => id === "optional-configurations" ? folder ? "drawing-review" : foot ? "workshop-fit" : id : id);
     const sync = () => {
       const activeSection = ids.findLast((id) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) < 160);
       setActive(activeSection ?? ids[0]);
       const action = document.getElementById("qc-hero-actions")?.getBoundingClientRect();
       const quote = document.getElementById("request-a-quote")?.getBoundingClientRect();
-      const activeForm = (foot || brake || hws) && ["technical-specifications", "workshop-fit"].some((id) => {
+      const activeForm = (foot || brake || folder) && ["technical-specifications", "workshop-fit"].some((id) => {
         const bounds = document.getElementById(id)?.getBoundingClientRect();
         return bounds && bounds.top < window.innerHeight - 100 && bounds.bottom > 100;
       });
@@ -189,7 +191,7 @@ export function Qc11kInteractions({ children, modelTable, materials, faq, advant
     window.addEventListener("scroll", sync, { passive: true });
     window.addEventListener("resize", sync);
     return () => { window.removeEventListener("scroll", sync); window.removeEventListener("resize", sync); };
-  }, [foot, brake, hws]);
+  }, [foot, brake, folder]);
 
   function pickSize(next: Size) {
     setSize(next);
@@ -198,7 +200,7 @@ export function Qc11kInteractions({ children, modelTable, materials, faq, advant
       setFit(undefined);
       setInvalidField(undefined);
     }
-    if (foot || brake || hws) {
+    if (foot || brake || folder) {
       setQuoted(lookup.get(modelKey(next.thickness, next.length)) ?? null);
       if (!keepsRequest) setRequestedSize(undefined);
     }
@@ -215,11 +217,11 @@ export function Qc11kInteractions({ children, modelTable, materials, faq, advant
       return;
     }
     const brakeMatch = brake ? findBrakeFit(models.filter(isBrakeModel), thickness, length) : null;
-    const model = hws ? findHwsFit(models.filter(isHwsModel), thickness, length) : brake ? models.find(({ key }) => key === brakeMatch?.key) ?? null : findShearFit(models, thickness, length);
+    const model = dws ? findDwsFit(models.filter(isDwsModel), thickness, length) : hws ? findHwsFit(models.filter(isHwsModel), thickness, length) : brake ? models.find(({ key }) => key === brakeMatch?.key) ?? null : findShearFit(models, thickness, length);
     setFit({ size: { thickness, length }, model });
     setExplicitPick(true);
     if (model) setSize(model);
-    if (foot || brake || hws) {
+    if (foot || brake || folder) {
       setQuoted(model);
       setRequestedSize({ thickness, length });
     }
@@ -243,22 +245,22 @@ export function Qc11kInteractions({ children, modelTable, materials, faq, advant
   }
 
   function download() {
-    const url = URL.createObjectURL(new Blob([hws ? hwsCsv(models.filter(isHwsModel)) : worktableBrake ? worktableCsv(models.filter(isWorktableBrakeModel), nc) : brake ? we67kCsv(models.filter(isWE67KModel)) : foot ? footCsv(models.filter(isFootModel)) : electric ? energyCsv(models.filter(isElectricModel)) : swingBeam ? qc12yCsv(models.filter((row) => "strokeRate" in row)) : qc11kCsv(models.filter((row) => "stroke" in row))], { type: "text/csv;charset=utf-8" }));
+    const url = URL.createObjectURL(new Blob([dws ? dwsCsv(models.filter(isDwsModel), dwsCsvHeaders ?? []) : hws ? hwsCsv(models.filter(isHwsModel)) : worktableBrake ? worktableCsv(models.filter(isWorktableBrakeModel), nc) : brake ? we67kCsv(models.filter(isWE67KModel)) : foot ? footCsv(models.filter(isFootModel)) : electric ? energyCsv(models.filter(isElectricModel)) : swingBeam ? qc12yCsv(models.filter((row) => "strokeRate" in row)) : qc11kCsv(models.filter((row) => "stroke" in row))], { type: "text/csv;charset=utf-8" }));
     const link = document.createElement("a");
     link.href = url;
-    link.download = hws || brake ? `ZYRON-${family}-Specifications.csv` : foot ? "ZYRON-Q11-Specifications.csv" : small ? "ZYRON-Q11G-Small-Specifications.csv" : `ZYRON-${family}-specifications.csv`;
+    link.download = folder || brake ? `ZYRON-${family}-Specifications.csv` : foot ? "ZYRON-Q11-Specifications.csv" : small ? "ZYRON-Q11G-Small-Specifications.csv" : `ZYRON-${family}-specifications.csv`;
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  const family = hws ? "HWS" : nc ? "WC67Y" : torsion ? "WC67K" : brake ? "WE67K" : foot ? "Q11" : electric ? "Q11G" : swingBeam ? "QC12Y" : "QC11K";
-  const slug = hws ? HWS_SLUG : nc ? WC67Y_SLUG : torsion ? WC67K_SLUG : brake ? WE67K_SLUG : foot ? FOOT_SHEAR_SLUG : small ? SMALL_ELECTRIC_PRODUCT_DATA_SLUG : electric ? ENERGY_SHEAR_SLUG : swingBeam ? QC12Y_SLUG : QC11K_SLUG;
+  const family = dws ? "DWS" : hws ? "HWS" : nc ? "WC67Y" : torsion ? "WC67K" : brake ? "WE67K" : foot ? "Q11" : electric ? "Q11G" : swingBeam ? "QC12Y" : "QC11K";
+  const slug = dws ? DWS_SLUG : hws ? HWS_SLUG : nc ? WC67Y_SLUG : torsion ? WC67K_SLUG : brake ? WE67K_SLUG : foot ? FOOT_SHEAR_SLUG : small ? SMALL_ELECTRIC_PRODUCT_DATA_SLUG : electric ? ENERGY_SHEAR_SLUG : swingBeam ? QC12Y_SLUG : QC11K_SLUG;
   const { hero, specs } = editorial;
   const title = hero.title;
   const prefix = foot ? "Foot Operated " : small ? "Small Electric " : electric ? "Energy-Saving " : "Hydraulic ";
-  const cutLabel = hws ? "Folding width" : worktableBrake ? "Table length" : brake ? "Bending width" : electric || foot ? "Cutting width" : "Cutting length";
-  const comparisonHeaders = hws ? hwsComparisonHeaders : worktableBrake ? worktableComparisonHeaders(nc) : brake ? we67kHeaders : foot ? footHeaders : electric ? energySpecHeaders : swingBeam ? qc12yHeaders : specHeaders;
-  const modelDetails = (model: Model) => isHwsModel(model) ? hwsSummary(model) : isWorktableBrakeModel(model) ? worktableSummary(model) : isWE67KModel(model) ? we67kSummary(model) : isFootModel(model) ? [
+  const cutLabel = folder ? "Folding width" : worktableBrake ? "Table length" : brake ? "Bending width" : electric || foot ? "Cutting width" : "Cutting length";
+  const comparisonHeaders = dws ? dwsComparisonHeaders : hws ? hwsComparisonHeaders : worktableBrake ? worktableComparisonHeaders(nc) : brake ? we67kHeaders : foot ? footHeaders : electric ? energySpecHeaders : swingBeam ? qc12yHeaders : specHeaders;
+  const modelDetails = (model: Model) => isDwsModel(model) ? dwsSummary(model) : isHwsModel(model) ? hwsSummary(model) : isWorktableBrakeModel(model) ? worktableSummary(model) : isWE67KModel(model) ? we67kSummary(model) : isFootModel(model) ? [
     ["Listed thickness", `${footValues(model)[1]} mm`], ["Cutting width", `${formatNumber(model.length)} mm`],
     ["Cutting angle", model.angle], ["Drive", "Foot pedal"], ["L × W × H (mm)", dimensionText(model)],
   ] : [
@@ -268,6 +270,7 @@ export function Qc11kInteractions({ children, modelTable, materials, faq, advant
     ["Motor power", `${model.power} kW`], ["L × W × H (mm)", dimensionText(model)],
   ];
   function compareModels(model: Model) {
+    if (dws && model.key === "1.5x2000" && lookup.has("1.5x2500")) return setComparison(["1.5x2000", "1.5x2500"]);
     if (hws && model.key === "2x2000" && lookup.has("3x2000")) return setComparison(["2x2000", "3x2000"]);
     if (isBrakeModel(model) && model.name === (worktableBrake ? WORKTABLE_DEFAULT_MODEL : "135T3200")) {
       const peer = models.find((candidate) => isBrakeModel(candidate) && candidate.name === (worktableBrake ? WORKTABLE_COMPARE_MODEL : "175T3200"));
@@ -282,7 +285,7 @@ export function Qc11kInteractions({ children, modelTable, materials, faq, advant
   }
 
   const comparisonRows = comparison ? comparison.map((key) => lookup.get(key)!) : null;
-  const [a, b] = comparisonRows?.map((model) => isHwsModel(model) ? hwsValues(model) : isWorktableBrakeModel(model) ? worktableValues(model) : isWE67KModel(model) ? we67kValues(model) : isFootModel(model) ? footValues(model) : isElectricModel(model) ? energyValues(model) : "strokeRate" in model ? qc12yValues(model) : specValues(model)) ?? [];
+  const [a, b] = comparisonRows?.map((model) => isDwsModel(model) ? dwsComparisonValues(model) : isHwsModel(model) ? hwsValues(model) : isWorktableBrakeModel(model) ? worktableValues(model) : isWE67KModel(model) ? we67kValues(model) : isFootModel(model) ? footValues(model) : isElectricModel(model) ? energyValues(model) : "strokeRate" in model ? qc12yValues(model) : specValues(model)) ?? [];
   const navLinks = (mobile?: boolean) => navigation.map(([id, label]) => <a key={id} aria-current={id === active ? "location" : undefined} href={`#${id}`}
     onClick={mobile ? () => { if (toc.current) toc.current.open = false; } : undefined}>{label}</a>);
 
@@ -298,52 +301,62 @@ export function Qc11kInteractions({ children, modelTable, materials, faq, advant
       </tr>)}</tbody>
     </table> : <>
     <div className="qc-matrix">
-      <div className="qc-axis"><span>{hws ? "Sheet thickness (mm)" : brake ? "Nominal force (kN)" : `${small ? "Rated" : swingBeam || electric ? "Sheet" : "Plate"} thickness`} ↓</span><span>{hws ? "Folding width (mm)" : worktableBrake ? "Worktable length (mm)" : brake ? "Max. bending width (mm)" : cutLabel} →</span></div>
+      <div className="qc-axis"><span>{folder ? "Sheet thickness (mm)" : brake ? "Nominal force (kN)" : `${small ? "Rated" : swingBeam || electric ? "Sheet" : "Plate"} thickness`} ↓</span><span>{folder ? "Folding width (mm)" : worktableBrake ? "Worktable length (mm)" : brake ? "Max. bending width (mm)" : cutLabel} →</span></div>
       <table aria-label={`${family} model selector`}>
-        <thead><tr><th scope="col">{brake ? "kN" : "mm"}</th>{lengths.map((length) => <th scope="col" key={length} className={(!(small || brake || hws) || selected) && length === size.length ? "qc-axis-active" : ""}>{formatNumber(length)}</th>)}</tr></thead>
+        <thead><tr><th scope="col">{dws ? "Width (mm)" : brake ? "kN" : "mm"}</th>{lengths.map((length) => <th scope="col" key={length} className={(!(small || brake || folder) || selected) && length === size.length ? "qc-axis-active" : ""}>{formatNumber(length)}</th>)}</tr></thead>
         <tbody>{thicknesses.map((thickness) => <tr key={thickness}>
-          <th scope="row" className={(!(small || brake || hws) || selected) && thickness === size.thickness ? "qc-axis-active" : ""}>{brake ? formatNumber(thickness) : thickness}</th>
+          <th scope="row" className={(!(small || brake || folder) || selected) && thickness === size.thickness ? "qc-axis-active" : ""}>{brake ? formatNumber(thickness) : dws ? `${thickness} mm` : thickness}</th>
           {lengths.map((length) => {
             const row = lookup.get(modelKey(thickness, length));
-            return <td key={length}>{row ? <button type="button" aria-label={`${displayModelName(row)}${brake || hws ? "" : " mm"}${needsModelReview(row) ? " · Engineering review" : ""}`} aria-pressed={row.key === selected?.key} onClick={() => pickSize(row)}><span /></button> : <span aria-label="No listed model">–</span>}</td>;
+            return <td key={length}>{row ? <button type="button" aria-label={`${displayModelName(row)}${brake || folder ? "" : " mm"}${needsModelReview(row) ? " · Engineering review" : ""}`} aria-pressed={row.key === selected?.key} onClick={() => pickSize(row)}><span /></button> : <span aria-label="No listed model">–</span>}</td>;
           })}
-        </tr>)}</tbody>
+        </tr>)}
+          {dws ? [["Main motor", 3], ["Weight", 5]].map(([label, specIndex]) => <tr key={label}>
+            <th scope="row">{label}</th>
+            {lengths.map((length) => {
+              const model = lookup.get(modelKey(thicknesses[0], length));
+              return <td key={length} className={selected?.length === length ? "qc-axis-active" : ""}>
+                {model && isDwsModel(model) ? dwsSummary(model)[Number(specIndex)][1] : "–"}
+              </td>;
+            })}
+          </tr>) : null}
+        </tbody>
       </table>
-      <p className="qc-legend"><span>● &nbsp; Listed model</span><span>▣ &nbsp; Selected</span><span>– &nbsp; No listed model</span></p>
+      <p className="qc-legend"><span>● &nbsp; Listed model</span><span>▣ &nbsp; Selected</span>{dws ? null : <span>– &nbsp; No listed model</span>}</p>
       {electric && !small && specs.note ? <div className="qc-reading-note"><strong>How to read the table</strong><p>{specs.note}</p></div> : null}
     </div>
     <div className="qc-mobile-selects">
-      <label>{brake ? "Nominal force" : hws ? "Sheet thickness" : "Listed thickness"}<select value={size.thickness} onChange={(event) => {
+      <label>{brake ? "Nominal force" : folder ? "Sheet thickness" : "Listed thickness"}<select value={size.thickness} onChange={(event) => {
         const thickness = Number(event.target.value);
-        const matching = small || brake || hws ? models.find((model) => model.thickness === thickness && model.length === size.length)
+        const matching = small || brake || folder ? models.find((model) => model.thickness === thickness && model.length === size.length)
           ?? models.find((model) => model.thickness === thickness) : undefined;
         pickSize(matching ?? { ...size, thickness });
       }}>{thicknesses.map((value) => <option key={value} value={value}>{brake ? `${formatNumber(value)} kN` : `${value} mm`}</option>)}</select></label>
       <label>{cutLabel}<select value={size.length} onChange={(event) => pickSize({ ...size, length: Number(event.target.value) })}>
-        {(small || brake || hws ? lengths.filter((length) => lookup.has(modelKey(size.thickness, length))) : lengths).map((value) => <option key={value} value={value}>{formatNumber(value)} mm</option>)}
+        {(small || brake || folder ? lengths.filter((length) => lookup.has(modelKey(size.thickness, length))) : lengths).map((value) => <option key={value} value={value}>{formatNumber(value)} mm</option>)}
       </select></label>
     </div>
     </>}
     {hasSheetFit ? <form className="qc-sheet-fit" onSubmit={matchSheet} noValidate aria-labelledby="qc-fit-title">
-      <div className="qc-fit-heading"><h3 id="qc-fit-title">{brake ? "Find by bending load" : "Find by sheet size"}</h3><span>{brake ? "Use the force calculated for your part" : hws ? "Use the longest continuous fold" : "Enter your actual dimensions"}</span></div>
+      <div className="qc-fit-heading"><h3 id="qc-fit-title">{brake ? "Find by bending load" : "Find by sheet size"}</h3><span>{brake ? "Use the force calculated for your part" : folder ? "Use the longest continuous fold" : "Enter your actual dimensions"}</span></div>
       <div className="qc-fit-fields">
-        {(["thickness", "width"] as const).map((field) => <label key={field}>{brake ? field === "thickness" ? "Required force (kN)" : "Bend length (mm)" : field === "thickness" ? "Thickness (mm)" : hws ? "Fold length (mm)" : "Cut width (mm)"}
-          <input name={`sheet-${field}`} inputMode="decimal" required value={sheet[field]} placeholder={hws ? field === "thickness" ? "1.8" : "1850" : brake ? field === "thickness" ? worktableBrake ? "900" : "1200" : "3000" : field === "thickness" ? foot ? "0.8" : "1.5" : foot ? "1200" : "1450"}
+        {(["thickness", "width"] as const).map((field) => <label key={field}>{brake ? field === "thickness" ? "Required force (kN)" : "Bend length (mm)" : field === "thickness" ? "Thickness (mm)" : folder ? "Fold length (mm)" : "Cut width (mm)"}
+          <input name={`sheet-${field}`} inputMode="decimal" required value={sheet[field]} placeholder={folder ? field === "thickness" ? dws ? "1.2" : "1.8" : "1850" : brake ? field === "thickness" ? worktableBrake ? "900" : "1200" : "3000" : field === "thickness" ? foot ? "0.8" : "1.5" : foot ? "1200" : "1450"}
             aria-invalid={invalidField === field || undefined} aria-describedby="qc-fit-note" onChange={(event) => {
               setSheet({ ...sheet, [field]: event.target.value });
               setFit(undefined);
               setInvalidField(undefined);
-              if (foot || brake || hws) { setQuoted(null); setRequestedSize(undefined); setExplicitPick(false); }
+              if (foot || brake || folder) { setQuoted(null); setRequestedSize(undefined); setExplicitPick(false); }
             }} />
         </label>)}
         <button type="submit" className="qc-btn qc-dark">Find a fit <ArrowRight size={17} /></button>
       </div>
       <div id="qc-fit-note" role="status" className={invalidField || fitOutsideRating || bendingOutsideRating || (fit && !fit.model) ? "qc-fit-error" : fit ? "qc-fit-ok" : undefined}>
-        {invalidField ? (brake ? (invalidField === "width" ? "Enter a positive bend length in mm." : "Enter a positive required force in kN.") : `Enter a positive ${invalidField === "width" ? hws ? "fold length" : "cut width" : "thickness"} in mm.`)
-          : bendingOutsideRating ? (hws ? "The selected model is below your required sheet thickness or fold length. Ask ZYRON to review an alternative." : "The selected model is below your required force or bend length. Ask ZYRON to review an alternative.")
+        {invalidField ? (brake ? (invalidField === "width" ? "Enter a positive bend length in mm." : "Enter a positive required force in kN.") : `Enter a positive ${invalidField === "width" ? folder ? "fold length" : "cut width" : "thickness"} in mm.`)
+          : bendingOutsideRating ? (folder ? "The selected model is below your required sheet thickness or fold length. Ask ZYRON to review an alternative." : "The selected model is below your required force or bend length. Ask ZYRON to review an alternative.")
           : fitOutsideRating ? "The selected model falls outside your sheet dimensions. Request an engineering review."
-          : hws ? fit?.model ? `Review ${displayModelName(fit.model)} with your material, tools and part drawing.`
-            : fit ? <>No matching HWS covers both dimensions. <a className="qc-line-link" href="#request-a-quote">Request an engineering review</a>.</>
+          : folder ? fit?.model ? `Review ${displayModelName(fit.model)} with your material, tools and part drawing.`
+            : fit ? <>No matching {family} covers both dimensions. <a className="qc-line-link" href="#request-a-quote">Request an engineering review</a>.</>
             : "Enter your sheet thickness and fold length for an initial match."
           : brake ? fit?.model ? `Review ${displayModelName(fit.model)} with your material, tools and part drawing.`
             : fit ? `No matching ${family}. Send your drawing, material grade and tooling details for a review.`
@@ -355,7 +368,7 @@ export function Qc11kInteractions({ children, modelTable, materials, faq, advant
           : foot ? "We’ll show the narrowest listed model for your sheet size." : "We’ll show the narrowest model that meets both dimensions."}
       </div>
       {brake ? <Link className="qc-inline qc-line-link" href={bendingGuide}>Estimate air bending force <ArrowUpRight size={16} /></Link> : null}
-      {hws ? <a className="qc-inline qc-line-link" href="#drawing-review">Check your drawing <ArrowDown size={16} /></a> : null}
+      {folder ? <a className="qc-inline qc-line-link" href="#drawing-review">Check your drawing <ArrowDown size={16} /></a> : null}
     </form> : null}
   </>;
 
@@ -367,7 +380,7 @@ export function Qc11kInteractions({ children, modelTable, materials, faq, advant
         {children}
         <div className="qc-hero">
           <div className="qc-hero-copy"><p className="qc-overline">{hero.eyebrow}</p>
-            <h1>{hws && title === HWS_NAME ? <>Hydraulic<br /> Sheet Metal<br /> Folding Machine</> : nc && title === WC67Y_NAME ? <>NC Hydraulic<br /> Press Brake</> : torsion && title === WC67K_NAME ? <>Torsion Bar CNC<br /> Press Brake</> : brake && title === "Electro-Hydraulic Servo CNC Press Brake" ? <>Electro-Hydraulic<br /> Servo CNC<br /> Press Brake</> : title.startsWith(prefix) ? <>{prefix.trim()}<br className="qc-hero-break" /> {title.slice(prefix.length)}</> : title}</h1>
+            <h1>{dws && title === DWS_NAME ? <>Electric<br /> Sheet Metal<br /> Folding Machine</> : hws && title === HWS_NAME ? <>Hydraulic<br /> Sheet Metal<br /> Folding Machine</> : nc && title === WC67Y_NAME ? <>NC Hydraulic<br /> Press Brake</> : torsion && title === WC67K_NAME ? <>Torsion Bar CNC<br /> Press Brake</> : brake && title === "Electro-Hydraulic Servo CNC Press Brake" ? <>Electro-Hydraulic<br /> Servo CNC<br /> Press Brake</> : title.startsWith(prefix) ? <>{prefix.trim()}<br className="qc-hero-break" /> {title.slice(prefix.length)}</> : title}</h1>
             {hero.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
           </div>
           <figure className="qc-hero-figure">
@@ -383,9 +396,9 @@ export function Qc11kInteractions({ children, modelTable, materials, faq, advant
         </div>
         <div className="qc-figures">
           <div><small>Listed models</small><strong>{models.length}</strong></div>
-          {hws ? <>
+          {folder ? <>
             <a href="#technical-specifications" onClick={() => thickest && pickSize(thickest)}><small>Listed sheet thickness</small>
-              <strong>{thicknesses.length ? `${thicknesses[0]}–${thicknesses.at(-1)}` : "—"} <em>mm</em></strong><ArrowUpRight size={19} /></a>
+              <strong>{thicknesses.length ? (thicknesses.length > 1 ? `${thicknesses[0]}–${thicknesses.at(-1)}` : thicknesses[0]) : "—"} <em>mm</em></strong><ArrowUpRight size={19} /></a>
             <a href="#technical-specifications" onClick={() => longest && pickSize(longest)}><small>Folding width</small>
               <strong>{lengths.length ? `${formatNumber(lengths[0])}–${formatNumber(lengths.at(-1)!)}` : "—"} <em>mm</em></strong><ArrowUpRight size={19} /></a>
           </> : brake ? <>
@@ -425,21 +438,21 @@ export function Qc11kInteractions({ children, modelTable, materials, faq, advant
         {models.length ? <>
           <div className="qc-finder">
             {hasSheetFit ? <div className="qc-small-controls">{selectionControls}</div> : selectionControls}
-            <div className="qc-spec-panel" id={nc || hws ? "qc-model-result" : undefined}>
+            <div className="qc-spec-panel" id={nc || folder ? "qc-model-result" : undefined}>
               <div aria-live="polite">
                 <p className="qc-overline">{family}</p>
-                <h3>{selected ? <>{displayModelName(selected)}{brake || hws ? null : <> <em>mm</em></>}</> : brake || hws ? `No matching ${family}` : "Review required"}</h3>
+                <h3>{selected ? <>{displayModelName(selected)}{brake || folder ? null : <> <em>mm</em></>}</> : brake || folder ? `No matching ${family}` : "Review required"}</h3>
                 {selected ? <dl>{modelDetails(selected).map(([label, value]) =>
                   <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-                  : <p>{hws ? "Send the material grade, longest fold and section drawing for review." : brake ? "Send the calculated bending force, bend length, material grade and drawing for review." : foot ? "Send your sheet grade and part dimensions for a capacity review." : "No listed model pairs these dimensions. Include your plate grade and required cut length for a capacity check."}</p>}
-                {(worktableBrake || hws) && selected && specs.note ? <div className="qc-tp10s"><strong>{hws ? "Check the material" : nc ? "E21 NC control" : "TP10S included"}</strong><p>{specs.note}</p></div> : null}
+                  : <p>{folder ? "Send the material grade, longest fold and section drawing for review." : brake ? "Send the calculated bending force, bend length, material grade and drawing for review." : foot ? "Send your sheet grade and part dimensions for a capacity review." : "No listed model pairs these dimensions. Include your plate grade and required cut length for a capacity check."}</p>}
+                {(worktableBrake || folder) && selected && specs.note ? <div className="qc-tp10s"><strong>{dws ? "Check the finished angle" : hws ? "Check the material" : nc ? "E21 NC control" : "TP10S included"}</strong><p>{specs.note}</p></div> : null}
                 {selected && needsModelReview(selected) ? <p className="qc-review-note"><strong>{QC12Y_REVIEW}.</strong> Cuts over 6,000 mm require engineering confirmation.</p> : null}
               </div>
               <div className="qc-spec-actions"><a className="qc-btn qc-dark" href="#request-a-quote" onClick={() => chooseForQuote(selected)}>{selected ? "Quote this model" : "Ask for a review"} <ArrowUpRight size={17} /></a>
                 {selected && models.length > 1 ? <button type="button" className="qc-inline" onClick={() => compareModels(selected)}><Columns2 size={16} /> Compare</button> : null}</div>
             </div>
           </div>
-          {nc || hws ? <div className="qc-nc-specs-tools" onClick={(event) => {
+          {nc || folder ? <div className="qc-nc-specs-tools" onClick={(event) => {
             if (!(event.target instanceof Element)) return;
             const link = event.target.closest<HTMLAnchorElement>("a[data-model-key]");
             const model = link?.dataset.modelKey ? lookup.get(link.dataset.modelKey) : undefined;
@@ -480,24 +493,24 @@ export function Qc11kInteractions({ children, modelTable, materials, faq, advant
           chooseForQuote(model);
           if (fit) setFit({ ...fit, model });
           setExplicitPick(true);
-        }} /> : null : <section id={hws ? "drawing-review" : "optional-configurations"} className="qc-cool"><div className="qc-wrap qc-zone">
-        {hws ? <span id="optional-configurations" /> : null}
+        }} /> : null : <section id={folder ? "drawing-review" : "optional-configurations"} className="qc-cool"><div className="qc-wrap qc-zone">
+        {folder ? <span id="optional-configurations" /> : null}
         <Heading number="04" label={editorial.options.eyebrow} title={editorial.options.title} description={editorial.options.description} />
         <div className="qc-options">{options.map((item, index) => {
           const added = chosen.includes(item.key);
-          return <article key={item.key}>{hws ? <p className="qc-overline"><span>{String(index + 1).padStart(2, "0")}</span></p> : <button type="button" className="qc-picture-button qc-option-image" aria-label={`View ${item.title}`} onClick={() => setZoom(item)}>
+          return <article key={item.key}>{folder ? <p className="qc-overline"><span>{String(index + 1).padStart(2, "0")}</span></p> : <button type="button" className="qc-picture-button qc-option-image" aria-label={`View ${item.title}`} onClick={() => setZoom(item)}>
             <Qc11kImageView item={item} cover /><span className="qc-round"><Maximize size={17} /></span></button>}
             <div className="qc-option-title"><h3>{item.title}</h3><button type="button" className="qc-round" aria-pressed={added} aria-label={`${added ? "Remove" : "Add"} ${item.title}`} onClick={() => toggleOption(item.key)}>{added ? <X size={18} /> : <Plus size={18} />}</button></div>
             <p>{item.description}</p></article>;
         })}</div>
-        <div className="qc-options-foot"><span aria-live="polite">{small && alternativeBackgauges ? "Manual and servo drives will be quoted separately." : chosen.length ? `${chosen.length} ${hws ? "drawing review" : chosen.length === 1 ? "option" : "options"} ${hws ? "selected" : "included for review"}` : hws ? "Use + to add a review item" : "Choose options with the + button"}</span><a href="#request-a-quote" onClick={quoteCurrentSelection} className="qc-inline">Review your inquiry <ArrowRight size={18} /></a></div>
+        <div className="qc-options-foot"><span aria-live="polite">{small && alternativeBackgauges ? "Manual and servo drives will be quoted separately." : chosen.length ? `${chosen.length} ${folder ? "drawing review" : chosen.length === 1 ? "option" : "options"} ${folder ? "selected" : "included for review"}` : folder ? "Use + to add a review item" : "Choose options with the + button"}</span><a href="#request-a-quote" onClick={quoteCurrentSelection} className="qc-inline">Review your inquiry <ArrowRight size={18} /></a></div>
       </div></section>}
 
       <section id="industry-applications" className="qc-cases" aria-label={editorial.applications.title}>
         {activeApplication?.src ? <div className="qc-case-image"><Qc11kImageView item={activeApplication} cover /></div> : null}
         <div className="qc-wrap qc-zone">
           <p className="qc-overline"><span>05</span>{editorial.applications.eyebrow}</p>
-          {applications.map((item, index) => <article key={item.key} hidden={application !== index}><h2>{item.title}</h2><p>{item.description}</p>{(brake || hws) && item.href ? <Link className="qc-inline qc-brake-industry-link" href={item.href}>{item.linkLabel || "View industry"} <ArrowUpRight size={16} /></Link> : null}</article>)}
+          {applications.map((item, index) => <article key={item.key} hidden={application !== index}><h2>{item.title}</h2><p>{item.description}</p>{(brake || folder) && item.href ? <Link className="qc-inline qc-brake-industry-link" href={item.href}>{item.linkLabel || "View industry"} <ArrowUpRight size={16} /></Link> : null}</article>)}
           {editorial.applications.description ? <p>{editorial.applications.description}</p> : null}
           {activeApplication ? <Pager label="application" count={applications.length} current={application} change={setApplication} /> : null}
           <div className="qc-case-rail">
@@ -513,8 +526,8 @@ export function Qc11kInteractions({ children, modelTable, materials, faq, advant
           <div><p className="qc-overline">{quote.eyebrow}</p><h2>{quote.title}</h2>
             <p>{quote.description}</p>
             {email ? <a href={`mailto:${email}`} className="qc-inline">{email} <ArrowUpRight size={17} /></a> : null}
-            <div className="qc-quote-summary"><p>Model for review</p><h3 aria-live="polite">{quoted ? `${hws ? "" : family + " "}${displayModelName(quoted)}${brake || hws ? "" : " mm"}${needsModelReview(quoted) ? " · Engineering review" : ""}` : requestedSize ? `${formatNumber(requestedSize.thickness)} ${brake ? "kN" : "mm"} × ${formatNumber(requestedSize.length)} mm · Review requested` : "Help me choose"}</h3>
-              {hasSheetFit && quoted && requestedSize ? <p>{hws ? `Required fold: ${requestedSize.thickness} mm sheet × ${formatNumber(requestedSize.length)} mm` : brake ? `Required bend: ${formatNumber(requestedSize.thickness)} kN × ${formatNumber(requestedSize.length)} mm` : `Required cut: ${requestedSize.thickness} mm sheet × ${formatNumber(requestedSize.length)} mm width`}
+            <div className="qc-quote-summary"><p>Model for review</p><h3 aria-live="polite">{quoted ? `${folder ? "" : family + " "}${displayModelName(quoted)}${brake || folder ? "" : " mm"}${needsModelReview(quoted) ? " · Engineering review" : ""}` : requestedSize ? `${formatNumber(requestedSize.thickness)} ${brake ? "kN" : "mm"} × ${formatNumber(requestedSize.length)} mm · Review requested` : "Help me choose"}</h3>
+              {hasSheetFit && quoted && requestedSize ? <p>{folder ? `Required fold: ${requestedSize.thickness} mm sheet × ${formatNumber(requestedSize.length)} mm` : brake ? `Required bend: ${formatNumber(requestedSize.thickness)} kN × ${formatNumber(requestedSize.length)} mm` : `Required cut: ${requestedSize.thickness} mm sheet × ${formatNumber(requestedSize.length)} mm width`}
                 {quoted.thickness < requestedSize.thickness || quoted.length < requestedSize.length ? " · Outside this model’s rating. Request an alternative." : ""}</p> : null}
               {foot && workshopSpace ? <p>Available floor area: {formatNumber(workshopSpace.length)} × {formatNumber(workshopSpace.depth)} mm</p> : null}
               <div className="qc-summary-actions"><a href="#technical-specifications" className="qc-inline">Change model <ArrowUp size={16} /></a>
@@ -547,7 +560,7 @@ export function Qc11kInteractions({ children, modelTable, materials, faq, advant
         </select></label>)}</div>
       <ComparisonTable a={a} b={b} headers={comparisonHeaders} />
       <div className="qc-compare-actions">{comparisonRows.map((model, index) => <a href="#request-a-quote" className="qc-btn qc-dark" key={model.key} onClick={() => { setComparison(null); chooseForQuote(model); }}>Quote model {index === 0 ? "A" : "B"}</a>)}</div>
-      <p className="qc-compare-note">{hws ? "Check thickness and folding width on the same model. Confirm material grade, inside radius and clearance for return flanges before ordering." : nc ? WC67Y_REVIEW : torsion ? WC67K_REVIEW : brake ? "Confirm the required force, working length and tooling limits for your material, thickness, forming method and V-die opening." : foot ? "The listed thickness depends on material grade and tensile strength. Confirm capacity for the sheet you plan to cut." : small ? "Check the listed thickness for your sheet grade. Allow room for loading and collecting the cut blanks." : electric ? "Confirm capacity for the sheet grade. Motor power is a nameplate rating. Measure consumption over a complete batch to compare energy use." : swingBeam ? "Confirm capacity for your material grade and tensile strength. Allow time for loading and discharge when estimating output." : "Compare thickness and length within one column. Final capacity depends on the grade and tensile strength of your plate."}</p>
+      <p className="qc-compare-note">{dws ? "Check sheet grade and fold length together. The listed 55° minimum bending angle is a machine specification. Verify the finished angle on a sample." : hws ? "Check thickness and folding width on the same model. Confirm material grade, inside radius and clearance for return flanges before ordering." : nc ? WC67Y_REVIEW : torsion ? WC67K_REVIEW : brake ? "Confirm the required force, working length and tooling limits for your material, thickness, forming method and V-die opening." : foot ? "The listed thickness depends on material grade and tensile strength. Confirm capacity for the sheet you plan to cut." : small ? "Check the listed thickness for your sheet grade. Allow room for loading and collecting the cut blanks." : electric ? "Confirm capacity for the sheet grade. Motor power is a nameplate rating. Measure consumption over a complete batch to compare energy use." : swingBeam ? "Confirm capacity for your material grade and tensile strength. Allow time for loading and discharge when estimating output." : "Compare thickness and length within one column. Final capacity depends on the grade and tensile strength of your plate."}</p>
       <div className="qc-print-foot"><small>ZYRON Heavy Industry · {email}</small>
         <button type="button" className="qc-inline" onClick={() => window.print()}><ArrowDownToLine size={17} /> Print / Save PDF</button></div>
     </Dialog> : null}
@@ -555,11 +568,11 @@ export function Qc11kInteractions({ children, modelTable, materials, faq, advant
       <div data-product-detail-print={torsion ? WC67K_SLUG : undefined} className={`qc11k qc-print-sheet${brake ? " qc-we67k-print" : ""}`}>
         <p className="qc-overline">ZYRON Heavy Industry · {family} Series</p>
         <h2>{title}</h2>
-        <p>Technical comparison · {a[0]}{brake || hws ? "" : " mm"} and {b[0]}{brake || hws ? "" : " mm"}</p>
-        {swingBeam || electric || foot || brake || hws ? <div className="qc-print-machine"><Qc11kImageView item={views[0]} /></div> : null}
+        <p>Technical comparison · {a[0]}{brake || folder ? "" : " mm"} and {b[0]}{brake || folder ? "" : " mm"}</p>
+        {swingBeam || electric || foot || brake || folder ? <div className="qc-print-machine"><Qc11kImageView item={views[0]} /></div> : null}
         <ComparisonTable a={a} b={b} headers={comparisonHeaders} />
         <h3>Planning your installation</h3>
-        <p>{hws ? "Confirm sheet grade, inside radius, longest fold and flange clearance with the section drawing. Check floor space for panel handling and maintenance." : brake ? "Provide the longest bend, inside radius, flange dimensions and angle tolerance. Check upright spacing and throat depth for parts that extend into the frame." : <>Confirm material grade, tensile strength and the listed thickness and cutting length together. {foot ? " Allow room for pedal access, loading, collection and maintenance. Confirm the workshop layout with ZYRON." : " Allow room for sheet feeding, discharge and service access. Confirm final dimensions and configuration with ZYRON."}</>}</p>
+        <p>{dws ? "Confirm material grade and verify the finished angle on a first part. Include the longest continuous fold, flange dimensions and power supply in your inquiry." : hws ? "Confirm sheet grade, inside radius, longest fold and flange clearance with the section drawing. Check floor space for panel handling and maintenance." : brake ? "Provide the longest bend, inside radius, flange dimensions and angle tolerance. Check upright spacing and throat depth for parts that extend into the frame." : <>Confirm material grade, tensile strength and the listed thickness and cutting length together. {foot ? " Allow room for pedal access, loading, collection and maintenance. Confirm the workshop layout with ZYRON." : " Allow room for sheet feeding, discharge and service access. Confirm final dimensions and configuration with ZYRON."}</>}</p>
         <p>{email} · www.zyroncnc.com{productPublicPath(slug)}</p>
       </div>, document.body,
     ) : null}
