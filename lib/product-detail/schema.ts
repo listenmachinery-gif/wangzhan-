@@ -106,6 +106,7 @@ export const productDetailPageContentSchema = z.object({
       }).strict()).min(1).max(30),
     }).strict(),
     "material-versatility": sectionHeading.extend({
+      links: z.array(editorialLink).max(6).optional(),
       items: z.array(z.object({
         id,
         material: shortText,

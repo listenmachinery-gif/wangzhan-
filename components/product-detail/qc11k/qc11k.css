@@ -326,3 +326,32 @@
   .qc11k[data-product-detail-page="foot-shear"] .qc-foot-models span + span { display: inline; }
   .qc11k[data-product-detail-page="foot-shear"] .qc-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.qc11k[data-product-detail-page="electro-hydraulic-servo-cnc-press-brake"] .qc-we67k-copy-links { display: grid; justify-items: start; }
+.qc11k[data-product-detail-page="electro-hydraulic-servo-cnc-press-brake"] .qc-brake-industry-link { margin-top: 10px; color: white; text-decoration: underline; text-underline-offset: 4px; }
+.qc11k[data-product-detail-page="electro-hydraulic-servo-cnc-press-brake"] .qc-spec-panel dl div { padding-block: 9px; }
+.qc11k[data-product-detail-page="electro-hydraulic-servo-cnc-press-brake"] .qc-material-image { aspect-ratio: 4 / 3; }
+@media (max-width: 760px) {
+  .qc11k[data-product-detail-page="electro-hydraulic-servo-cnc-press-brake"] .qc-hero h1 { font-size: clamp(29px, 9vw, 52px); }
+}
+@media print {
+  .qc11k.qc-we67k-print .qc-print-machine { height: 35mm; }
+  .qc11k.qc-we67k-print .qc-comparison-table { margin-block: 12px; font-size: 11px; }
+  .qc11k.qc-we67k-print .qc-comparison-table :is(th, td) { padding: 4px 8px; }
+  .qc11k.qc-we67k-print .qc-overline { margin-bottom: 10px; }
+  .qc11k.qc-we67k-print h2 { font-size: 27px; }
+  .qc11k.qc-we67k-print h3 { margin-top: 12px; }
+}
+
+@font-face {
+  font-family: "WE67K Inter";
+  src: url("/fonts/we67k/inter.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+.qc11k[data-product-detail-page="electro-hydraulic-servo-cnc-press-brake"],
+.qc11k .qc-we67k-comparison,
+.qc11k.qc-we67k-print {
+  font-family: "WE67K Inter", Inter, Arial, sans-serif;
+}

@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { ProductDetailStructuredData } from "@/components/product-detail/ProductDetailStructuredData";
 import { energyShearModels, energySpecHeaders, energyValues, ENERGY_SHEAR_SLUG, isElectricModel } from "@/lib/product-detail/q11g-energy";
 import { FOOT_SHEAR_NAME, FOOT_SHEAR_SLUG, footHeaders, footShearModels, footValues, isFootModel } from "@/lib/product-detail/q11-foot";
+import { BENDING_SERIES, isWE67KModel, WE67K_SLUG, we67kHeaders, we67kModels, we67kValues } from "@/lib/product-detail/we67k";
 import { smallShearModels, SMALL_SHEAR_NAME } from "@/lib/product-detail/q11g-small";
 import { materializePremiumShear } from "@/lib/product-detail/premium-shear-content";
 import { qc11kModels, QC11K_SERIES_PATH, specHeaders, specValues } from "@/lib/product-detail/qc11k";
@@ -18,19 +19,23 @@ export function Qc11kPage({ content: source, productName, email }: { content: Pr
   const content = materializePremiumShear(source);
   const sections = content.sections;
   const swingBeam = content.slug === QC12Y_SLUG;
+  const brake = content.slug === WE67K_SLUG;
   const foot = content.slug === FOOT_SHEAR_SLUG;
   const small = content.slug === SMALL_ELECTRIC_PRODUCT_DATA_SLUG;
   const electric = small || content.slug === ENERGY_SHEAR_SLUG;
   const specs = sections["technical-specifications"];
-  const models = foot ? footShearModels(specs) : small ? smallShearModels(specs) : electric ? energyShearModels(specs) : swingBeam ? qc12yModels(specs) : qc11kModels(specs);
-  const headers = foot ? footHeaders : electric ? energySpecHeaders : swingBeam ? qc12yHeaders : specHeaders;
-  const family = foot ? "Q11" : electric ? "Q11G" : swingBeam ? "QC12Y" : "QC11K";
+  const models = brake ? we67kModels(specs).map((model) => ({ ...model, thickness: model.force, length: model.bendingWidth })) : foot ? footShearModels(specs) : small ? smallShearModels(specs) : electric ? energyShearModels(specs) : swingBeam ? qc12yModels(specs) : qc11kModels(specs);
+  const headers = brake ? we67kHeaders : foot ? footHeaders : electric ? energySpecHeaders : swingBeam ? qc12yHeaders : specHeaders;
+  const family = brake ? "WE67K" : foot ? "Q11" : electric ? "Q11G" : swingBeam ? "QC12Y" : "QC11K";
   const materials = sections["material-versatility"];
   const machine = sections["product-details"];
   const quote = sections["request-a-quote"];
   const options = sections["optional-configurations"];
   const applications = sections["industry-applications"];
-  const featured: { id: string; value: string; unit?: string; detail: string }[] = foot ? [
+  const featured: { id: string; value: string; unit?: string; detail: string }[] = brake ? [
+    { id: "offset-bracket", value: "Step height", detail: "Check the spacing between bends." },
+    { id: "multi-bend-channel", value: "Tool clearance", detail: "Check the return flange at the final bend." },
+  ] : foot ? [
     { id: "galvanized-steel", value: "Base grade", detail: "For duct fittings and access panels" },
     { id: "prepainted-steel", value: "Coating", detail: "For covers and roof trim" },
   ] : small ? [
@@ -44,12 +49,12 @@ export function Qc11kPage({ content: source, productName, email }: { content: Pr
     { id: "stainless-steel", value: swingBeam ? "650" : "3", unit: swingBeam ? "MPa" : "mm", detail: swingBeam ? "Example tensile strength" : "650 MPa" },
   ];
   const materialImages = materials.items.flatMap((item) => item.image ? [{ key: item.id, src: item.image, alt: item.imageAlt }] : []);
-  const card = (item: { id: string; title: string; description: string; image: string; imageAlt: string }) =>
-    ({ key: item.id, title: item.title, description: item.description, src: item.image, alt: item.imageAlt });
+  const card = (item: { id: string; title: string; description: string; image: string; imageAlt: string; href?: string; linkLabel?: string }) =>
+    ({ key: item.id, title: item.title, description: item.description, src: item.image, alt: item.imageAlt, ...(brake ? { href: item.href, linkLabel: item.linkLabel } : {}) });
 
-  return <div className={`qc11k${swingBeam || electric || foot ? " qc-swing-beam" : ""}`} data-product-detail-page={small ? SMALL_ELECTRIC_PRODUCT_PUBLIC_SLUG : content.slug}>
+  return <div className={`qc11k${swingBeam || electric || foot || brake ? " qc-swing-beam" : ""}`} data-product-detail-page={small ? SMALL_ELECTRIC_PRODUCT_PUBLIC_SLUG : content.slug}>
     <ProductDetailStructuredData premiumQc11k content={content} pageName={content.hero.title} />
-    <Qc11kInteractions workshop={foot ? sections["workshop-fit"] : undefined} foot={foot} small={small} electric={electric} swingBeam={swingBeam} models={models} productId={content.productId} productName={foot ? FOOT_SHEAR_NAME : small ? SMALL_SHEAR_NAME : productName} email={email}
+    <Qc11kInteractions brake={brake} workshop={foot ? sections["workshop-fit"] : undefined} foot={foot} small={small} electric={electric} swingBeam={swingBeam} models={models} productId={content.productId} productName={foot ? FOOT_SHEAR_NAME : small ? SMALL_SHEAR_NAME : productName} email={email}
       editorial={{ hero: content.hero, specs: { eyebrow: specs.eyebrow, title: specs.title, description: specs.description, note: specs.note },
         engineering: { eyebrow: machine.eyebrow, title: machine.title, description: machine.description },
         options: { eyebrow: options.eyebrow, title: options.title, description: options.description },
@@ -62,16 +67,16 @@ export function Qc11kPage({ content: source, productName, email }: { content: Pr
       options={foot ? [] : options.items.filter((item) => !item.premiumHidden).map(card)}
       applications={applications.items.map(card)}
       quote={quote}
-      modelTable={<details className="qc-spec-table">
+      modelTable={<details className="qc-spec-table" id={brake ? "models" : undefined}>
         <summary>All {models.length} model specifications</summary>
         <div className="qc-table-scroll" role="region" tabIndex={0} aria-label={`Scrollable ${family} model specifications`}>
           <table>
-            <caption>{foot ? "ZYRON Q11 manual foot shears. Each row lists the rated sheet thickness, cutting width and machine dimensions for one model. Confirm capacity for your material grade." : small ? "ZYRON Q11G small electric shears. Each row lists the maximum thickness and cutting width for one model. Confirm capacity for your material grade." : electric ? "ZYRON Q11G energy-saving electric shear models. Match the sheet thickness to the cutting width in the same row. Confirm the grade and tensile strength before ordering."
+            <caption>{brake ? "ZYRON WE67K CNC press brakes. Confirm final dimensions and equipment in your quotation. Maximum bending width and the distance between uprights are separate specifications." : foot ? "ZYRON Q11 manual foot shears. Each row lists the rated sheet thickness, cutting width and machine dimensions for one model. Confirm capacity for your material grade." : small ? "ZYRON Q11G small electric shears. Each row lists the maximum thickness and cutting width for one model. Confirm capacity for your material grade." : electric ? "ZYRON Q11G energy-saving electric shear models. Match the sheet thickness to the cutting width in the same row. Confirm the grade and tensile strength before ordering."
               : swingBeam ? "ZYRON QC12Y hydraulic swing beam shear models. Listed thickness and cutting length are a pair. Cuts over 6,000 mm require engineering review. Stroke rates describe machine motion."
               : "ZYRON QC11K hydraulic guillotine shear models. Listed thickness and cutting length are a pair. Verify the material and tensile strength for each order."}</caption>
             <thead><tr>{headers.map((label) => <th scope="col" key={label}>{label}</th>)}</tr></thead>
             <tbody>{models.map((model) => {
-              const [name, ...values] = isFootModel(model) ? footValues(model, true, true) : isElectricModel(model) ? energyValues(model, true, true) : "strokeRate" in model ? qc12yValues(model) : specValues(model);
+              const [name, ...values] = isWE67KModel(model) ? we67kValues(model) : isFootModel(model) ? footValues(model, true, true) : isElectricModel(model) ? energyValues(model, true, true) : "strokeRate" in model ? qc12yValues(model) : specValues(model);
               return <tr key={model.key}><th scope="row">{name}</th>{values.map((value, i) => <td key={headers[i + 1]}>{value}</td>)}</tr>;
             })}</tbody>
           </table>
@@ -82,21 +87,21 @@ export function Qc11kPage({ content: source, productName, email }: { content: Pr
           <div><p className="qc-overline"><span>03</span>{materials.eyebrow}</p><h2>{materials.title}</h2>
             {materials.description ? <p>{materials.description}</p> : null}
             {materials.note ? <p><small>{materials.note}</small></p> : null}
-            <Link className="qc-inline qc-line-link" href={QC11K_SERIES_PATH}>View the ZYRON selection guide <ArrowUpRight size={17} /></Link>
+            {brake ? <div className="qc-we67k-copy-links">{materials.links?.map((link) => <Link key={link.href} className="qc-inline qc-line-link" href={link.href}>{link.label} <ArrowUpRight size={17} /></Link>)}</div> : <Link className="qc-inline qc-line-link" href={QC11K_SERIES_PATH}>View the ZYRON selection guide <ArrowUpRight size={17} /></Link>}
           </div>
           <div className="qc-material-pair">{featured.map((feature) => {
             const item = materials.items.find(({ id }) => id === feature.id);
             const asset = materialImages.find(({ key }) => key === feature.id);
             if (!item || !asset) return null;
             return <figure key={asset.key}><div className="qc-material-image"><Qc11kImageView item={asset} cover /></div>
-              <figcaption><small>{item.material}{!foot && !electric && !swingBeam ? ` · ${feature.detail}` : ""}</small>
+              <figcaption><small>{item.material}{!brake && !foot && !electric && !swingBeam ? ` · ${feature.detail}` : ""}</small>
                 <strong>{feature.value}{feature.unit ? <> <em>{feature.unit}</em></> : null}</strong>
-                {foot || electric || swingBeam ? <small>{feature.detail}</small> : null}
+                {brake || foot || electric || swingBeam ? <small>{feature.detail}</small> : null}
               </figcaption>
             </figure>;
           })}</div>
         </div>
-        <details className="qc-material-check"><summary>Material checklist for your quotation</summary>
+        <details className="qc-material-check"><summary>{brake ? "Explore all six workpiece types" : "Material checklist for your quotation"}</summary>
           <div className="qc-checklist-grid">{materials.items.map((item) => {
             const asset = materialImages.find(({ key }) => key === item.id);
             return <article key={item.id}>
@@ -111,18 +116,24 @@ export function Qc11kPage({ content: source, productName, email }: { content: Pr
         <div><p className="qc-overline"><span>06</span>{sections.faq?.eyebrow}</p><h2>{sections.faq?.title}</h2>
           {sections.faq?.description ? <p>{sections.faq.description}</p> : null}
           <div id="related-products">
+            {brake ? <>
+              <Link className="qc-inline qc-line-link" href="/products/torsion-bar-cnc-press-brake">Torsion bar CNC press brake <ArrowUpRight size={17} /></Link>
+              <Link className="qc-inline qc-line-link" href="/products/nc-hydraulic-press-brake">NC hydraulic press brake <ArrowUpRight size={17} /></Link>
+              <Link className="qc-inline qc-line-link" href={BENDING_SERIES}>All press brakes <ArrowUpRight size={17} /></Link>
+            </> : <>
             {swingBeam ? <h3>Related shearing solutions</h3> : null}
             {electric || foot ? <Link className="qc-inline qc-line-link" href={small ? "/products/foot-shear" : "/products/small-electric-shearing-machine"}>{small ? "View the foot shear" : "View the small electric shear"} <ArrowUpRight size={17} /></Link> : null}
             <Link className="qc-inline qc-line-link" href={small || foot ? `/products/${ENERGY_SHEAR_SLUG}` : swingBeam ? "/products/hydraulic-guillotine-shear" : "/products/hydraulic-swing-beam-shear"}>{small || foot ? "View the energy-saving shear" : electric ? "View the swing beam shear" : swingBeam ? "Compare with a guillotine shear" : "Compare with a swing beam shear"} <ArrowUpRight size={17} /></Link>
             <Link className="qc-inline qc-line-link" href={QC11K_SERIES_PATH}>All shearing machines <ArrowUpRight size={17} /></Link>
+            </>}
           </div>
         </div>
         <div>{sections.faq?.items.map(({ id, question, answer }, index) => <details key={id} open={index === 0}>
-          <summary>{swingBeam || electric || foot ? <h3>{question}</h3> : question}</summary><p>{answer}</p></details>)}</div>
+          <summary>{swingBeam || electric || foot || brake ? <h3>{question}</h3> : question}</summary><p>{answer}</p></details>)}</div>
       </section>}
     >
       <nav aria-label="Breadcrumb" className="qc-breadcrumb"><ol>
-        <li><Link href="/">Home</Link></li><li><Link href="/products">Products</Link></li><li><Link href={QC11K_SERIES_PATH}>Shearing Machines</Link></li><li aria-current="page">{content.hero.title}</li>
+        <li><Link href="/">Home</Link></li><li><Link href="/products">Products</Link></li><li><Link href={brake ? BENDING_SERIES : QC11K_SERIES_PATH}>{brake ? "Bending Machines" : "Shearing Machines"}</Link></li><li aria-current="page">{content.hero.title}</li>
       </ol></nav>
     </Qc11kInteractions>
   </div>;

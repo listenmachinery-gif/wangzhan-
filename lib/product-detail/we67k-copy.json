@@ -1,0 +1,224 @@
+{
+  "hero": [
+    {
+      "key": "we67k-servo-cnc-press-brake",
+      "src": "/api/media/cmww5erx6000j08jskx3mxu5v",
+      "alt": "ZYRON WE67K electro-hydraulic servo CNC press brake with front support arms and a CNC control panel"
+    },
+    {
+      "key": "we67k-press-brake-side-view",
+      "src": "/api/media/cmxlsgmro000007l6y1i59c5y",
+      "alt": "Three-quarter view of the WE67K press brake showing the side frame, upper tool clamps and foot control"
+    }
+  ],
+  "engineering": [
+    {
+      "key": "quick-release-punch-clamps",
+      "src": "/api/media/cmxlslcr7000c07l6anssr07d",
+      "alt": "Segmented upper tool clamps and punch sections along the WE67K ram",
+      "title": "Tool clamping · Change one punch section at a time",
+      "description": "Segmented clamps hold individual punch sections along the ram. For box work, specify the clearances around existing flanges so the tool lengths and end pieces can be checked."
+    },
+    {
+      "key": "linear-scale",
+      "src": "/api/media/cmxlsio4b000607l67hhjo0w2",
+      "alt": "Linear scale and read head mounted beside a hydraulic cylinder",
+      "title": "Linear scales · Keep both ends of the ram aligned",
+      "description": "A linear scale tracks each end of the ram. The CNC uses those readings to adjust the left and right hydraulic cylinders independently through the Y1 and Y2 axes."
+    },
+    {
+      "key": "motorized-crowning",
+      "src": "/api/media/cmxlskofx000a07l6eutm3y67",
+      "alt": "Motorized crowning adjustment unit on the press brake bed",
+      "title": "Crowning · Control angle variation along a panel",
+      "description": "A long bend can open up near the middle as the machine deflects. Motorized crowning, when fitted, adjusts the bed to compensate. Confirm availability for the selected model."
+    },
+    {
+      "key": "cnc-backgauge",
+      "src": "/api/media/cmxlsjcd3000807l6t5pkzv72",
+      "alt": "Backgauge fingers, guide rails and cable carriers behind the bending tools",
+      "title": "CNC backgauge · Set a reference for each flange",
+      "description": "The CNC recalls the stop position for each step in a bend sequence. A part with tapered sides or changing reference edges may need independently controlled gauge fingers."
+    },
+    {
+      "key": "servo-motor-and-pump",
+      "src": "/api/media/cmxlshbcs000207l6etqatbdp",
+      "alt": "Servo motor and hydraulic pump inside the press brake",
+      "title": "Servo drive · Deliver hydraulic power to the ram",
+      "description": "The servo motor drives the hydraulic pump. The machine specification lists approach, working and return speeds separately so you can review each phase of the stroke."
+    },
+    {
+      "key": "electrical-cabinet",
+      "src": "/api/media/cmxlsi3lx000407l60isomm6h",
+      "alt": "Open electrical cabinet with drives, control modules and wiring",
+      "title": "Control cabinet · Plan the electrical connection",
+      "description": "The cabinet houses the drives, protection devices and control wiring. Include the voltage, phase and frequency available at your site when requesting a quotation."
+    }
+  ],
+  "materials": [
+    {
+      "key": "offset-bracket",
+      "src": "/api/media/cmxmpaq68000h07l51x8y1e0e",
+      "alt": "Stepped sheet metal bracket with offset flanges and mounting holes",
+      "title": "Offset brackets",
+      "description": "Mark the step height and distance between bend lines. Both dimensions affect tool selection."
+    },
+    {
+      "key": "multi-bend-channel",
+      "src": "/api/media/cmxmpbi4g000j07l5yauhakzr",
+      "alt": "Symmetrical folded channel with return bends and a central mounting hole",
+      "title": "Multi-bend channels",
+      "description": "Show the return flanges so the punch profile and clearance for the final bend can be checked."
+    },
+    {
+      "key": "multi-sided-panel",
+      "src": "/api/media/cmxmpc9l3000l07l5c5rx8bqx",
+      "alt": "Triangular sheet metal panel with flanges on several sides",
+      "title": "Multi-sided panels",
+      "description": "Identify the reference edge and corner reliefs. Earlier flanges can restrict access to later bends."
+    },
+    {
+      "key": "radius-bend",
+      "src": "/api/media/cmxmpd26e000n07l5k8s7tvup",
+      "alt": "Curved metal cover with two folded edge returns",
+      "title": "Radius bends",
+      "description": "Specify the inside radius and surface requirements for a review of radius tooling or incremental bending."
+    },
+    {
+      "key": "long-folded-profiles",
+      "src": "/api/media/cmxmpe4yx000p07l5sypkc2jb",
+      "alt": "Long sheet metal profiles with parallel flanges",
+      "title": "Long profiles",
+      "description": "Give the full bend length and angle tolerance at the ends and center. Confirm the crowning arrangement."
+    },
+    {
+      "key": "bent-mounting-bracket",
+      "src": "/api/media/cmxmperlh000r07l5rixvngzb",
+      "alt": "Formed steel mounting bracket with slots and a rounded corner",
+      "title": "Heavy brackets",
+      "description": "Provide material strength, thickness, slot locations and bend radius for a machine and tooling capacity check."
+    }
+  ],
+  "options": [
+    {
+      "key": "delem-da-66t",
+      "src": "/api/media/cmxh4n836000q07lfw6anagh3",
+      "alt": "Delem DA-66T touchscreen controller on a press brake",
+      "title": "Delem DA-66T control",
+      "description": "Review the bend sequence on a 2D graphical display. Check the required axes and programming functions against your part drawings."
+    },
+    {
+      "key": "okeli-laser-guard",
+      "src": "/api/media/cmxh4oq9y000u07lfu9l81chz",
+      "alt": "Yellow OKELI laser safeguarding device beside the tooling area",
+      "title": "OKELI laser guarding",
+      "description": "Request a safeguarding review for your tooling, workpiece geometry and installation requirements."
+    },
+    {
+      "key": "six-axis-backgauge",
+      "src": "/api/media/cmxml8nii001i08ilquemvo1y",
+      "alt": "Independently positioned backgauge fingers on a six-axis system",
+      "title": "Six-axis backgauge",
+      "description": "Position each finger independently in depth, height and lateral travel with X1/X2, R1/R2 and Z1/Z2 control."
+    },
+    {
+      "key": "cnc-sheet-followers",
+      "src": "/api/media/cmxmumzvi000107l4y3sal4qi",
+      "alt": "CNC sheet follower in front of the press brake bed",
+      "title": "CNC sheet followers",
+      "description": "Support large panels as they lift during forming. Specify the largest blank, its weight and the required bend angles."
+    },
+    {
+      "key": "wila-hydraulic-clamping",
+      "src": "/api/media/cmxmuoi7c000307l4ow36eu6n",
+      "alt": "WILA hydraulic upper tool clamping system along the ram",
+      "title": "WILA hydraulic clamping",
+      "description": "Clamp compatible upper tools hydraulically for frequent job changes. Send the punch interface and section lengths for review."
+    },
+    {
+      "key": "laser-angle-measurement",
+      "src": "/api/media/cmxmuph7t000507l47v0ovqzc",
+      "alt": "Laser angle measurement unit mounted beside the lower tool",
+      "title": "Laser angle measurement",
+      "description": "Measure the bend angle during forming. Confirm optical access and controller compatibility for your part geometry."
+    }
+  ],
+  "applications": [
+    {
+      "key": "electrical-enclosures",
+      "src": "/api/media/cmxvpwav9000008js8g3dxbpl",
+      "alt": "Rows of switchgear cabinets with folded doors and metal frames",
+      "title": "Electrical enclosures",
+      "description": "Form cabinet doors, return flanges and enclosure sides. Check corner reliefs and the final bend sequence so the punch clears the folded edges."
+    },
+    {
+      "key": "elevator-panels",
+      "src": "/api/media/cmxvpwz5m000208jswr9jy99q",
+      "alt": "Finished stainless steel elevator doors in a stone-clad lobby",
+      "title": "Elevator panels",
+      "description": "Bend stainless steel doors, jambs and interior liners. Specify the exposed face and permitted marking when selecting the tools."
+    },
+    {
+      "key": "automotive-components",
+      "src": "/api/media/cmxvpxodi000408jst7k6x4y3",
+      "alt": "Robots working around a vehicle body on an automotive assembly line",
+      "title": "Automotive components",
+      "description": "Form mounting brackets, cable supports and protective covers. Define the hole-to-bend dimensions and repeatable gauge references on the drawing."
+    },
+    {
+      "key": "hvac-equipment",
+      "src": "/api/media/cmxvpygf3000608jslq8nrbqc",
+      "alt": "Rooftop cooling equipment with sheet metal fan housings",
+      "title": "HVAC equipment",
+      "description": "Fold fan housings, access panels and equipment bases. Check the longest bend and the space needed to support the panel as it rises."
+    },
+    {
+      "key": "commercial-kitchens",
+      "src": "/api/media/cmxvpz2b7000808js4qf8vhk5",
+      "alt": "Stainless steel worktops and extraction hood in a commercial kitchen",
+      "title": "Commercial kitchens",
+      "description": "Bend stainless worktops, backsplash returns and hood panels. Review the inside corner radius and tooling contact on visible faces."
+    },
+    {
+      "key": "architectural-facades",
+      "src": "/api/media/cmxvpzkwn000a08js9o8sqqkc",
+      "alt": "Vertical metal fins on a glass building facade",
+      "title": "Architectural facades",
+      "description": "Form cladding returns, trims and folded fins. Compare the angle at the center and ends of long parts when specifying crowning."
+    }
+  ],
+  "faq": [
+    {
+      "title": "How does the WE67K keep the ram aligned?",
+      "description": "Linear scales track the two ends of the ram. The CNC compares those readings with the programmed position and adjusts the Y1 and Y2 hydraulic axes independently."
+    },
+    {
+      "title": "Which WE67K models can bend a 3,200 mm part?",
+      "description": "Six models have a maximum bending width of 3,200 mm. They are 110T3200, 135T3200, 175T3200, 210T3200, 250T3200 and 320T3200. Choose the force range after checking your material, tools and bend geometry."
+    },
+    {
+      "title": "How do I choose between 135T3200 and 175T3200?",
+      "description": "Both list a 3,200 mm bending width and 2,700 mm between uprights. Nominal force increases from 1,350 to 1,750 kN. The 175T3200 weighs 9,800 kg, compared with 8,800 kg for the 135T3200. Check the force required for your longest bend."
+    },
+    {
+      "title": "Can I select a press brake by sheet thickness alone?",
+      "description": "No. Required bending force also depends on material strength, bend length, forming method and the V-die opening. If the force is unknown, send a section drawing and the material specification for review."
+    },
+    {
+      "title": "How does bending width differ from upright spacing?",
+      "description": "Maximum bending width describes the length available along the tool line. Upright spacing is the clear distance between the side frames. For wide panels with deep returns, check throat depth and the path of the part as well."
+    },
+    {
+      "title": "Do I need crowning for long bends?",
+      "description": "Crowning compensates for deflection along the bed. Share the bend length and allowable angle variation from center to ends. The available crowning system depends on the selected model and configuration."
+    },
+    {
+      "title": "Which CNC controller and backgauge axes are included?",
+      "description": "The quotation specifies the controller and axis package. Y1 and Y2 control the ram. The optional six-axis backgauge controls X1/X2, R1/R2 and Z1/Z2 separately. Ask for the controller and gauge layout to be listed together."
+    },
+    {
+      "title": "What should I send for a quotation?",
+      "description": "Send a drawing with the material grade, thickness, longest bend, inside radius, flange lengths and angle tolerance. Add batch quantity, preferred tooling, power supply and delivery country. Include the calculated force if known."
+    }
+  ]
+}
