@@ -26,7 +26,7 @@ export type WE67KModel = {
   dimensions: [number, number, number] | null;
   values: Record<ColumnKey, string>;
 };
-export function isWE67KModel(model: object): model is WE67KModel {
+export function isWE67KModel<T extends object>(model: T): model is T & WE67KModel {
   return "we67k" in model && model.we67k === true;
 }
 
@@ -45,7 +45,7 @@ export function we67kModels(specs: ProductDetailPageContent["sections"]["technic
   return [...result.values()];
 }
 
-export function findWE67KFit(models: WE67KModel[], force: number, bendLength: number) {
+export function findBrakeFit<T extends { force: number; bendingWidth: number }>(models: T[], force: number, bendLength: number) {
   if (!Number.isFinite(force) || !Number.isFinite(bendLength) || force <= 0 || bendLength <= 0) return null;
   return models.filter((row) => row.force >= force && row.bendingWidth >= bendLength)
     .sort((a, b) => a.force - b.force || a.bendingWidth - b.bendingWidth)[0] ?? null;

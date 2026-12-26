@@ -77,12 +77,12 @@ export function parseShearDimension(value: string, allowGrouping = false) {
 }
 
 export function quoteRequirement(requirement: string, model: string | null, options: string[], request?: { thickness: number; length: number }, family = "QC11K", engineeringReview = false, alternativeBackgauges = false, smallShear = false, outsideRating = false) {
-  const brake = family === "WE67K";
+  const brake = family === "WE67K" || family === "WC67K";
   const summary = [
-    brake && model ? `Model for review: WE67K ${model}` : model ? `Model for review: ${family} ${model} mm` : request && !smallShear && !brake ? `Capacity review requested: ${request.thickness} mm plate over a ${formatNumber(request.length)} mm cut` : null,
+    brake && model ? `Model for review: ${family} ${model}` : model ? `Model for review: ${family} ${model} mm` : request && !smallShear && !brake ? `Capacity review requested: ${request.thickness} mm plate over a ${formatNumber(request.length)} mm cut` : null,
     brake && request ? `Required bending force: ${request.thickness} kN. Longest bend: ${request.length} mm.` : null,
     smallShear && request ? `Required cut: ${request.thickness} mm sheet × ${formatNumber(request.length)} mm width` : null,
-    outsideRating ? "Requested cut exceeds the selected model’s listed rating. Review an alternative." : null,
+    outsideRating ? (brake ? "The selected model is below the requested bending force or length. Review an alternative." : "Requested cut exceeds the selected model’s listed rating. Review an alternative.") : null,
     engineeringReview ? "Engineering review required for cutting lengths over 6,000 mm." : null,
     options.length ? `Options for compatibility review: ${options.join("; ")}` : null,
     alternativeBackgauges ? "Review the manual and servo backgauges as alternative configurations." : null,

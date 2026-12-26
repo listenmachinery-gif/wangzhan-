@@ -1,0 +1,236 @@
+{
+  "hero": [
+    {
+      "key": "wc67k-torsion-bar-cnc-press-brake",
+      "src": "/api/media/cmww5dlho000h08jsy0byys75",
+      "alt": "ZYRON WC67K torsion bar CNC press brake with touchscreen, front supports and foot pedal"
+    },
+    {
+      "key": "wc67k-press-brake-left-view",
+      "src": "/api/media/cmxo2md6a003008icq7soo1x8",
+      "alt": "Three-quarter view of the WC67K showing the side frame, bending tools and control panel"
+    }
+  ],
+  "engineering": [
+    {
+      "key": "punch-and-multi-v-die",
+      "src": "/api/media/cmxo0m4ux000m08ku8qjszjnu",
+      "alt": "Upper punch, segmented tool clamps and multi-V lower die on the WC67K press brake",
+      "title": "Punch and die · Clear the previous flange",
+      "description": "On a channel, the first flange swings toward the punch during the second bend. A section drawing helps us check the punch profile, V opening and clearance before specifying tools."
+    },
+    {
+      "key": "main-motor-hydraulic-pump",
+      "src": "/api/media/cmxo0hkp5000i08kuungpjzk4",
+      "alt": "Main electric motor coupled to the hydraulic pump",
+      "title": "Motor and pump · Power the bending stroke",
+      "description": "The main motor drives the pump that supplies oil to the hydraulic circuit. Compare the motor rating for your shortlisted models and include your workshop voltage, phase and frequency in the inquiry."
+    },
+    {
+      "key": "hydraulic-valve-group",
+      "src": "/api/media/cmxo0ihgv000k08kuqgrfy2u7",
+      "alt": "Pressure gauge and solenoid valves on the hydraulic valve block",
+      "title": "Hydraulic valves · Control the ram movement",
+      "description": "The valve group regulates oil flow and pressure. The WC67K uses hydraulic force to form the part and a mechanical torsion bar to coordinate the two ends of the ram."
+    },
+    {
+      "key": "positioning-servo-motor",
+      "src": "/api/media/cmxo2tky9001i08id5dft75ph",
+      "alt": "Servo motor mounted on the press brake positioning mechanism",
+      "title": "Positioning drive · Move to the next setting",
+      "description": "The servo motor shown drives a positioning mechanism. For a part with several flange sizes, the program calls up a different target position for each step."
+    },
+    {
+      "key": "cnc-backgauge",
+      "src": "/api/media/cmxo0nt1v000q08kunhtpgrfe",
+      "alt": "Rear view of the backgauge beam, stop fingers and positioning guides",
+      "title": "CNC backgauge · Repeat a flange dimension",
+      "description": "The X axis sets the distance from the stop fingers to the bend line. When a folded edge changes the height of the next reference surface, ask about the optional R axis."
+    },
+    {
+      "key": "electrical-control-cabinet",
+      "src": "/api/media/cmxo0mypc000o08kun1tbd01h",
+      "alt": "Open electrical cabinet showing the switching devices, controls and wiring",
+      "title": "Electrical cabinet · Check the site connection",
+      "description": "The cabinet contains the switching, protection and control components. Send the supply details for the installation site so the electrical package can be checked with the selected machine."
+    }
+  ],
+  "materials": [
+    {
+      "key": "flanged-sheet-metal-panel",
+      "src": "/api/media/cmxobyaoj004l08jjsxt0x0kq",
+      "alt": "Sheet metal panel with raised side flanges and punched mounting slots",
+      "title": "Flanged panels",
+      "description": "Mark the corner reliefs and the distance from each slot to the bend line. Check access for the final return."
+    },
+    {
+      "key": "flanged-support-bracket",
+      "src": "/api/media/cmxobzfos004n08jje19gpbdj",
+      "alt": "Formed metal support bracket with two outward flanges",
+      "title": "Support brackets",
+      "description": "Specify material strength, thickness and inside radius so the forming force and die opening can be checked together."
+    },
+    {
+      "key": "long-u-channels",
+      "src": "/api/media/cmxoc0cwn004p08jjmhwow65s",
+      "alt": "Three long steel channels with different web widths",
+      "title": "Long U-channels",
+      "description": "Give the web width, leg height and full bend length. The first leg must clear the punch during the second bend."
+    },
+    {
+      "key": "protective-cover",
+      "src": "/api/media/cmxoc18la004r08jjun9wbdfq",
+      "alt": "Folded protective cover with a longitudinal slot and end openings",
+      "title": "Protective covers",
+      "description": "Mark the visible face, slot position and length of each fold. The finished return must clear the tooling."
+    },
+    {
+      "key": "multi-angle-brackets",
+      "src": "/api/media/cmxoc26xj004t08jjv2nqkn9k",
+      "alt": "Sheet metal brackets with offsets, channels and right-angle bends",
+      "title": "Multi-angle brackets",
+      "description": "List each target angle and the edge used for gauging. The TP10S can store the sequence for the next batch."
+    },
+    {
+      "key": "long-bent-sections",
+      "src": "/api/media/cmxoc34xr004v08jjq6rsacma",
+      "alt": "Folded metal profiles with several cross sections and flange lengths",
+      "title": "Long folded profiles",
+      "description": "Include a cross section and the allowable angle variation along the part. Ask whether the job calls for crowning."
+    }
+  ],
+  "options": [
+    {
+      "key": "dsp-laser-protection",
+      "src": "/api/media/cmxo2b3pz000008l5po2rek6h",
+      "alt": "DSP laser safeguarding device beside the press brake tooling area",
+      "title": "DSP laser guarding",
+      "description": "Request a review of the laser safeguarding arrangement for the proposed tools, workpiece geometry and installation site."
+    },
+    {
+      "key": "laser-angle-measurement",
+      "src": "/api/media/cmxo2c191000208l5wqez37t1",
+      "alt": "Laser angle measurement at a sheet metal bend",
+      "title": "Laser angle measurement",
+      "description": "Check the formed angle during bending. The measurement system needs a clear view of the part and a compatible control setup."
+    },
+    {
+      "key": "wila-pneumatic-clamping",
+      "src": "/api/media/cmxo2fb40000408l5wohetcjy",
+      "alt": "WILA pneumatic clamping unit for the upper tooling",
+      "title": "WILA pneumatic clamping",
+      "description": "Use compressed air to clamp compatible upper tools. Include your punch interface and air supply details when requesting this option."
+    },
+    {
+      "key": "press-brake-crowning",
+      "src": "/api/media/cmxo12g57000s08ku1u3k6pel",
+      "alt": "Crowning mechanism at the end of the WC67K lower bed",
+      "title": "Crowning system",
+      "description": "Compensate for bed deflection on longer bends. Specify the allowable angle variation and confirm the adjustment method for your model."
+    },
+    {
+      "key": "x-r-axis-backgauge",
+      "src": "/api/media/cmxo2gcob000008l0uaevza5j",
+      "alt": "X and R backgauge assembly with guide rails and stop fingers",
+      "title": "X + R axis backgauge",
+      "description": "The X axis sets gauge depth. The R axis changes finger height when the next bend uses a different reference surface."
+    },
+    {
+      "key": "custom-punches-and-dies",
+      "src": "/api/media/cmxbom7zj000007l2o8wjnp5r",
+      "alt": "Selection of upper punch profiles and lower dies for press brake tooling",
+      "title": "Custom punches and dies",
+      "description": "Send the section drawing for a deep channel, short return or specified radius so we can check punch clearance and die geometry."
+    }
+  ],
+  "applications": [
+    {
+      "key": "electrical-enclosures",
+      "src": "/api/media/cmxwle1ce000008jxwffiedbl",
+      "alt": "Switchgear cabinets along an aisle in an electrical equipment room",
+      "title": "Electrical enclosures",
+      "description": "Form switchgear doors, mounting plates and cabinet side panels. Save a separate bend sequence for each door size so the next batch starts from the approved settings.",
+      "href": "/applications/industries/electrical-equipment",
+      "linkLabel": "Explore electrical enclosures"
+    },
+    {
+      "key": "hvac-ductwork",
+      "src": "/api/media/cmxwlgpxf000208jx7dn414nj",
+      "alt": "Rooftop rectangular air ducts with elbows and transitions",
+      "title": "HVAC ductwork",
+      "description": "Form rectangular duct walls, transition panels and end caps from galvanized sheet. Identify the edges that need a seam allowance before the blank is sized.",
+      "href": "/applications/industries/hvac-ventilation",
+      "linkLabel": "Explore HVAC ductwork"
+    },
+    {
+      "key": "steel-furniture-storage",
+      "src": "/api/media/cmxwli8o3000408jxy37ripih",
+      "alt": "Rows of blue steel locker doors with folded edges and ventilation slots",
+      "title": "Steel furniture and storage",
+      "description": "Bend locker doors, shelf fronts and drawer sides. Store the gauge positions for each shelf depth and check the first part when switching sheet batches.",
+      "href": "/applications/industries/metal-furniture-storage",
+      "linkLabel": "Explore steel furniture and storage"
+    },
+    {
+      "key": "steel-doors-frames",
+      "src": "/api/media/cmxwljm1d000608jxwiluemyg",
+      "alt": "Steel doors and frames along a warehouse wall",
+      "title": "Steel doors and frames",
+      "description": "Form frame headers, hinge jambs and reinforcement channels. Check the last return against the punch profile, especially on deep frame sections.",
+      "href": "/applications/products/steel-door-frame",
+      "linkLabel": "Explore steel doors and frames"
+    },
+    {
+      "key": "commercial-kitchens",
+      "src": "/api/media/cmxwlm8wz000808jxxwc946vk",
+      "alt": "Stainless steel workstations and extraction canopies in a commercial kitchen",
+      "title": "Commercial kitchens",
+      "description": "Bend stainless worktops, splashbacks and hood panels. Mark the polished face and specify any limits on tooling marks before a sample is formed.",
+      "href": "/applications/industries/commercial-kitchen-equipment",
+      "linkLabel": "Explore commercial kitchens"
+    },
+    {
+      "key": "metal-signage",
+      "src": "/api/media/cmxwlnj0o000a08jx8e6jwpbj",
+      "alt": "Overhead directional signs and display housings in an airport terminal",
+      "title": "Metal signage",
+      "description": "Form aluminum sign trays, lightbox housings and mounting rails. Check corner reliefs and the depth of the folded sides against the display assembly.",
+      "href": "/applications/products/lightbox-cabinet",
+      "linkLabel": "Explore metal signage"
+    }
+  ],
+  "faq": [
+    {
+      "title": "Is the TP10S included with the WC67K?",
+      "description": "Yes. The WC67K comes with a TP10S touchscreen as standard. Enter the target angle, sheet thickness and tool data to establish an initial bend depth. After checking the first part, save the corrected settings for the next batch."
+    },
+    {
+      "title": "How does a torsion bar press brake synchronize the ram?",
+      "description": "A mechanical torsion bar links the two ends of the ram. Hydraulic cylinders provide the forming force while the linkage keeps the sides moving together."
+    },
+    {
+      "title": "Can I save a multi-step bending sequence?",
+      "description": "Yes. The TP10S stores the bend angles and backgauge positions for successive flanges. Recall the program when the order returns and check the first part if the material or tooling has changed."
+    },
+    {
+      "title": "How do 100T/3200 and 125T/3200 differ?",
+      "description": "Both have a 3,200 mm table and 2,600 mm between uprights. Nominal force rises from 1,000 to 1,250 kN, and main motor power rises from 7.5 to 11 kW. Check the force needed for your bend before choosing between them."
+    },
+    {
+      "title": "Is the full table length available for every bend?",
+      "description": "Table length alone cannot establish usable bending capacity. The 100T/3200 has a 3,200 mm table, 2,600 mm between uprights and a 320 mm throat. Check how far the part must enter the frame, along with the tool length and allowable load."
+    },
+    {
+      "title": "When do I need an X + R backgauge?",
+      "description": "The X axis sets flange depth. An additional R axis is useful when the reference edge sits at a different height after a previous bend. Show the gauging surfaces on the section drawing."
+    },
+    {
+      "title": "Should I compare the WC67K and the WE67K?",
+      "description": "Compare them if your job calls for independent control of each end of the ram. The WC67K uses mechanical synchronization. The WE67K uses linear scales and separate Y1 and Y2 control. Use the same drawing and angle tolerance for both quotations."
+    },
+    {
+      "title": "What should I send for a quotation?",
+      "description": "Send a dimensioned drawing, sheet grade and thickness, longest bend, shortest flange, inside radius and angle tolerance. Include the tooling or V opening if known, plus the batch size, site power supply and delivery country."
+    }
+  ]
+}

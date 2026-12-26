@@ -1,5 +1,6 @@
 "use client";
 
+import { WC67K_SLUG } from "@/lib/product-detail/wc67k-specs";
 import { WE67K_SLUG } from "@/lib/product-detail/we67k";
 import { isFoldingMachine } from "@/lib/product-detail/folding";
 import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
@@ -128,7 +129,7 @@ function HeadingFields({ section, onChange }: { section: { eyebrow: string; titl
 
 export function ProductDetailPageEditor({ content, onChange }: { content: ProductDetailPageContent; onChange(content: ProductDetailPageContent): void }) {
   const [active, setActive] = useState<TabKey>("hero");
-  const we67k = content.premiumShear && content.slug === WE67K_SLUG;
+  const cncBrake = content.premiumShear && (content.slug === WE67K_SLUG || content.slug === WC67K_SLUG);
   const folding = isFoldingMachine(content.slug);
   const isFootShear = content.slug === "foot-shear";
   const brakeIcons = isHydraulicPressBrake(content.slug) ? pressBrakeIcons[content.slug] : undefined;
@@ -142,7 +143,7 @@ export function ProductDetailPageEditor({ content, onChange }: { content: Produc
     return true;
   }).map((tab) => {
     if (content.premiumShear && tab.key === "overview") return { ...tab, label: "Banner 第二视角" };
-    if ((folding || we67k) && tab.key === "material-versatility") return { ...tab, label: we67k ? "折弯工件" : "折边工件" };
+    if ((folding || cncBrake) && tab.key === "material-versatility") return { ...tab, label: cncBrake ? "折弯工件" : "折边工件" };
     return tab;
   });
   const tabLabel = tabs.find((tab) => tab.key === active)?.label ?? "内容";
@@ -229,14 +230,14 @@ export function ProductDetailPageEditor({ content, onChange }: { content: Produc
 
   function renderMaterials() {
     const section = content.sections["material-versatility"];
-    return <Panel title={we67k ? "Formed Parts" : folding ? "Folded Parts" : "Material Versatility"} description={we67k ? "编辑折弯工件的图片、说明和技术文章链接。" : folding ? "编辑工件名称、说明和图片资料。正式站仅显示已通过来源及适用性审核的工件图片。" : "只有经过核实的材料能力才应标记为已验证。"}><HeadingFields section={section} onChange={(patch) => patchSection("material-versatility", patch)} />
-      {section.items.map((item, index) => <article key={item.id} className="space-y-3 rounded-lg border p-3"><div className="flex items-center justify-between"><strong className="text-xs">{folding || we67k ? "工件" : "材料"} {index + 1}</strong><ListActions index={index} count={section.items.length} onMove={(direction) => patchSection("material-versatility", { items: move(section.items, index, direction) })} onDelete={() => patchSection("material-versatility", { items: section.items.filter((_, itemIndex) => itemIndex !== index) })} /></div><TextField label={folding || we67k ? "工件名称" : "材料名称"} value={item.material} onChange={(material) => patchSection("material-versatility", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, material } : entry) })} /><TextField label={folding || we67k ? "工件英文说明" : "适用能力"} value={item.capability} multiline onChange={(capability) => patchSection("material-versatility", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, capability } : entry) })} /><TextField label="限制说明" value={item.limitations} multiline onChange={(limitations) => patchSection("material-versatility", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, limitations } : entry) })} /><MediaField label={folding || we67k ? "工件图片" : "材料图片"} value={item.image} alt={item.imageAlt} onChange={(image, imageAlt) => patchSection("material-versatility", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, image, imageAlt: imageAlt ?? entry.imageAlt } : entry) })} /><TextField label={folding || we67k ? "工件图片 ALT" : "材料图片 ALT"} value={item.imageAlt} onChange={(imageAlt) => patchSection("material-versatility", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, imageAlt } : entry) })} /><label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={item.verified} onChange={(event) => patchSection("material-versatility", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, verified: event.target.checked } : entry) })} />数据已经核实</label></article>)}
-      <AddButton label={we67k ? "新增工件" : "新增适用材料"} onClick={() => patchSection("material-versatility", { items: [...section.items, { id: makeId("material"), material: "New material", capability: "Add verified capability.", limitations: "Confirm before production.", verified: false, image: "", imageAlt: "" }] })} />
-      {we67k ? section.links?.map((link, index) => <div key={index} className="grid grid-cols-2 gap-3">
+    return <Panel title={cncBrake ? "Formed Parts" : folding ? "Folded Parts" : "Material Versatility"} description={cncBrake ? "编辑折弯工件的图片、说明和技术文章链接。" : folding ? "编辑工件名称、说明和图片资料。正式站仅显示已通过来源及适用性审核的工件图片。" : "只有经过核实的材料能力才应标记为已验证。"}><HeadingFields section={section} onChange={(patch) => patchSection("material-versatility", patch)} />
+      {section.items.map((item, index) => <article key={item.id} className="space-y-3 rounded-lg border p-3"><div className="flex items-center justify-between"><strong className="text-xs">{folding || cncBrake ? "工件" : "材料"} {index + 1}</strong><ListActions index={index} count={section.items.length} onMove={(direction) => patchSection("material-versatility", { items: move(section.items, index, direction) })} onDelete={() => patchSection("material-versatility", { items: section.items.filter((_, itemIndex) => itemIndex !== index) })} /></div><TextField label={folding || cncBrake ? "工件名称" : "材料名称"} value={item.material} onChange={(material) => patchSection("material-versatility", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, material } : entry) })} /><TextField label={folding || cncBrake ? "工件英文说明" : "适用能力"} value={item.capability} multiline onChange={(capability) => patchSection("material-versatility", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, capability } : entry) })} /><TextField label="限制说明" value={item.limitations} multiline onChange={(limitations) => patchSection("material-versatility", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, limitations } : entry) })} /><MediaField label={folding || cncBrake ? "工件图片" : "材料图片"} value={item.image} alt={item.imageAlt} onChange={(image, imageAlt) => patchSection("material-versatility", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, image, imageAlt: imageAlt ?? entry.imageAlt } : entry) })} /><TextField label={folding || cncBrake ? "工件图片 ALT" : "材料图片 ALT"} value={item.imageAlt} onChange={(imageAlt) => patchSection("material-versatility", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, imageAlt } : entry) })} /><label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={item.verified} onChange={(event) => patchSection("material-versatility", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, verified: event.target.checked } : entry) })} />数据已经核实</label></article>)}
+      <AddButton label={cncBrake ? "新增工件" : "新增适用材料"} onClick={() => patchSection("material-versatility", { items: [...section.items, { id: makeId("material"), material: "New material", capability: "Add verified capability.", limitations: "Confirm before production.", verified: false, image: "", imageAlt: "" }] })} />
+      {cncBrake ? section.links?.map((link, index) => <div key={index} className="grid grid-cols-2 gap-3">
         <TextField label={`技术文章 ${index + 1} 连结文字`} value={link.label} onChange={(label) => patchSection("material-versatility", { links: section.links?.map((entry, i) => i === index ? { ...entry, label } : entry) })} />
         <TextField label={`技术文章 ${index + 1} 地址`} value={link.href} onChange={(href) => patchSection("material-versatility", { links: section.links?.map((entry, i) => i === index ? { ...entry, href } : entry) })} />
       </div>) : null}
-      <TextField label={we67k ? "工件模块注释" : "材料模块注释"} value={section.note} multiline onChange={(note) => patchSection("material-versatility", { note })} />
+      <TextField label={cncBrake ? "工件模块注释" : "材料模块注释"} value={section.note} multiline onChange={(note) => patchSection("material-versatility", { note })} />
     </Panel>;
   }
 

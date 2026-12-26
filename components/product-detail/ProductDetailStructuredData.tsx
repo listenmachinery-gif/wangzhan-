@@ -1,3 +1,4 @@
+import { WC67K_SLUG, wc67kModels } from "@/lib/product-detail/wc67k-specs";
 import { WE67K_SLUG, we67kModels } from "@/lib/product-detail/we67k";
 import { FOOT_SHEAR_SLUG } from "@/lib/product-detail/q11-foot";
 import { isPremiumShear } from "@/lib/product-detail/premium-shear-content";
@@ -39,7 +40,8 @@ export function ProductDetailStructuredData({
   const table = content.sections["technical-specifications"];
   const modelColumn = table.columns[0]?.key;
   const we67k = premiumQc11k && content.slug === WE67K_SLUG;
-  const modelNames = we67k ? we67kModels(table).map(({ name }) => name) : modelColumn ? [...new Set(table.rows.map((row) => row.cells[modelColumn]).filter(Boolean))] : [];
+  const wc67k = premiumQc11k && content.slug === WC67K_SLUG;
+  const modelNames = wc67k ? wc67kModels(table).map(({ name }) => name) : we67k ? we67kModels(table).map(({ name }) => name) : modelColumn ? [...new Set(table.rows.map((row) => row.cells[modelColumn]).filter(Boolean))] : [];
 
   const organizationSchema = {
     "@context": "https://schema.org",
@@ -51,7 +53,7 @@ export function ProductDetailStructuredData({
   const premium = premiumQc11k && isPremiumShear(content.slug);
   const small = content.slug === SMALL_ELECTRIC_PRODUCT_DATA_SLUG;
   const foot = content.slug === FOOT_SHEAR_SLUG;
-  const family = we67k ? "WE67K" : foot ? "Q11" : content.slug === QC12Y_SLUG ? "QC12Y" : (content.slug === ENERGY_SHEAR_SLUG || small) ? "Q11G" : "QC11K";
+  const family = wc67k ? "WC67K" : we67k ? "WE67K" : foot ? "Q11" : content.slug === QC12Y_SLUG ? "QC12Y" : (content.slug === ENERGY_SHEAR_SLUG || small) ? "Q11G" : "QC11K";
   const webpageSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -65,7 +67,7 @@ export function ProductDetailStructuredData({
     },
     publisher: { "@id": ORGANIZATION_ID },
     breadcrumb: { "@id": breadcrumbId },
-    about: premium ? { "@type": "Thing", name: small || foot || we67k ? pageName : `ZYRON ${family} ${pageName}`, alternateName: we67k ? "ZYRON WE67K CNC Press Brake" : foot ? "ZYRON Q11 Manual Foot Shear" : small ? "ZYRON Q11G Small Electric Shear" : content.seo.title.replace(/\s*\|\s*ZYRON$/i, "") } : { "@type": "Thing", name: pageName },
+    about: premium ? { "@type": "Thing", name: small || foot || we67k || wc67k ? pageName : `ZYRON ${family} ${pageName}`, alternateName: wc67k ? "ZYRON WC67K Torsion Bar Press Brake" : we67k ? "ZYRON WE67K CNC Press Brake" : foot ? "ZYRON Q11 Manual Foot Shear" : small ? "ZYRON Q11G Small Electric Shear" : content.seo.title.replace(/\s*\|\s*ZYRON$/i, "") } : { "@type": "Thing", name: pageName },
     ...(premium ? { inLanguage: "en" } : {}),
     ...(brake ? { mainEntity: { "@id": `${pageUrl}#models` } } : {}),
   };
