@@ -20,6 +20,7 @@ const allTabs: Array<{ key: TabKey; label: string }> = [
   { key: "product-details", label: "产品细节" },
   { key: "material-versatility", label: "材料适用" },
   { key: "technical-specifications", label: "技术参数" },
+  { key: "workshop-fit", label: "车间空间规划" },
   { key: "optional-configurations", label: "可选配置" },
   { key: "industry-applications", label: "行业应用" },
   { key: "faq", label: "产品 FAQ" },
@@ -132,6 +133,7 @@ export function ProductDetailPageEditor({ content, onChange }: { content: Produc
   const hideApplicationWorkpiece = shearingSlugsWithoutApplicationWorkpiece.has(content.slug);
   const tabs = allTabs.filter((tab) => {
     if (content.premiumShear && (tab.key === "core-advantages" || tab.key === "related-products")) return false;
+    if (tab.key === "workshop-fit" && (!isFootShear || !content.sections["workshop-fit"])) return false;
     if (tab.key === "optional-configurations" && isFootShear) return false;
     if (tab.key === "faq" && !content.sections.faq) return false;
     if (tab.key === "related-products" && !content.sections["related-products"]) return false;
@@ -250,6 +252,16 @@ export function ProductDetailPageEditor({ content, onChange }: { content: Produc
     </Panel>;
   }
 
+  function renderWorkshop() {
+    const section = content.sections["workshop-fit"];
+    if (!section) return null;
+    return <Panel title="Workshop Fit" description="尺寸图与余量计算使用技术参数中的整机尺寸。">
+      <HeadingFields section={section} onChange={(patch) => patchSection("workshop-fit", patch)} />
+      <TextField label="空间计算标题" value={section.calculatorTitle} onChange={(calculatorTitle) => patchSection("workshop-fit", { calculatorTitle })} />
+      <TextField label="车间预留说明" value={section.note} multiline onChange={(note) => patchSection("workshop-fit", { note })} />
+    </Panel>;
+  }
+
   function renderOptions() {
     const section = content.sections["optional-configurations"];
     return <Panel title="Optional Configurations" description="编辑配置、图片、兼容型号和可用状态。"><HeadingFields section={section} onChange={(patch) => patchSection("optional-configurations", patch)} />{section.items.map((item, index) => <article key={item.id} className="space-y-3 rounded-lg border p-3"><div className="flex items-center justify-between"><strong className="text-xs">配置 {index + 1}</strong><ListActions index={index} count={section.items.length} onMove={(direction) => patchSection("optional-configurations", { items: move(section.items, index, direction) })} onDelete={() => patchSection("optional-configurations", { items: section.items.filter((_, itemIndex) => itemIndex !== index) })} /></div>{content.premiumShear ? <label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={!!item.premiumHidden} onChange={(event) => patchSection("optional-configurations", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, premiumHidden: event.target.checked } : entry) })} />前台隐藏此配置</label> : null}<TextField label="配置名称" value={item.title} onChange={(title) => patchSection("optional-configurations", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, title } : entry) })} /><TextField label="配置说明" value={item.description} multiline onChange={(description) => patchSection("optional-configurations", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, description } : entry) })} /><MediaField label="配置图片" value={item.image} alt={item.imageAlt} onChange={(image, imageAlt) => patchSection("optional-configurations", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, image, imageAlt: imageAlt ?? entry.imageAlt } : entry) })} /><TextField label="图片 ALT" value={item.imageAlt} onChange={(imageAlt) => patchSection("optional-configurations", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, imageAlt } : entry) })} /><TextField label="兼容型号（逗号分隔）" value={item.compatibleModels.join(", ")} onChange={(value) => patchSection("optional-configurations", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, compatibleModels: value.split(",").map((model) => model.trim()).filter(Boolean) } : entry) })} /><Field label="可用状态"><select aria-label="可用状态" value={item.availability} onChange={(event) => patchSection("optional-configurations", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, availability: event.target.value as typeof item.availability } : entry) })} className={inputClass}><option value="standard">标准</option><option value="optional">可选</option><option value="custom">定制</option></select></Field></article>)}<AddButton label="新增可选配置" onClick={() => patchSection("optional-configurations", { items: [...section.items, { id: makeId("option"), title: "New configuration", description: "Add verified configuration details.", image: "", imageAlt: "", compatibleModels: [], availability: "optional" }] })} /></Panel>;
@@ -308,6 +320,7 @@ export function ProductDetailPageEditor({ content, onChange }: { content: Produc
     "product-details": renderDetails,
     "material-versatility": renderMaterials,
     "technical-specifications": renderSpecifications,
+    "workshop-fit": renderWorkshop,
     "optional-configurations": renderOptions,
     "industry-applications": renderApplications,
     faq: renderFaq,

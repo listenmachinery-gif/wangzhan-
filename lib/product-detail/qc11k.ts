@@ -62,6 +62,20 @@ export function defaultComparison(models: Pick<Qc11kModel, "key" | "length" | "t
   return alternative.thickness <= selected.thickness ? [alternative.key, selected.key] : [selected.key, alternative.key];
 }
 
+export function findShearFit<T extends Pick<Qc11kModel, "thickness" | "length">>(models: T[], thickness: number, width: number) {
+  if (!Number.isFinite(thickness) || !Number.isFinite(width) || thickness <= 0 || width <= 0) return null;
+  return models.reduce<T | null>((best, model) =>
+    model.thickness >= thickness && model.length >= width && (!best || model.length < best.length)
+      ? model : best, null);
+}
+
+export function parseShearDimension(value: string, allowGrouping = false) {
+  const raw = value.trim();
+  const decimal = allowGrouping && /^\d{1,3}(,\d{3})+(\.\d+)?$/.test(raw) ? raw.replaceAll(",", "") : raw.replace(",", ".");
+  const number = /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(decimal) ? Number(decimal) : NaN;
+  return Number.isFinite(number) && number > 0 ? number : null;
+}
+
 export function quoteRequirement(requirement: string, model: string | null, options: string[], request?: { thickness: number; length: number }, family = "QC11K", engineeringReview = false, alternativeBackgauges = false, smallShear = false, outsideRating = false) {
   const summary = [
     model ? `Model for review: ${family} ${model} mm` : request && !smallShear ? `Capacity review requested: ${request.thickness} mm plate over a ${formatNumber(request.length)} mm cut` : null,

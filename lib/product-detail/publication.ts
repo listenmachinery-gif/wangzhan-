@@ -1,3 +1,4 @@
+import { FOOT_SHEAR_SLUG } from "@/lib/product-detail/q11-foot";
 import { isPremiumShear, materializePremiumShear } from "@/lib/product-detail/premium-shear-content";
 import { isFoldingMachine } from "@/lib/product-detail/folding";
 import { productPublicUrl } from "@/lib/products/public-product-url";
@@ -22,13 +23,14 @@ export function resolvePublishedProductDetail(
 
 export function productDetailMetadata(content: ProductDetailPageContent, premiumQc11k = false): Metadata {
   const seo = resolveProductDetailSeo(content);
+  const previewFootShear = content.slug === FOOT_SHEAR_SLUG && process.env.ZYRON_FOOT_SHEAR_PREVIEW === "1";
   if (premiumQc11k && isPremiumShear(content.slug)) {
     const { title, description, openGraphImage, openGraphImageAlt, targetKeyword } = materializePremiumShear(content).seo;
     const url = productPublicUrl(content.slug);
     const image = { url: new URL(openGraphImage, url).href, alt: openGraphImageAlt };
     return {
       title: { absolute: title }, description, ...(targetKeyword ? { keywords: targetKeyword } : {}), alternates: { canonical: url },
-      robots: { index: seo.robotsIndex, follow: seo.robotsIndex },
+      robots: { index: !previewFootShear && seo.robotsIndex, follow: !previewFootShear && seo.robotsIndex },
       openGraph: { type: "website", siteName: "ZYRON", title, description, url, images: [image] },
       twitter: { card: "summary_large_image", title, description, images: [image] },
     };

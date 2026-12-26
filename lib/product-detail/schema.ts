@@ -132,6 +132,7 @@ export const productDetailPageContentSchema = z.object({
         }
       });
     }),
+    "workshop-fit": sectionHeading.extend({ calculatorTitle: shortText, note: text }).strict().optional(),
     "optional-configurations": sectionHeading.extend({
       items: z.array(z.object({
         id,

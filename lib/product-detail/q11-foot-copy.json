@@ -1,0 +1,166 @@
+{
+  "hero": [
+    {
+      "key": "foot-shear-front",
+      "src": "/api/media/cmxh5l6pb000608l24v0wyjbd",
+      "alt": "ZYRON Q11 manual foot shear with a steel frame, full-width pedal bar and adjustable rear stop"
+    },
+    {
+      "key": "foot-shear-opposite-view",
+      "src": "/api/media/cmxk0tzua000008l2rmnviywe",
+      "alt": "Opposite view of the Q11 foot shear showing the worktable, pedal linkage and frame"
+    }
+  ],
+  "engineering": [
+    {
+      "key": "shear-blade",
+      "src": "/api/media/cmxk07oee002u08jso8howfs2",
+      "alt": "Bolted cutting blade and blade holder across the Q11 foot shear",
+      "title": "Cutting blade · From pedal to blade",
+      "description": "The foot bar moves a mechanical linkage that draws the upper blade past the fixed lower blade. The shearing stroke needs no electric motor or hydraulic power unit."
+    },
+    {
+      "key": "return-spring",
+      "src": "/api/media/cmxk08jaq002w08jsw1yimhcd",
+      "alt": "Steel return spring connected to the pedal linkage on the side frame",
+      "title": "Return spring · Ready for the next cut",
+      "description": "A spring on the side frame helps return the cutting beam after the pedal is released. The linkage and spring are visible from the side of the machine."
+    },
+    {
+      "key": "manual-backgauge",
+      "src": "/api/media/cmxk09g7c002y08jswx2p6woe",
+      "alt": "Rear stop and adjustment rods on the manual backgauge",
+      "title": "Manual backgauge · Repeat a blank depth",
+      "description": "The adjustable rear stop sets the distance from the sheet edge to the cutting line. For a batch of matching covers, one setting provides the reference for each blank."
+    },
+    {
+      "key": "cutting-table",
+      "src": "/api/media/cmxk0a6oq003008jsumx5p10w",
+      "alt": "Flat steel worktable beside the cutting line and side frame",
+      "title": "Worktable · Support the sheet edge",
+      "description": "The flat steel table supports the sheet in front of the blade. When planning the workstation, allow enough space for the full sheet to extend beyond the table."
+    }
+  ],
+  "materials": [
+    {
+      "key": "mild-steel",
+      "src": "/api/media/cmxfh0nuw000u07jq2xynj7xu",
+      "alt": "Stack of uncoated mild steel sheets",
+      "title": "Mild steel",
+      "description": "Give the steel grade, tensile strength and maximum sheet thickness."
+    },
+    {
+      "key": "galvanized-steel",
+      "src": "/api/media/cmxfh2l9e001i07jmousy0par",
+      "alt": "Zinc-coated surface of galvanized sheet steel",
+      "title": "Galvanized steel",
+      "description": "Identify the base steel and include the zinc coating in the total thickness."
+    },
+    {
+      "key": "stainless-steel",
+      "src": "/api/media/cmxfh4fym000o08l36nbcxwwr",
+      "alt": "Brushed finish on stainless steel sheets",
+      "title": "Stainless steel",
+      "description": "Request a separate capacity check for your grade, temper and cut width."
+    },
+    {
+      "key": "aluminum",
+      "src": "/api/media/cmxfh3lpd000m08l336tbmded",
+      "alt": "Stack of unpainted aluminum sheets",
+      "title": "Aluminum",
+      "description": "Specify the alloy and temper, along with the acceptable edge finish."
+    },
+    {
+      "key": "copper",
+      "src": "/api/media/cmxfh58lf001k07jmy7k3w2c1",
+      "alt": "Thin copper sheets with a reflective finish",
+      "title": "Copper",
+      "description": "Include the temper and the surface finish needed before forming."
+    },
+    {
+      "key": "prepainted-steel",
+      "src": "/api/media/cmxfh1m1z001g07jmnjv3c0eg",
+      "alt": "Green prepainted sheet steel with exposed edges",
+      "title": "Prepainted steel",
+      "description": "Mark the visible face on your drawing and specify the base steel and coating."
+    }
+  ],
+  "applications": [
+    {
+      "key": "workshop-repair",
+      "src": "/api/media/cmxki4o5z000908jq4xr84pel",
+      "alt": "Maintenance technician holding a replacement sheet metal panel beside a machine",
+      "title": "Workshop repairs",
+      "description": "Cut a straight blank for a replacement access cover or inspection panel. Match the original material and allow for any edges that will be folded later."
+    },
+    {
+      "key": "hvac-ductwork",
+      "src": "/api/media/cmxkfb37u000208jwm8y8es62",
+      "alt": "Rectangular galvanized duct sections in a fabrication workshop",
+      "title": "HVAC ductwork",
+      "description": "Prepare galvanized blanks for small duct fittings, access doors and ventilation covers. Size the flat sheet before making seams or folds."
+    },
+    {
+      "key": "roofing-trim",
+      "src": "/api/media/cmxkgujhe000907l4hwc2gpnt",
+      "alt": "Roof panel production line and stacks of formed metal sheet",
+      "title": "Roofing and gutters",
+      "description": "Trim light-gauge sheet for flashing, gutter patches and drip edges. Check the full cut length before choosing a model."
+    },
+    {
+      "key": "electrical-enclosures",
+      "src": "/api/media/cmxkgswdq000707l4btqvc0dw",
+      "alt": "Rows of electrical cabinets on an assembly floor",
+      "title": "Electrical enclosures",
+      "description": "Prepare thin steel blanks for junction box lids, mounting plates and small cabinet panels before punching and bending."
+    },
+    {
+      "key": "metal-signage",
+      "src": "/api/media/cmxki2gik000308jqhyavzl9k",
+      "alt": "Sign makers assembling metal letters and backing panels",
+      "title": "Metal signage",
+      "description": "Cut rectangular sign backs, narrow metal strips and display panels from compatible sheet. Curved letters and profiles need a separate cutting process."
+    },
+    {
+      "key": "light-fabrication",
+      "src": "/api/media/cmxki3vgx000708jqjkwhcal5",
+      "alt": "Stacked sheet metal parts with formed edges in a fabrication shop",
+      "title": "Light sheet fabrication",
+      "description": "Size small batches of brackets, covers and flat spacers. Group blanks by depth to reduce changes to the manual rear stop."
+    }
+  ],
+  "faq": [
+    {
+      "title": "Does a Q11 foot shear need electricity?",
+      "description": "No. The operator supplies the cutting force through a pedal and mechanical linkage. A spring helps return the beam after the stroke. The cutting mechanism requires no electric motor or hydraulic power unit."
+    },
+    {
+      "title": "Which model covers a 1,200 mm cut?",
+      "description": "The Q11-1 × 1300 is the narrowest listed model that covers a 1,200 mm cut. It measures 1,500 × 650 × 950 mm overall. Confirm your sheet grade and thickness before ordering."
+    },
+    {
+      "title": "Does the 1.0 mm rating apply to every metal?",
+      "description": "No. Grade, tensile strength and material condition affect the cutting load. Specify the metal, thickness and longest cut. Stainless steel and harder alloys need a separate capacity check."
+    },
+    {
+      "title": "How do cutting width and blank depth differ?",
+      "description": "Cutting width is the length of the cut across the blade. Blank depth is the distance from that cutting line to the sheet edge against the backgauge. Include both dimensions on the cut list."
+    },
+    {
+      "title": "How much floor space should I allow?",
+      "description": "The three machines measure 1,200, 1,500 and 1,800 mm in length. Each is 650 mm wide and 950 mm high. Plan additional space for sheet movement, pedal access, collection and service."
+    },
+    {
+      "title": "Can I make repeat cuts with a foot shear?",
+      "description": "Yes. The manual backgauge provides a fixed reference for repeating a blank depth. Actual output depends on the material, handling time and operator pace."
+    },
+    {
+      "title": "When should I consider a small electric shear?",
+      "description": "A foot shear suits occasional cuts and short batches. If a job calls for frequent cutting cycles or exceeds the Q11 dimensions, compare the motor-driven small electric shear for the same sheet grade and width."
+    },
+    {
+      "title": "What should I send for a quotation?",
+      "description": "Send the sheet grade, thickness, longest straight cut, blank depth, quantity per batch and delivery destination. A drawing helps us check the part dimensions and material requirements."
+    }
+  ]
+}

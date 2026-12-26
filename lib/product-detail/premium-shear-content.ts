@@ -1,13 +1,14 @@
 import { ENERGY_SHEAR_NAME, ENERGY_SHEAR_SLUG, ENERGY_SHEAR_TITLE, energyCopy, energyDescription, energyShearModels } from "./q11g-energy";
 import { capacityNote, qc11kDescription, qc11kFaq, qc11kPageData, QC11K_NAME, QC11K_SLUG, QC11K_TITLE } from "./qc11k";
 import { qc12yDescription, qc12yFaq, qc12yPageData, QC12Y_NAME, QC12Y_SLUG, QC12Y_TITLE } from "./qc12y";
+import { FOOT_SHEAR_SLUG, materializeFootShear } from "./q11-foot";
 import { materializeSmallShear } from "./q11g-small";
 import { SMALL_ELECTRIC_PRODUCT_DATA_SLUG } from "@/lib/products/public-product-url";
 import type { PageDocument } from "@/lib/page-builder/schema";
 import { productDetailPageContentSchema, type ProductDetailPageContent } from "./schema";
 
 export function isPremiumShear(slug: string) {
-  return slug === QC11K_SLUG || slug === QC12Y_SLUG || slug === ENERGY_SHEAR_SLUG || slug === SMALL_ELECTRIC_PRODUCT_DATA_SLUG;
+  return slug === QC11K_SLUG || slug === QC12Y_SLUG || slug === ENERGY_SHEAR_SLUG || slug === SMALL_ELECTRIC_PRODUCT_DATA_SLUG || slug === FOOT_SHEAR_SLUG;
 }
 
 export function materializePremiumShearDocument(document: PageDocument): PageDocument {
@@ -22,6 +23,7 @@ export function materializePremiumShearDocument(document: PageDocument): PageDoc
 
 export function materializePremiumShear(content: ProductDetailPageContent): ProductDetailPageContent {
   if (!isPremiumShear(content.slug) || content.premiumShear) return content;
+  if (content.slug === FOOT_SHEAR_SLUG) return materializeFootShear(content);
   if (content.slug === SMALL_ELECTRIC_PRODUCT_DATA_SLUG) return materializeSmallShear(content);
   const sections = content.sections;
   const electric = content.slug === ENERGY_SHEAR_SLUG;

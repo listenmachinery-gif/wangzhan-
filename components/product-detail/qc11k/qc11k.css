@@ -281,3 +281,48 @@
 .qc11k[data-product-detail-page="small-electric-shearing-machine"] .qc-machine img[src="/api/media/cmxifycoh000808jhra5dvytq"] {
   scale: 1.23;
 }
+
+.qc11k[data-product-detail-page="foot-shear"] .qc-foot-models { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 15px; }
+.qc11k[data-product-detail-page="foot-shear"] .qc-foot-models thead { background: var(--qc-light); }
+.qc11k[data-product-detail-page="foot-shear"] .qc-foot-models :is(th, td) { padding: 12px 18px; text-align: right; border-block: 1px solid var(--qc-line); }
+.qc11k[data-product-detail-page="foot-shear"] .qc-foot-models :is(th, td):first-child { text-align: left; width: 36%; }
+.qc11k[data-product-detail-page="foot-shear"] .qc-foot-models :is(th, td):nth-child(2) { width: 24%; }
+.qc11k[data-product-detail-page="foot-shear"] .qc-foot-models tbody th { padding-block: 0; }
+.qc11k[data-product-detail-page="foot-shear"] .qc-foot-models button { text-align: left; width: 100%; min-height: 58px; display: inline-flex; align-items: center; gap: 10px; font-weight: 650; }
+.qc11k[data-product-detail-page="foot-shear"] .qc-foot-models button::before { content: ""; width: 15px; height: 15px; border-radius: 50%; border: 1px solid #96a8b4; flex: none; }
+.qc11k[data-product-detail-page="foot-shear"] .qc-foot-models button[aria-pressed="true"]::before { background: #4e7606; border-color: #4e7606; box-shadow: inset 0 0 0 2px #eaf4dc; }
+.qc11k[data-product-detail-page="foot-shear"] .qc-foot-selected { background: #edf6e2; box-shadow: inset 3px 0 0 var(--qc-green); }
+.qc11k[data-product-detail-page="foot-shear"] .qc-foot-models span + span { display: none; }
+.qc11k[data-product-detail-page="foot-shear"] .qc-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.qc11k[data-product-detail-page="foot-shear"] .qc-workshop-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 84px); }
+.qc11k[data-product-detail-page="foot-shear"] .qc-footprint {
+  min-width: 0; color: #f5f8fa; padding: clamp(14px, 2vw, 32px);
+  background: repeating-linear-gradient(0deg, #b6ccd00d 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(90deg, #b6ccd00d 0 1px, transparent 1px 24px), #172025;
+}
+.qc11k[data-product-detail-page="foot-shear"] .qc-footprint figcaption,
+.qc11k[data-product-detail-page="foot-shear"] .qc-footprint-note { display: flex; justify-content: space-between; gap: 12px; }
+.qc11k[data-product-detail-page="foot-shear"] .qc-footprint figcaption { border-bottom: 1px solid #b6ccd03d; padding-bottom: 12px; }
+.qc11k[data-product-detail-page="foot-shear"] .qc-footprint figcaption span { color: #b7e575; font-size: 12px; }
+.qc11k[data-product-detail-page="foot-shear"] .qc-footprint-note { border-top: 1px solid #b6ccd03d; padding-top: 12px; font-size: 12px; color: #d2dce1; }
+.qc11k[data-product-detail-page="foot-shear"] .qc-footprint svg { display: block; width: 100%; }
+.qc11k[data-product-detail-page="foot-shear"] .qc-footprint text { fill: #f4f7f8; font-size: 17px; }
+.qc11k[data-product-detail-page="foot-shear"] .qc-footprint .qc-footprint-model { font-size: 22px; font-weight: 650; }
+.qc11k[data-product-detail-page="foot-shear"] .qc-workshop-widths { display: grid; grid-template-columns: repeat(auto-fit, minmax(86px, 1fr)); gap: 8px; margin: 8px 0 20px; }
+.qc11k[data-product-detail-page="foot-shear"] .qc-workshop-widths button { min-height: 44px; border: 1px solid var(--qc-line); background: #fff; font-size: 14px; font-weight: 650; }
+.qc11k[data-product-detail-page="foot-shear"] .qc-workshop-widths button[aria-pressed="true"] { background: var(--qc-ink); color: #fff; box-shadow: inset 0 -3px 0 var(--qc-green); }
+.qc11k[data-product-detail-page="foot-shear"] .qc-workshop-size { display: block; font-size: clamp(21px, 2.7vw, 34px); }
+.qc11k[data-product-detail-page="foot-shear"] .qc-space-result { margin-top: 10px; font-size: 14px; }
+.qc11k[data-product-detail-page="foot-shear"] .qc-space-result dl { display: grid; gap: 6px; }
+.qc11k[data-product-detail-page="foot-shear"] .qc-space-result dl div { display: flex; justify-content: space-between; gap: 8px; }
+.qc11k[data-product-detail-page="foot-shear"] .qc-space-result dd { font-weight: 650; }
+.qc11k[data-product-detail-page="foot-shear"] .qc-workshop-note { font-size: 13px; margin-top: 9px; }
+@media (max-width: 760px) {
+  .qc11k[data-product-detail-page="foot-shear"] .qc-workshop-grid { grid-template-columns: minmax(0, 1fr); }
+  .qc11k[data-product-detail-page="foot-shear"] .qc-foot-models :is(th, td) { padding-inline: 8px; font-size: 12px; }
+  .qc11k[data-product-detail-page="foot-shear"] .qc-foot-models :is(th, td):first-child { width: 42%; }
+  .qc11k[data-product-detail-page="foot-shear"] .qc-foot-models button { min-height: 44px; gap: 5px; }
+  .qc11k[data-product-detail-page="foot-shear"] .qc-foot-models span:first-child { display: none; }
+  .qc11k[data-product-detail-page="foot-shear"] .qc-foot-models span + span { display: inline; }
+  .qc11k[data-product-detail-page="foot-shear"] .qc-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

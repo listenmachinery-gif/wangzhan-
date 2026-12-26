@@ -28,13 +28,6 @@ export function smallShearModels(specs: ProductDetailPageContent["sections"]["te
   return energyShearModels({ ...specs, rows }).sort((a, b) => a.length - b.length);
 }
 
-export function findSmallShearFit(models: EnergyShearModel[], thickness: number, width: number) {
-  if (!Number.isFinite(thickness) || !Number.isFinite(width) || thickness <= 0 || width <= 0) return null;
-  return models.reduce<EnergyShearModel | null>((best, model) =>
-    model.thickness >= thickness && model.length >= width && (!best || model.length < best.length)
-      ? model : best, null);
-}
-
 export function smallComparisonPair(models: EnergyShearModel[], selected: EnergyShearModel): [string, string] | null {
   const byWidth = [...models].sort((a, b) => a.length - b.length);
   const index = byWidth.findIndex(({ key }) => key === selected.key);
