@@ -2,6 +2,7 @@
 
 import { foldingSeriesCodes, isFoldingMachine } from "@/lib/product-detail/folding";
 import { isHydraulicPressBrake } from "@/lib/product-detail/hydraulic-press-brake-copy";
+import { HWS_SLUG } from "@/lib/product-detail/hws-specs";
 import { WC67K_SLUG, WC67Y_SLUG } from "@/lib/product-detail/worktable-brake-specs";
 import { WE67K_SLUG } from "@/lib/product-detail/we67k";
 import { FOOT_SHEAR_SLUG, type WorkshopSpace } from "@/lib/product-detail/q11-foot";
@@ -22,7 +23,7 @@ function value(form: FormData, key: string) {
   return typeof item === "string" ? item.trim() : "";
 }
 
-type Qc11kSelection = { family?: "QC11K" | "QC12Y" | "Q11G" | "Q11" | "WE67K" | "WC67K" | "WC67Y"; workshopSpace?: WorkshopSpace; alternativeBackgauges?: boolean; outsideRating?: boolean; engineeringReview?: boolean; model: string | null; options?: string[]; requestedSize?: { thickness: number; length: number } };
+type Qc11kSelection = { family?: "QC11K" | "QC12Y" | "Q11G" | "Q11" | "WE67K" | "WC67K" | "WC67Y" | "HWS"; workshopSpace?: WorkshopSpace; alternativeBackgauges?: boolean; outsideRating?: boolean; engineeringReview?: boolean; model: string | null; options?: string[]; requestedSize?: { thickness: number; length: number } };
 
 export function ProductDetailInquiry({ content, productName, productId, slug, qc11k }: { content: QuoteContent; productName: string; productId: string; slug: string; qc11k?: Qc11kSelection }) {
   const [state, setState] = useState<SubmitState>("idle");
@@ -32,7 +33,7 @@ export function ProductDetailInquiry({ content, productName, productId, slug, qc
   const modelSeries = isFoldingMachine(slug) ? foldingSeriesCodes[slug] : undefined;
   const smallShear = Boolean(qc11k && slug === SMALL_ELECTRIC_PRODUCT_DATA_SLUG);
   const foot = Boolean(qc11k && slug === FOOT_SHEAR_SLUG);
-  const tracking = useInquiryTracking(qc11k && slug === WC67Y_SLUG ? "wc67y-product-detail" : qc11k && slug === WC67K_SLUG ? "wc67k-product-detail" : qc11k && slug === WE67K_SLUG ? "we67k-product-detail" : foot ? "q11-foot-product-detail" : smallShear ? "q11g-small-product-detail" : qc11k?.family === "Q11G" ? "q11g-energy-product-detail" : qc11k?.family === "QC12Y" ? "qc12y-product-detail" : "qc11k-product-detail", slug);
+  const tracking = useInquiryTracking(qc11k && slug === HWS_SLUG ? "hws-product-detail" : qc11k && slug === WC67Y_SLUG ? "wc67y-product-detail" : qc11k && slug === WC67K_SLUG ? "wc67k-product-detail" : qc11k && slug === WE67K_SLUG ? "we67k-product-detail" : foot ? "q11-foot-product-detail" : smallShear ? "q11g-small-product-detail" : qc11k?.family === "Q11G" ? "q11g-energy-product-detail" : qc11k?.family === "QC12Y" ? "qc12y-product-detail" : "qc11k-product-detail", slug);
   const verifyIdentity = Boolean(qc11k || modelSeries) || isHydraulicPressBrake(slug);
 
   function requirementText(data: FormData) {

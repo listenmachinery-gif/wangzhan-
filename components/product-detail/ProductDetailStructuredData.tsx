@@ -1,3 +1,4 @@
+import { HWS_SLUG, hwsModels } from "@/lib/product-detail/hws-specs";
 import { WC67K_SLUG, WC67Y_SLUG, worktableModels } from "@/lib/product-detail/worktable-brake-specs";
 import { WE67K_SLUG, we67kModels } from "@/lib/product-detail/we67k";
 import { FOOT_SHEAR_SLUG } from "@/lib/product-detail/q11-foot";
@@ -42,7 +43,8 @@ export function ProductDetailStructuredData({
   const we67k = premiumQc11k && content.slug === WE67K_SLUG;
   const wc67k = premiumQc11k && content.slug === WC67K_SLUG;
   const wc67y = premiumQc11k && content.slug === WC67Y_SLUG;
-  const modelNames = wc67k || wc67y ? worktableModels(table, wc67y).map(({ name }) => name) : we67k ? we67kModels(table).map(({ name }) => name) : modelColumn ? [...new Set(table.rows.map((row) => row.cells[modelColumn]).filter(Boolean))] : [];
+  const hws = premiumQc11k && content.slug === HWS_SLUG;
+  const modelNames = hws ? hwsModels(table).map(({ name }) => name) : wc67k || wc67y ? worktableModels(table, wc67y).map(({ name }) => name) : we67k ? we67kModels(table).map(({ name }) => name) : modelColumn ? [...new Set(table.rows.map((row) => row.cells[modelColumn]).filter(Boolean))] : [];
 
   const organizationSchema = {
     "@context": "https://schema.org",
@@ -54,7 +56,7 @@ export function ProductDetailStructuredData({
   const premium = premiumQc11k && isPremiumShear(content.slug);
   const small = content.slug === SMALL_ELECTRIC_PRODUCT_DATA_SLUG;
   const foot = content.slug === FOOT_SHEAR_SLUG;
-  const family = wc67y ? "WC67Y" : wc67k ? "WC67K" : we67k ? "WE67K" : foot ? "Q11" : content.slug === QC12Y_SLUG ? "QC12Y" : (content.slug === ENERGY_SHEAR_SLUG || small) ? "Q11G" : "QC11K";
+  const family = hws ? "HWS" : wc67y ? "WC67Y" : wc67k ? "WC67K" : we67k ? "WE67K" : foot ? "Q11" : content.slug === QC12Y_SLUG ? "QC12Y" : (content.slug === ENERGY_SHEAR_SLUG || small) ? "Q11G" : "QC11K";
   const webpageSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -68,8 +70,9 @@ export function ProductDetailStructuredData({
     },
     publisher: { "@id": ORGANIZATION_ID },
     breadcrumb: { "@id": breadcrumbId },
-    about: premium ? { "@type": "Thing", name: small || foot || we67k || wc67k || wc67y ? pageName : `ZYRON ${family} ${pageName}`, alternateName: wc67y ? "ZYRON WC67Y NC Hydraulic Press Brake" : wc67k ? "ZYRON WC67K Torsion Bar Press Brake" : we67k ? "ZYRON WE67K CNC Press Brake" : foot ? "ZYRON Q11 Manual Foot Shear" : small ? "ZYRON Q11G Small Electric Shear" : content.seo.title.replace(/\s*\|\s*ZYRON$/i, "") } : { "@type": "Thing", name: pageName },
+    about: premium ? { "@type": "Thing", name: hws || small || foot || we67k || wc67k || wc67y ? pageName : `ZYRON ${family} ${pageName}`, alternateName: wc67y ? "ZYRON WC67Y NC Hydraulic Press Brake" : wc67k ? "ZYRON WC67K Torsion Bar Press Brake" : we67k ? "ZYRON WE67K CNC Press Brake" : foot ? "ZYRON Q11 Manual Foot Shear" : small ? "ZYRON Q11G Small Electric Shear" : content.seo.title.replace(/\s*\|\s*ZYRON$/i, "") } : { "@type": "Thing", name: pageName },
     ...(premium ? { inLanguage: "en" } : {}),
+    ...(hws ? { mainEntity: { "@id": `${pageUrl}#product` }, mentions: { "@id": `${pageUrl}#models` } } : {}),
     ...(brake ? { mainEntity: { "@id": `${pageUrl}#models` } } : {}),
   };
   const breadcrumbSchema = {
@@ -95,12 +98,13 @@ export function ProductDetailStructuredData({
     <script data-webpage-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: serialize(webpageSchema) }} />
     {folding ? <script data-product-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: serialize({
       "@context": "https://schema.org", "@type": "Product", "@id": `${pageUrl}#product`,
-      name: pageName, description: seo.description, url: pageUrl, image: absoluteUrl(content.hero.image),
+      name: pageName, description: hws ? content.seo.description : seo.description, url: pageUrl, image: absoluteUrl(content.hero.image),
       brand: { "@type": "Brand", name: "ZYRON" },
     }) }} /> : null}
-    {brake ? <script data-model-list-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: serialize({
+    {brake || hws ? <script data-model-list-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: serialize({
       "@context": "https://schema.org", "@type": "ItemList", "@id": `${pageUrl}#models`,
-      name: `${brake.model} listed press brake models`,
+      name: hws ? "HWS hydraulic folder models" : `${brake?.model} listed press brake models`,
+      ...(hws ? { numberOfItems: modelNames.length } : {}),
       itemListElement: modelNames.map((name, index) => ({ "@type": "ListItem", position: index + 1, name })),
     }) }} /> : null}
     <script data-breadcrumb-schema type="application/ld+json" dangerouslySetInnerHTML={{ __html: serialize(breadcrumbSchema) }} />

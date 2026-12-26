@@ -1,0 +1,250 @@
+{
+  "hero": [
+    {
+      "key": "hws-hydraulic-sheet-metal-folding-machine",
+      "src": "/api/media/cmxh5oobr000c08l2i2ec8g4o",
+      "alt": "ZYRON HWS hydraulic sheet metal folding machine with the control panel and hydraulic cylinder on the right"
+    },
+    {
+      "key": "hws-hydraulic-folder-opposite-view",
+      "src": "/api/media/cmxy14nir000108l8mbr42mub",
+      "alt": "Opposite view of the ZYRON HWS folder showing the left end frame, cylinder and full length of the folding beam"
+    }
+  ],
+  "engineering": [
+    {
+      "key": "segmented-clamping-tools",
+      "src": "/api/media/cmxy38jgt000b07ju14qwsee2",
+      "alt": "Segmented clamping tools along the HWS worktable",
+      "title": "Clamping tools · Hold the fold line",
+      "description": "The hydraulic clamp holds the main face of the sheet against the bed. The exposed edge turns with the folding beam. For a panel with returns, show where the earlier flanges will sit against the segmented tooling."
+    },
+    {
+      "key": "operator-control-panel",
+      "src": "/api/media/cmxy3aws6000h07juta8dt6jv",
+      "alt": "Side-mounted push buttons and emergency stop on the hydraulic folder",
+      "title": "Operator panel · Bring the controls together",
+      "description": "The side panel groups the push buttons, indicator lights and emergency stop. Include the proposed loading side and the space available around the operator station in your layout."
+    },
+    {
+      "key": "hydraulic-pump-motor",
+      "src": "/api/media/cmxy37nt1000907jumbfgiked",
+      "alt": "Hydraulic pump drive motor on the reservoir",
+      "title": "Pump motor · Plan the power supply",
+      "description": "The motor drives the pump for the hydraulic clamp and folding beam. Motor ratings range from 3 to 7.5 kW across the HWS models. Send your site voltage, frequency and phase with the inquiry."
+    },
+    {
+      "key": "hydraulic-valve-assembly",
+      "src": "/api/media/cmxy360nl000707juipkpoyy1",
+      "alt": "Hydraulic valve manifold and connected hoses",
+      "title": "Hydraulic valves · Direct flow to the cylinders",
+      "description": "The valve assembly directs hydraulic oil to the clamping and folding mechanisms. The clamp holds the panel while the beam forms the flange along the exposed edge."
+    },
+    {
+      "key": "air-cooled-oil-cooler",
+      "src": "/api/media/cmxy3a3is000f07jure6n80fo",
+      "alt": "Air-cooled oil heat exchanger on the HWS",
+      "title": "Oil cooler · Review the duty cycle",
+      "description": "A fan draws air through the oil cooler to remove heat from the hydraulic circuit. Share the expected batch size, shifts per day and workshop temperature when planning regular production."
+    },
+    {
+      "key": "electrical-cabinet",
+      "src": "/api/media/cmxy39dww000d07jumxfkmu4n",
+      "alt": "HWS electrical cabinet with circuit protection and control wiring",
+      "title": "Electrical cabinet · Allow for service access",
+      "description": "The cabinet contains switching and protection components, control hardware and field wiring. Check the cabinet opening and service space alongside the machine footprint."
+    }
+  ],
+  "profiles": [
+    {
+      "key": "eave-drip-edge",
+      "src": "",
+      "alt": "Dark gray eave flashing with a downturned edge and a narrow return lip",
+      "title": "Eave Drip Edge",
+      "description": "Show the drop from the roof edge and the depth of the short return beneath it.",
+      "previewSrc": "/api/media/hws-local-8"
+    },
+    {
+      "key": "gable-verge-flashing",
+      "src": "",
+      "alt": "Gable flashing with a raised fold and an angled outer flange",
+      "title": "Gable Verge Flashing",
+      "description": "Mark the height of the raised edge and the angle of the outer flange.",
+      "previewSrc": "/api/media/hws-local-9"
+    },
+    {
+      "key": "roof-side-flashing",
+      "src": "",
+      "alt": "Roof side flashing with a tall upright face and narrow folds along both edges",
+      "title": "Roof Side Flashing",
+      "description": "Dimension the upright face and the narrow folds at the top and foot of the section.",
+      "previewSrc": "/api/media/hws-local-10"
+    },
+    {
+      "key": "wall-abutment-flashing",
+      "src": "",
+      "alt": "Wall abutment flashing with a wide base and a narrow return at the top",
+      "title": "Wall Abutment Flashing",
+      "description": "Give the width of the base, the height against the wall and the depth of the top lip.",
+      "previewSrc": "/api/media/hws-local-11"
+    },
+    {
+      "key": "folded-ridge-cap",
+      "src": "",
+      "alt": "Dark gray ridge cap with two sloping faces meeting along a central fold",
+      "title": "Roof Ridge Cap",
+      "description": "Specify the angle at the ridge and the width of each sloping face.",
+      "previewSrc": "/api/media/hws-local-12"
+    },
+    {
+      "key": "roof-valley-flashing",
+      "src": "",
+      "alt": "Shallow V-shaped roof valley flashing with upturned edges on both sides",
+      "title": "Roof Valley Flashing",
+      "description": "Mark the valley angle and the height of the upturned edges on both sides.",
+      "previewSrc": "/api/media/hws-local-13"
+    }
+  ],
+  "applications": [
+    {
+      "key": "metal-roofing-and-flashing",
+      "src": "/api/media/cmy43u4ul000008l8x39edf9f",
+      "alt": "Aerial view of standing seam metal roofs with intersecting ridges and folded roof trims",
+      "title": "Metal Roofing & Flashing",
+      "description": "For eave trims, ridge caps and valley flashings, indicate the roof pitch and longest continuous fold. Mark the exposed face on coated sheet.",
+      "href": "/applications/products/metal-roofing-panel",
+      "linkLabel": "Explore metal roofing panels"
+    },
+    {
+      "key": "architectural-metal-cladding",
+      "src": "/api/media/cmy43wwx6000007l9gnzl1t2g",
+      "alt": "Angular silver metal cladding around the windows and entrance of a modern building",
+      "title": "Architectural Cladding",
+      "description": "Facade panels need edge returns for joints and fixings. Show the visible face, the joint width and the fixing flange on the same section.",
+      "href": "/applications/products/aluminum-facade-panel",
+      "linkLabel": "Explore facade panels"
+    },
+    {
+      "key": "hvac-ventilation-ductwork",
+      "src": "/api/media/cmy43xlgk000208l8o8k11w0g",
+      "alt": "Rectangular metal ventilation ducts with elbow sections on a commercial rooftop",
+      "title": "HVAC & Ventilation",
+      "description": "For rectangular duct panels and access covers, mark the flange width, corner reliefs and length of the seam that joins the next panel.",
+      "href": "/applications/products/rectangular-duct",
+      "linkLabel": "Explore rectangular ductwork"
+    },
+    {
+      "key": "electrical-enclosures-and-cabinets",
+      "src": "/api/media/cmy43y8nh000408l8fu88bh9t",
+      "alt": "Row of light gray switchgear cabinets with metal doors and control panels in an electrical room",
+      "title": "Electrical Enclosures & Cabinets",
+      "description": "Check the returns on cabinet doors and side panels against the frame opening. Mark hinge positions and the space needed for seals.",
+      "href": "/applications/products/mv-hv-switchgear-cabinet",
+      "linkLabel": "Explore switchgear cabinets"
+    },
+    {
+      "key": "metal-doors-and-frames",
+      "src": "/api/media/cmy43yxcb000207l9l0b9f3k4",
+      "alt": "Single and double steel doors with dark gray frames in a bright industrial corridor",
+      "title": "Metal Doors & Frames",
+      "description": "For door skins and frame sections, show the rebate depth and each return. The last fold needs clearance around the flanges already formed.",
+      "href": "/applications/products/steel-door-frame",
+      "linkLabel": "Explore steel door frames"
+    },
+    {
+      "key": "commercial-kitchen-equipment",
+      "src": "/api/media/cmy43zqak000407l9htchsxr0",
+      "alt": "Stainless steel cooking equipment and work surfaces beneath a large extraction canopy in a commercial kitchen",
+      "title": "Commercial Kitchen Equipment",
+      "description": "For stainless worktops and splashbacks, specify the grade, finished face and inside radius. Include the depth of the front return.",
+      "href": "/applications/products/stainless-worktable",
+      "linkLabel": "Explore stainless worktables"
+    }
+  ],
+  "advantages": [
+    {
+      "title": "Hydraulic clamping",
+      "description": "The clamp holds the sheet along the fold line."
+    },
+    {
+      "title": "Powered folding beam",
+      "description": "The beam turns the flange while the larger panel stays on the bed."
+    },
+    {
+      "title": "Panel support",
+      "description": "The worktable carries the broad face of the sheet as the exposed edge moves."
+    },
+    {
+      "title": "Long folds",
+      "description": "The HWS-2 x 2500 has a 2,500 mm working width for the listed 2 mm sheet."
+    },
+    {
+      "title": "Thicker sections",
+      "description": "The HWS-4 x 1600 has a 1,600 mm working width for the listed 4 mm sheet."
+    },
+    {
+      "title": "Oil cooling",
+      "description": "An air-cooled exchanger removes heat from the hydraulic circuit."
+    }
+  ],
+  "drawing": [
+    {
+      "title": "Material grade",
+      "description": "Specify the alloy or steel grade, thickness and surface finish. Include strength data if available."
+    },
+    {
+      "title": "Fold length",
+      "description": "Mark the longest continuous fold on the drawing. Measure along the fold line, across the working width."
+    },
+    {
+      "title": "Flange heights",
+      "description": "Dimension both sides of a channel and its inside width. Mark which edge needs to be formed first."
+    },
+    {
+      "title": "Return lips",
+      "description": "Give the lip depth and direction. Earlier folds need room to clear the clamp and beam."
+    },
+    {
+      "title": "Inside radius",
+      "description": "Show the required inside radius, final angle and tolerance so we can check the tool profile."
+    },
+    {
+      "title": "Site access",
+      "description": "Include access width, floor space, loading direction and power supply for the proposed installation."
+    }
+  ],
+  "faq": [
+    {
+      "title": "Can the HWS fold 4 mm sheet over 2,500 mm?",
+      "description": "No listed HWS model combines those two ratings. HWS-4 x 1600 lists 4 mm at 1,600 mm. HWS-2 x 2500 lists 2 mm at 2,500 mm. Send the grade and section drawing for a separate review if you need both."
+    },
+    {
+      "title": "Which hydraulic folders are listed for 3 mm sheet?",
+      "description": "The HWS-3 x 1600 and HWS-3 x 2000 have maximum folding widths of 1,600 and 2,000 mm respectively. Check the sheet grade and radius before confirming the model."
+    },
+    {
+      "title": "What does the folding width measure?",
+      "description": "It measures the length available along the fold line. Compare it with the longest edge that must be folded in one operation. The distance from that line to the edge of the sheet is the flange height."
+    },
+    {
+      "title": "Are clamping and folding both hydraulic?",
+      "description": "Yes. The hydraulic clamp secures the sheet on the bed. The powered folding beam rotates the projecting edge to form the flange while the main panel stays supported."
+    },
+    {
+      "title": "Can I apply the listed thickness to stainless steel?",
+      "description": "The table alone does not establish a stainless steel rating. Provide the grade, strength, thickness, required radius and full fold length for a material-specific check."
+    },
+    {
+      "title": "Will a return lip clear the clamping tools?",
+      "description": "That depends on the section and folding sequence. Show the lip depth, both flange heights, inside width, radius and orientation of the previous folds on the drawing."
+    },
+    {
+      "title": "How do the two 2,000 mm folders compare?",
+      "description": "The HWS-2 x 2000 lists 2 mm sheet, a 4 kW motor and a machine weight of 2,000 kg. The HWS-3 x 2000 lists 3 mm sheet, a 7.5 kW motor and a weight of 2,200 kg. The second machine is 50 mm wider overall."
+    },
+    {
+      "title": "What should I send for an HWS quotation?",
+      "description": "Send a dimensioned section, sheet grade, thickness, longest fold, inside radius, flange heights and batch size. Add the site power supply and delivery country so the quotation can cover the installation requirements."
+    }
+  ]
+}
