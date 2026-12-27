@@ -9,7 +9,7 @@ import { CATEGORY_PAGE_COMPONENT_TYPES } from "@/lib/category-page/schemas";
 import { db } from "@/lib/db/client";
 import { getComponentDefinition } from "@/lib/page-builder/registry";
 import { pageDocumentSchema, type PageDocument, type PageNode } from "@/lib/page-builder/schema";
-import { syncWsDraftMedia } from "@/lib/product-detail/ws-workpiece-media";
+import { prepareWsEditorDocument } from "@/lib/product-detail/ws-workpiece-media";
 import { WS_SLUG } from "@/lib/product-detail/ws-specs";
 import { productDetailPublicationIssues } from "@/lib/product-detail/publishing";
 import { productPublicPath } from "@/lib/products/public-product-url";
@@ -235,9 +235,8 @@ export class PageService {
     const page = await this.database.sitePage.findUnique({ where: { id } });
     if (!page) throw new PageNotFoundError("Page was not found.");
     if (page.slug === `product-${WS_SLUG}`) {
-      const draft = await syncWsDraftMedia(parsePageDocument(page.draftContent),
-        page.publishedContent ? parsePageDocument(page.publishedContent) : undefined, this.database);
-      return { ...page, draftContent: json(draft) };
+      const draft = await prepareWsEditorDocument(page.draftContent, page.publishedContent, this.database);
+      if (draft) return { ...page, draftContent: json(draft) };
     }
     return page;
   }
@@ -317,11 +316,9 @@ export class PageService {
       if (!current) throw new PageNotFoundError("Page was not found.");
       if (current.pageType === "NEWS" && current.status === "ARCHIVED") throw new PageValidationError("请先将新闻从回收站恢复。");
       const syncWs = current.slug === `product-${WS_SLUG}`;
-      let document = parsePageDocument(current.draftContent);
-      if (syncWs) {
-        document = await syncWsDraftMedia(document,
-          current.publishedContent ? parsePageDocument(current.publishedContent) : undefined, transaction);
-      }
+      const wsEditorDocument = syncWs
+        ? await prepareWsEditorDocument(current.draftContent, current.publishedContent, transaction) : undefined;
+      let document = parsePageDocument(wsEditorDocument ?? current.draftContent);
       validateDocumentForPageType(current.pageType, current.slug, document, true);
       const article = current.pageType === "NEWS" ? readNewsArticleDocument(document) : null;
       let publicSlug = current.slug;
