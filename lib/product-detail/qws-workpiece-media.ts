@@ -8,9 +8,16 @@ function fileStem(filename: string) {
   return filename.toLowerCase().replace(/\.[^.]+$/, "").replace(/\s*\(\d+\)$/, "").trim();
 }
 
-export async function resolveQwsWorkpieceMedia(items: Workpiece[]): Promise<Workpiece[]> {
+export function resolveQwsWorkpieceMedia(items: Workpiece[]) {
+  return resolveFolderWorkpieceLibrary(items, copy.parts);
+}
+
+export async function resolveFolderWorkpieceLibrary(
+  items: Workpiece[],
+  configuredSources: { title: string; file: string; prototypeFile: string; checksum: string; alt: string }[],
+): Promise<Workpiece[]> {
   const unbound = items.filter((item) => !item.image && item.approvedImage !== "");
-  const sources = copy.parts.filter(({ title }) =>
+  const sources = configuredSources.filter(({ title }) =>
     unbound.some(({ material }) => material.trim().toLowerCase() === title.toLowerCase()));
   if (!sources.length) return items;
 

@@ -6,7 +6,7 @@ import { ProductDetailStructuredData } from "@/components/product-detail/Product
 import { energyShearModels, energySpecHeaders, energyValues, ENERGY_SHEAR_SLUG, isElectricModel } from "@/lib/product-detail/q11g-energy";
 import { FOOT_SHEAR_NAME, FOOT_SHEAR_SLUG, footHeaders, footShearModels, footValues, isFootModel } from "@/lib/product-detail/q11-foot";
 import { WC67K_SLUG, WC67Y_SLUG, WC67Y_NAME, isWorktableBrakeModel, worktableHeaders, worktableModels, worktableValues } from "@/lib/product-detail/worktable-brake-specs";
-import { wsApplicationTab } from "@/lib/product-detail/ws-content";
+import { wsApplicationMedia, wsApplicationTab } from "@/lib/product-detail/ws-content";
 import { WS_NAME, WS_SLUG, wsModels, wsHeaders } from "@/lib/product-detail/ws-specs";
 import { qwsApplicationTab } from "@/lib/product-detail/qws-content";
 import { QWS_NAME, QWS_SLUG, qwsHeaders, qwsModels, isRangedFolderModel } from "@/lib/product-detail/qws-specs";
@@ -23,11 +23,15 @@ import { Qc11kImageView, Qc11kZoomableImage, Qc11kInteractions } from "./Qc11kIn
 
 import "./qc11k.css";
 
-export function Qc11kPage({ content: source, productName, email, qwsWorkpieces }: {
+type WorkpieceMedia = ProductDetailPageContent["sections"]["material-versatility"]["items"][number] & {
+  photoCredit?: { label: string; href: string };
+};
+
+export function Qc11kPage({ content: source, productName, email, workpieceMedia }: {
   content: ProductDetailPageContent;
   productName: string;
   email: string;
-  qwsWorkpieces?: ProductDetailPageContent["sections"]["material-versatility"]["items"];
+  workpieceMedia?: WorkpieceMedia[];
 }) {
   const content = materializePremiumShear(source);
   const sections = content.sections;
@@ -49,7 +53,7 @@ export function Qc11kPage({ content: source, productName, email, qwsWorkpieces }
   const headers = ws ? wsHeaders(specs) : qws ? qwsHeaders(specs) : dws ? dwsHeaders(specs) : hws ? hwsHeaders : torsion || nc ? worktableHeaders(nc) : brake ? we67kHeaders : foot ? footHeaders : electric ? energySpecHeaders : swingBeam ? qc12yHeaders : specHeaders;
   const family = ws ? "WS" : qws ? "QWS" : dws ? "DWS" : hws ? "HWS" : nc ? "WC67Y" : torsion ? "WC67K" : brake ? "WE67K" : foot ? "Q11" : electric ? "Q11G" : swingBeam ? "QC12Y" : "QC11K";
   const materials = sections["material-versatility"];
-  const workpieces = qwsWorkpieces ?? materials.items;
+  const workpieces: WorkpieceMedia[] = workpieceMedia ?? materials.items;
   const machine = sections["product-details"];
   const quote = sections["request-a-quote"];
   const options = sections["optional-configurations"];
@@ -100,10 +104,14 @@ export function Qc11kPage({ content: source, productName, email, qwsWorkpieces }
           : undefined,
       }))}
       options={foot ? [] : options.items.filter((item) => !item.premiumHidden).map(card)}
-      applications={applications.items.map((item) => ({
-        ...card(folder ? { ...item, image: (dws || rangeFolder) ? item.approvedImage === item.image ? item.image : "" : hwsPublishedImage(item) } : item),
-        shortTitle: ws ? wsApplicationTab(item.title) : qws ? qwsApplicationTab(item.title) : undefined,
-      }))}
+      applications={applications.items.map((item) => {
+        if (ws) {
+          const media = wsApplicationMedia(item);
+          return { ...card(media), shortTitle: wsApplicationTab(item.title), photoCredit: media.photoCredit };
+        }
+        const image = !folder ? item.image : (dws || qws) ? item.approvedImage === item.image ? item.image : "" : hwsPublishedImage(item);
+        return { ...card({ ...item, image }), shortTitle: qws ? qwsApplicationTab(item.title) : undefined };
+      })}
       advantages={nc || folder ? <details className="qc-material-check qc-nc-advantages">
         <summary>{sections["core-advantages"].title}</summary>
         {sections["core-advantages"].description ? <p>{sections["core-advantages"].description}</p> : null}
@@ -132,11 +140,12 @@ export function Qc11kPage({ content: source, productName, email, qwsWorkpieces }
           <p>{materials.description}</p>
         </div>
         <div className="qc-options">{workpieces.map((item) => {
-          const src = qws ? item.image : (dws || ws) ? item.approvedImage === item.image ? item.image : "" : hwsPublishedImage(item);
+          const src = ws ? item.approvedImage === "" ? "" : item.image : qws ? item.image : dws ? item.approvedImage === item.image ? item.image : "" : hwsPublishedImage(item);
           return <article key={item.id}>
             {src ? <div className="qc-material-image"><Qc11kZoomableImage title={item.material} description={rangeFolder ? item.capability : undefined} item={{ key: item.id, src, alt: item.imageAlt }} /></div> : null}
             <h3>{item.material}</h3><p>{item.capability}</p>
             {item.limitations !== item.capability ? <p>{item.limitations}</p> : null}
+            {src && item.photoCredit ? <a className="qc-photo-credit" href={item.photoCredit.href}>Photo source · {item.photoCredit.label}</a> : null}
           </article>;
         })}</div>
         <div className="qc-options-foot"><p>{materials.note}</p>

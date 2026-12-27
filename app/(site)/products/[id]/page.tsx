@@ -5,6 +5,7 @@ import { cache } from "react";
 import { ProductViewTracker } from "@/components/analytics/ProductViewTracker";
 import { Qc11kPage } from "@/components/product-detail/qc11k/Qc11kPage";
 import { WS_SLUG } from "@/lib/product-detail/ws-specs";
+import { resolveWsWorkpieceMedia } from "@/lib/product-detail/ws-workpiece-media";
 import { resolveWsEngineeringMedia } from "@/lib/product-detail/ws-engineering-media";
 import { QWS_SLUG } from "@/lib/product-detail/qws-specs";
 import { resolveQwsWorkpieceMedia } from "@/lib/product-detail/qws-workpiece-media";
@@ -67,14 +68,19 @@ export default async function ProductDetailPage({ params }: ProductDetailProps) 
   const premiumShear = isPremiumShear(page.content.slug);
   const email = premiumShear ? (await getSiteNavigationView()).navigation.footer?.email ?? DEFAULT_NAVIGATION.footer?.email ?? "" : "";
   let detailContent = page.content;
+  let workpieceMedia: Parameters<typeof Qc11kPage>[0]["workpieceMedia"];
   if (detailContent.slug === WS_SLUG) {
     const materialized = materializePremiumShear(detailContent);
-    const engineering = await resolveWsEngineeringMedia(materialized.sections["product-details"]);
+    const [engineering, workpieces] = await Promise.all([
+      resolveWsEngineeringMedia(materialized.sections["product-details"]),
+      resolveWsWorkpieceMedia(materialized.sections["material-versatility"].items),
+    ]);
+    workpieceMedia = workpieces;
     detailContent = { ...materialized, sections: { ...materialized.sections, "product-details": engineering } };
   }
-  const qwsWorkpieces = page.content.slug === QWS_SLUG
-    ? await resolveQwsWorkpieceMedia(materializePremiumShear(page.content).sections["material-versatility"].items)
-    : undefined;
+  if (page.content.slug === QWS_SLUG) {
+    workpieceMedia = await resolveQwsWorkpieceMedia(materializePremiumShear(page.content).sections["material-versatility"].items);
+  }
   return (
     <>
       <ProductViewTracker
@@ -83,7 +89,7 @@ export default async function ProductDetailPage({ params }: ProductDetailProps) 
         productName={page.product.name}
         productCategory={page.product.categoryName}
       />
-      {premiumShear ? <Qc11kPage content={detailContent} productName={page.product.name} email={email} qwsWorkpieces={qwsWorkpieces} /> : <PageRenderer document={document} />}
+      {premiumShear ? <Qc11kPage content={detailContent} productName={page.product.name} email={email} workpieceMedia={workpieceMedia} /> : <PageRenderer document={document} />}
     </>
   );
 }

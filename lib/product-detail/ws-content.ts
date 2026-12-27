@@ -15,6 +15,16 @@ export function wsApplicationTab(title: string) {
 const matchTitle = (left: string, right: string) =>
   left.trim().toLowerCase() === right.trim().toLowerCase();
 
+type WsApplication = ProductDetailPageContent["sections"]["industry-applications"]["items"][number];
+
+export function wsApplicationMedia(item: WsApplication) {
+  if (item.approvedImage === "") return { ...item, image: "", photoCredit: undefined };
+  const source = copy.applications.find(({ title }) => matchTitle(title, item.title));
+  const image = item.image || source?.publishedImage || "";
+  return { ...item, image, imageAlt: item.imageAlt || source?.alt || "",
+    photoCredit: source?.publishedImage === image ? source.photoCredit : undefined };
+}
+
 export function materializeWs(content: ProductDetailPageContent): ProductDetailPageContent {
   const sections = content.sections;
   if (content.premiumShear) return normalizeWsCopy(content);
