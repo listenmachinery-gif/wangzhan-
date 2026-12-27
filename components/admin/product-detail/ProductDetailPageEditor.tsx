@@ -2,6 +2,7 @@
 
 import { WC67K_SLUG, WC67Y_SLUG } from "@/lib/product-detail/worktable-brake-specs";
 import { WE67K_SLUG } from "@/lib/product-detail/we67k";
+import { WS_SLUG } from "@/lib/product-detail/ws-specs";
 import { QWS_SLUG } from "@/lib/product-detail/qws-specs";
 import { DWS_SLUG } from "@/lib/product-detail/dws-specs";
 import { HWS_SLUG } from "@/lib/product-detail/hws-specs";
@@ -132,7 +133,7 @@ function HeadingFields({ section, onChange }: { section: { eyebrow: string; titl
 
 export function ProductDetailPageEditor({ content, onChange }: { content: ProductDetailPageContent; onChange(content: ProductDetailPageContent): void }) {
   const [active, setActive] = useState<TabKey>("hero");
-  const folderDetail = (content.slug === HWS_SLUG || content.slug === DWS_SLUG || content.slug === QWS_SLUG) && !!content.premiumShear;
+  const folderDetail = (content.slug === HWS_SLUG || content.slug === DWS_SLUG || content.slug === QWS_SLUG || content.slug === WS_SLUG) && !!content.premiumShear;
   const nc = content.slug === WC67Y_SLUG;
   const pressBrake = content.premiumShear && (nc || content.slug === WE67K_SLUG || content.slug === WC67K_SLUG);
   const folding = isFoldingMachine(content.slug);
@@ -206,7 +207,7 @@ export function ProductDetailPageEditor({ content, onChange }: { content: Produc
     if (content.premiumShear) return <Panel title="Banner 第二视角" description="编辑首屏图片切换中的第二张设备图片。">
       <MediaField label="Banner 第二视角图片" value={section.image.src} alt={section.image.alt} onChange={(src, alt) => patchSection("overview", { image: { ...section.image, src, alt: alt ?? section.image.alt } })} />
       <TextField label="Banner 第二视角 ALT" value={section.image.alt} onChange={(alt) => patchSection("overview", { image: { ...section.image, alt } })} />
-      {content.slug === QWS_SLUG ? <div className="flex flex-wrap items-center gap-4">
+      {(content.slug === QWS_SLUG || content.slug === WS_SLUG) ? <div className="flex flex-wrap items-center gap-4">
         <label className="flex items-center gap-2 text-xs">
           <input type="checkbox" checked={!hero.hideSecondaryView}
             onChange={(event) => onChange({ ...content, hero: { ...hero, hideSecondaryView: !event.target.checked } })} />
@@ -240,7 +241,7 @@ export function ProductDetailPageEditor({ content, onChange }: { content: Produc
   function renderAdvantages() {
     const section = content.sections["core-advantages"];
     return <Panel title="Core Advantages" description={nc ? "编辑工程说明下方展示的核心优势。" : "优势可排序，并可为每项配置独立图片。"}><HeadingFields section={section} onChange={(patch) => patchSection("core-advantages", patch)} />
-      {section.items.map((item, index) => <article key={item.id} className="space-y-3 rounded-lg border p-3"><div className="flex items-center justify-between"><strong className="text-xs">优势 {index + 1}</strong><ListActions index={index} count={section.items.length} onMove={(direction) => patchSection("core-advantages", { items: move(section.items, index, direction) })} onDelete={() => patchSection("core-advantages", { items: section.items.filter((_, itemIndex) => itemIndex !== index) })} /></div><TextField label="优势标题" value={item.title} onChange={(title) => patchSection("core-advantages", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, title } : entry) })} /><TextField label="优势说明" value={item.description} multiline onChange={(description) => patchSection("core-advantages", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, description } : entry) })} />{brakeIcons ? <IconField value={item.iconKey ?? pressBrakeIconFor(brakeIcons.advantages, item.title, "wrench")} onChange={(iconKey) => patchSection("core-advantages", { items: section.items.map((entry, i) => i === index ? { ...entry, iconKey } : entry) })} /> : nc || content.slug === QWS_SLUG ? null : <><MediaField label="优势图片" value={item.image} alt={item.imageAlt} onChange={(image, imageAlt) => patchSection("core-advantages", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, image, imageAlt: imageAlt ?? entry.imageAlt } : entry) })} /><TextField label="优势图片 ALT" value={item.imageAlt} onChange={(imageAlt) => patchSection("core-advantages", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, imageAlt } : entry) })} /></>}</article>)}
+      {section.items.map((item, index) => <article key={item.id} className="space-y-3 rounded-lg border p-3"><div className="flex items-center justify-between"><strong className="text-xs">优势 {index + 1}</strong><ListActions index={index} count={section.items.length} onMove={(direction) => patchSection("core-advantages", { items: move(section.items, index, direction) })} onDelete={() => patchSection("core-advantages", { items: section.items.filter((_, itemIndex) => itemIndex !== index) })} /></div><TextField label="优势标题" value={item.title} onChange={(title) => patchSection("core-advantages", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, title } : entry) })} /><TextField label="优势说明" value={item.description} multiline onChange={(description) => patchSection("core-advantages", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, description } : entry) })} />{brakeIcons ? <IconField value={item.iconKey ?? pressBrakeIconFor(brakeIcons.advantages, item.title, "wrench")} onChange={(iconKey) => patchSection("core-advantages", { items: section.items.map((entry, i) => i === index ? { ...entry, iconKey } : entry) })} /> : nc || content.slug === QWS_SLUG || content.slug === WS_SLUG ? null : <><MediaField label="优势图片" value={item.image} alt={item.imageAlt} onChange={(image, imageAlt) => patchSection("core-advantages", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, image, imageAlt: imageAlt ?? entry.imageAlt } : entry) })} /><TextField label="优势图片 ALT" value={item.imageAlt} onChange={(imageAlt) => patchSection("core-advantages", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, imageAlt } : entry) })} /></>}</article>)}
       <AddButton label="新增核心优势" onClick={() => patchSection("core-advantages", { items: [...section.items, { id: makeId("advantage"), title: "New advantage", description: "Add verified product-specific content.", image: "", imageAlt: "" }] })} />
     </Panel>;
   }

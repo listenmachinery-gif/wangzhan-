@@ -1,3 +1,5 @@
+import { materializeWs } from "./ws-content";
+import { WS_SLUG } from "./ws-specs";
 import { materializeQws } from "./qws-content";
 import { QWS_SLUG } from "./qws-specs";
 import { materializeDws } from "./dws-content";
@@ -18,7 +20,7 @@ import type { PageDocument } from "@/lib/page-builder/schema";
 import { productDetailPageContentSchema, type ProductDetailPageContent } from "./schema";
 
 export function isPremiumShear(slug: string) {
-  return slug === QWS_SLUG || slug === DWS_SLUG || slug === HWS_SLUG || slug === WC67Y_SLUG || slug === WC67K_SLUG || slug === WE67K_SLUG || slug === QC11K_SLUG || slug === QC12Y_SLUG || slug === ENERGY_SHEAR_SLUG || slug === SMALL_ELECTRIC_PRODUCT_DATA_SLUG || slug === FOOT_SHEAR_SLUG;
+  return slug === WS_SLUG || slug === QWS_SLUG || slug === DWS_SLUG || slug === HWS_SLUG || slug === WC67Y_SLUG || slug === WC67K_SLUG || slug === WE67K_SLUG || slug === QC11K_SLUG || slug === QC12Y_SLUG || slug === ENERGY_SHEAR_SLUG || slug === SMALL_ELECTRIC_PRODUCT_DATA_SLUG || slug === FOOT_SHEAR_SLUG;
 }
 
 export function materializePremiumShearDocument(document: PageDocument): PageDocument {
@@ -32,6 +34,7 @@ export function materializePremiumShearDocument(document: PageDocument): PageDoc
 }
 
 export function materializePremiumShear(content: ProductDetailPageContent): ProductDetailPageContent {
+  if (content.slug === WS_SLUG) return materializeWs(content);
   if (!isPremiumShear(content.slug) || content.premiumShear) return content;
   if (content.slug === QWS_SLUG) return materializeQws(content);
   if (content.slug === DWS_SLUG) return materializeDws(content);

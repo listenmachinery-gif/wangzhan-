@@ -1,3 +1,5 @@
+import { wsPreview } from "./ws-content";
+import { WS_SLUG } from "./ws-specs";
 import { qwsPreview } from "./qws-content";
 import { QWS_SLUG } from "./qws-specs";
 import { dwsPreview } from "./dws-content";
@@ -38,13 +40,14 @@ export function productDetailMetadata(content: ProductDetailPageContent, premium
   const previewHws = content.slug === HWS_SLUG && (hwsLocalPreview() || process.env.VERCEL_ENV === "preview" || process.env.NODE_ENV === "development");
   const previewDws = content.slug === DWS_SLUG && dwsPreview();
   const previewQws = content.slug === QWS_SLUG && qwsPreview();
+  const previewWs = content.slug === WS_SLUG && wsPreview();
   if (premiumQc11k && isPremiumShear(content.slug)) {
     const { title, description, openGraphImage, openGraphImageAlt, targetKeyword } = materializePremiumShear(content).seo;
     const url = productPublicUrl(content.slug);
     const image = { url: new URL(openGraphImage, url).href, alt: openGraphImageAlt };
     return {
       title: { absolute: title }, description, ...(targetKeyword ? { keywords: targetKeyword } : {}), alternates: { canonical: url },
-      robots: { index: !previewFootShear && !previewWE67K && !previewWC67K && !previewWC67Y && !previewHws && !previewDws && !previewQws && seo.robotsIndex, follow: !previewFootShear && !previewWE67K && !previewWC67K && !previewWC67Y && !previewHws && !previewDws && !previewQws && seo.robotsIndex },
+      robots: { index: !previewFootShear && !previewWE67K && !previewWC67K && !previewWC67Y && !previewHws && !previewDws && !previewQws && !previewWs && seo.robotsIndex, follow: !previewFootShear && !previewWE67K && !previewWC67K && !previewWC67Y && !previewHws && !previewDws && !previewQws && !previewWs && seo.robotsIndex },
       openGraph: { type: "website", siteName: "ZYRON", title, description, url, images: [image] },
       twitter: { card: "summary_large_image", title, description, images: [image] },
     };

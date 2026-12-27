@@ -1,0 +1,244 @@
+{
+  "engineering": [
+    {
+      "title": "Clamping blade · Hold the fold line",
+      "description": "The upper blade holds the blank against the bed. The main panel stays supported while the folding beam raises the exposed edge. On a narrow return, check how much flat sheet remains under the blade.",
+      "cmsTitle": "Clamping Blade and Upper Support",
+      "alt": "Steel clamping blade with recessed fasteners below the green upper beam of the WS hand folder",
+      "file": "manual-sheet-metal-folding-machine-clamping-blade-and-upper-support.webp",
+      "prototypeFile": "02-clamping-blade-and-upper-support.webp",
+      "checksum": "e9fb0ad01302bfd373c9d8b5662277f002704d4ed9de16efe1400c0e8d64a55a"
+    },
+    {
+      "title": "Side pivot · Follow the beam travel",
+      "description": "The folding beam turns around the side pivot. The curved slot and stop bolt help set its travel. Check the angle on the first piece after the sheet springs back.",
+      "cmsTitle": "Side Pivot Assembly",
+      "alt": "Side pivot shaft, curved adjustment slot and threaded stop at the end of the folding beam",
+      "file": "manual-sheet-metal-folding-machine-side-pivot-assembly.webp",
+      "prototypeFile": "03-side-pivot-assembly.webp",
+      "checksum": "6a928495d3941d990873d0484c993a2b42002576d97bbf9577797f8a04925dc7"
+    },
+    {
+      "title": "Handwheel · Work without a power supply",
+      "description": "The three-spoke handwheel connects to a mechanical linkage on the right frame. Its position matters when planning a workstation beside a wall or another machine.",
+      "cmsTitle": "Right-Side Handwheel",
+      "alt": "Three-spoke handwheel and hub on the right frame of the WS manual folding machine",
+      "file": "manual-sheet-metal-folding-machine-right-side-handwheel.webp",
+      "prototypeFile": "04-right-side-handwheel.webp",
+      "checksum": "b1b9d74113c9d4476a08a3ef8b15df87aec02ad0a6448e4096e0d67eb6ce4d11"
+    },
+    {
+      "title": "Adjustment screw · Check the sheet setup",
+      "description": "A threaded adjuster sits in a bolted bracket beside the upper beam. When switching to a different sheet thickness, verify the setup on a sample of the new stock.",
+      "cmsTitle": "Adjustment Screw Assembly",
+      "alt": "Upright adjustment screw mounted in a bolted bracket beside the green beam",
+      "file": "manual-sheet-metal-folding-machine-adjustment-screw-assembly.webp",
+      "prototypeFile": "05-adjustment-screw-assembly.webp",
+      "checksum": "0e8c81274b6f16ab361768216195775d8156a63e1c4d7a59978cf841f144b182"
+    },
+    {
+      "title": "Right-side screw · Check both ends of the sheet",
+      "description": "The right-hand screw provides a second adjustment point by the handwheel. For long trim, compare the flange width at both ends of the first piece before continuing the batch.",
+      "cmsTitle": "Right-Side Adjustment Screw",
+      "alt": "Right-side threaded adjuster and mounting plate next to the handwheel",
+      "file": "manual-sheet-metal-folding-machine-right-side-adjustment-screw.webp",
+      "prototypeFile": "06-right-side-adjustment-screw.webp",
+      "checksum": "10c6f12371a2e4110442150d306391a296a03f485e620fa9ce38376e302b4962"
+    },
+    {
+      "title": "Counterweight · Balance the folding beam",
+      "description": "A cylindrical counterweight on the lever helps offset the weight of the folding beam. Allow space above and beside the machine for the lever to move through its arc.",
+      "cmsTitle": "Counterweight and Upper Support",
+      "alt": "Cylindrical counterweight on a vertical lever above the green upper support bar",
+      "file": "manual-sheet-metal-folding-machine-counterweight-and-upper-support.webp",
+      "prototypeFile": "07-counterweight-and-upper-support.webp",
+      "checksum": "cab0c8b13100171d84d45a32f7a8e61d3fba3281d4f91ac2b4189ebdc98b6545"
+    }
+  ],
+  "parts": [
+    {
+      "title": "Aircraft Slat Skin",
+      "description": "The long folds run along the full profile. Measure the longest bend line and show both the tall flange and the narrow lip in section.",
+      "alt": "Long aluminum slat skin with a tall rear flange and a narrow folded lip along the near edge.",
+      "file": "aircraft-slat-skin.webp",
+      "prototypeFile": "08-aircraft-slat-skin.webp",
+      "checksum": "09db1684ace07e29dfee89dd077658614f404a35b8a19f7364d878d325b1aec1"
+    },
+    {
+      "title": "Vented Amplifier Enclosure",
+      "description": "The folded side walls sit close to the vents. Show the distance from the nearest opening to the fold line on your drawing.",
+      "alt": "Aluminum amplifier enclosure with vertical ventilation slots on one end and circular openings along the side.",
+      "file": "vented-amplifier-enclosure.webp",
+      "prototypeFile": "09-vented-amplifier-enclosure.webp",
+      "checksum": "f522df2fd7ca5a0b904bd802458c88b80291530b6e3dd0d7010f0ed90e6fc4b2"
+    },
+    {
+      "title": "Flanged Corner Bracket",
+      "description": "Two flanges meet at a corner relief. Mark the notch width and flange heights so the second fold can be checked for clearance.",
+      "alt": "Triangular metal bracket with two drilled flanges and a rounded relief notch where they meet.",
+      "file": "flanged-corner-bracket.webp",
+      "prototypeFile": "10-flanged-corner-bracket.webp",
+      "checksum": "e19fb42382d700002d082487ad803f781fe5f6f005fa2a3e18ade100bb9a69e9"
+    },
+    {
+      "title": "Eight-Sided Metal Die",
+      "description": "Fold lines divide the blank into triangular faces. The numbered openings are cut separately and the two halves are joined after folding.",
+      "alt": "Hollow eight-sided metal die with cutout numerals on its triangular faces.",
+      "file": "eight-sided-metal-die.webp",
+      "prototypeFile": "11-eight-sided-metal-die.webp",
+      "checksum": "46f6ce737f255be12a180c34cf4e3732af6b2952bb5766292950693b660bf29a"
+    },
+    {
+      "title": "Faceted Aluminum Panel Set",
+      "description": "The flange width changes along each tapered panel. Dimension both ends and mark each fold line on the flat pattern.",
+      "alt": "Four tapered aluminum panels aligned end to end, with angled folds running along their faces.",
+      "file": "faceted-aluminum-panel-set.webp",
+      "prototypeFile": "12-faceted-aluminum-panel-set.webp",
+      "checksum": "17b54f603482a1fdc937a411490a49e845228f703116e95fe95ea2b0a44a06c8"
+    },
+    {
+      "title": "Aluminum Battery Tray",
+      "description": "The raised sides stop at the corners. Include the tab positions and the inside width so the folding sequence can be reviewed.",
+      "alt": "Rectangular aluminum battery tray with raised sides, corner gaps and two pierced mounting tabs.",
+      "file": "aluminum-battery-tray.webp",
+      "prototypeFile": "13-aluminum-battery-tray.webp",
+      "checksum": "63ab25f687302d2132def10c9970ec26f5437c4c46fe457a3d980901a0a89294"
+    }
+  ],
+  "drawing": [
+    {
+      "title": "Sheet grade",
+      "description": "Specify the alloy or grade, temper, finish and actual thickness of the sheet."
+    },
+    {
+      "title": "Fold length",
+      "description": "Measure along the longest continuous fold. Include the full blank size for a handling check."
+    },
+    {
+      "title": "Target angle",
+      "description": "Show the finished inside angle, bend radius and tolerance on the section drawing."
+    },
+    {
+      "title": "Flange dimensions",
+      "description": "Mark the shortest flange, the return depth and the inside width of any channel."
+    },
+    {
+      "title": "Fold sequence",
+      "description": "Number the folds. Show which edges are already formed when the next fold starts."
+    },
+    {
+      "title": "Batch size",
+      "description": "Give the quantity per run and how often the profile changes. This helps compare manual and powered folding."
+    }
+  ],
+  "applications": [
+    {
+      "title": "Metal Roofing & Flashing",
+      "description": "Fold ridge caps to match the roof pitch and form drip edges to suit the eaves. For repairs, use an existing section as a template for the replacement flashing.",
+      "linkLabel": "Explore flashing and trim",
+      "href": "/applications/products/flashing-trim",
+      "alt": "Standing seam zinc roof with a ridge cap, skylight and matching gable trim in Waasmunster",
+      "shortTitle": "Roofing"
+    },
+    {
+      "title": "Architectural Cladding",
+      "description": "Form window reveal trims and corner angles from thin sheet. Adjust the width of each flange to fit the space between the window frame and the cladding.",
+      "linkLabel": "Explore facade panels",
+      "href": "/applications/products/aluminum-facade-panel",
+      "alt": "Grey aluminium cladding around recessed windows at the Tip Top Apartments in Melbourne",
+      "shortTitle": "Cladding"
+    },
+    {
+      "title": "HVAC Ductwork & Repair",
+      "description": "Fold galvanized closure strips to fit gaps in existing ductwork. A straight flange on a replacement access cover gives installers a flat edge for fasteners.",
+      "linkLabel": "Explore rectangular ductwork",
+      "href": "/applications/products/rectangular-duct",
+      "alt": "Large rectangular sheet metal ducts and elbows in a bright mechanical room",
+      "shortTitle": "Ductwork"
+    },
+    {
+      "title": "Commercial Kitchen Fit-Out",
+      "description": "Turn up the rear edge of a stainless steel worktop to create a splashback. Fold matching infill strips to close narrow gaps between adjacent counters.",
+      "linkLabel": "Explore kitchen equipment",
+      "href": "/applications/industries/commercial-kitchen-equipment",
+      "alt": "Stainless steel worktops, sinks and a ventilation canopy in the renovated Hof zu Wil kitchen",
+      "shortTitle": "Kitchens"
+    },
+    {
+      "title": "Electrical Enclosures",
+      "description": "Fold a return along the edge of a replacement cabinet cover to stiffen the sheet. Match the flange depth to the original cover so it clears the frame.",
+      "linkLabel": "Explore distribution cabinets",
+      "href": "/applications/products/lv-distribution-cabinet",
+      "alt": "A row of light grey low-voltage switchgear cabinets with metal access panels in an electrical room",
+      "shortTitle": "Enclosures"
+    },
+    {
+      "title": "Door Installation & Trim",
+      "description": "Bend L-shaped trim for the jambs and head of a door opening. Size each piece to cover the gap between the installed frame and the finished wall.",
+      "linkLabel": "Explore door frames",
+      "href": "/applications/products/door-frame",
+      "alt": "Metal-framed doors with vision panels along a white cleanroom corridor",
+      "shortTitle": "Door trim"
+    }
+  ],
+  "faq": [
+    {
+      "title": "Which WS model fits a 1,850 mm fold?",
+      "description": "WS-1.5X2000 is the shortest model that covers a continuous 1,850 mm fold. Its maximum fold length is 2,000 mm. Confirm the sheet grade and thickness before ordering."
+    },
+    {
+      "title": "Does the WS need electricity or compressed air?",
+      "description": "No. A handwheel and lever operate the WS manual sheet metal folding machine. Allow space for the blank, lever travel and removal of the finished part."
+    },
+    {
+      "title": "How thick a sheet can I fold by hand?",
+      "description": "All four WS models list 0.3–1.5 mm. The usable thickness depends on the grade, temper and length of the fold. Send those details for a capacity check."
+    },
+    {
+      "title": "Can I form a channel or a return flange?",
+      "description": "Check the side height and inside width together. The first flange must clear the upper tooling as the second fold forms, and the finished channel must lift out. A dimensioned end view helps verify both."
+    },
+    {
+      "title": "What does the 55° minimum bending angle mean?",
+      "description": "The WS specification table lists 55° as the minimum bending angle for every model. Mark the required finished angle and inside radius on the drawing. A sample helps account for springback."
+    },
+    {
+      "title": "How much floor space does the 2,000 mm model need?",
+      "description": "WS-1.5X2000 measures 2,680 × 800 × 1,320 mm and weighs 550 kg. Allow additional space for feeding the full sheet, moving the lever and taking out the folded part."
+    },
+    {
+      "title": "What changes between the 2,000 and 2,500 mm models?",
+      "description": "WS-1.5X2500 adds 500 mm of folding length and 500 mm of overall length. It weighs 600 kg, compared with 550 kg for WS-1.5X2000. Both list the same thickness range."
+    },
+    {
+      "title": "When should I consider a powered folder?",
+      "description": "Manual folding suits custom trim and short runs where dimensions change often. For repeated folds on similar parts, compare the pneumatic QWS or electric DWS using the same section drawing and batch quantity."
+    }
+  ],
+  "advantages": [
+    {
+      "title": "Manual control",
+      "description": "The operator controls beam travel and checks the first fold against the drawing before repeating it."
+    },
+    {
+      "title": "No electrical connection",
+      "description": "The hand-operated mechanism works in areas without a dedicated power outlet."
+    },
+    {
+      "title": "No compressed air",
+      "description": "The folder can work independently of the shop compressor and air lines."
+    },
+    {
+      "title": "Panel support",
+      "description": "The bed carries the broad face of the sheet as the beam lifts the flange."
+    },
+    {
+      "title": "Four working lengths",
+      "description": "Match the bed to the longest edge on the order, from short replacement covers to long roof trims."
+    },
+    {
+      "title": "One-off and short-run work",
+      "description": "Use a section from an existing installation to check the leg widths and angle of a replacement trim."
+    }
+  ]
+}

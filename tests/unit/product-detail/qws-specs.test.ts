@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { specificationCsv } from "@/lib/product-detail/qc11k";
-import { findQwsFit, qwsComparisonValues, qwsModels, qwsOverallLength } from "@/lib/product-detail/qws-specs";
+import { findRangedFolderFit, rangedFolderComparisonValues, qwsModels, rangedFolderOverallLength } from "@/lib/product-detail/qws-specs";
 
 const models = qwsModels({
   rows: [
@@ -18,12 +18,12 @@ describe("QWS selection and specifications", () => {
     [1.5, 1300.1, null],
     [1.51, 900, null],
   ])("checks thickness %f and length %f at full precision", (thickness, length, expected) => {
-    expect(findQwsFit(models, thickness, length)?.name ?? null).toBe(expected);
+    expect(findRangedFolderFit(models, thickness, length)?.name ?? null).toBe(expected);
   });
 
   it("displays the 680 mm cabinet dimension and preserves every original CSV value", () => {
-    expect(qwsComparisonValues(models[0])).toEqual(["QWS-1.5 x 1000", "0.3–1.5", "1,000", "60", "380", "1,650 × 680 × 1,350"]);
-    expect(qwsOverallLength(models[0])).toBe("1,650 mm");
+    expect(rangedFolderComparisonValues(models[0])).toEqual(["QWS-1.5 x 1000", "0.3–1.5", "1,000", "60", "380", "1,650 × 680 × 1,350"]);
+    expect(rangedFolderOverallLength(models[0])).toBe("1,650 mm");
     expect(specificationCsv([], [models[0].values])).toContain('"QWS-1.5 x 1000","60 deg","0.3-1.5 mm","1000 mm","380 kg","1650 x 680 x 1350mm"');
   });
 });
