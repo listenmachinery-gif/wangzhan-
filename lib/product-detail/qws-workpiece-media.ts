@@ -1,3 +1,4 @@
+import type { PrismaClient } from "@prisma/client";
 import { db } from "@/lib/db/client";
 import copy from "./qws-copy.json";
 import type { ProductDetailPageContent } from "./schema";
@@ -15,6 +16,7 @@ export function resolveQwsWorkpieceMedia(items: Workpiece[]) {
 export async function resolveFolderWorkpieceLibrary(
   items: Workpiece[],
   configuredSources: { title: string; file: string; prototypeFile: string; checksum: string; alt: string }[],
+  database: Pick<PrismaClient, "mediaAsset"> = db,
 ): Promise<Workpiece[]> {
   const unbound = items.filter((item) => !item.image && item.approvedImage !== "");
   const sources = configuredSources.filter(({ title }) =>
@@ -22,7 +24,7 @@ export async function resolveFolderWorkpieceLibrary(
   if (!sources.length) return items;
 
   const stems = sources.flatMap(({ file, prototypeFile }) => [fileStem(file), fileStem(prototypeFile)]);
-  const media = await db.mediaAsset.findMany({
+  const media = await database.mediaAsset.findMany({
     where: {
       lifecycleStatus: "ACTIVE",
       mimeType: { in: ["image/webp", "image/png", "image/jpeg", "image/avif"] },

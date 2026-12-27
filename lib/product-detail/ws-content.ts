@@ -18,11 +18,9 @@ const matchTitle = (left: string, right: string) =>
 type WsApplication = ProductDetailPageContent["sections"]["industry-applications"]["items"][number];
 
 export function wsApplicationMedia(item: WsApplication) {
-  if (item.approvedImage === "") return { ...item, image: "", photoCredit: undefined };
+  if (item.approvedImage === "") return { ...item, image: "" };
   const source = copy.applications.find(({ title }) => matchTitle(title, item.title));
-  const image = item.image;
-  return { ...item, image, imageAlt: item.imageAlt || source?.alt || "",
-    photoCredit: source?.publishedImage === image ? source.photoCredit : undefined };
+  return { ...item, imageAlt: item.imageAlt || source?.alt || "" };
 }
 
 export function materializeWs(content: ProductDetailPageContent): ProductDetailPageContent {

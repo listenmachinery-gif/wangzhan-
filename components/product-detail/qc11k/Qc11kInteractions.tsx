@@ -19,7 +19,7 @@ import { energyComparisonPair, energyCsv, energySpecHeaders, energyValues, ENERG
 
 type BrakeSelectorModel = (WE67KModel | WorktableBrakeModel) & { thickness: number; length: number };
 type Model = RangedFolderModel | DwsModel | HwsModel | PremiumShearModel | EnergyShearModel | FootShearModel | BrakeSelectorModel;
-type ApplicationStory = Qc11kStory & { href?: string; linkLabel?: string; shortTitle?: string; photoCredit?: { label: string; href: string } };
+type ApplicationStory = Qc11kStory & { href?: string; linkLabel?: string; shortTitle?: string };
 
 function isBrakeModel(model: Model): model is BrakeSelectorModel {
   return isWE67KModel(model) || isWorktableBrakeModel(model);
@@ -523,7 +523,6 @@ export function Qc11kInteractions({ children, modelTable, materials, faq, advant
         <div className="qc-wrap qc-zone">
           <p className="qc-overline"><span>05</span>{editorial.applications.eyebrow}</p>
           {applications.map((item, index) => <article key={item.key} hidden={application !== index}><h2>{item.title}</h2><p>{item.description}</p>{(brake || folder) && item.href ? <Link className="qc-inline qc-brake-industry-link" href={item.href}>{item.linkLabel || "View industry"} <ArrowUpRight size={16} /></Link> : null}
-            {item.src && item.photoCredit ? <div><a className="qc-photo-credit" href={item.photoCredit.href}>Photo source · {item.photoCredit.label}</a></div> : null}
           </article>)}
           {editorial.applications.description ? <p>{editorial.applications.description}</p> : null}
           {activeApplication ? <Pager label="application" count={applications.length} current={application} change={setApplication} /> : null}

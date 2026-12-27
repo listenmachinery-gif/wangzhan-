@@ -1,33 +1,55 @@
-import { db } from "@/lib/db/client";
+import type { PrismaClient } from "@prisma/client";
+import type { PageDocument } from "@/lib/page-builder/schema";
+import { productDetailPageContentSchema, type ProductDetailPageContent } from "./schema";
 import copy from "./ws-copy.json";
 import { resolveFolderWorkpieceLibrary } from "./qws-workpiece-media";
-import type { ProductDetailPageContent } from "./schema";
+import { WS_SLUG } from "./ws-specs";
 
 type Workpiece = ProductDetailPageContent["sections"]["material-versatility"]["items"][number];
+type MediaDatabase = Pick<PrismaClient, "mediaAsset">;
 
-export async function resolveWsWorkpieceMedia(items: Workpiece[]) {
-  const ids = items.flatMap(({ image, approvedImage }) => {
-    const id = /^\/api\/media\/([a-z0-9]+)$/i.exec(image)?.[1];
-    return id && approvedImage !== "" ? [id] : [];
-  });
-  const [libraryItems, boundAssets] = await Promise.all([
-    resolveFolderWorkpieceLibrary(items, copy.parts),
-    ids.length ? db.mediaAsset.findMany({
-      where: { id: { in: ids }, lifecycleStatus: "ACTIVE" },
-      select: { id: true, checksum: true, originalName: true },
-    }) : [],
-  ]);
-  return libraryItems.map((item, index) => {
-    if (item.approvedImage === "") return { ...item, image: "" };
-    const source = copy.parts.find(({ title }) => title.toLowerCase() === item.material.trim().toLowerCase());
-    if (!source || !item.image) return item;
-    if (items[index].image) {
-      const boundAsset = boundAssets.find(({ id }) => item.image === `/api/media/${id}`);
-      const matchesSource = boundAsset?.checksum === source.checksum
-        || [source.file, source.prototypeFile].some((name) => name.toLowerCase() === boundAsset?.originalName.toLowerCase());
-      return matchesSource ? { ...item, photoCredit: source.photoCredit } : item;
-    }
+export function resolveWsWorkpieceMedia(items: Workpiece[], database?: MediaDatabase) {
+  return resolveFolderWorkpieceLibrary(items, copy.parts, database);
+}
 
-    return { ...item, photoCredit: source.photoCredit };
-  });
+function reusePublishedImage<T extends { image: string; imageAlt: string; approvedImage?: string }>(
+  draft: T,
+  published: T | undefined,
+) {
+  if (draft.image || draft.approvedImage === "" || !published?.image || published.approvedImage === "") return draft;
+  return { ...draft, image: published.image, imageAlt: draft.imageAlt || published.imageAlt };
+}
+
+export async function syncWsDraftMedia(document: PageDocument, published: PageDocument | undefined, database: MediaDatabase): Promise<PageDocument> {
+  const node = document.nodes.find((entry) => entry.type === "PRODUCT_DETAIL_PAGE");
+  const content = productDetailPageContentSchema.safeParse(node?.content);
+  if (!node || !content.success || content.data.slug !== WS_SLUG) return document;
+
+  const publishedContent = productDetailPageContentSchema.safeParse(
+    published?.nodes.find((entry) => entry.type === "PRODUCT_DETAIL_PAGE")?.content,
+  );
+  const previous = publishedContent.success && publishedContent.data.productId === content.data.productId
+    ? publishedContent.data.sections : undefined;
+  const sections = content.data.sections;
+  const parts = sections["material-versatility"];
+  const applications = sections["industry-applications"];
+
+  const workpieces = await resolveWsWorkpieceMedia(parts.items.map((item) => reusePublishedImage(item,
+    previous?.["material-versatility"].items.find((entry) => entry.id === item.id || entry.material === item.material),
+  )), database);
+
+  return {
+    ...document,
+    nodes: document.nodes.map((entry) => entry.id === node.id ? {
+      ...entry, content: {
+        ...content.data, sections: {
+          ...sections,
+          "material-versatility": { ...parts, items: workpieces },
+          "industry-applications": { ...applications, items: applications.items.map((item) => reusePublishedImage(item,
+            previous?.["industry-applications"].items.find((entry) => entry.id === item.id || entry.title === item.title),
+          )) },
+        },
+      },
+    } : entry),
+  };
 }

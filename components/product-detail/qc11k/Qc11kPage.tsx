@@ -23,9 +23,7 @@ import { Qc11kImageView, Qc11kZoomableImage, Qc11kInteractions } from "./Qc11kIn
 
 import "./qc11k.css";
 
-type WorkpieceMedia = ProductDetailPageContent["sections"]["material-versatility"]["items"][number] & {
-  photoCredit?: { label: string; href: string };
-};
+type WorkpieceMedia = ProductDetailPageContent["sections"]["material-versatility"]["items"][number];
 
 export function Qc11kPage({ content: source, productName, email, workpieceMedia }: {
   content: ProductDetailPageContent;
@@ -107,7 +105,7 @@ export function Qc11kPage({ content: source, productName, email, workpieceMedia 
       applications={applications.items.map((item) => {
         if (ws) {
           const media = wsApplicationMedia(item);
-          return { ...card(media), shortTitle: wsApplicationTab(item.title), photoCredit: media.photoCredit };
+          return { ...card(media), shortTitle: wsApplicationTab(item.title) };
         }
         const image = !folder ? item.image : (dws || qws) ? item.approvedImage === item.image ? item.image : "" : hwsPublishedImage(item);
         return { ...card({ ...item, image }), shortTitle: qws ? qwsApplicationTab(item.title) : undefined };
@@ -145,7 +143,6 @@ export function Qc11kPage({ content: source, productName, email, workpieceMedia 
             {src ? <div className="qc-material-image"><Qc11kZoomableImage title={item.material} description={rangeFolder ? item.capability : undefined} item={{ key: item.id, src, alt: item.imageAlt }} /></div> : null}
             <h3>{item.material}</h3><p>{item.capability}</p>
             {item.limitations !== item.capability ? <p>{item.limitations}</p> : null}
-            {src && item.photoCredit ? <a className="qc-photo-credit" href={item.photoCredit.href}>Photo source · {item.photoCredit.label}</a> : null}
           </article>;
         })}</div>
         <div className="qc-options-foot"><p>{materials.note}</p>

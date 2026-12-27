@@ -62,11 +62,7 @@
       "alt": "Long aluminum slat skin with a tall rear flange and a narrow folded lip along the near edge.",
       "file": "aircraft-slat-skin.webp",
       "prototypeFile": "08-aircraft-slat-skin.webp",
-      "checksum": "09db1684ace07e29dfee89dd077658614f404a35b8a19f7364d878d325b1aec1",
-      "photoCredit": {
-        "label": "Greg’s Zenith CH 750 STOL Build Log",
-        "href": "https://gregsplane.blogspot.com/2017/02/got-skins.html"
-      }
+      "checksum": "09db1684ace07e29dfee89dd077658614f404a35b8a19f7364d878d325b1aec1"
     },
     {
       "title": "Vented Amplifier Enclosure",
@@ -74,11 +70,7 @@
       "alt": "Aluminum amplifier enclosure with vertical ventilation slots on one end and circular openings along the side.",
       "file": "vented-amplifier-enclosure.webp",
       "prototypeFile": "09-vented-amplifier-enclosure.webp",
-      "checksum": "f522df2fd7ca5a0b904bd802458c88b80291530b6e3dd0d7010f0ed90e6fc4b2",
-      "photoCredit": {
-        "label": "Dimitar Dimitrov · MIT CBA",
-        "href": "https://pub.cba.mit.edu/dimitar.dimitrov/blog/projects/metal_box/index.html"
-      }
+      "checksum": "f522df2fd7ca5a0b904bd802458c88b80291530b6e3dd0d7010f0ed90e6fc4b2"
     },
     {
       "title": "Flanged Corner Bracket",
@@ -86,11 +78,7 @@
       "alt": "Triangular metal bracket with two drilled flanges and a rounded relief notch where they meet.",
       "file": "flanged-corner-bracket.webp",
       "prototypeFile": "10-flanged-corner-bracket.webp",
-      "checksum": "e19fb42382d700002d082487ad803f781fe5f6f005fa2a3e18ade100bb9a69e9",
-      "photoCredit": {
-        "label": "Unimplemented Trap",
-        "href": "https://unimplementedtrap.com/box-pan-brake/"
-      }
+      "checksum": "e19fb42382d700002d082487ad803f781fe5f6f005fa2a3e18ade100bb9a69e9"
     },
     {
       "title": "Eight-Sided Metal Die",
@@ -98,11 +86,7 @@
       "alt": "Hollow eight-sided metal die with cutout numerals on its triangular faces.",
       "file": "eight-sided-metal-die.webp",
       "prototypeFile": "11-eight-sided-metal-die.webp",
-      "checksum": "46f6ce737f255be12a180c34cf4e3732af6b2952bb5766292950693b660bf29a",
-      "photoCredit": {
-        "label": "Masarah · MIT EECS / CBA",
-        "href": "https://fab.cba.mit.edu/classes/863.23/EECS/people/Masarah/week13/index.html"
-      }
+      "checksum": "46f6ce737f255be12a180c34cf4e3732af6b2952bb5766292950693b660bf29a"
     },
     {
       "title": "Faceted Aluminum Panel Set",
@@ -110,11 +94,7 @@
       "alt": "Four tapered aluminum panels aligned end to end, with angled folds running along their faces.",
       "file": "faceted-aluminum-panel-set.webp",
       "prototypeFile": "12-faceted-aluminum-panel-set.webp",
-      "checksum": "17b54f603482a1fdc937a411490a49e845228f703116e95fe95ea2b0a44a06c8",
-      "photoCredit": {
-        "label": "Danny Griffin & Inez Ow · MIT",
-        "href": "https://fab.cba.mit.edu/classes/865.24/people/danny/final.html"
-      }
+      "checksum": "17b54f603482a1fdc937a411490a49e845228f703116e95fe95ea2b0a44a06c8"
     },
     {
       "title": "Aluminum Battery Tray",
@@ -122,11 +102,7 @@
       "alt": "Rectangular aluminum battery tray with raised sides, corner gaps and two pierced mounting tabs.",
       "file": "aluminum-battery-tray.webp",
       "prototypeFile": "13-aluminum-battery-tray.webp",
-      "checksum": "63ab25f687302d2132def10c9970ec26f5437c4c46fe457a3d980901a0a89294",
-      "photoCredit": {
-        "label": "DOHC 16 VALVE",
-        "href": "https://kent-7.blogspot.com/2016/02/shorai.html"
-      }
+      "checksum": "63ab25f687302d2132def10c9970ec26f5437c4c46fe457a3d980901a0a89294"
     }
   ],
   "drawing": [
@@ -162,12 +138,7 @@
       "linkLabel": "Explore flashing and trim",
       "href": "/applications/products/flashing-trim",
       "alt": "Standing seam zinc roof with a ridge cap, skylight and matching gable trim in Waasmunster",
-      "shortTitle": "Roofing",
-      "publishedImage": "/api/media/cmy5h2bax00ai08jyizn84z0c",
-      "photoCredit": {
-        "label": "APOK · De Blende",
-        "href": "https://www.apok.be/fr-be/references/de-blende-installe-un-joint-debout-en-zinc-a-waasmunster"
-      }
+      "shortTitle": "Roofing"
     },
     {
       "title": "Architectural Cladding",
@@ -175,12 +146,7 @@
       "linkLabel": "Explore facade panels",
       "href": "/applications/products/aluminum-facade-panel",
       "alt": "Grey aluminium cladding around recessed windows at the Tip Top Apartments in Melbourne",
-      "shortTitle": "Cladding",
-      "publishedImage": "/api/media/cmy5h31bt000007jyq6lkwy58",
-      "photoCredit": {
-        "label": "Industry Cladding & Roofing",
-        "href": "https://www.industrycladding.com.au/project/tip-top-brunswick/"
-      }
+      "shortTitle": "Cladding"
     },
     {
       "title": "HVAC Ductwork & Repair",
@@ -188,12 +154,7 @@
       "linkLabel": "Explore rectangular ductwork",
       "href": "/applications/products/rectangular-duct",
       "alt": "Large rectangular sheet metal ducts and elbows in a bright mechanical room",
-      "shortTitle": "Ductwork",
-      "publishedImage": "/api/media/cmy5h3ulf000307jyd7bqcac2",
-      "photoCredit": {
-        "label": "Kropman",
-        "href": "https://kropman.nl/diensten"
-      }
+      "shortTitle": "Ductwork"
     },
     {
       "title": "Commercial Kitchen Fit-Out",
@@ -201,12 +162,7 @@
       "linkLabel": "Explore kitchen equipment",
       "href": "/applications/industries/commercial-kitchen-equipment",
       "alt": "Stainless steel worktops, sinks and a ventilation canopy in the renovated Hof zu Wil kitchen",
-      "shortTitle": "Kitchens",
-      "publishedImage": "/api/media/cmy5h4j5c000607jyehxpjc3y",
-      "photoCredit": {
-        "label": "Halton",
-        "href": "https://www.halton.com/references/hof-zu-wil-switzerland/"
-      }
+      "shortTitle": "Kitchens"
     },
     {
       "title": "Electrical Enclosures",
@@ -214,12 +170,7 @@
       "linkLabel": "Explore distribution cabinets",
       "href": "/applications/products/lv-distribution-cabinet",
       "alt": "A row of light grey low-voltage switchgear cabinets with metal access panels in an electrical room",
-      "shortTitle": "Enclosures",
-      "publishedImage": "/api/media/cmy5h7uyg002y08k3va1kfb0a",
-      "photoCredit": {
-        "label": "PGMM · © Michael Voit",
-        "href": "https://www.pgmm.com/de/leistungen/planen/elektrotechnik"
-      }
+      "shortTitle": "Enclosures"
     },
     {
       "title": "Door Installation & Trim",
@@ -227,12 +178,7 @@
       "linkLabel": "Explore door frames",
       "href": "/applications/products/door-frame",
       "alt": "Metal-framed doors with vision panels along a white cleanroom corridor",
-      "shortTitle": "Door trim",
-      "publishedImage": "/api/media/cmy5h8dfr00al08jyipcreiw1",
-      "photoCredit": {
-        "label": "Dagard · NCF",
-        "href": "https://www.notiziariochimicofarmaceutico.it/2016/07/12/dagard-forniture-camere-bianche/"
-      }
+      "shortTitle": "Door trim"
     }
   ],
   "faq": [

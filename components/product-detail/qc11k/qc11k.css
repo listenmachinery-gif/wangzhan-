@@ -449,11 +449,3 @@
   .qc11k[data-product-detail-page="manual-sheet-metal-folding-machine"] .qc-figures a { padding-inline-end: 0; }
   .qc11k[data-product-detail-page="manual-sheet-metal-folding-machine"] .qc-figures strong { white-space: nowrap; }
 }
-
-.qc11k[data-product-detail-page="manual-sheet-metal-folding-machine"] .qc-photo-credit {
-  display: inline-block;
-  margin-top: .45rem;
-  font-size: .75rem;
-  text-decoration: underline;
-  text-underline-offset: .18em;
-}
