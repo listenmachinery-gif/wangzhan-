@@ -20,20 +20,14 @@ export async function resolveWsWorkpieceMedia(items: Workpiece[]) {
   return libraryItems.map((item, index) => {
     if (item.approvedImage === "") return { ...item, image: "" };
     const source = copy.parts.find(({ title }) => title.toLowerCase() === item.material.trim().toLowerCase());
-    if (!source) return item;
+    if (!source || !item.image) return item;
     if (items[index].image) {
       const boundAsset = boundAssets.find(({ id }) => item.image === `/api/media/${id}`);
-      const matchesSource = item.image === `/products/ws-formed-parts/${source.file}`
-        || boundAsset?.checksum === source.checksum
+      const matchesSource = boundAsset?.checksum === source.checksum
         || [source.file, source.prototypeFile].some((name) => name.toLowerCase() === boundAsset?.originalName.toLowerCase());
       return matchesSource ? { ...item, photoCredit: source.photoCredit } : item;
     }
 
-    return {
-      ...item,
-      image: item.image || `/products/ws-formed-parts/${source.file}`,
-      imageAlt: item.imageAlt || source.alt,
-      photoCredit: source.photoCredit,
-    };
+    return { ...item, photoCredit: source.photoCredit };
   });
 }

@@ -20,7 +20,7 @@ type WsApplication = ProductDetailPageContent["sections"]["industry-applications
 export function wsApplicationMedia(item: WsApplication) {
   if (item.approvedImage === "") return { ...item, image: "", photoCredit: undefined };
   const source = copy.applications.find(({ title }) => matchTitle(title, item.title));
-  const image = item.image || source?.publishedImage || "";
+  const image = item.image;
   return { ...item, image, imageAlt: item.imageAlt || source?.alt || "",
     photoCredit: source?.publishedImage === image ? source.photoCredit : undefined };
 }
