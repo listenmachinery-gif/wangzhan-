@@ -4,7 +4,9 @@ import { cache } from "react";
 
 import { ProductViewTracker } from "@/components/analytics/ProductViewTracker";
 import { Qc11kPage } from "@/components/product-detail/qc11k/Qc11kPage";
-import { isPremiumShear } from "@/lib/product-detail/premium-shear-content";
+import { QWS_SLUG } from "@/lib/product-detail/qws-specs";
+import { resolveQwsWorkpieceMedia } from "@/lib/product-detail/qws-workpiece-media";
+import { isPremiumShear, materializePremiumShear } from "@/lib/product-detail/premium-shear-content";
 import { DEFAULT_NAVIGATION } from "@/lib/navigation/default-navigation";
 import { getSiteNavigationView } from "@/lib/repositories/site-navigation-view";
 import { PageRenderer } from "@/components/page-builder/PageRenderer";
@@ -62,6 +64,9 @@ export default async function ProductDetailPage({ params }: ProductDetailProps) 
 
   const premiumShear = isPremiumShear(page.content.slug);
   const email = premiumShear ? (await getSiteNavigationView()).navigation.footer?.email ?? DEFAULT_NAVIGATION.footer?.email ?? "" : "";
+  const qwsWorkpieces = page.content.slug === QWS_SLUG
+    ? await resolveQwsWorkpieceMedia(materializePremiumShear(page.content).sections["material-versatility"].items)
+    : undefined;
   return (
     <>
       <ProductViewTracker
@@ -70,7 +75,7 @@ export default async function ProductDetailPage({ params }: ProductDetailProps) 
         productName={page.product.name}
         productCategory={page.product.categoryName}
       />
-      {premiumShear ? <Qc11kPage content={page.content} productName={page.product.name} email={email} /> : <PageRenderer document={document} />}
+      {premiumShear ? <Qc11kPage content={page.content} productName={page.product.name} email={email} qwsWorkpieces={qwsWorkpieces} /> : <PageRenderer document={document} />}
     </>
   );
 }

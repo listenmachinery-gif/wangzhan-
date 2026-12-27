@@ -21,7 +21,12 @@ import { Qc11kImageView, Qc11kZoomableImage, Qc11kInteractions } from "./Qc11kIn
 
 import "./qc11k.css";
 
-export function Qc11kPage({ content: source, productName, email }: { content: ProductDetailPageContent; productName: string; email: string }) {
+export function Qc11kPage({ content: source, productName, email, qwsWorkpieces }: {
+  content: ProductDetailPageContent;
+  productName: string;
+  email: string;
+  qwsWorkpieces?: ProductDetailPageContent["sections"]["material-versatility"]["items"];
+}) {
   const content = materializePremiumShear(source);
   const sections = content.sections;
   const hws = content.slug === HWS_SLUG;
@@ -40,6 +45,7 @@ export function Qc11kPage({ content: source, productName, email }: { content: Pr
   const headers = qws ? qwsHeaders(specs) : dws ? dwsHeaders(specs) : hws ? hwsHeaders : torsion || nc ? worktableHeaders(nc) : brake ? we67kHeaders : foot ? footHeaders : electric ? energySpecHeaders : swingBeam ? qc12yHeaders : specHeaders;
   const family = qws ? "QWS" : dws ? "DWS" : hws ? "HWS" : nc ? "WC67Y" : torsion ? "WC67K" : brake ? "WE67K" : foot ? "Q11" : electric ? "Q11G" : swingBeam ? "QC12Y" : "QC11K";
   const materials = sections["material-versatility"];
+  const workpieces = qwsWorkpieces ?? materials.items;
   const machine = sections["product-details"];
   const quote = sections["request-a-quote"];
   const options = sections["optional-configurations"];
@@ -117,8 +123,8 @@ export function Qc11kPage({ content: source, productName, email }: { content: Pr
           <div><p className="qc-overline"><span>03</span>{materials.eyebrow}</p><h2>{materials.title}</h2></div>
           <p>{materials.description}</p>
         </div>
-        <div className="qc-options">{materials.items.map((item) => {
-          const src = (dws || qws) ? item.approvedImage === item.image ? item.image : "" : hwsPublishedImage(item);
+        <div className="qc-options">{workpieces.map((item) => {
+          const src = qws ? item.image : dws ? item.approvedImage === item.image ? item.image : "" : hwsPublishedImage(item);
           return <article key={item.id}>
             {src ? <div className="qc-material-image"><Qc11kZoomableImage title={item.material} description={qws ? item.capability : undefined} item={{ key: item.id, src, alt: item.imageAlt }} /></div> : null}
             <h3>{item.material}</h3><p>{item.capability}</p>

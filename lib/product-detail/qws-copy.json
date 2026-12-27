@@ -48,37 +48,49 @@
       "title": "Long Aluminum Mounting Rail",
       "description": "Long flanges stiffen the rail. Mark where the cutout interrupts the edge and how much material remains beside it.",
       "alt": "Long aluminum rail with narrow folded flanges, mounting holes and a central cutout.",
-      "file": "long-aluminum-mounting-rail.webp"
+      "file": "long-aluminum-mounting-rail.webp",
+      "prototypeFile": "08-long-aluminum-mounting-rail.webp",
+      "checksum": "f67a8f3bd5d4c9c0d0875c5de96bb4384862f516cb062b1c33abcf44c35cf7e7"
     },
     {
       "title": "Galvanized Steel Angle Flashing",
       "description": "One lengthwise fold forms the two faces of the flashing. Specify both leg widths and the finished angle.",
       "alt": "Galvanized steel flashing with a single lengthwise fold forming two flat faces.",
-      "file": "galvanized-steel-angle-flashing.webp"
+      "file": "galvanized-steel-angle-flashing.webp",
+      "prototypeFile": "09-galvanized-steel-angle-flashing.webp",
+      "checksum": "a4fb81eade11642a66016c662cb63f8ca9bfe3484d200974815e70b2367266b3"
     },
     {
       "title": "Rectangular HVAC Duct Section",
       "description": "Long corner folds shape the duct walls. Show the panel length and distinguish the corner folds from the end connections.",
       "alt": "Rectangular metal duct with long corner folds and flanges around both open ends.",
-      "file": "rectangular-hvac-duct-section.webp"
+      "file": "rectangular-hvac-duct-section.webp",
+      "prototypeFile": "10-rectangular-hvac-duct-section.webp",
+      "checksum": "d03d3554f525dcbaf7d8c0590c5d99509c79ac63098e4f062485c16c90e371b5"
     },
     {
       "title": "Folded Stainless Steel Channel",
       "description": "Two parallel folds raise the sides. Give the inside width and both flange heights to check clearance for the second fold.",
       "alt": "Stainless steel U-channel with a flat base and two parallel upright sides.",
-      "file": "folded-stainless-steel-channel.webp"
+      "file": "folded-stainless-steel-channel.webp",
+      "prototypeFile": "11-folded-stainless-steel-channel.webp",
+      "checksum": "3d92d0ba63cc51829522a10121ad64a008c7e66174d0bf42492d5da064fd5741"
     },
     {
       "title": "Sheet Metal Shield Cover",
       "description": "Short offsets place the mounting tabs below the main face. Dimension the offset depth and keep the rib locations visible.",
       "alt": "Formed steel shield cover with raised ribs, a rectangular opening and offset mounting tabs.",
-      "file": "sheet-metal-shield-cover.webp"
+      "file": "sheet-metal-shield-cover.webp",
+      "prototypeFile": "12-sheet-metal-shield-cover.webp",
+      "checksum": "f00a563f4128290be5369f280a2fca5e1e0cc754b33dacfb0c87565dd49914d5"
     },
     {
       "title": "Slotted Sensor Mounting Bracket",
       "description": "The step raises the mounting face above the base. Show the distance from the slots to the fold and the available clamping area.",
       "alt": "Small stainless steel sensor bracket with two elongated slots, a stepped bend and an upright tab.",
-      "file": "slotted-sensor-mounting-bracket.webp"
+      "file": "slotted-sensor-mounting-bracket.webp",
+      "prototypeFile": "13-slotted-sensor-mounting-bracket.webp",
+      "checksum": "f9b510f88e16e3c55f475cd41f9b43af6cd3bba586a8d71db6d08fce5d3d0070"
     }
   ],
   "drawing": [
