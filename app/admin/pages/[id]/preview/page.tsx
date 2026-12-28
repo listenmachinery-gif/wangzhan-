@@ -1,4 +1,4 @@
-import { materializeZysDocument } from "@/lib/product-detail/zys-content";
+import { materializeLaserDocument } from "@/lib/product-detail/zys-content";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -17,7 +17,7 @@ export default async function PageDraftPreview({ params }: { params: Promise<{ i
   const { id } = await params;
   try {
     const page = await new PageService().get(principal, id);
-    const document = materializeZysDocument(materializePremiumShearDocument(parsePageDocument(page.draftContent)));
+    const document = materializeLaserDocument(materializePremiumShearDocument(parsePageDocument(page.draftContent)));
     const context = page.slug.startsWith("series-") ? await getAdminCategoryPageContext({ slug: page.slug.slice("series-".length) }) : null;
     return <div className="-m-4 bg-white sm:-m-6 lg:-m-8"><div className="border-b bg-amber-50 px-5 py-3 text-sm font-semibold text-amber-900">草稿预览 · 不会被搜索引擎收录 · {page.name} v{page.version}</div>{context ? <CategoryPageTemplate document={document} context={context} /> : <PageRenderer document={document} />}</div>;
   }

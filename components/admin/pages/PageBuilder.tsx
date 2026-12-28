@@ -1,6 +1,6 @@
 "use client";
 
-import { materializeZysDocument } from "@/lib/product-detail/zys-content";
+import { materializeLaserDocument } from "@/lib/product-detail/zys-content";
 import { materializePremiumShearDocument } from "@/lib/product-detail/premium-shear-content";
 
 import {
@@ -602,7 +602,7 @@ export function PageBuilder({
         const latestDocument = clone(
           isCategoryPage
             ? parsed.data
-            : ensureSixAboutDeliveryProcesses(materializeZysDocument(materializePremiumShearDocument(parsed.data))),
+            : ensureSixAboutDeliveryProcesses(materializeLaserDocument(materializePremiumShearDocument(parsed.data))),
         );
 
         operationEpochRef.current += 1;

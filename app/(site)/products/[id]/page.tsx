@@ -1,5 +1,6 @@
 import { ZysPage } from "@/components/product-detail/zys/ZysPage";
 import { withZysContent } from "@/lib/product-detail/zys-content";
+import { ZYST_SLUG } from "@/lib/product-detail/zyst-schema";
 import { ZYS_SLUG } from "@/lib/product-detail/zys-schema";
 import { zysMetadata, zysStructuredData } from "@/lib/product-detail/zys-seo";
 import type { Metadata } from "next";
@@ -45,6 +46,7 @@ const loadUnifiedProductPage = cache(async (slug: string) => {
 export async function generateMetadata({ params }: ProductDetailProps): Promise<Metadata> {
   const { id } = await params;
   const page = await loadUnifiedProductPage(id);
+  if (page?.content.slug === ZYST_SLUG && page.content.zyst) return zysMetadata(page.content.zyst);
   if (page?.content.slug === ZYS_SLUG && page.content.zys) return zysMetadata(page.content.zys);
   return page ? productDetailMetadata(page.content, isPremiumShear(page.content.slug)) : {};
 }
@@ -54,13 +56,13 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
   const page = await loadUnifiedProductPage(id);
   if (!page) notFound();
 
-  if (page.content.slug === ZYS_SLUG && page.content.zys) {
+  const laser = page.content.slug === ZYST_SLUG ? page.content.zyst : page.content.slug === ZYS_SLUG ? page.content.zys : undefined;
+  if (laser) {
     const [query, { navigation }] = await Promise.all([searchParams, getSiteNavigationView()]);
-    const zys = page.content.zys;
     return <>
       <ProductViewTracker productId={page.product.id} productSlug={page.product.slug} productName={page.product.name} productCategory={page.product.categoryName} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(zysStructuredData(zys)).replace(/</g, "\\u003c") }} />
-      <ZysPage content={zys} productId={page.product.id} productName={page.product.name}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(zysStructuredData(laser)).replace(/</g, "\\u003c") }} />
+      <ZysPage content={laser} productId={page.product.id} productName={page.product.name}
         requestedModel={typeof query.model === "string" ? query.model : undefined}
         email={navigation.footer?.email ?? DEFAULT_NAVIGATION.footer?.email} />
     </>;

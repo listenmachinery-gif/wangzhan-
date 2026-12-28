@@ -9,7 +9,7 @@ export const ZYS_SECTIONS = [
 
 const text = z.string().max(4000);
 const path = z.string().max(2048).refine((url) => url === "" || /^\/(?![\/\\])|^https:\/\//i.test(url));
-const media = z.object({ image: path, alt: text });
+const media = z.object({ image: path, alt: text, width: z.number().int().positive().optional(), height: z.number().int().positive().optional() });
 const titled = media.extend({ title: text });
 const answer = z.object({ title: text, answer: text });
 
@@ -30,8 +30,8 @@ export const zysContentSchema = z.object({
   parts: z.array(titled.extend({ description: text, check: text, callout: z.enum(["", "gantry", "head", "guides", "bed"]).default("") })).min(1).max(20),
   samples: z.array(titled.extend({ id: text, description: text, category: text, featured: z.boolean() })).max(64)
     .refine((samples) => new Set(samples.map(({ id }) => id)).size === samples.length),
-  options: z.array(titled.extend({ kind: z.enum(["laser", "head"]), brand: text })).max(45),
-  industries: z.array(titled.extend({ description: text, typical: text, mobileImage: path })).max(24),
+  options: z.array(titled.extend({ kind: z.enum(["laser", "head"]), brand: text, alternate: media.optional() })).max(45),
+  industries: z.array(titled.extend({ description: text, typical: text, mobileImage: path, tubeParts: text.optional(), tab: text.optional() })).max(24),
   materials: z.array(answer).max(24),
   faq: z.array(answer.extend({ label: text, href: z.union([path, z.string().regex(/^#[a-z][a-z0-9-]*$/)]) })).max(24),
   seo: z.object({ title: text, description: text, robotsIndex: z.boolean() }),

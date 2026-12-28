@@ -1,8 +1,8 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Plus, X } from "lucide-react";
 import type { ZysContent, ZysSection } from "@/lib/product-detail/zys-schema";
 
-export type GalleryImage = { image: string; alt: string; title: string; description?: string; id?: string };
+export type GalleryImage = { image: string; alt: string; title: string; description?: string; id?: string; width?: number; height?: number; alternate?: { image: string; alt: string; width?: number; height?: number } };
 export type Gallery = { images: GalleryImage[]; index: number; type?: "sample" | "machine" };
 
 export function ZysHeading({ copy, index, children, intro = true }: {
@@ -20,10 +20,10 @@ export function Pick() {
   return <svg viewBox="0 0 20 20" aria-hidden="true" className="pick"><circle cx="10" cy="10" r="9" /><path d="M5.7 10.2l2.8 2.7 5.7-6" /></svg>;
 }
 
-export function ZysImage({ image, alt, eager = false, className }: { image: string; alt: string; eager?: boolean; className?: string }) {
+export function ZysImage({ image, alt, width, height, eager = false, className }: { image: string; alt: string; width?: number; height?: number; eager?: boolean; className?: string }) {
   // The supplied WebPs and CMS media URLs already point to delivery-ready assets.
   // eslint-disable-next-line @next/next/no-img-element
-  return image ? <img src={image} alt={alt} className={className} loading={eager ? "eager" : "lazy"} decoding="async" fetchPriority={eager ? "high" : undefined} /> : null;
+  return image ? <img src={image} alt={alt} width={width} height={height} className={className} loading={eager ? "eager" : "lazy"} decoding="async" fetchPriority={eager ? "high" : undefined} /> : null;
 }
 
 export function ZysDisclosure({ title, children, open, id }: { title: string; children: ReactNode; open?: boolean; id?: string }) {
@@ -37,17 +37,20 @@ export function ZysGallery({ gallery, setGallery, onSample, onMachine }: {
   onMachine(index: number): void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [alternate, setAlternate] = useState(false);
   const isOpen = gallery !== null;
   useEffect(() => {
     const element = dialog.current;
     if (isOpen && element && !element.open) element.showModal();
     if (!isOpen && element?.open) element.close();
+    if (!isOpen) setAlternate(false);
   }, [isOpen]);
   const item = gallery?.images[gallery.index];
   const shift = (offset: number) => {
     if (!gallery) return;
     const index = (gallery.index + offset + gallery.images.length) % gallery.images.length;
     if (gallery.type === "machine") onMachine(index);
+    setAlternate(false);
     setGallery({ ...gallery, index });
   };
   return <dialog ref={dialog} aria-label="Image gallery" onClose={() => setGallery(null)} onClick={(e) => {
@@ -58,9 +61,10 @@ export function ZysGallery({ gallery, setGallery, onSample, onMachine }: {
   }}>
     <button className="circle close" type="button" aria-label="Close gallery" onClick={() => setGallery(null)}><X className="icon" /></button>
     {item && gallery && <>
-      <div className="photo"><ZysImage {...item} /></div>
+      <div className="photo"><ZysImage {...(alternate && item.alternate ? item.alternate : item)} /></div>
       <div className="viewerInfo"><div><strong>{item.title}</strong>{item.description && <p>{item.description}</p>}</div>
         {gallery.type === "sample" && <button type="button" className="btn dark" onClick={() => onSample(item)}>Select for test cut <ArrowRight className="icon" /></button>}
+        {item.alternate && <button type="button" className="btn dark" onClick={() => setAlternate(!alternate)}>Other angle <ArrowRight className="icon" /></button>}
         {gallery.type === "machine" && <button type="button" className="btn dark" onClick={() => shift(1)}>Other angle <ArrowRight className="icon" /></button>}
       </div>
       {gallery.images.length > 1 && <div className="viewerBar">

@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import { productPublicUrl } from "@/lib/products/public-product-url";
-import { zysArea, zysNumber } from "./zys-content";
-import { ZYS_SLUG, type ZysContent } from "./zys-schema";
+import { isZyst, zysArea, zysNumber, zystSharedSpecs, type LaserContent } from "./zys-content";
+import { ZYS_SLUG } from "./zys-schema";
 
-const canonical = productPublicUrl(ZYS_SLUG);
+import { ZYST_SLUG } from "./zyst-schema";
+
+const canonicalFor = (content: LaserContent) => productPublicUrl(isZyst(content) ? ZYST_SLUG : ZYS_SLUG);
 const category = "https://www.zyroncnc.com/products/series/laser-cutting-machines";
 
-export function zysMetadata(content: ZysContent): Metadata {
+export function zysMetadata(content: LaserContent): Metadata {
+  const canonical = canonicalFor(content);
   const { title, description, robotsIndex } = content.seo;
   const index = robotsIndex && process.env.VERCEL_ENV !== "preview";
-  const images = content.views[0].image ? [{ url: new URL(content.views[0].image, canonical).href, alt: content.views[0].alt }] : [];
+  const images = content.views[0].image ? [{ url: new URL(content.views[0].image, canonical).href, alt: content.views[0].alt, width: content.views[0].width, height: content.views[0].height }] : [];
   return {
     title: { absolute: title },
     description,
@@ -20,7 +23,13 @@ export function zysMetadata(content: ZysContent): Metadata {
   };
 }
 
-export function zysStructuredData(content: ZysContent) {
+export function zysStructuredData(content: LaserContent) {
+  const canonical = canonicalFor(content);
+  const family = isZyst(content) ? "ZYST" : "ZYS";
+  const specs = isZyst(content) ? zystSharedSpecs(content.limits) : [
+    { label: "Laser power options", value: content.power.map(zysNumber.format).join(", ") + " W" },
+    ...content.specs,
+  ];
   const image = content.views.filter((view) => !!view.image).map((view) => new URL(view.image, canonical).href);
   const groupId = canonical + "#product-group";
   const trailId = canonical + "#breadcrumb";
@@ -42,21 +51,25 @@ export function zysStructuredData(content: ZysContent) {
       },
       {
         "@type": "ProductGroup", "@id": groupId, name: `${content.series} ${content.name}`,
-        productGroupID: "ZYS", variesBy: "https://schema.org/size", brand: { "@type": "Brand", name: "ZYRON" },
+        productGroupID: family, variesBy: "https://schema.org/size", brand: { "@type": "Brand", name: "ZYRON" },
         description: content.seo.description, ...(image.length ? { image } : {}),
         hasVariant: content.models.map((model, index) => ({
           "@type": "Product", "@id": variantIds[index], model: model.id, name: `${model.id} ${content.name}`,
           url: `${canonical}?model=${model.id}`, size: zysArea(model),
-          ...(model.views?.some((view) => view.image) ? { image: model.views.filter((view) => view.image).map((view) => new URL(view.image, canonical).href) } : {}),
+          ...("views" in model && model.views?.some((view) => view.image) ? { image: model.views.filter((view) => view.image).map((view) => new URL(view.image, canonical).href) } : {}),
           additionalProperty: [
             { label: "Working area", value: zysArea(model) },
-            { label: "Laser power options", value: content.power.map(zysNumber.format).join(", ") + " W" },
-            ...content.specs,
+            ...("xTravel" in model ? [
+              { label: "X-axis travel", value: zysNumber.format(model.xTravel) + " mm" },
+              { label: "Y-axis travel", value: zysNumber.format(model.yTravel) + " mm" },
+              { label: "Max. acceleration", value: model.acceleration.toFixed(1) + " g" },
+            ] : []),
+            ...specs,
           ].map(({ label, value }) => ({ "@type": "PropertyValue", name: label, value })),
         })),
       },
       {
-        "@type": "ItemList", "@id": canonical + "#models", name: "ZYS models",
+        "@type": "ItemList", "@id": canonical + "#models", name: `${family} models`,
         itemListElement: variantIds.map((id, index) => ({ "@type": "ListItem", position: index + 1, item: { "@id": id } })),
       },
     ],

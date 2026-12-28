@@ -1,0 +1,768 @@
+{
+  "name": "Sheet & Tube Fiber Laser Cutting Machine",
+  "series": "ZYST Series",
+  "copy": {
+    "product-details": {
+      "eyebrow": "Machine architecture",
+      "title": "Sheet bed & rotary chuck",
+      "description": "The ZYST combines a flat cutting table and a rotary tube chuck. Select a point to see how each part relates to your job."
+    },
+    "technical-specifications": {
+      "eyebrow": "Technical specifications",
+      "title": "Compare ZYST models",
+      "description": "Select a model for your quote. Working areas are shown to scale."
+    },
+    "test-cut": {
+      "eyebrow": "Cut samples",
+      "title": "Sheet & tube samples",
+      "description": "Find a feature that resembles your part. Open a sample to see what to inspect, then add it to a test cut request for your own material."
+    },
+    "optional-configurations": {
+      "eyebrow": "Configuration",
+      "title": "Laser sources & cutting heads",
+      "description": "Choose a source or head for a compatibility check. Confirm the power rating, machine interface and availability in your quotation."
+    },
+    "industry-applications": {
+      "eyebrow": "Industry applications",
+      "title": "From sheet and tube to assembly",
+      "description": "See how a sheet part and a tube member fit together in six common fabrication jobs."
+    },
+    "faq": {
+      "eyebrow": "Buying guide",
+      "title": "Before you order",
+      "description": ""
+    },
+    "request-a-quote": {
+      "eyebrow": "Contact sales",
+      "title": "Request a quote for",
+      "description": "Share your usual stock size, grade and batch quantity. Include the feature or finish that determines whether a part passes inspection."
+    }
+  },
+  "parts": [
+    {
+      "title": "Machine bed",
+      "description": "The bed supports the sheet and the motion system. Compare your heaviest full sheet with the load rating of the proposed table.",
+      "check": "Confirm the usable cutting area and sheet load.",
+      "image": "/_optimized/products/zys-series/fiber-laser-cutting-machine-bed.webp",
+      "alt": "Steel bed for a fiber laser cutting machine with three crossmembers, two guide rails and mounting feet.",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "title": "Linear guides & gearing",
+      "description": "The guide rails carry the moving axes. The rack and pinion convert rotation into linear travel across the sheet.",
+      "check": "Check hole spacing across the full blank.",
+      "image": "/_optimized/products/zys-series/linear-guide-rail-and-helical-gear.webp",
+      "alt": "A helical gear beside a linear guide rail with a carriage marked HIWIN.",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "title": "Aluminum gantry",
+      "description": "The gantry spans the cutting table and carries the cutting head. Its travel defines where the head can reach across the sheet.",
+      "check": "Confirm X and Y travel against the sheet layout.",
+      "image": "/_optimized/products/zys-series/aluminum-gantry-beam.webp",
+      "alt": "An aluminum gantry beam with two hollow sections visible at one end and mounting feet at both ends.",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "title": "CNC control panel",
+      "description": "The operator loads the cutting program and monitors the job at the machine. CAD/CAM compatibility and software licensing are separate questions.",
+      "check": "Confirm file formats and nesting software.",
+      "image": "/_optimized/products/zys-series/touchscreen-control-panel.webp",
+      "alt": "A vertical touchscreen showing a camera view above the laser cutting controls, with a metal tray below.",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "title": "Servo motors & drives",
+      "description": "The drives coordinate axis motion along the programmed contour. Small radii and repeated slots make useful test features.",
+      "check": "Compare complete part time on the same drawing.",
+      "image": "/_optimized/products/zys-series/servo-motors-and-drives.webp",
+      "alt": "Two servo motors with exposed shafts beside two ESTUN servo drives of different sizes.",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "title": "Laser cutting head",
+      "description": "The head focuses the beam and directs assist gas through the nozzle. The right configuration depends on the laser source and the workpiece.",
+      "check": "Confirm the head model and included consumables.",
+      "image": "/_optimized/products/zys-series/fiber-laser-cutting-heads.webp",
+      "alt": "Six fiber laser cutting heads arranged in two rows, with RayTools and OSPRI labels visible.",
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "hotspots": [
+    {
+      "title": "Rotary chuck",
+      "description": "Round tube Ø20–120 mm or square tube with sides of 20–80 mm. Specify tube length and wall thickness for a clamping review."
+    },
+    {
+      "title": "Sheet bed",
+      "description": "Match the table to your largest full sheet. For 6 m stock, the ZYST-6020 and ZYST-6025 differ by 500 mm in working width."
+    },
+    {
+      "title": "Cutting head",
+      "description": "Compare a flat contour with a tube opening. Ask for test cuts in your material grade at the sheet and wall thicknesses you use."
+    }
+  ],
+  "materials": [
+    {
+      "title": "Mild steel",
+      "answer": "For parts that will be painted, inspect the edge before cleaning. Check for oxide and dross on the underside."
+    },
+    {
+      "title": "Stainless steel",
+      "answer": "Specify the grade, finish and visible face. Check exposed edges for discoloration and the surrounding surface for marks."
+    },
+    {
+      "title": "Aluminum",
+      "answer": "Specify the alloy, temper and thickness. Measure the narrowest slot on the sample and examine both edges for burrs."
+    }
+  ],
+  "seo": {
+    "title": "ZYST Sheet & Tube Fiber Laser Cutting Machine | ZYRON",
+    "description": "Compare five ZYRON ZYST models for sheets from 3,000 × 1,500 to 8,000 × 2,500 mm, round tubes Ø20–120 mm and square tubes 20–80 mm. Laser power from 1 to 6 kW.",
+    "robotsIndex": true
+  },
+  "views": [
+    {
+      "image": "/_optimized/products/zyst-series/zyron-zyst-sheet-tube-fiber-laser-cutting-machine-chuck-side.webp",
+      "alt": "ZYRON ZYST sheet and tube fiber laser cutting machine with a rotary chuck on the left and a flat sheet bed on the right.",
+      "width": 1774,
+      "height": 887,
+      "title": "Chuck side"
+    },
+    {
+      "image": "/_optimized/products/zyst-series/zyron-zyst-sheet-tube-fiber-laser-cutting-machine-control-side.webp",
+      "alt": "Operator-side view of the ZYRON ZYST showing the control panel, slatted sheet bed and cable carrier.",
+      "width": 1312,
+      "height": 1199,
+      "title": "Operator side"
+    }
+  ],
+  "limits": {
+    "z_travel_mm": 120,
+    "laser_power_min_w": 1000,
+    "laser_power_max_w": 6000,
+    "max_travel_m_min": 100,
+    "positioning_accuracy_plus_minus_mm": 0.03,
+    "repeat_positioning_accuracy_plus_minus_mm": 0.02,
+    "round_tube_od_min_mm": 20,
+    "round_tube_od_max_mm": 120,
+    "square_tube_side_min_mm": 20,
+    "square_tube_side_max_mm": 80
+  },
+  "models": [
+    {
+      "id": "ZYST-3015",
+      "length": 3000,
+      "width": 1500,
+      "xTravel": 3050,
+      "yTravel": 1530,
+      "acceleration": 1.0
+    },
+    {
+      "id": "ZYST-4020",
+      "length": 4000,
+      "width": 2000,
+      "xTravel": 4050,
+      "yTravel": 2030,
+      "acceleration": 0.9
+    },
+    {
+      "id": "ZYST-6020",
+      "length": 6000,
+      "width": 2000,
+      "xTravel": 6050,
+      "yTravel": 2030,
+      "acceleration": 0.9
+    },
+    {
+      "id": "ZYST-6025",
+      "length": 6000,
+      "width": 2500,
+      "xTravel": 6050,
+      "yTravel": 2530,
+      "acceleration": 0.8
+    },
+    {
+      "id": "ZYST-8025",
+      "length": 8000,
+      "width": 2500,
+      "xTravel": 8100,
+      "yTravel": 2550,
+      "acceleration": 0.8
+    }
+  ],
+  "options": [
+    {
+      "image": "/_optimized/products/zys-series/raycus-rfl-c3000-fiber-laser-source.webp",
+      "alt": "Raycus RFL-C3000 fiber laser source with a blue housing, white front panel and yellow fiber cable.",
+      "width": 1200,
+      "height": 1200,
+      "title": "RFL-C3000",
+      "brand": "Raycus",
+      "kind": "laser"
+    },
+    {
+      "image": "/_optimized/products/zys-series/maxphotonics-mfsc-3000c-fiber-laser-source.webp",
+      "alt": "Maxphotonics MFSC-3000C fiber laser source with a silver housing, two front handles and a coiled yellow cable.",
+      "width": 1024,
+      "height": 1024,
+      "title": "MFSC-3000C",
+      "brand": "Maxphotonics",
+      "kind": "laser",
+      "alternate": {
+        "image": "/_optimized/products/zyst-series/zyst-maxphotonics-mfsc-3000c-fiber-laser-source-front.webp",
+        "alt": "Front view of a Maxphotonics MFSC-3000C fiber laser source with a silver panel and yellow delivery fiber.",
+        "width": 1000,
+        "height": 1000
+      }
+    },
+    {
+      "image": "/_optimized/products/zys-series/ipg-ylr-3000-fiber-laser-source.webp",
+      "alt": "IPG YLR-3000 fiber laser source with a dark housing and yellow fiber cable coiled on top.",
+      "width": 750,
+      "height": 750,
+      "title": "YLR-3000",
+      "brand": "IPG Photonics",
+      "kind": "laser"
+    },
+    {
+      "image": "/_optimized/products/zys-series/raycus-rfl-c3000s-hp-fiber-laser-source-front.webp",
+      "alt": "Raycus RFL-C3000S-HP fiber laser source with a white front panel, two handles and a dark blue cover.",
+      "width": 1797,
+      "height": 1692,
+      "title": "RFL-C3000S-HP",
+      "brand": "Raycus",
+      "kind": "laser"
+    },
+    {
+      "image": "/_optimized/products/zys-series/ipg-ylr-3000-sm-fiber-laser-source-front.webp",
+      "alt": "IPG YLR-3000-SM single-mode fiber laser source with a blue stripe across the black front grille.",
+      "width": 850,
+      "height": 850,
+      "title": "YLR-3000-SM",
+      "brand": "IPG Photonics",
+      "kind": "laser"
+    },
+    {
+      "image": "/_optimized/products/zys-series/raytools-bm110-laser-cutting-head.webp",
+      "alt": "RayTools BM110 fiber laser cutting head with a silver housing and green Beam Motion label.",
+      "width": 800,
+      "height": 800,
+      "title": "BM110",
+      "brand": "RayTools",
+      "kind": "head"
+    },
+    {
+      "image": "/_optimized/products/zys-series/boci-blt442-laser-cutting-head.webp",
+      "alt": "BOCI BLT442 laser cutting head with a black housing, silver nozzle assembly and copper tip.",
+      "width": 800,
+      "height": 800,
+      "title": "BLT442",
+      "brand": "BOCI",
+      "kind": "head"
+    },
+    {
+      "image": "/_optimized/products/zys-series/ospri-lc40-laser-cutting-head.webp",
+      "alt": "OSPRI LC40 autofocus cutting head with silver panels, a red insert and a copper nozzle tip.",
+      "width": 800,
+      "height": 800,
+      "title": "LC40",
+      "brand": "OSPRI",
+      "kind": "head"
+    },
+    {
+      "image": "/_optimized/products/zys-series/wsx-nc63a-laser-cutting-head.webp",
+      "alt": "WSX NC63A fiber laser cutting head with a blue WSX logo, side fittings and a long nozzle assembly.",
+      "width": 800,
+      "height": 800,
+      "title": "NC63A",
+      "brand": "WSX",
+      "kind": "head"
+    },
+    {
+      "image": "/_optimized/products/zys-series/precitec-procutter-2-0-laser-cutting-head.webp",
+      "alt": "Precitec ProCutter 2.0 laser cutting head with two blue ports and a copper nozzle.",
+      "width": 800,
+      "height": 800,
+      "title": "ProCutter 2.0",
+      "brand": "Precitec",
+      "kind": "head"
+    },
+    {
+      "image": "/_optimized/products/zys-series/ipg-ipgcut-d30-laser-cutting-head.webp",
+      "alt": "IPG Photonics IPGCut-D30 cutting head with blue labels and X and Y adjustment controls.",
+      "width": 800,
+      "height": 800,
+      "title": "IPGCut-D30",
+      "brand": "IPG Photonics",
+      "kind": "head"
+    },
+    {
+      "image": "/_optimized/products/zys-series/hans-focus-hc12-laser-cutting-head.webp",
+      "alt": "Han’s Focus HC12 laser cutting head with a tall silver housing and blue markings.",
+      "width": 800,
+      "height": 800,
+      "title": "HC12",
+      "brand": "Han’s Focus",
+      "kind": "head"
+    },
+    {
+      "image": "/_optimized/products/zys-series/coherent-cut12-laser-cutting-head.webp",
+      "alt": "Coherent CUT12 flat sheet laser cutting head with a black housing and status indicators.",
+      "width": 800,
+      "height": 800,
+      "title": "CUT12",
+      "brand": "Coherent",
+      "kind": "head"
+    },
+    {
+      "image": "/_optimized/products/zys-series/laser-mechanisms-fibercut-2d-laser-cutting-head.webp",
+      "alt": "Laser Mechanisms FiberCUT 2D cutting head with a cylindrical body, red controls and a side mounting bracket.",
+      "width": 800,
+      "height": 800,
+      "title": "FiberCUT 2D",
+      "brand": "Laser Mechanisms",
+      "kind": "head"
+    }
+  ],
+  "industries": [
+    {
+      "image": "/_optimized/products/zyst-series/zyst-strength-training-squat-racks-desktop.webp",
+      "alt": "Black steel squat racks with adjustable bar supports and colored weight plates at Third Space Soho in London",
+      "width": 1500,
+      "height": 900,
+      "title": "Fitness Equipment",
+      "description": "Cut height adjustment holes in the square tube uprights of a squat rack. Base plates and gussets cut from steel sheet reinforce the frame at each foot.",
+      "typical": "Base plates and gussets",
+      "tubeParts": "Square tube uprights and crossbars",
+      "mobileImage": "/_optimized/products/zyst-series/zyst-strength-training-squat-racks-mobile.webp",
+      "tab": "Fitness"
+    },
+    {
+      "image": "/_optimized/products/zyst-series/zyst-stainless-steel-kitchen-workstations-desktop.webp",
+      "alt": "Stainless steel worktops with square tube legs and overhead shelves in a bright commercial kitchen",
+      "width": 1500,
+      "height": 900,
+      "title": "Commercial Kitchen Equipment",
+      "description": "Cut stainless steel sheet for worktops and undershelves, including corner notches that fit around the legs. Cut square tubing to length for the legs and shelf supports.",
+      "typical": "Worktop and undershelf blanks",
+      "tubeParts": "Square tube legs and shelf supports",
+      "mobileImage": "/_optimized/products/zyst-series/zyst-stainless-steel-kitchen-workstations-mobile.webp",
+      "tab": "Commercial kitchens"
+    },
+    {
+      "image": "/_optimized/products/zyst-series/zyst-modular-metal-shelving-showroom-desktop.webp",
+      "alt": "Chrome tube frames with white cabinets and a yellow display panel in the USM Hamburg showroom",
+      "width": 1500,
+      "height": 900,
+      "title": "Metal Furniture & Displays",
+      "description": "Modular display units pair round tube frames with sheet metal shelves, doors and back panels. When a bay gets wider, adjust the rail lengths and panel widths together.",
+      "typical": "Shelves, door panels and back panels",
+      "tubeParts": "Round tube posts and rails",
+      "mobileImage": "/_optimized/products/zyst-series/zyst-modular-metal-shelving-showroom-mobile.webp",
+      "tab": "Furniture"
+    },
+    {
+      "image": "/_optimized/products/zyst-series/zyst-beverage-conveyor-production-line-desktop.webp",
+      "alt": "Curved conveyors with stainless steel side plates and turquoise guide rails in a beverage plant",
+      "width": 1500,
+      "height": 900,
+      "title": "Conveyor Systems",
+      "description": "Match the mounting holes in the tubular frame to the slotted guide brackets. The slots let installers adjust the guide rails for different bottle sizes.",
+      "typical": "Side plates and slotted guide brackets",
+      "tubeParts": "Legs and crossmembers",
+      "mobileImage": "/_optimized/products/zyst-series/zyst-beverage-conveyor-production-line-mobile.webp",
+      "tab": "Conveyors"
+    },
+    {
+      "image": "/_optimized/products/zyst-series/zyst-architectural-perforated-steel-railings-desktop.webp",
+      "alt": "White steel railing panels with geometric cutouts and a sloping handrail beside dark stair treads",
+      "width": 1500,
+      "height": 900,
+      "title": "Stairs & Railings",
+      "description": "Cut handrail tubes and posts to suit each flight of stairs. Shape patterned steel panels to the same slope so their upper edges run parallel to the handrail.",
+      "typical": "Decorative infill panels and mounting plates",
+      "tubeParts": "Handrail tubes and posts",
+      "mobileImage": "/_optimized/products/zyst-series/zyst-architectural-perforated-steel-railings-mobile.webp",
+      "tab": "Railings"
+    },
+    {
+      "image": "/_optimized/products/zyst-series/zyst-agricultural-seedbed-cultivator-desktop.webp",
+      "alt": "A green tractor pulling a wide blue seedbed cultivator across a field",
+      "width": 1500,
+      "height": 900,
+      "title": "Agricultural Machinery",
+      "description": "Locate holes in frame members and mounting lugs from the same drawing datum. Check the bolt pattern before welding the assembly.",
+      "typical": "Mounting lugs and gussets",
+      "tubeParts": "Frame crossmembers and braces",
+      "mobileImage": "/_optimized/products/zyst-series/zyst-agricultural-seedbed-cultivator-mobile.webp",
+      "tab": "Agriculture"
+    }
+  ],
+  "faq": [
+    {
+      "title": "What can the ZYST Series cut?",
+      "answer": "Each ZYST combines a sheet bed with a rotary chuck for round and square tubes. All five models cover round tubes with an outside diameter of 20–120 mm and square tubes with an outer side length of 20–80 mm.",
+      "label": "",
+      "href": ""
+    },
+    {
+      "title": "Which model fits a 6,000 mm sheet?",
+      "answer": "Choose the ZYST-6020 for a 6,000 × 2,000 mm sheet or the ZYST-6025 for 6,000 × 2,500 mm. The ZYST-8025 also accommodates both formats. Allow for nesting margins and check sheet weight.",
+      "label": "",
+      "href": ""
+    },
+    {
+      "title": "Does a longer table take longer tubes?",
+      "answer": "The model number refers to the sheet working area. For a tube order, specify stock length, finished length, profile, wall thickness and weight. Confirm the feed length, supports and remaining offcut in the quotation.",
+      "label": "",
+      "href": ""
+    },
+    {
+      "title": "What laser power do I need?",
+      "answer": "The series spans 1,000 to 6,000 W. Supply your material grade, sheet thickness, tube wall thickness and target edge finish. Compare test cuts and cycle times for your regular parts before choosing a source.",
+      "label": "",
+      "href": ""
+    },
+    {
+      "title": "How do I compare production times?",
+      "answer": "The 100 m/min figure describes maximum travel speed. Time a complete batch, including loading, piercing, profile cutting, unloading and the change between sheet and tube jobs.",
+      "label": "",
+      "href": ""
+    },
+    {
+      "title": "What should I send for a test cut?",
+      "answer": "Send a dimensioned sheet drawing and a tube drawing. Mark the smallest hole, a critical edge and any feature where the parts meet. Specify the tolerance at the joint and how you plan to inspect it.",
+      "label": "",
+      "href": ""
+    }
+  ],
+  "samples": [
+    {
+      "image": "/_optimized/products/zys-series/DSC_0071.webp",
+      "alt": "Circular sheet metal blank with a grid of square openings and four toothed tabs around the rim.",
+      "width": 1254,
+      "height": 1254,
+      "id": "DSC_0071",
+      "title": "Square-hole array",
+      "category": "Sheet parts",
+      "description": "Check the distance between the first and last rows and the narrow webs between openings.",
+      "featured": true
+    },
+    {
+      "image": "/_optimized/products/zys-series/DSC_0073.webp",
+      "alt": "Gold-colored fan with floral cutouts, narrow spokes and a scalloped rim.",
+      "width": 1254,
+      "height": 1254,
+      "id": "DSC_0073",
+      "title": "Openwork fan",
+      "category": "Sheet parts",
+      "description": "Inspect the narrowest spokes and the points where small contours meet.",
+      "featured": true
+    },
+    {
+      "image": "/_optimized/products/zyst-series/laser-cut-square-tube-angled-joint.webp",
+      "alt": "Two square tubes fitted at an angle into notches in a horizontal square tube.",
+      "width": 1254,
+      "height": 1254,
+      "id": "T-01",
+      "title": "Angled tube joints",
+      "category": "Square tube",
+      "description": "Check the joint angles and the gaps between mating faces before welding.",
+      "featured": true
+    },
+    {
+      "image": "/_optimized/products/zyst-series/laser-cut-round-tube-saddle-notches.webp",
+      "alt": "Long round tube with a row of curved notches and a saddle-shaped cut at the end.",
+      "width": 1254,
+      "height": 1254,
+      "id": "T-15",
+      "title": "Saddle notches",
+      "category": "Round tube",
+      "description": "Check notch spacing and test the end profile against the mating tube.",
+      "featured": true
+    },
+    {
+      "image": "/_optimized/products/zys-series/DSC_0069.webp",
+      "alt": "Dark metal profile shaped like the number 30, with the cut face visible along the outside curve.",
+      "width": 1254,
+      "height": 1254,
+      "id": "DSC_0069",
+      "title": "Curved cut face",
+      "category": "Sheet parts",
+      "description": "Inspect the curved cut face and the underside of the inner opening before deburring.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zys-series/DSC_0074.webp",
+      "alt": "Circular metal blank with evenly spaced holes around the rim and a fine lattice at the center.",
+      "width": 1254,
+      "height": 1254,
+      "id": "DSC_0074",
+      "title": "Radial hole pattern",
+      "category": "Sheet parts",
+      "description": "Check the hole positions from the center of the disc and inspect the thin radial webs.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zys-series/DSC_0080.webp",
+      "alt": "Shaped metal plate with elongated slots around a raised field of honeycomb openings.",
+      "width": 1254,
+      "height": 1254,
+      "id": "DSC_0080",
+      "title": "Slots and perforations",
+      "category": "Sheet parts",
+      "description": "Measure slot width on the flat blank and specify any forming operations separately.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zys-series/DSC_0081.webp",
+      "alt": "Metal profile shaped like the number 40 with a triangular cutout and a curved inner edge.",
+      "width": 1254,
+      "height": 1254,
+      "id": "DSC_0081",
+      "title": "Inner profiles",
+      "category": "Sheet parts",
+      "description": "Compare the straight cut face with the inner curve and check the inside corners.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zys-series/DSC_0070.webp",
+      "alt": "Dark metal profile shaped like the number 35 with a straight upper edge and curved lower sections.",
+      "width": 1254,
+      "height": 1254,
+      "id": "DSC_0070",
+      "title": "Straight and curved",
+      "category": "Sheet parts",
+      "description": "Inspect the transition from straight to curved sections and check the ends of the open contours.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zys-series/DSC_0072.webp",
+      "alt": "Gold-colored sheet metal ornament with the Chinese character for good fortune surrounded by floral cutouts.",
+      "width": 1254,
+      "height": 1254,
+      "id": "DSC_0072",
+      "title": "Decorative lettering",
+      "category": "Sheet parts",
+      "description": "Check the thin connections between the character and the decorative border.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zys-series/DSC_0084.webp",
+      "alt": "Upright gold-colored fan with a pierced outer rim, floral motifs and narrow radial openings.",
+      "width": 1254,
+      "height": 1254,
+      "id": "DSC_0084",
+      "title": "Scalloped rim",
+      "category": "Sheet parts",
+      "description": "Check the openings along the scalloped edge and the spacing of the radial cuts.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zys-series/DSC_0082.webp",
+      "alt": "Butterfly model assembled from metal profiles with long slots in the wings.",
+      "width": 1254,
+      "height": 1254,
+      "id": "DSC_0082",
+      "title": "Openwork wings",
+      "category": "Assemblies",
+      "description": "Check the narrow strips between wing slots and the fit of the center joint.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zys-series/DSC_0083.webp",
+      "alt": "Metal insect model with a segmented body and pierced wings assembled from cut sheet pieces.",
+      "width": 1254,
+      "height": 1254,
+      "id": "DSC_0083",
+      "title": "Interlocking profiles",
+      "category": "Assemblies",
+      "description": "Test the interlocking body sections against the specified sheet thickness.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zys-series/DSC_0088.webp",
+      "alt": "Bird assembled from metal profiles with layered wings and a spherical openwork stand.",
+      "width": 1254,
+      "height": 1254,
+      "id": "DSC_0088",
+      "title": "Layered wings",
+      "category": "Assemblies",
+      "description": "Check the fit of the individual wing sections before final assembly.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zys-series/DSC_0086.webp",
+      "alt": "Dark metal scorpion model assembled from cut parts with large pincers and a curved segmented tail.",
+      "width": 1254,
+      "height": 1254,
+      "id": "DSC_0086",
+      "title": "Segmented tail",
+      "category": "Assemblies",
+      "description": "Check the mating slots along the tail and the alignment of the two pincers.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zys-series/DSC_0079.webp",
+      "alt": "Four-legged animal skeleton assembled from dark metal ribs, leg pieces and a central spine.",
+      "width": 1254,
+      "height": 1254,
+      "id": "DSC_0079",
+      "title": "Interlocking ribs",
+      "category": "Assemblies",
+      "description": "Check rib spacing and how each slot fits the central spine.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zys-series/DSC_0078.webp",
+      "alt": "Metal palm tree assembled from serrated leaf profiles, a narrow trunk and a cross-shaped base.",
+      "width": 1254,
+      "height": 1254,
+      "id": "DSC_0078",
+      "title": "Slotted base",
+      "category": "Assemblies",
+      "description": "Check the depth and width of the base slots before fitting the two pieces together.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zys-series/DSC_0075.webp",
+      "alt": "Dark dragon model assembled from layered sheet metal profiles with pointed wings and a long tail.",
+      "width": 1254,
+      "height": 1254,
+      "id": "DSC_0075",
+      "title": "Layered silhouette",
+      "category": "Assemblies",
+      "description": "Inspect the pointed ends and the fit between adjoining layers before finishing.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zys-series/DSC_0087.webp",
+      "alt": "Dark metal stand with stacked rows of cut spiral shapes around a center post.",
+      "width": 1254,
+      "height": 1254,
+      "id": "DSC_0087",
+      "title": "Spiral profiles",
+      "category": "Assemblies",
+      "description": "Check the narrow ends of the spirals and the clearance between adjacent turns.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zys-series/DSC_0085.webp",
+      "alt": "Long skeletal model assembled from repeated dark metal ribs, flippers and open jaws.",
+      "width": 1254,
+      "height": 1254,
+      "id": "DSC_0085",
+      "title": "Repeated sections",
+      "category": "Assemblies",
+      "description": "Test the fit of the repeated slots with the actual sheet thickness.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zyst-series/laser-cut-round-tube-window-cutouts.webp",
+      "alt": "Round tube with two rectangular windows cut into different sides of the wall.",
+      "width": 1254,
+      "height": 1254,
+      "id": "T-02",
+      "title": "Rectangular windows",
+      "category": "Round tube",
+      "description": "Measure the window length and check the angular position of each opening from a common datum.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zyst-series/laser-cut-round-tube-perforated-patterns.webp",
+      "alt": "Four upright round tubes with diagonal rows of holes and densely perforated bands.",
+      "width": 1254,
+      "height": 1254,
+      "id": "T-13",
+      "title": "Perforated tubes",
+      "category": "Round tube",
+      "description": "Measure hole spacing along the tube and around its circumference.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zyst-series/laser-cut-round-tube-angled-end-face.webp",
+      "alt": "Short round tube with an oblique cut that exposes the wall around the opening.",
+      "width": 1254,
+      "height": 1254,
+      "id": "T-04",
+      "title": "Angled end",
+      "category": "Round tube",
+      "description": "Check the end angle against the drawing and inspect the inner rim for burrs.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zyst-series/laser-cut-round-tube-interlocking-cuts.webp",
+      "alt": "Round tube with interlocking curved cuts and repeated T-shaped openings around the wall.",
+      "width": 1254,
+      "height": 1254,
+      "id": "T-06",
+      "title": "Interlocking cuts",
+      "category": "Round tube",
+      "description": "Check the cut width at the tightest curves and the orientation of the T-shaped openings.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zyst-series/laser-cut-round-tube-slots-perforations.webp",
+      "alt": "Round tube samples with slotted ends, rows of holes and mesh-like perforations.",
+      "width": 1254,
+      "height": 1254,
+      "id": "T-12",
+      "title": "Slots and holes",
+      "category": "Round tube",
+      "description": "Inspect the ends of the slots and the remaining material between perforations.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zyst-series/laser-cut-tube-frame-corner-tabs.webp",
+      "alt": "Four-sided metal tube frame with mitered corners and interlocking round tabs at the joints.",
+      "width": 1254,
+      "height": 1254,
+      "id": "T-07",
+      "title": "Mitered Tube Frame with Interlocking Tabs",
+      "category": "Square tube",
+      "description": "Check corner fit and whether the round tabs sit flush before joining the frame.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zyst-series/laser-cut-tube-v-notch-corner.webp",
+      "alt": "Two hollow metal tube sections showing an open V-notch and a formed right-angle corner, with round holes and square cutouts.",
+      "width": 1254,
+      "height": 1254,
+      "id": "T-10",
+      "title": "V-Notched Tube Corner",
+      "category": "Square tube",
+      "description": "Compare the notch with the formed corner and check hole locations from the joint.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zyst-series/laser-cut-tube-slots-and-holes.webp",
+      "alt": "Long hollow metal tube with an angled open end, elongated slots and round holes on adjacent faces.",
+      "width": 1254,
+      "height": 1254,
+      "id": "T-09",
+      "title": "Slotted Tube with Round Holes",
+      "category": "Square tube",
+      "description": "Check both external dimensions and measure hole and slot positions from the angled end.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zyst-series/laser-cut-mixed-tube-profiles.webp",
+      "alt": "Group of round and rectangular metal tube samples with round and square openings, slots and shaped ends.",
+      "width": 1254,
+      "height": 1254,
+      "id": "T-16",
+      "title": "Mixed Tube Cutout Samples",
+      "category": "Square tube",
+      "description": "Compare the opening shapes and edge finish on each profile. Ask for a review of the exact cross section.",
+      "featured": false
+    }
+  ],
+  "dataSheet": "/_optimized/products/zyst-series/ZYST-Series-Datasheet.pdf"
+}

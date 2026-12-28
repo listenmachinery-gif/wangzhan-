@@ -1,3 +1,4 @@
+import { zystContentSchema } from "./zyst-schema";
 import { zysContentSchema } from "./zys-schema";
 import { z } from "zod";
 
@@ -58,6 +59,7 @@ export const productDetailPageContentSchema = z.object({
   schemaVersion: z.literal(1),
   premiumShear: z.literal(true).optional(),
   zys: zysContentSchema.optional(),
+  zyst: zystContentSchema.optional(),
   productId: z.string().trim().min(1).max(128),
   slug: z.string().trim().min(1).max(160).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   migrationStatus: z.enum(["ready", "needs-review"]),

@@ -1,4 +1,4 @@
-import { materializeZysDocument } from "@/lib/product-detail/zys-content";
+import { materializeLaserDocument } from "@/lib/product-detail/zys-content";
 import { notFound } from "next/navigation";
 
 import { materializePremiumShearDocument } from "@/lib/product-detail/premium-shear-content";
@@ -54,7 +54,7 @@ export default async function PageEditorPage({
         imageAlt: product.name,
       };
     }));
-    const parsedDocument = materializeZysDocument(materializePremiumShearDocument(parsePageDocument(page.draftContent)));
+    const parsedDocument = materializeLaserDocument(materializePremiumShearDocument(parsePageDocument(page.draftContent)));
     const storedDocument = {
       ...parsedDocument,
       nodes: parsedDocument.nodes.map((node) => {

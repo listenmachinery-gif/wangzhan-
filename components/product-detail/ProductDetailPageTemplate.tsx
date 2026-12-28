@@ -1,3 +1,4 @@
+import { ZYST_SLUG } from "@/lib/product-detail/zyst-schema";
 import { ZysPage } from "@/components/product-detail/zys/ZysPage";
 import { ZYS_SLUG } from "@/lib/product-detail/zys-schema";
 import Image from "next/image";
@@ -35,8 +36,9 @@ const removedHydraulicGuillotineOverviewLabels = new Set([
 ]);
 
 export function ProductDetailPageTemplate({ content }: { content: ProductDetailPageContent }) {
-  if (content.slug === ZYS_SLUG && content.zys) {
-    return <ZysPage content={content.zys} productId={content.productId} productName={content.hero.title} preview />;
+  const laser = content.slug === ZYST_SLUG ? content.zyst : content.slug === ZYS_SLUG ? content.zys : undefined;
+  if (laser) {
+    return <ZysPage content={laser} productId={content.productId} productName={content.hero.title} preview />;
   }
   if (content.premiumShear && isPremiumShear(content.slug)) {
     return <Qc11kPage content={content} productName={content.hero.title} email="" />;
