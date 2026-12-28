@@ -1,3 +1,4 @@
+import { zysContentSchema } from "./zys-schema";
 import { z } from "zod";
 
 import { foldingIcons, isFoldingMachine } from "@/lib/product-detail/folding";
@@ -56,6 +57,7 @@ const image = z.object({
 export const productDetailPageContentSchema = z.object({
   schemaVersion: z.literal(1),
   premiumShear: z.literal(true).optional(),
+  zys: zysContentSchema.optional(),
   productId: z.string().trim().min(1).max(128),
   slug: z.string().trim().min(1).max(160).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   migrationStatus: z.enum(["ready", "needs-review"]),

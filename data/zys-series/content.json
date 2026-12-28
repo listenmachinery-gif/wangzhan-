@@ -1,0 +1,525 @@
+{
+  "name": "Single-Table Fiber Laser Cutting Machine",
+  "series": "ZYS Series",
+  "views": [
+    {
+      "image": "/_optimized/products/zys-series/zyron-single-table-fiber-laser-cutting-machine-front-left-view.webp",
+      "alt": "ZYRON ZYS Series single-table fiber laser cutter with open sheet bed and a freestanding touchscreen on the right",
+      "title": "Front left"
+    },
+    {
+      "image": "/_optimized/products/zys-series/zyron-single-table-fiber-laser-cutting-machine-front-right-view.webp",
+      "alt": "Opposite front view of the ZYS with the operator console, cable carrier and full table length",
+      "title": "Front right"
+    }
+  ],
+  "models": [
+    {
+      "id": "ZYS-3015",
+      "length": 3000,
+      "width": 1500
+    },
+    {
+      "id": "ZYS-6015",
+      "length": 6000,
+      "width": 1500
+    },
+    {
+      "id": "ZYS-4020",
+      "length": 4000,
+      "width": 2000
+    },
+    {
+      "id": "ZYS-6020",
+      "length": 6000,
+      "width": 2000
+    }
+  ],
+  "power": [
+    500,
+    700,
+    1000,
+    1500,
+    2000,
+    3000
+  ],
+  "specs": [
+    {
+      "label": "Positioning accuracy",
+      "value": "±0.03 mm/m"
+    },
+    {
+      "label": "Repeat positioning accuracy",
+      "value": "±0.02 mm"
+    },
+    {
+      "label": "Max. rapid traverse speed",
+      "value": "100 m/min"
+    },
+    {
+      "label": "Max. cutting speed",
+      "value": "60 m/min"
+    },
+    {
+      "label": "Drive system",
+      "value": "High-precision rack and pinion with high-precision linear guides"
+    },
+    {
+      "label": "Power supply",
+      "value": "380 V AC ±10%, 50 Hz"
+    }
+  ],
+  "dataSheet": "/_optimized/products/zys-series/ZYS-Series-Datasheet.pdf",
+  "copy": {
+    "product-details": {
+      "eyebrow": "Machine architecture",
+      "title": "Inside the ZYS Series",
+      "description": "Select a component to see how it works and what to check before ordering."
+    },
+    "technical-specifications": {
+      "eyebrow": "Technical specifications",
+      "title": "Compare ZYS models",
+      "description": "Select a model for your quote. Working areas are shown to scale."
+    },
+    "test-cut": {
+      "eyebrow": "Cut samples",
+      "title": "Cut samples",
+      "description": "Find a feature that resembles your part. Open a sample to see what to inspect, then add it to a test cut request for your own material."
+    },
+    "optional-configurations": {
+      "eyebrow": "Configuration",
+      "title": "Laser sources & cutting heads",
+      "description": "Select a source or cutting head for a compatibility check. The available combinations depend on the power and application."
+    },
+    "industry-applications": {
+      "eyebrow": "Industry applications",
+      "title": "From blank to assembly",
+      "description": "Start with the finished product. Identify the features to cut while the sheet is flat and the dimensions to verify after forming."
+    },
+    "faq": {
+      "eyebrow": "Buying guide",
+      "title": "Before you order",
+      "description": ""
+    },
+    "request-a-quote": {
+      "eyebrow": "Contact sales",
+      "title": "Request a quote for",
+      "description": "Share your usual stock size, grade and batch quantity. Include the feature or finish that determines whether a part passes inspection."
+    }
+  },
+  "parts": [
+    {
+      "image": "/_optimized/products/zys-series/fiber-laser-cutting-machine-bed.webp",
+      "alt": "Steel bed for a fiber laser cutting machine with three crossmembers, two guide rails and mounting feet.",
+      "title": "Machine bed",
+      "description": "The bed supports the sheet and the motion system. Compare your heaviest full sheet with the load rating of the proposed table.",
+      "check": "Confirm the usable cutting area and sheet load.",
+      "callout": "bed"
+    },
+    {
+      "image": "/_optimized/products/zys-series/linear-guide-rail-and-helical-gear.webp",
+      "alt": "A helical gear beside a linear guide rail with a carriage marked HIWIN.",
+      "title": "Linear guides & gearing",
+      "description": "The guide rails carry the moving axes. The rack and pinion convert rotation into linear travel across the sheet.",
+      "check": "Check hole spacing across the full blank.",
+      "callout": "guides"
+    },
+    {
+      "image": "/_optimized/products/zys-series/aluminum-gantry-beam.webp",
+      "alt": "An aluminum gantry beam with two hollow sections visible at one end and mounting feet at both ends.",
+      "title": "Aluminum gantry",
+      "description": "The gantry spans the cutting table and carries the cutting head. Its travel defines where the head can reach across the sheet.",
+      "check": "Confirm X and Y travel against the sheet layout.",
+      "callout": "gantry"
+    },
+    {
+      "image": "/_optimized/products/zys-series/touchscreen-control-panel.webp",
+      "alt": "A vertical touchscreen showing a camera view above the laser cutting controls, with a metal tray below.",
+      "title": "CNC control panel",
+      "description": "The operator loads the cutting program and monitors the job at the machine. CAD/CAM compatibility and software licensing are separate questions.",
+      "check": "Confirm file formats and nesting software.",
+      "callout": ""
+    },
+    {
+      "image": "/_optimized/products/zys-series/servo-motors-and-drives.webp",
+      "alt": "Two servo motors with exposed shafts beside two ESTUN servo drives of different sizes.",
+      "title": "Servo motors & drives",
+      "description": "The drives coordinate axis motion along the programmed contour. Small radii and repeated slots make useful test features.",
+      "check": "Compare complete part time on the same drawing.",
+      "callout": ""
+    },
+    {
+      "image": "/_optimized/products/zys-series/fiber-laser-cutting-heads.webp",
+      "alt": "Six fiber laser cutting heads arranged in two rows, with RayTools and OSPRI labels visible.",
+      "title": "Laser cutting head",
+      "description": "The head focuses the beam and directs assist gas through the nozzle. The right configuration depends on the laser source and the workpiece.",
+      "check": "Confirm the head model and included consumables.",
+      "callout": "head"
+    }
+  ],
+  "samples": [
+    {
+      "id": "DSC_0071",
+      "image": "/_optimized/products/zys-series/DSC_0071.webp",
+      "title": "Square-hole array",
+      "alt": "A circular metal blank with rows of square openings and four tabs on the rim.",
+      "description": "Measure the spacing between the first and last rows. Check the narrow bridges between adjacent openings.",
+      "category": "Hole patterns",
+      "featured": true
+    },
+    {
+      "id": "DSC_0069",
+      "image": "/_optimized/products/zys-series/DSC_0069.webp",
+      "title": "Deep profile",
+      "alt": "A dark metal profile in the shape of the number 30, showing the outer cut face.",
+      "description": "Inspect the vertical cut face and the underside of the inside curve before deburring.",
+      "category": "Cut edges",
+      "featured": true
+    },
+    {
+      "id": "DSC_0073",
+      "image": "/_optimized/products/zys-series/DSC_0073.webp",
+      "title": "Filigree fan",
+      "alt": "Gold-colored fan with floral openings and narrow radial ribs.",
+      "description": "Inspect the thinnest ribs and the points where two small contours meet.",
+      "category": "Fine contours",
+      "featured": true
+    },
+    {
+      "id": "DSC_0074",
+      "image": "/_optimized/products/zys-series/DSC_0074.webp",
+      "title": "Radial pattern",
+      "alt": "Silver-colored circular profile with holes around the rim and a fine central lattice.",
+      "description": "Check the hole positions against the center of the disc and examine the thin radial webs.",
+      "category": "Hole patterns",
+      "featured": true
+    },
+    {
+      "id": "DSC_0080",
+      "image": "/_optimized/products/zys-series/DSC_0080.webp",
+      "title": "Slots and perforations",
+      "alt": "Dark metal plate with elongated slots and a raised honeycomb pattern.",
+      "description": "Check slot width and the material between openings. Specify forming separately from profile cutting.",
+      "category": "Hole patterns",
+      "featured": false
+    },
+    {
+      "id": "DSC_0081",
+      "image": "/_optimized/products/zys-series/DSC_0081.webp",
+      "title": "Open and closed profiles",
+      "alt": "Cut numeral 40 with a triangular opening and a curved inner wall.",
+      "description": "Compare the cut face on a straight section with the inside of a curved opening.",
+      "category": "Cut edges",
+      "featured": false
+    },
+    {
+      "id": "DSC_0072",
+      "image": "/_optimized/products/zys-series/DSC_0072.webp",
+      "title": "Decorative panel",
+      "alt": "Gold-colored ornamental panel with a cut-out Chinese character and detailed corners.",
+      "description": "Check for gaps or breakage in narrow connections around the character.",
+      "category": "Fine contours",
+      "featured": false
+    },
+    {
+      "id": "DSC_0070",
+      "image": "/_optimized/products/zys-series/DSC_0070.webp",
+      "title": "Curved return",
+      "alt": "Freestanding numeral 35 with a straight top edge and two curved profiles.",
+      "description": "Compare the top and bottom of the cut along the curve. Check the return at the inside corner.",
+      "category": "Cut edges",
+      "featured": false
+    },
+    {
+      "id": "DSC_0084",
+      "image": "/_optimized/products/zys-series/DSC_0084.webp",
+      "title": "Floral screen",
+      "alt": "Fan-shaped gold-colored decorative screen with repeated petal openings.",
+      "description": "Check the smallest inner opening and confirm which face will be visible after finishing.",
+      "category": "Fine contours",
+      "featured": false
+    },
+    {
+      "id": "DSC_0083",
+      "image": "/_optimized/products/zys-series/DSC_0083.webp",
+      "title": "Wing structure",
+      "alt": "Assembled insect model with slotted body segments and patterned wings.",
+      "description": "Check tab width and slot fit on the flat pieces before assembly.",
+      "category": "Assemblies",
+      "featured": false
+    },
+    {
+      "id": "DSC_0082",
+      "image": "/_optimized/products/zys-series/DSC_0082.webp",
+      "title": "Openwork wings",
+      "alt": "Assembled butterfly model made of patterned sheet pieces on a stand.",
+      "description": "Identify the narrowest web in each wing and check the fit of the center joint.",
+      "category": "Assemblies",
+      "featured": false
+    },
+    {
+      "id": "DSC_0088",
+      "image": "/_optimized/products/zys-series/DSC_0088.webp",
+      "title": "Layered wings",
+      "alt": "An assembled bird model with layered wings and a curved base.",
+      "description": "Check how the repeated feather profiles fit the support pieces.",
+      "category": "Assemblies",
+      "featured": false
+    },
+    {
+      "id": "DSC_0086",
+      "image": "/_optimized/products/zys-series/DSC_0086.webp",
+      "title": "Segmented body",
+      "alt": "Assembled scorpion model with an articulated silhouette and curved tail.",
+      "description": "Mark the mating tabs and repeated slots on the drawing before cutting a test set.",
+      "category": "Assemblies",
+      "featured": false
+    },
+    {
+      "id": "DSC_0079",
+      "image": "/_optimized/products/zys-series/DSC_0079.webp",
+      "title": "Interlocking ribs",
+      "alt": "Dark metal skeleton of a four-legged animal assembled from flat rib sections.",
+      "description": "Check rib spacing and fit against the longitudinal spine.",
+      "category": "Assemblies",
+      "featured": false
+    },
+    {
+      "id": "DSC_0078",
+      "image": "/_optimized/products/zys-series/DSC_0078.webp",
+      "title": "Slotted base",
+      "alt": "Palm tree model assembled from metal leaf profiles and an intersecting base.",
+      "description": "Check slot depth and the fit between the two base pieces.",
+      "category": "Assemblies",
+      "featured": false
+    },
+    {
+      "id": "DSC_0075",
+      "image": "/_optimized/products/zys-series/DSC_0075.webp",
+      "title": "Sculpted silhouette",
+      "alt": "Metal dragon model assembled from layers of dark cut profiles.",
+      "description": "Check fine tips and the fit between adjoining layers before finishing.",
+      "category": "Assemblies",
+      "featured": false
+    },
+    {
+      "id": "DSC_0087",
+      "image": "/_optimized/products/zys-series/DSC_0087.webp",
+      "title": "Spiral profiles",
+      "alt": "A decorative metal stand assembled from spiral profiles at different heights.",
+      "description": "Compare the width of the spiral turns and inspect the ends of the curved cuts.",
+      "category": "Assemblies",
+      "featured": false
+    },
+    {
+      "id": "DSC_0085",
+      "image": "/_optimized/products/zys-series/DSC_0085.webp",
+      "title": "Repeating sections",
+      "alt": "A long skeletal metal model with repeated ribs and an open jaw.",
+      "description": "Check repeated slots for fit using the actual sheet thickness.",
+      "category": "Assemblies",
+      "featured": false
+    }
+  ],
+  "options": [
+    {
+      "image": "/_optimized/products/zys-series/raycus-rfl-c3000-fiber-laser-source.webp",
+      "alt": "Raycus RFL-C3000 fiber laser source with a blue housing, white front panel and yellow fiber cable.",
+      "kind": "laser",
+      "title": "RFL-C3000",
+      "brand": "Raycus"
+    },
+    {
+      "image": "/_optimized/products/zys-series/maxphotonics-mfsc-3000c-fiber-laser-source.webp",
+      "alt": "Maxphotonics MFSC-3000C fiber laser source with a silver housing, two front handles and a coiled yellow cable.",
+      "kind": "laser",
+      "title": "MFSC-3000C",
+      "brand": "Maxphotonics"
+    },
+    {
+      "image": "/_optimized/products/zys-series/ipg-ylr-3000-fiber-laser-source.webp",
+      "alt": "IPG YLR-3000 fiber laser source with a dark housing and yellow fiber cable coiled on top.",
+      "kind": "laser",
+      "title": "YLR-3000",
+      "brand": "IPG Photonics"
+    },
+    {
+      "image": "/_optimized/products/zys-series/raycus-rfl-c3000s-hp-fiber-laser-source-front.webp",
+      "alt": "Raycus RFL-C3000S-HP fiber laser source with a white front panel, two handles and a dark blue cover.",
+      "kind": "laser",
+      "title": "RFL-C3000S-HP",
+      "brand": "Raycus"
+    },
+    {
+      "image": "/_optimized/products/zys-series/ipg-ylr-3000-sm-fiber-laser-source-front.webp",
+      "alt": "IPG YLR-3000-SM single-mode fiber laser source with a blue stripe across the black front grille.",
+      "kind": "laser",
+      "title": "YLR-3000-SM",
+      "brand": "IPG Photonics"
+    },
+    {
+      "image": "/_optimized/products/zys-series/raytools-bm110-laser-cutting-head.webp",
+      "alt": "RayTools BM110 fiber laser cutting head with a silver housing and green Beam Motion label.",
+      "kind": "head",
+      "title": "BM110",
+      "brand": "RayTools"
+    },
+    {
+      "image": "/_optimized/products/zys-series/boci-blt442-laser-cutting-head.webp",
+      "alt": "BOCI BLT442 laser cutting head with a black housing, silver nozzle assembly and copper tip.",
+      "kind": "head",
+      "title": "BLT442",
+      "brand": "BOCI"
+    },
+    {
+      "image": "/_optimized/products/zys-series/ospri-lc40-laser-cutting-head.webp",
+      "alt": "OSPRI LC40 autofocus cutting head with silver panels, a red insert and a copper nozzle tip.",
+      "kind": "head",
+      "title": "LC40",
+      "brand": "OSPRI"
+    },
+    {
+      "image": "/_optimized/products/zys-series/wsx-nc63a-laser-cutting-head.webp",
+      "alt": "WSX NC63A fiber laser cutting head with a blue WSX logo, side fittings and a long nozzle assembly.",
+      "kind": "head",
+      "title": "NC63A",
+      "brand": "WSX"
+    },
+    {
+      "image": "/_optimized/products/zys-series/precitec-procutter-2-0-laser-cutting-head.webp",
+      "alt": "Precitec ProCutter 2.0 laser cutting head with two blue ports and a copper nozzle.",
+      "kind": "head",
+      "title": "ProCutter 2.0",
+      "brand": "Precitec"
+    },
+    {
+      "image": "/_optimized/products/zys-series/ipg-ipgcut-d30-laser-cutting-head.webp",
+      "alt": "IPG Photonics IPGCut-D30 cutting head with blue labels and X and Y adjustment controls.",
+      "kind": "head",
+      "title": "IPGCut-D30",
+      "brand": "IPG Photonics"
+    },
+    {
+      "image": "/_optimized/products/zys-series/hans-focus-hc12-laser-cutting-head.webp",
+      "alt": "Han’s Focus HC12 laser cutting head with a tall silver housing and blue markings.",
+      "kind": "head",
+      "title": "HC12",
+      "brand": "Han’s Focus"
+    },
+    {
+      "image": "/_optimized/products/zys-series/coherent-cut12-laser-cutting-head.webp",
+      "alt": "Coherent CUT12 flat sheet laser cutting head with a black housing and status indicators.",
+      "kind": "head",
+      "title": "CUT12",
+      "brand": "Coherent"
+    },
+    {
+      "image": "/_optimized/products/zys-series/laser-mechanisms-fibercut-2d-laser-cutting-head.webp",
+      "alt": "Laser Mechanisms FiberCUT 2D cutting head with a cylindrical body, red controls and a side mounting bracket.",
+      "kind": "head",
+      "title": "FiberCUT 2D",
+      "brand": "Laser Mechanisms"
+    }
+  ],
+  "industries": [
+    {
+      "image": "/_optimized/products/zys-series/electrical-switchgear-cabinet-panels.webp",
+      "alt": "Rows of white electrical cabinets with meters, switches and door handles in a switchgear room",
+      "title": "Electrical enclosures",
+      "description": "Cut display windows, switch openings and latch slots before bending the door. Check the mounting pattern against the electrical layout.",
+      "typical": "Cabinet doors, control panels, mounting plates",
+      "mobileImage": "/_optimized/products/zys-series/mobile-electrical-switchgear-cabinet-panels.webp"
+    },
+    {
+      "image": "/_optimized/products/zys-series/automated-production-line-machine-guards.webp",
+      "alt": "Enclosed automated production line with metal guard frames, transparent doors and control panels",
+      "title": "Industrial machinery",
+      "description": "Cut access openings and fixing holes in the flat blank. Allow for edge returns and clearance around the equipment.",
+      "typical": "Machine guards, inspection covers, motor mounting plates",
+      "mobileImage": "/_optimized/products/zys-series/mobile-automated-production-line-machine-guards.webp"
+    },
+    {
+      "image": "/_optimized/products/zys-series/rooftop-cooling-units-fan-panels.webp",
+      "alt": "Rows of rooftop cooling units with circular fans and white sheet metal housings at an OVIO data center",
+      "title": "HVAC & cooling",
+      "description": "Nest fan openings, access covers and duct flanges. Check circular openings and bolt patterns before the panels are formed.",
+      "typical": "Fan mounting panels, access covers, duct flanges",
+      "mobileImage": "/_optimized/products/zys-series/mobile-rooftop-cooling-units-fan-panels.webp"
+    },
+    {
+      "image": "/_optimized/products/zys-series/stainless-steel-commercial-kitchen-equipment.webp",
+      "alt": "Stainless steel cooking stations and extraction hoods in the Dorint Hotel kitchen in Würzburg",
+      "title": "Commercial kitchens",
+      "description": "Cut sink openings and corner reliefs before forming. Mark the visible face and the edges that will remain exposed.",
+      "typical": "Worktop blanks, backsplash panels, extraction hood panels",
+      "mobileImage": "/_optimized/products/zys-series/mobile-stainless-steel-commercial-kitchen-equipment.webp"
+    },
+    {
+      "image": "/_optimized/products/zys-series/laser-cut-architectural-facade-screens.webp",
+      "alt": "Laser-cut decorative metal screens wrap the upper corner of Ballajura Library in Western Australia",
+      "title": "Architectural metalwork",
+      "description": "Turn a repeating motif into a panel layout. Check the narrow bridges, joint lines and mounting positions before finishing.",
+      "typical": "Facade screens, decorative panels, metal lettering",
+      "mobileImage": "/_optimized/products/zys-series/mobile-laser-cut-architectural-facade-screens.webp"
+    },
+    {
+      "image": "/_optimized/products/zys-series/automotive-body-inspection-line.webp",
+      "alt": "A silver car body between robotic inspection arms at the Volkswagen plant in Wolfsburg",
+      "title": "Automotive components",
+      "description": "Lay out brackets and reinforcement plates against the vehicle drawing. Keep fixing holes referenced to the same datums across revisions.",
+      "typical": "Mounting brackets, reinforcement plates, heat shield blanks",
+      "mobileImage": "/_optimized/products/zys-series/mobile-automotive-body-inspection-line.webp"
+    }
+  ],
+  "materials": [
+    {
+      "title": "Mild steel",
+      "answer": "For parts that will be painted, inspect the edge before cleaning. Check for oxide and dross on the underside."
+    },
+    {
+      "title": "Stainless steel",
+      "answer": "Specify the grade, finish and visible face. Check exposed edges for discoloration and the surrounding surface for marks."
+    },
+    {
+      "title": "Aluminum",
+      "answer": "Specify the alloy, temper and thickness. Measure the narrowest slot on the sample and examine both edges for burrs."
+    }
+  ],
+  "faq": [
+    {
+      "title": "Can a ZYS machine cut both sheet metal and tubes?",
+      "answer": "The ZYS Series is designed for flat sheet metal. For tubular stock, compare a sheet and tube machine with a dedicated tube cutter.",
+      "label": "Compare machine layouts",
+      "href": "/products/series/laser-cutting-machines#machine-comparison"
+    },
+    {
+      "title": "Which ZYS model should I choose?",
+      "answer": "Match both dimensions of the full sheet. The ZYS-3015 takes 3,000 × 1,500 mm and the ZYS-6015 takes 6,000 × 1,500 mm. For 2,000 mm wide sheets, choose the ZYS-4020 up to 4,000 mm long or the ZYS-6020 up to 6,000 mm long. Check loading clearance, nesting margins and rated sheet load.",
+      "label": "Check your sheet size",
+      "href": "#check-sheet"
+    },
+    {
+      "title": "What laser power do I need for my material?",
+      "answer": "Choose from 500, 700, 1,000, 1,500, 2,000 and 3,000 W. Start with the grade and thickness you cut most often. List occasional thicker jobs separately. Ask for trial results with the specified assist gas, acceptable edge finish and target output.",
+      "label": "",
+      "href": ""
+    },
+    {
+      "title": "How should I compare production times?",
+      "answer": "Use the same drawing, grade, sheet size and batch quantity. Divide total batch time by accepted parts. Record whether the timing includes sheet loading, unloading and sorting.",
+      "label": "",
+      "href": ""
+    },
+    {
+      "title": "What should an installation quote cover?",
+      "answer": "Request a dimensioned layout for the machine and auxiliaries. Confirm handling space, electrical supply, gas connections, cooling, extraction, installation and training separately.",
+      "label": "",
+      "href": ""
+    }
+  ],
+  "seo": {
+    "title": "ZYS Series Single-Table Fiber Laser Cutting Machines | ZYRON",
+    "description": "Compare ZYS-3015, ZYS-6015, ZYS-4020 and ZYS-6020 single-table fiber laser cutters by working area. Check sheet fit, review power options and request a quote.",
+    "robotsIndex": true
+  }
+}

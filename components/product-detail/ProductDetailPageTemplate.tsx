@@ -1,3 +1,5 @@
+import { ZysPage } from "@/components/product-detail/zys/ZysPage";
+import { ZYS_SLUG } from "@/lib/product-detail/zys-schema";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, Crosshair, Layers3 } from "lucide-react";
@@ -33,6 +35,9 @@ const removedHydraulicGuillotineOverviewLabels = new Set([
 ]);
 
 export function ProductDetailPageTemplate({ content }: { content: ProductDetailPageContent }) {
+  if (content.slug === ZYS_SLUG && content.zys) {
+    return <ZysPage content={content.zys} productId={content.productId} productName={content.hero.title} preview />;
+  }
   if (content.premiumShear && isPremiumShear(content.slug)) {
     return <Qc11kPage content={content} productName={content.hero.title} email="" />;
   }
