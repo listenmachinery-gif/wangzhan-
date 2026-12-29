@@ -1,0 +1,54 @@
+.zyt-page .machine,
+.zyt-page .stage[data-angle="1"] .machine {
+  width: 60%;
+  height: 87%;
+  aspect-ratio: auto;
+  right: 0;
+  top: 48%;
+  touch-action: pan-y;
+}
+.zyt-page .scene img { object-fit: contain; }
+.zyt-page .stage .machine::before {
+  left: 27%;
+  width: 49%;
+  height: 12%;
+  bottom: 5%;
+  opacity: .46;
+}
+.zyt-page .stage .machine::after,
+.zyt-page .stage .scene::before { content: none; }
+.zyt-page .formats .wrap { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.zyt-page .illustration { padding: 5%; }
+.zyt-page .plane { width: min(88%, 440px); }
+.zyt-page .engShot img { object-fit: contain; mix-blend-mode: normal; }
+.zyt-page .engCopy p, .zyt-page .areas p { color: #595e66; }
+.zyt-page .zys-parts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.zyt-page .zys-parts button { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: .5rem; }
+.zyt-page .zys-parts img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: #edf1f3; }
+.zyt-page .modelTab:last-child { grid-column: auto; border-top: 0; }
+.zyt-page .modelTab:last-child span { display: block; }
+.zyt-page .modelTab:last-child small { margin-top: .57em; }
+.zyt-page .matrix .modelCell { font-size: clamp(14px, 1.58vw, 24px); }
+
+@media (max-width: 760px) {
+  .zyt-page .machine, .zyt-page .stage[data-angle="1"] .machine {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    height: clamp(240px, 72vw, 400px);
+    margin: 14px auto 0;
+  }
+  .zyt-page .scene { height: 100%; }
+  .zyt-page .formats .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .zyt-page .zys-parts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .zyt-page .matrix thead tr { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .zyt-page .matrix thead tr th:last-child { grid-column: auto; }
+  .zyt-page .matrix .modelCell { font-size: clamp(10px, 2.95vw, 16px); }
+  .zyt-page .matrix .modelCell .pick { display: none; }
+  .zyt-page .matrix thead tr th:last-child .sizeArt { max-width: none; width: 75%; }
+  .zyt-page .matrix .formatsBody { display: block; }
+  .zyt-page .matrix .formatsBody tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .zyt-page .matrix .formatsBody th { grid-column: 1 / -1; width: 100%; padding: 8px 0 5px; font-size: 12px; }
+  .zyt-page .matrix .formatsBody td, .zyt-page .matrix .formatsBody tr:last-child td { padding: 5px 1px; font-size: clamp(10px, 2.85vw, 14px); }
+}

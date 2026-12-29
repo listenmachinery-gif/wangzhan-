@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { productPublicUrl } from "@/lib/products/public-product-url";
-import { isZyst, zysArea, zysNumber, zystSharedSpecs, type LaserContent } from "./zys-content";
+import { isZyt, isZyst, zysArea, zysNumber, zystSharedSpecs, type LaserContent } from "./zys-content";
+import { isZytModel, ZYT_SLUG, zytRange, zytSpecs } from "./zyt-schema";
 import { ZYS_SLUG } from "./zys-schema";
 
 import { ZYST_SLUG } from "./zyst-schema";
 
-const canonicalFor = (content: LaserContent) => productPublicUrl(isZyst(content) ? ZYST_SLUG : ZYS_SLUG);
+const canonicalFor = (content: LaserContent) => productPublicUrl(isZyt(content) ? ZYT_SLUG : isZyst(content) ? ZYST_SLUG : ZYS_SLUG);
 const category = "https://www.zyroncnc.com/products/series/laser-cutting-machines";
 
 export function zysMetadata(content: LaserContent): Metadata {
@@ -25,8 +26,8 @@ export function zysMetadata(content: LaserContent): Metadata {
 
 export function zysStructuredData(content: LaserContent) {
   const canonical = canonicalFor(content);
-  const family = isZyst(content) ? "ZYST" : "ZYS";
-  const specs = isZyst(content) ? zystSharedSpecs(content.limits) : [
+  const family = isZyt(content) ? "ZYT" : isZyst(content) ? "ZYST" : "ZYS";
+  const specs = isZyt(content) ? [] : isZyst(content) ? zystSharedSpecs(content.limits) : [
     { label: "Laser power options", value: content.power.map(zysNumber.format).join(", ") + " W" },
     ...content.specs,
   ];
@@ -55,9 +56,9 @@ export function zysStructuredData(content: LaserContent) {
         description: content.seo.description, ...(image.length ? { image } : {}),
         hasVariant: content.models.map((model, index) => ({
           "@type": "Product", "@id": variantIds[index], model: model.id, name: `${model.id} ${content.name}`,
-          url: `${canonical}?model=${model.id}`, size: zysArea(model),
+          url: `${canonical}?model=${model.id}`, size: isZytModel(model) ? zytRange(model.roundDiameterMm, true) : zysArea(model),
           ...("views" in model && model.views?.some((view) => view.image) ? { image: model.views.filter((view) => view.image).map((view) => new URL(view.image, canonical).href) } : {}),
-          additionalProperty: [
+          additionalProperty: (isZytModel(model) ? zytSpecs.map(({ label, value }) => ({ label, value: value(model) })) : [
             { label: "Working area", value: zysArea(model) },
             ...("xTravel" in model ? [
               { label: "X-axis travel", value: zysNumber.format(model.xTravel) + " mm" },
@@ -65,7 +66,7 @@ export function zysStructuredData(content: LaserContent) {
               { label: "Max. acceleration", value: model.acceleration.toFixed(1) + " g" },
             ] : []),
             ...specs,
-          ].map(({ label, value }) => ({ "@type": "PropertyValue", name: label, value })),
+          ]).map(({ label, value }) => ({ "@type": "PropertyValue", name: label, value })),
         })),
       },
       {

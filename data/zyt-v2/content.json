@@ -1,0 +1,660 @@
+{
+  "name": "Fiber Tube Laser Cutting Machine",
+  "series": "ZYT Series",
+  "copy": {
+    "product-details": {
+      "eyebrow": "Machine architecture",
+      "title": "Inside the ZYT",
+      "description": "Follow the tube from the feed chuck to the cutting head. Select a point to see what to check for your part."
+    },
+    "technical-specifications": {
+      "eyebrow": "",
+      "title": "Compare ZYT models",
+      "description": ""
+    },
+    "test-cut": {
+      "eyebrow": "Cut samples",
+      "title": "Tube cutting samples",
+      "description": "Find a joint, notch or opening similar to the one on your drawing. Open the sample to see what to measure, then add it to your test cut request."
+    },
+    "optional-configurations": {
+      "eyebrow": "Configuration",
+      "title": "Laser sources & cutting heads",
+      "description": "Select a source or cutting head to ask about compatibility. Confirm the pairing, power rating and availability for your ZYT model before ordering."
+    },
+    "industry-applications": {
+      "eyebrow": "Industry applications",
+      "title": "From tube to assembly",
+      "description": "Explore six applications for tube laser cutting, from notched chassis braces to mounting holes in solar tracker tubes."
+    },
+    "faq": {
+      "eyebrow": "Buying guide",
+      "title": "Before you order",
+      "description": ""
+    },
+    "request-a-quote": {
+      "eyebrow": "Contact sales",
+      "title": "Request a quote for",
+      "description": "Share your tube dimensions, material grade and batch size. Include the feature or finish that determines whether a part passes inspection."
+    }
+  },
+  "models": [
+    {
+      "id": "ZYT-6023",
+      "roundDiameterMm": [
+        15,
+        230
+      ],
+      "squareSideMm": [
+        15,
+        230
+      ],
+      "xTravelMm": {
+        "op": "≤",
+        "value": 260
+      },
+      "yTravelMm": [
+        6000
+      ],
+      "zTravelMm": {
+        "op": "≥",
+        "value": 260
+      },
+      "slewingAccuracyMmPerM": {
+        "op": "≤",
+        "value": 0.1
+      },
+      "repeatPositioningAccuracyMmPerM": {
+        "op": "≤",
+        "value": 0.05
+      },
+      "maxRapidTraverseMPerMin": 80,
+      "maxNoLoadRotationRPerMin": 75
+    },
+    {
+      "id": "ZYT-1223",
+      "roundDiameterMm": [
+        15,
+        230
+      ],
+      "squareSideMm": [
+        15,
+        230
+      ],
+      "xTravelMm": {
+        "op": "≤",
+        "value": 260
+      },
+      "yTravelMm": [
+        9000,
+        12000
+      ],
+      "zTravelMm": {
+        "op": "≥",
+        "value": 260
+      },
+      "slewingAccuracyMmPerM": {
+        "op": "≤",
+        "value": 0.1
+      },
+      "repeatPositioningAccuracyMmPerM": {
+        "op": "≤",
+        "value": 0.05
+      },
+      "maxRapidTraverseMPerMin": 80,
+      "maxNoLoadRotationRPerMin": 75
+    },
+    {
+      "id": "ZYT-1235",
+      "roundDiameterMm": [
+        25,
+        360
+      ],
+      "squareSideMm": [
+        25,
+        360
+      ],
+      "xTravelMm": {
+        "op": "≤",
+        "value": 360
+      },
+      "yTravelMm": [
+        12000
+      ],
+      "zTravelMm": {
+        "op": "≥",
+        "value": 360
+      },
+      "slewingAccuracyMmPerM": {
+        "op": "≤",
+        "value": 0.1
+      },
+      "repeatPositioningAccuracyMmPerM": {
+        "op": "≤",
+        "value": 0.05
+      },
+      "maxRapidTraverseMPerMin": 80,
+      "maxNoLoadRotationRPerMin": 75
+    },
+    {
+      "id": "ZYT-1285",
+      "roundDiameterMm": [
+        160,
+        850
+      ],
+      "squareSideMm": [
+        160,
+        850
+      ],
+      "xTravelMm": {
+        "op": "≤",
+        "value": 850
+      },
+      "yTravelMm": [
+        12000
+      ],
+      "zTravelMm": {
+        "op": "≥",
+        "value": 850
+      },
+      "slewingAccuracyMmPerM": {
+        "op": "≤",
+        "value": 0.2
+      },
+      "repeatPositioningAccuracyMmPerM": {
+        "op": "≤",
+        "value": 0.2
+      },
+      "maxRapidTraverseMPerMin": 80,
+      "maxNoLoadRotationRPerMin": 75
+    }
+  ],
+  "views": [
+    {
+      "image": "/_optimized/products/zyt-v2/zyron-zyt-tube-laser-cutting-machine-front-right.webp",
+      "alt": "Front right view of the ZYT tube laser cutter with the long bed extending to the right and a support beneath the tube path.",
+      "width": 1200,
+      "height": 1600,
+      "title": "Front right"
+    },
+    {
+      "image": "/_optimized/products/zyt-v2/zyron-zyt-tube-laser-cutting-machine-front-left.webp",
+      "alt": "Front left view of the ZYRON ZYT tube laser cutter showing the green bed panels, front chuck and overhead cable carrier.",
+      "width": 1200,
+      "height": 1600,
+      "title": "Front left"
+    }
+  ],
+  "architecture": {
+    "image": "/_optimized/products/zyt-v2/zyron-zyt-tube-laser-cutting-machine-chuck-close-view.webp",
+    "alt": "ZYRON ZYT tube laser cutting machine with the front chuck below the cutting head and the operator screen on the left.",
+    "width": 1086,
+    "height": 1448,
+    "title": "Inside the ZYT"
+  },
+  "parts": [
+    {
+      "image": "/_optimized/products/zys-series/fiber-laser-cutting-heads.webp",
+      "alt": "Six fiber laser cutting heads arranged in two rows, with RayTools and OSPRI labels visible.",
+      "width": 1536,
+      "height": 1024,
+      "title": "Fiber laser cutting heads",
+      "description": "The head focuses the beam and directs assist gas through the nozzle. Match the optics and nozzle to the material and wall thickness.",
+      "check": "",
+      "callout": ""
+    },
+    {
+      "image": "/_optimized/products/zys-series/linear-guide-rail-and-helical-gear.webp",
+      "alt": "A helical gear beside a linear guide rail with a carriage marked HIWIN.",
+      "width": 1536,
+      "height": 1024,
+      "title": "Linear guide & helical gear",
+      "description": "The guide constrains the axis while the gear transmits motion. Check hole spacing along the full length of a sample tube.",
+      "check": "",
+      "callout": ""
+    },
+    {
+      "image": "/_optimized/products/zys-series/touchscreen-control-panel.webp",
+      "alt": "A vertical touchscreen showing a camera view above the laser cutting controls, with a metal tray below.",
+      "width": 1536,
+      "height": 1024,
+      "title": "Touchscreen control panel",
+      "description": "The operator selects a program and monitors the job from the console. Check how your tube drawings transfer to the machine.",
+      "check": "",
+      "callout": ""
+    },
+    {
+      "image": "/_optimized/products/zyt-v2/zyron-zyt-tube-laser-chuck-40mm-detail.webp",
+      "alt": "A 40 mm dimension is marked along a round tube from the chuck jaws to the illustrated cut line.",
+      "width": 1456,
+      "height": 1080,
+      "title": "Cutting near the chuck",
+      "description": "The 40 mm mark shows the distance from the jaws to the cut in this setup. The actual remnant depends on the grip and final part.",
+      "check": "",
+      "callout": ""
+    },
+    {
+      "image": "/_optimized/products/zyt-v2/zyron-zyt-tube-laser-chuck-overtravel.webp",
+      "alt": "Diagram of a tube between two chucks, with green arrows indicating chuck travel toward the cutting head.",
+      "width": 1536,
+      "height": 1024,
+      "title": "Chuck overtravel",
+      "description": "The arrows show the chuck advancing toward the cutting zone. Check how the last feature sits relative to the jaws and tube supports.",
+      "check": "",
+      "callout": ""
+    },
+    {
+      "image": "/_optimized/products/zyt-v2/zyron-zyt-tube-laser-cutting-head-clearance.webp",
+      "alt": "Laser nozzle above a rectangular tube held in the chuck, with a cut line across the upper face.",
+      "width": 1448,
+      "height": 1086,
+      "title": "Cutting head clearance",
+      "description": "Tube corners pass closer to the nozzle as the profile turns. Review the cutting path around the corners and chuck.",
+      "check": "",
+      "callout": ""
+    }
+  ],
+  "hotspots": [
+    {
+      "title": "Feed chuck",
+      "description": "The rear chuck feeds the tube along the bed. Confirm the stock length, weight per metre and support positions for your tube."
+    },
+    {
+      "title": "Front chuck",
+      "description": "The front chuck holds the tube near the cut. Check the space between the jaws and the last feature on your drawing."
+    },
+    {
+      "title": "Cutting head",
+      "description": "The nozzle follows the cut as the tube turns. For square sections, check the clearance at each corner and near the chuck."
+    }
+  ],
+  "samples": [
+    {
+      "image": "/_optimized/products/zyst-series/laser-cut-square-tube-angled-joint.webp",
+      "alt": "Two square tube branches fit into angled openings in a horizontal base tube.",
+      "width": 1254,
+      "height": 1254,
+      "id": "T-01",
+      "title": "Angled joints",
+      "category": "Joints",
+      "description": "Check both branch angles and the gaps along the mating edges.",
+      "featured": true
+    },
+    {
+      "image": "/_optimized/products/zyst-series/laser-cut-round-tube-saddle-notches.webp",
+      "alt": "A round tube with a series of saddle-shaped notches and a curved end cut.",
+      "width": 1254,
+      "height": 1254,
+      "id": "T-15",
+      "title": "Saddle notches",
+      "category": "Notches",
+      "description": "Test the fit against the mating tube and measure the spacing between notch centers.",
+      "featured": true
+    },
+    {
+      "image": "/_optimized/products/zyt-v2/laser-cut-rectangular-tube-slots-holes.webp",
+      "alt": "A rectangular tube with a slanted end, long slots and rows of holes on adjacent faces.",
+      "width": 1254,
+      "height": 1254,
+      "id": "T-09",
+      "title": "Slots and holes",
+      "category": "Openings",
+      "description": "Verify the slot lengths and hole positions on both faces from the same datum.",
+      "featured": true
+    },
+    {
+      "image": "/_optimized/products/zyt-v2/laser-cut-tube-frame-mitered-corners.webp",
+      "alt": "A four-sided metal frame with mitered corners and keyhole-shaped cutouts at the joints.",
+      "width": 1254,
+      "height": 1254,
+      "id": "T-07",
+      "title": "Mitered frame",
+      "category": "Joints",
+      "description": "Check the corner gaps and compare the two diagonals of the assembled frame.",
+      "featured": true
+    },
+    {
+      "image": "/_optimized/products/zyst-series/laser-cut-round-tube-window-cutouts.webp",
+      "alt": "A short round tube with two rectangular windows cut through the curved wall.",
+      "width": 1254,
+      "height": 1254,
+      "id": "T-02",
+      "title": "Rectangular windows",
+      "category": "Openings",
+      "description": "Measure each window from a common end and check the corner radii.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zyst-series/laser-cut-round-tube-angled-end-face.webp",
+      "alt": "A short round tube with an angled end showing the cut edge around the wall.",
+      "width": 1254,
+      "height": 1254,
+      "id": "T-04",
+      "title": "Angled end",
+      "category": "End cuts",
+      "description": "Check the cut angle and the distance between the longest and shortest edges.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zyst-series/laser-cut-round-tube-interlocking-cuts.webp",
+      "alt": "Curved interlocking cuts and small T-shaped openings around a round tube.",
+      "width": 1254,
+      "height": 1254,
+      "id": "T-06",
+      "title": "Interlocking cuts",
+      "category": "Joints",
+      "description": "Inspect the narrow bridges and the fit between adjacent curved profiles.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zyt-v2/laser-cut-rectangular-tube-v-notch.webp",
+      "alt": "Rectangular tubes showing an open V-notch and a folded right-angle corner, with holes and shaped windows.",
+      "width": 1254,
+      "height": 1254,
+      "id": "T-10",
+      "title": "V-notch and fold",
+      "category": "Notches",
+      "description": "Measure the notch opening and confirm the corner angle after forming.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zyst-series/laser-cut-round-tube-slots-perforations.webp",
+      "alt": "Four round tube samples with fine mesh, staggered holes, larger openings and slots around the ends.",
+      "width": 1254,
+      "height": 1254,
+      "id": "T-12",
+      "title": "Mesh and end slots",
+      "category": "Openings",
+      "description": "Inspect the webs between openings and the spacing of slots around the rim.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zyst-series/laser-cut-round-tube-perforated-patterns.webp",
+      "alt": "Four upright round tubes with diagonal rows of holes and bands of fine perforations.",
+      "width": 1254,
+      "height": 1254,
+      "id": "T-13",
+      "title": "Perforation patterns",
+      "category": "Openings",
+      "description": "Check the hole pitch around the circumference and inspect the inside wall for burrs.",
+      "featured": false
+    },
+    {
+      "image": "/_optimized/products/zyt-v2/laser-cut-round-rectangular-tube-profiles.webp",
+      "alt": "Round and rectangular tube samples with circular holes, rectangular windows and open end profiles.",
+      "width": 1254,
+      "height": 1254,
+      "id": "T-16",
+      "title": "Mixed tube profiles",
+      "category": "Openings",
+      "description": "Mark critical openings on the drawing and check their alignment across faces.",
+      "featured": false
+    }
+  ],
+  "options": [
+    {
+      "image": "/_optimized/products/zys-series/raycus-rfl-c3000-fiber-laser-source.webp",
+      "alt": "Raycus RFL-C3000 fiber laser source with a blue housing, white front panel and yellow fiber cable.",
+      "width": 1200,
+      "height": 1200,
+      "title": "RFL-C3000",
+      "brand": "Raycus",
+      "kind": "laser"
+    },
+    {
+      "image": "/_optimized/products/zys-series/maxphotonics-mfsc-3000c-fiber-laser-source.webp",
+      "alt": "Maxphotonics MFSC-3000C fiber laser source with a silver housing, two front handles and a coiled yellow cable.",
+      "width": 1024,
+      "height": 1024,
+      "title": "MFSC-3000C",
+      "brand": "Maxphotonics",
+      "kind": "laser",
+      "alternate": {
+        "image": "/_optimized/products/zyst-series/zyst-maxphotonics-mfsc-3000c-fiber-laser-source-front.webp",
+        "alt": "Front view of a Maxphotonics MFSC-3000C fiber laser source with a silver panel and yellow delivery fiber.",
+        "width": 1000,
+        "height": 1000
+      }
+    },
+    {
+      "image": "/_optimized/products/zys-series/ipg-ylr-3000-fiber-laser-source.webp",
+      "alt": "IPG YLR-3000 fiber laser source with a dark housing and yellow fiber cable coiled on top.",
+      "width": 750,
+      "height": 750,
+      "title": "YLR-3000",
+      "brand": "IPG Photonics",
+      "kind": "laser"
+    },
+    {
+      "image": "/_optimized/products/zys-series/raycus-rfl-c3000s-hp-fiber-laser-source-front.webp",
+      "alt": "Raycus RFL-C3000S-HP fiber laser source with a white front panel, two handles and a dark blue cover.",
+      "width": 1797,
+      "height": 1692,
+      "title": "RFL-C3000S-HP",
+      "brand": "Raycus",
+      "kind": "laser"
+    },
+    {
+      "image": "/_optimized/products/zys-series/ipg-ylr-3000-sm-fiber-laser-source-front.webp",
+      "alt": "IPG YLR-3000-SM single-mode fiber laser source with a blue stripe across the black front grille.",
+      "width": 850,
+      "height": 850,
+      "title": "YLR-3000-SM",
+      "brand": "IPG Photonics",
+      "kind": "laser"
+    },
+    {
+      "image": "/_optimized/products/zys-series/raytools-bm110-laser-cutting-head.webp",
+      "alt": "RayTools BM110 fiber laser cutting head with a silver housing and green Beam Motion label.",
+      "width": 800,
+      "height": 800,
+      "title": "BM110",
+      "brand": "RayTools",
+      "kind": "head"
+    },
+    {
+      "image": "/_optimized/products/zys-series/boci-blt442-laser-cutting-head.webp",
+      "alt": "BOCI BLT442 laser cutting head with a black housing, silver nozzle assembly and copper tip.",
+      "width": 800,
+      "height": 800,
+      "title": "BLT442",
+      "brand": "BOCI",
+      "kind": "head"
+    },
+    {
+      "image": "/_optimized/products/zys-series/ospri-lc40-laser-cutting-head.webp",
+      "alt": "OSPRI LC40 autofocus cutting head with silver panels, a red insert and a copper nozzle tip.",
+      "width": 800,
+      "height": 800,
+      "title": "LC40",
+      "brand": "OSPRI",
+      "kind": "head"
+    },
+    {
+      "image": "/_optimized/products/zys-series/wsx-nc63a-laser-cutting-head.webp",
+      "alt": "WSX NC63A fiber laser cutting head with a blue WSX logo, side fittings and a long nozzle assembly.",
+      "width": 800,
+      "height": 800,
+      "title": "NC63A",
+      "brand": "WSX",
+      "kind": "head"
+    },
+    {
+      "image": "/_optimized/products/zys-series/precitec-procutter-2-0-laser-cutting-head.webp",
+      "alt": "Precitec ProCutter 2.0 laser cutting head with two blue ports and a copper nozzle.",
+      "width": 800,
+      "height": 800,
+      "title": "ProCutter 2.0",
+      "brand": "Precitec",
+      "kind": "head"
+    },
+    {
+      "image": "/_optimized/products/zys-series/ipg-ipgcut-d30-laser-cutting-head.webp",
+      "alt": "IPG Photonics IPGCut-D30 cutting head with blue labels and X and Y adjustment controls.",
+      "width": 800,
+      "height": 800,
+      "title": "IPGCut-D30",
+      "brand": "IPG Photonics",
+      "kind": "head"
+    },
+    {
+      "image": "/_optimized/products/zys-series/hans-focus-hc12-laser-cutting-head.webp",
+      "alt": "Han’s Focus HC12 laser cutting head with a tall silver housing and blue markings.",
+      "width": 800,
+      "height": 800,
+      "title": "HC12",
+      "brand": "Han’s Focus",
+      "kind": "head"
+    },
+    {
+      "image": "/_optimized/products/zys-series/coherent-cut12-laser-cutting-head.webp",
+      "alt": "Coherent CUT12 flat sheet laser cutting head with a black housing and status indicators.",
+      "width": 800,
+      "height": 800,
+      "title": "CUT12",
+      "brand": "Coherent",
+      "kind": "head"
+    },
+    {
+      "image": "/_optimized/products/zys-series/laser-mechanisms-fibercut-2d-laser-cutting-head.webp",
+      "alt": "Laser Mechanisms FiberCUT 2D cutting head with a cylindrical body, red controls and a side mounting bracket.",
+      "width": 800,
+      "height": 800,
+      "title": "FiberCUT 2D",
+      "brand": "Laser Mechanisms",
+      "kind": "head"
+    }
+  ],
+  "industries": [
+    {
+      "image": "/_optimized/products/zyt-v2/zyron-zyt-tubular-sports-car-chassis-desktop.webp",
+      "alt": "A black and yellow Ariel Atom 4R with its white tubular chassis exposed alongside the cockpit",
+      "width": 1500,
+      "height": 900,
+      "mobileImage": "/_optimized/products/zyt-v2/zyron-zyt-tubular-sports-car-chassis-mobile.webp",
+      "title": "Automotive & Motorsport",
+      "description": "Cut round tubes to length for chassis crossmembers and diagonal braces. Contour each tube end to fit the adjoining rail so the frame is easier to align before welding.",
+      "typical": "Chassis crossmembers and diagonal braces",
+      "tubeParts": "Cut to length and notch tube ends",
+      "tab": "Automotive"
+    },
+    {
+      "image": "/_optimized/products/zyt-v2/zyron-zyt-airport-steel-roof-trusses-desktop.webp",
+      "alt": "White tubular steel members form a curved roof over the departure gates at Zagreb Airport",
+      "width": 1500,
+      "height": 900,
+      "mobileImage": "/_optimized/products/zyt-v2/zyron-zyt-airport-steel-roof-trusses-mobile.webp",
+      "title": "Architectural Steelwork",
+      "description": "Roof truss braces vary in length and angle. Cut both ends to fit the adjoining chords, reducing the need for hand trimming before welding.",
+      "typical": "Tubular roof truss chords and web members",
+      "tubeParts": "Cut end profiles to match truss joints",
+      "tab": "Steel structures"
+    },
+    {
+      "image": "/_optimized/products/zyt-v2/zyron-zyt-manual-wheelchair-tube-frame-desktop.webp",
+      "alt": "A manual wheelchair with an exposed tubular frame and gold wheel rims outside a modern building",
+      "width": 1500,
+      "height": 900,
+      "mobileImage": "/_optimized/products/zyt-v2/zyron-zyt-manual-wheelchair-tube-frame-mobile.webp",
+      "title": "Medical & Mobility Equipment",
+      "description": "Prepare wheelchair frame tubes with mounting holes for brakes and footrests. Cut the left and right tubes as a matched pair so the fittings line up during assembly.",
+      "typical": "Wheelchair side rails and footrest supports",
+      "tubeParts": "Cut matched mounting holes and notches",
+      "tab": "Medical equipment"
+    },
+    {
+      "image": "/_optimized/products/zyt-v2/zyron-zyt-steel-road-bicycle-frame-desktop.webp",
+      "alt": "Side view of a silver Ritchey road bike with a slim steel frame against a light wall",
+      "width": 1500,
+      "height": 900,
+      "mobileImage": "/_optimized/products/zyt-v2/zyron-zyt-steel-road-bicycle-frame-mobile.webp",
+      "title": "Bicycle Manufacturing",
+      "description": "Shape the ends of the top tube and down tube to fit the head tube. Each frame size calls for a different joint angle and notch profile.",
+      "typical": "Top tubes and down tubes",
+      "tubeParts": "Cut curved end notches for the head tube",
+      "tab": "Bicycles"
+    },
+    {
+      "image": "/_optimized/products/zyt-v2/zyron-zyt-single-axis-solar-trackers-desktop.webp",
+      "alt": "Rows of solar trackers extending toward the horizon under a blue and orange sky",
+      "width": 1500,
+      "height": 900,
+      "mobileImage": "/_optimized/products/zyt-v2/zyron-zyt-single-axis-solar-trackers-mobile.webp",
+      "title": "Solar Tracking Systems",
+      "description": "Cut mounting holes along solar tracker torque tubes and splice holes at each end. Consistent hole spacing helps crews align the module rails across each row.",
+      "typical": "Tracker torque tubes and splice sections",
+      "tubeParts": "Position mounting and splice holes",
+      "tab": "Solar trackers"
+    },
+    {
+      "image": "/_optimized/products/zyt-v2/zyron-zyt-tubular-steel-cantilever-chairs-desktop.webp",
+      "alt": "Black tubular steel cantilever chairs around a dining table in a sunlit room",
+      "width": 1500,
+      "height": 900,
+      "mobileImage": "/_optimized/products/zyt-v2/zyron-zyt-tubular-steel-cantilever-chairs-mobile.webp",
+      "title": "Metal Furniture",
+      "description": "Cut chair tubes to length and add seat and backrest mounting holes before bending. Adjust tube lengths and hole positions to suit each chair width.",
+      "typical": "Chair frames and backrest supports",
+      "tubeParts": "Cut to length and pierce mounting holes",
+      "tab": "Furniture"
+    }
+  ],
+  "faq": [
+    {
+      "title": "Which ZYT model fits my tube?",
+      "answer": "For round outside diameters or square side lengths of 15–230 mm, compare the ZYT-6023 and ZYT-1223. The ZYT-1235 covers 25–360 mm and the ZYT-1285 covers 160–850 mm. Where ranges overlap, check axis travel and accuracy against your job.",
+      "label": "",
+      "href": ""
+    },
+    {
+      "title": "How do the ZYT-6023 and ZYT-1223 differ?",
+      "answer": "Both cover the same cross-sections. The ZYT-6023 has 6,000 mm of Y-axis travel. The ZYT-1223 offers a choice of 9,000 or 12,000 mm. Confirm the stock feed and finished-part lengths separately.",
+      "label": "",
+      "href": ""
+    },
+    {
+      "title": "Can I submit a rectangular tube?",
+      "answer": "Yes. Send both outside dimensions, wall thickness and corner radii. The comparison table gives round and square limits. Rectangular stock needs a separate check for rotation and clamping clearance.",
+      "label": "",
+      "href": ""
+    },
+    {
+      "title": "Can I expect a 40 mm remnant?",
+      "answer": "The illustration shows one chuck position. To establish the offcut for your parts, specify the stock length, the last cut and any grip restrictions. Request a measured remnant from a trial run.",
+      "label": "",
+      "href": ""
+    },
+    {
+      "title": "How should I choose the laser source?",
+      "answer": "Provide the material grade, wall thickness, cut geometry and target finish. Ask for a comparison on the same drawing. Confirm the source, cutting head and assist gas in the proposed configuration.",
+      "label": "",
+      "href": ""
+    },
+    {
+      "title": "How can I compare real production times?",
+      "answer": "Time a batch from loading through part removal, including piercing, rotation and feeding. The 80 m/min rapid traverse and 75 r/min no-load rotation figures describe machine motion. Finished parts per hour depend on your job.",
+      "label": "",
+      "href": ""
+    }
+  ],
+  "materials": [
+    {
+      "title": "Mild steel",
+      "answer": "Check the inside edge for dross. Fit a saddle notch against the mating tube and measure the gap before welding."
+    },
+    {
+      "title": "Stainless steel",
+      "answer": "Identify the visible faces on the drawing. Inspect the edges of slots and windows for discoloration and check the opposite wall for spatter."
+    },
+    {
+      "title": "Aluminum",
+      "answer": "Specify the alloy and temper. Measure the narrowest slot and check both edges for burrs. On thin walls, check for distortion around the opening."
+    }
+  ],
+  "dataSheet": "/_optimized/products/zyt-v2/ZYT-Series-Datasheet.pdf",
+  "seo": {
+    "title": "ZYT Fiber Tube Laser Cutting Machine | ZYRON",
+    "description": "Compare four ZYRON ZYT tube laser cutters by round tube diameter, square tube side length and axis travel. Review cut samples and request a test cut.",
+    "robotsIndex": true
+  }
+}

@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Maximize, Plus, ChevronDown } from "lucide-react";
-import { isZyst, zysArea, zysNumber, zystSharedSpecs, type LaserContent, type LaserModel } from "@/lib/product-detail/zys-content";
+import { isZyt, isZyst, zysArea, zysNumber, zystSharedSpecs, type LaserContent, type LaserModel } from "@/lib/product-detail/zys-content";
+import { isZytModel, zytRange, zytTravel } from "@/lib/product-detail/zyt-schema";
+import { ZytSpecifications, emptyZytTube, type ZytTube } from "./ZytSpecifications";
 import type { TubeValues } from "@/lib/product-detail/zyst-schema";
 import { ZystArchitecture } from "./ZystArchitecture";
 import { ZysQuote, type ZysIntent } from "./ZysQuote";
@@ -11,6 +13,7 @@ import { ZysSpecifications } from "./ZysSpecifications";
 import { Pick, ZysDisclosure, ZysGallery, ZysHeading, ZysImage, type Gallery } from "./ZysUi";
 import "./zys.css";
 import "./zyst.css";
+import "./zyt.css";
 
 const chapters = [
   ["product-details", "Engineering"],
@@ -41,6 +44,10 @@ export function ZysPage({ content, productId, productName, email = "", requested
   preview?: boolean;
 }) {
   const zyst = isZyst(content) ? content : null;
+  const zyt = isZyt(content) ? content : null;
+  const [zytTube, setZytTube] = useState<ZytTube>(emptyZytTube);
+  const [componentQuestion, setComponentQuestion] = useState("");
+  const touchStart = useRef<number | null>(null);
   const [active, setActive] = useState(content.models.find(({ id }) => id === requestedModel)?.id ?? content.models[0].id);
   const model = content.models.find(({ id }) => id === active) ?? content.models[0];
   const [view, setView] = useState(0);
@@ -60,7 +67,7 @@ export function ZysPage({ content, productId, productName, email = "", requested
   const [tubeValue, setTubeValue] = useState<TubeValues>({ profile: "", size: "" });
   const tube = { value: tubeValue, change: setTubeValue };
   const [zystOptions, setZystOptions] = useState<Partial<Record<"laser" | "head", string>>>({});
-  const picked = zyst ? Object.values(zystOptions).filter((value): value is string => !!value) : chosen;
+  const picked = zyst || zyt ? Object.values(zystOptions).filter((value): value is string => !!value) : chosen;
   const clearChoices = () => { setChosen([]); setZystOptions({}); };
   const sampleGroup = (category: string) => category === "Round tube" || category === "Square tube" ? "tube" : "sheet";
   const tubeSpecs = zyst ? zystSharedSpecs(zyst.limits) : null;
@@ -101,17 +108,21 @@ export function ZysPage({ content, productId, productName, email = "", requested
   };
   const quote = () => setIntent("Machine quotation");
 
-  return <main className={zyst ? "zys-page zyst-page" : "zys-page"} data-preview={preview || undefined} onKeyDown={(e) => { if (showChapters && e.key === "Escape") setShowChapters(false); }}>
+  return <main className={zyt ? "zys-page zyst-page zyt-page" : zyst ? "zys-page zyst-page" : "zys-page"} data-preview={preview || undefined} onKeyDown={(e) => { if (showChapters && e.key === "Escape") setShowChapters(false); }}>
     <section id="overview" className="stage" data-angle={view} data-finish={light ? "light" : "dark"}>
       <div className="wrap theater">
         <nav aria-label="Breadcrumb" className="bread"><Link href="/products">Products</Link><span aria-hidden="true">›</span><Link href="/products/series/laser-cutting-machines">Laser cutting machines</Link><span aria-hidden="true">›</span><span aria-current="page">{content.series}</span></nav>
         <div className="heroCopy">
           <div className="series"><i />{content.series}</div>
           <h1><span className="modelTitle" aria-live="polite">{model.id}</span>{" "}<span className="heroName">{content.name}</span></h1>
-          <p className="summaryLine"><span>{zysArea(model)}</span><i />{isZyst(content) ? `${zysNumber.format(content.limits.laser_power_min_w / 1000)}–${zysNumber.format(content.limits.laser_power_max_w / 1000)} kW` : `Up to ${zysNumber.format(Math.max(...content.power) / 1000)} kW`}</p>
-          {tubeSpecs && <p className="tubeLine"><span><i />Round {tubeSpecs[0].value}</span><span><i />Square {tubeSpecs[1].value}</span></p>}
+          <p className="summaryLine">{isZytModel(model) ? <><span>Y-axis travel</span><i />{zytTravel(model)}</> : <><span>{zysArea(model)}</span><i />{isZyst(content) ? `${zysNumber.format(content.limits.laser_power_min_w / 1000)}–${zysNumber.format(content.limits.laser_power_max_w / 1000)} kW` : "power" in content ? `Up to ${zysNumber.format(Math.max(...content.power) / 1000)} kW` : ""}</>}</p>
+          {isZytModel(model) ? <p className="tubeLine"><span><i />Round {zytRange(model.roundDiameterMm, true)}</span><span><i />Square {zytRange(model.squareSideMm)}</span></p> : tubeSpecs && <p className="tubeLine"><span><i />Round {tubeSpecs[0].value}</span><span><i />Square {tubeSpecs[1].value}</span></p>}
         </div>
-        <div className="machine"><button type="button" className="scene" aria-haspopup="dialog" aria-label="Enlarge machine image" onClick={machineGallery}><ZysImage {...angle} eager className="activeAngle" /></button></div>
+        <div className="machine" onTouchStart={zyt ? (e) => { touchStart.current = e.touches[0].clientX; } : undefined} onTouchEnd={zyt ? (e) => {
+          if (touchStart.current !== null && Math.abs(e.changedTouches[0].clientX - touchStart.current) > 35) setView((current) => 1 - current);
+          touchStart.current = null;
+        } : undefined}><button type="button" className="scene" aria-haspopup="dialog" aria-label="Enlarge machine image" onClick={machineGallery}
+          onKeyDown={zyt ? (e) => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); setView((current) => 1 - current); } } : undefined}><ZysImage {...angle} eager className="activeAngle" /></button></div>
         <div className="actions">
           <a className="btn green" href="#request-a-quote" onClick={quote}>Request a quote <ArrowUpRight className="icon" /></a>
           <a className="btn ghost compareLink" href="#technical-specifications">Compare models <ArrowDown className="icon" /></a>
@@ -122,7 +133,7 @@ export function ZysPage({ content, productId, productName, email = "", requested
           <button type="button" className="expand circle" aria-label="View full screen" onClick={machineGallery}><Maximize className="icon" /></button>
         </div>
       </div>
-      <div className="formats"><div className="wrap" role="group" aria-label={zyst ? "Select a ZYST model" : "Select a ZYS model"}>{content.models.map((entry) => <button key={entry.id} type="button" className="modelTab" aria-pressed={entry.id === model.id} onClick={() => selectModel(entry.id)}><span><b>{entry.id}</b><small>{zysArea(entry)}</small></span><Pick /></button>)}</div></div>
+      <div className="formats"><div className="wrap" role="group" aria-label={zyt ? "Select a ZYT model" : zyst ? "Select a ZYST model" : "Select a ZYS model"}>{content.models.map((entry) => <button key={entry.id} type="button" className="modelTab" aria-pressed={entry.id === model.id} onClick={() => selectModel(entry.id)}><span><b>{entry.id}</b><small>{isZytModel(entry) ? zytRange(entry.roundDiameterMm, true) : zysArea(entry)}</small></span><Pick /></button>)}</div></div>
     </section>
 
     <div className={`sticky ${showChapters ? "menuOpen" : ""}`}><div className="wrap row">
@@ -134,7 +145,7 @@ export function ZysPage({ content, productId, productName, email = "", requested
 
     <section className="wrap space" id="product-details">
       <ZysHeading index="01" copy={content.copy["product-details"]} />
-      {zyst ? <ZystArchitecture content={zyst} /> : <div className="diagram"><div className="diagWrap">
+      {zyt || zyst ? <ZystArchitecture content={zyt ?? zyst!} /> : <div className="diagram"><div className="diagWrap">
         <div className="diagramMid"><ZysImage {...views[0]} /></div>
         <svg className="leaders big" viewBox="0 0 1280 620" aria-hidden="true">
           {callouts.map(({ role, line, x, y }) => partForCallout(content, role) >= 0 && <g key={role}><path d={line} stroke="#87949d" strokeWidth="1.5" /><circle cx={x} cy={y} r="9" fill="#101315" stroke="#fff" strokeWidth="2" /><circle cx={x} cy={y} r="4" fill="#80C900" /></g>)}
@@ -154,20 +165,24 @@ export function ZysPage({ content, productId, productName, email = "", requested
       <div id="core-advantages"><div id="explore" hidden={!showParts}>
         {content.parts.map((part, index) => <article className="engSlide" key={index} hidden={partIndex !== index}>
           <button className="engShot" type="button" aria-label={`Enlarge ${part.title}`} onClick={() => setGallery({ images: content.parts, index })}><ZysImage {...part} /><span className="circle"><Maximize className="icon" /></span></button>
-          <div className="engCopy"><div className="counter"><b>{twoDigits(index + 1)}</b><i />{twoDigits(content.parts.length)}</div><h3>{part.title}</h3><p>{part.description}</p><div className="ask"><small>Before you order</small><b>{part.check}</b></div></div>
+          <div className="engCopy"><div className="counter"><b>{twoDigits(index + 1)}</b><i />{twoDigits(content.parts.length)}</div><h3>{part.title}</h3><p>{part.description}</p>
+            {part.check && <div className="ask"><small>Before you order</small><b>{part.check}</b></div>}
+            {zyt && <a className="textlink" href="#request-a-quote" onClick={() => setComponentQuestion(part.title)}>Ask about this component <ArrowUpRight className="icon" /></a>}
+          </div>
         </article>)}
-        <div className="filters zys-parts" role="group" aria-label="Machine components">{content.parts.map((entry, index) => <button key={index} type="button" aria-pressed={partIndex === index} onClick={() => setPartIndex(index)}>{entry.title}</button>)}</div>
+        <div className="filters zys-parts" role="group" aria-label="Machine components">{content.parts.map((entry, index) => <button key={index} type="button" aria-pressed={partIndex === index} onClick={() => setPartIndex(index)}>{zyt && <ZysImage {...entry} alt="" />}{entry.title}</button>)}</div>
       </div></div>
     </section>
 
-    <ZysSpecifications content={content} model={model} selectModel={selectModel} size={size} setSize={setSize} quote={quote} tube={tube} />
+    {isZyt(content) ? <ZytSpecifications content={content} model={isZytModel(model) ? model : content.models[0]} selectModel={selectModel} quote={quote} tube={zytTube} setTube={setZytTube} />
+      : !isZytModel(model) && <ZysSpecifications content={content} model={model} selectModel={selectModel} size={size} setSize={setSize} quote={quote} tube={tube} />}
 
     <section className="wrap space" id="test-cut">
       <ZysHeading index="03" copy={content.copy["test-cut"]} />
       <div className="filterWrap"><div className="filters" role="group" aria-label="Cut sample categories">{categories.map((category) => <button key={category} type="button" aria-pressed={category === filter} onClick={() => setFilter(category)}>{category}</button>)}</div><span id="total">{twoDigits(visibleSamples.length)} / {twoDigits(content.samples.length)}</span></div>
       <div className="samples">{visibleSamples.map((entry, index) => <article key={entry.id}>
         <button type="button" className="specimen" aria-label={`Enlarge ${entry.title}`} onClick={() => setGallery({ images: visibleSamples, index, type: "sample" })}><ZysImage {...entry} /><span className="circle"><Maximize className="icon" /></span></button>
-        <div className="samplecaption"><h3>{entry.title}</h3><span>{zyst ? entry.category : entry.id}</span></div>
+        <div className="samplecaption"><h3>{entry.title}</h3><span>{zyst || zyt ? entry.category : entry.id}</span></div>
       </article>)}</div>
       <div className="note"><p>Use these shapes as references. Confirm thickness, edge finish and tolerances on a test cut from your own drawing.</p><button type="button" className="textlink" onClick={() => setFilter(filter === "All samples" ? "Featured" : "All samples")}>{filter === "All samples" ? "View featured samples" : `View all ${content.samples.length} samples`} <Plus className="icon" /></button></div>
       <div className="materialgrid"><div><div className="tag">Cut quality</div><h3>What to check on a test cut</h3><p>Use your own drawing and material grade to evaluate the features that matter for your part.</p></div>
@@ -189,7 +204,7 @@ export function ZysPage({ content, productId, productName, email = "", requested
             return <article key={index} className="option" data-category={kind}>
               <button type="button" className="optpic" aria-label={`Enlarge ${option}`} onClick={() => setGallery({ images: entries, index })}><ZysImage {...entry} /><span><Maximize className="icon" /></span></button>
               <div className="optline"><div><small>{entry.brand}</small><h3>{entry.title}</h3></div><button type="button" className="circle add" aria-label={`Ask about ${option}`} aria-pressed={picked.includes(option)} onClick={() => {
-                if (zyst) {
+                if (zyst || zyt) {
                   setZystOptions({ ...zystOptions, [kind]: picked.includes(option) ? undefined : option });
                 } else {
                   setChosen(chosen.includes(option) ? chosen.filter((value) => value !== option) : [...chosen, option]);
@@ -208,7 +223,7 @@ export function ZysPage({ content, productId, productName, email = "", requested
       <div className="applicationDeck">
         {content.industries.map((entry, index) => <article key={index} className={entry.image ? "siteSlide" : "siteSlide textOnly"} hidden={application !== index}>
           {entry.image && <div className="siteImg"><picture>{entry.mobileImage && <source media="(max-width:650px)" srcSet={entry.mobileImage} />}<ZysImage {...entry} /></picture></div>}
-          <div className="siteDetails"><div><div className="tag">{twoDigits(index + 1)} / {twoDigits(content.industries.length)}</div><h3>{entry.title}</h3><p>{entry.description}</p></div><div className="typical"><small>{zyst ? "Sheet parts" : "Typical blanks"}</small><b>{entry.typical}</b>{entry.tubeParts && <><small>Tube parts</small><b>{entry.tubeParts}</b></>}</div></div>
+          <div className="siteDetails"><div><div className="tag">{twoDigits(index + 1)} / {twoDigits(content.industries.length)}</div><h3>{entry.title}</h3><p>{entry.description}</p></div><div className="typical"><small>{zyt ? "Tube parts" : zyst ? "Sheet parts" : "Typical blanks"}</small><b>{entry.typical}</b>{entry.tubeParts && <><small>{zyt ? "Cutting operations" : "Tube parts"}</small><b>{entry.tubeParts}</b></>}</div></div>
         </article>)}
         {content.industries.length > 1 && <div className="appArrows">
           <button type="button" className="circle" aria-label="Previous industry" onClick={() => setApplication((application + content.industries.length - 1) % content.industries.length)}><ArrowLeft className="icon" /></button>
@@ -224,12 +239,12 @@ export function ZysPage({ content, productId, productName, email = "", requested
       </ZysDisclosure>)}</div>
     </section>
 
-    <ZysQuote content={content} model={model} selectModel={selectModel} size={size} setSize={setSize} intent={intent} setIntent={setIntent} chosen={picked} samples={samples} clearSample={(id) => setSamples(id ? samples.filter((item) => item.id !== id) : [])} clearChoices={clearChoices} tube={tube} productId={productId} productName={productName} email={email} preview={preview} />
+    <ZysQuote content={content} model={model} selectModel={selectModel} size={size} setSize={setSize} intent={intent} setIntent={setIntent} chosen={picked} samples={samples} clearSample={(id) => setSamples(id ? samples.filter((item) => item.id !== id) : [])} clearChoices={clearChoices} tube={tube} zytTube={zytTube} setZytTube={setZytTube} componentQuestion={componentQuestion} clearComponent={() => setComponentQuestion("")} productId={productId} productName={productName} email={email} preview={preview} />
     <ZysGallery gallery={gallery} setGallery={setGallery} onMachine={setView} onSample={(entry) => {
       const selection = content.samples.find((candidate) => candidate.id === entry.id);
       if (!selection) return;
       setSamples(zyst ? [...samples.filter((item) => sampleGroup(item.category) !== sampleGroup(selection.category)), selection] : [selection]);
-      setIntent(zyst ? "Test cut review" : "Test cut request");
+      setIntent(zyst || zyt ? "Test cut review" : "Test cut request");
       setGallery(null);
       requestAnimationFrame(() => document.getElementById("request-a-quote")?.scrollIntoView({ behavior: "smooth" }));
       if (!preview) window.history.replaceState(null, "", "#request-a-quote");

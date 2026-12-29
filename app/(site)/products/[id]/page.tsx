@@ -1,6 +1,7 @@
 import { ZysPage } from "@/components/product-detail/zys/ZysPage";
 import { withZysContent } from "@/lib/product-detail/zys-content";
 import { ZYST_SLUG } from "@/lib/product-detail/zyst-schema";
+import { ZYT_SLUG } from "@/lib/product-detail/zyt-schema";
 import { ZYS_SLUG } from "@/lib/product-detail/zys-schema";
 import { zysMetadata, zysStructuredData } from "@/lib/product-detail/zys-seo";
 import type { Metadata } from "next";
@@ -47,6 +48,7 @@ export async function generateMetadata({ params }: ProductDetailProps): Promise<
   const { id } = await params;
   const page = await loadUnifiedProductPage(id);
   if (page?.content.slug === ZYST_SLUG && page.content.zyst) return zysMetadata(page.content.zyst);
+  if (page?.content.slug === ZYT_SLUG && page.content.zyt) return zysMetadata(page.content.zyt);
   if (page?.content.slug === ZYS_SLUG && page.content.zys) return zysMetadata(page.content.zys);
   return page ? productDetailMetadata(page.content, isPremiumShear(page.content.slug)) : {};
 }
@@ -56,7 +58,7 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
   const page = await loadUnifiedProductPage(id);
   if (!page) notFound();
 
-  const laser = page.content.slug === ZYST_SLUG ? page.content.zyst : page.content.slug === ZYS_SLUG ? page.content.zys : undefined;
+  const laser = page.content.slug === ZYT_SLUG ? page.content.zyt : page.content.slug === ZYST_SLUG ? page.content.zyst : page.content.slug === ZYS_SLUG ? page.content.zys : undefined;
   if (laser) {
     const [query, { navigation }] = await Promise.all([searchParams, getSiteNavigationView()]);
     return <>

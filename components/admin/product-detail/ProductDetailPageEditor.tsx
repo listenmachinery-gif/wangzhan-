@@ -15,7 +15,8 @@ import { isHydraulicPressBrake } from "@/lib/product-detail/hydraulic-press-brak
 import { pressBrakeIconFor, pressBrakeIconKeys, pressBrakeIconLabels, pressBrakeIcons, type PressBrakeIconKey } from "@/lib/product-detail/press-brake-icons";
 import { ZYS_SECTIONS, ZYS_SLUG, type ZysContent } from "@/lib/product-detail/zys-schema";
 import { ZYST_SLUG, zystContentSchema, type ZystContent } from "@/lib/product-detail/zyst-schema";
-import { ZYS_DEFAULT, ZYST_DEFAULT } from "@/lib/product-detail/zys-content";
+import { ZYS_DEFAULT, ZYST_DEFAULT, ZYT_DEFAULT } from "@/lib/product-detail/zys-content";
+import { ZYT_SLUG, zytContentSchema, type ZytContent, type ZytModel } from "@/lib/product-detail/zyt-schema";
 import type { ProductDetailPageContent } from "@/lib/product-detail/schema";
 
 type Sections = ProductDetailPageContent["sections"];
@@ -142,6 +143,20 @@ export function ProductDetailPageEditor(props: EditorProps) {
     const zys = content.zys ?? ZYS_DEFAULT;
     const update = (changes: Partial<ZysContent>) => onChange({ ...content, zys: { ...zys, ...changes } });
     return <ZysEditor content={zys} onChange={update} technical={<ZysModelEditor content={zys} patch={update} />} />;
+  }
+  if (content.slug === ZYT_SLUG) {
+    const zyt = content.zyt ?? ZYT_DEFAULT;
+    const update = (changes: Partial<ZytContent>) => onChange({
+      ...content, zyt: { ...zyt, ...changes }, seo: { ...content.seo, robotsIndex: changes.seo?.robotsIndex ?? content.seo.robotsIndex },
+    });
+    return <ZysEditor content={{ ...zyt, seo: { ...zyt.seo, robotsIndex: content.seo.robotsIndex } }} onChange={update}
+      zyt technical={<ZytModelEditor content={zyt} update={update} />} architecture={<>
+        <Panel title="结构热点图片" description="卡盘近景独立于 Banner 的两个整机视角。"><ZysMedia item={zyt.architecture} patch={(changes) => update({ architecture: { ...zyt.architecture, ...changes } })} /></Panel>
+        {zyt.hotspots.map((point, index) => <div key={index} className="space-y-2 rounded border p-3">
+          <TextField label={`定位点 ${index + 1} 标题`} value={point.title} onChange={(title) => update({ hotspots: zyt.hotspots.map((item, i) => i === index ? { ...item, title } : item) })} />
+          <TextField label={`定位点 ${index + 1} 说明`} value={point.description} multiline onChange={(description) => update({ hotspots: zyt.hotspots.map((item, i) => i === index ? { ...item, description } : item) })} />
+        </div>)}
+      </>} />;
   }
   if (content.slug === ZYST_SLUG) {
     const zyst = { ...(content.zyst ?? ZYST_DEFAULT), seo: { ...(content.zyst ?? ZYST_DEFAULT).seo, robotsIndex: content.seo.robotsIndex } };
@@ -451,22 +466,23 @@ const zysTabs = [
 type ZysEditorTab = (typeof zysTabs)[number][0];
 
 function ZysEditableList<T>({
-  items, onChange, create, max, render,
+  items, onChange, create, max, render, fixed = false,
 }: {
   items: T[];
   onChange(items: T[]): void;
   create(): T;
   max: number;
+  fixed?: boolean;
   render(item: T, patch: (update: Partial<T>) => void): ReactNode;
 }) {
   return <div className="space-y-3">
     {items.map((item, index) => <article key={index} className="space-y-2 rounded-lg border p-3">
       <div className="flex items-center justify-between"><strong className="text-xs">项目 {index + 1}</strong>
-        <ListActions index={index} count={items.length} onMove={(direction) => onChange(move(items, index, direction))} onDelete={() => onChange(items.filter((_, i) => i !== index))} />
+        {!fixed && <ListActions index={index} count={items.length} onMove={(direction) => onChange(move(items, index, direction))} onDelete={() => onChange(items.filter((_, i) => i !== index))} />}
       </div>
       {render(item, (patch) => onChange(items.map((entry, i) => i === index ? { ...entry, ...patch } : entry)))}
     </article>)}
-    {items.length < max && <AddButton label="新增项目" onClick={() => onChange([...items, create()])} />}
+    {!fixed && items.length < max && <AddButton label="新增项目" onClick={() => onChange([...items, create()])} />}
   </div>;
 }
 
@@ -479,15 +495,16 @@ function ZysMedia({ item, patch }: { item: { image: string; alt: string }; patch
 
 type CommonLaserContent = Omit<ZysContent, "models" | "specs" | "power">;
 
-function ZysEditor({ content, onChange: patch, technical, architecture, zyst = false }: {
+function ZysEditor({ content, onChange: patch, technical, architecture, zyst = false, zyt = false }: {
   content: CommonLaserContent;
   onChange(value: Partial<CommonLaserContent>): void;
   technical: ReactNode;
   architecture?: ReactNode;
   zyst?: boolean;
+  zyt?: boolean;
 }) {
   const [tab, setTab] = useState<ZysEditorTab>("hero");
-  const family = zyst ? "ZYST" : "ZYS";
+  const family = zyt ? "ZYT" : zyst ? "ZYST" : "ZYS";
   const blank = { title: "", image: "", alt: "" };
   const section = ZYS_SECTIONS.find((key) => key === tab);
   return <div className="space-y-4" aria-label={`${family} Series 后台管理`}>
@@ -504,11 +521,11 @@ function ZysEditor({ content, onChange: patch, technical, architecture, zyst = f
       })}
     </Panel>}
     {tab === "product-details" && architecture}
-    {tab === "product-details" && <ZysEditableList items={content.parts} onChange={(parts) => patch({ parts })} max={20} create={() => ({ ...blank, description: "", check: "", callout: "" as const })} render={(item, update) => <>
+    {tab === "product-details" && <ZysEditableList fixed={zyt} items={content.parts} onChange={(parts) => patch({ parts })} max={20} create={() => ({ ...blank, description: "", check: "", callout: "" as const })} render={(item, update) => <>
       <TextField label="部件名称" value={item.title} onChange={(title) => update({ title })} />
       <TextField label="技术说明" value={item.description} onChange={(description) => update({ description })} multiline />
       <TextField label="采购核对内容" value={item.check} onChange={(check) => update({ check })} multiline />
-      {!zyst && <Field label="整机引线位置"><select className={inputClass} value={item.callout} onChange={(e) => {
+      {!zyst && !zyt && <Field label="整机引线位置"><select className={inputClass} value={item.callout} onChange={(e) => {
         const position = (["", "gantry", "head", "guides", "bed"] as const).find((value) => value === e.target.value);
         if (position !== undefined) update({ callout: position });
       }}>
@@ -542,14 +559,14 @@ function ZysEditor({ content, onChange: patch, technical, architecture, zyst = f
       <TextField label="品牌" value={item.brand} onChange={(brand) => update({ brand })} />
       <TextField label="配置型号" value={item.title} onChange={(title) => update({ title })} />
       <ZysMedia item={item} patch={update} />
-      {zyst && <details><summary className="cursor-pointer text-sm">配置第二视角</summary><ZysMedia item={item.alternate ?? blank} patch={(value) => update({ alternate: { image: "", alt: "", ...item.alternate, ...value } })} /></details>}
+      {(zyst || zyt) && <details><summary className="cursor-pointer text-sm">配置第二视角</summary><ZysMedia item={item.alternate ?? blank} patch={(value) => update({ alternate: { image: "", alt: "", ...item.alternate, ...value } })} /></details>}
     </>} />}
     {tab === "industry-applications" && <ZysEditableList<CommonLaserContent["industries"][number]> items={content.industries} onChange={(industries) => patch({ industries })} max={24} create={() => ({ ...blank, description: "", typical: "", mobileImage: "" })} render={(item, update) => <>
       <TextField label="行业名称" value={item.title} onChange={(title) => update({ title })} />
       <TextField label="场景说明" value={item.description} onChange={(description) => update({ description })} multiline />
-      <TextField label={zyst ? "典型板件" : "典型工件"} value={item.typical} onChange={(typical) => update({ typical })} />
-      {zyst && <>
-        <TextField label="典型管件" value={item.tubeParts ?? ""} onChange={(tubeParts) => update({ tubeParts })} />
+      <TextField label={zyt ? "典型管件" : zyst ? "典型板件" : "典型工件"} value={item.typical} onChange={(typical) => update({ typical })} />
+      {(zyst || zyt) && <>
+        <TextField label={zyt ? "加工方式" : "典型管件"} value={item.tubeParts ?? ""} onChange={(tubeParts) => update({ tubeParts })} />
         <TextField label="行业切换短标题" value={item.tab ?? ""} onChange={(tab) => update({ tab })} />
       </>}
       <ZysMedia item={item} patch={update} />
@@ -567,6 +584,28 @@ function ZysEditor({ content, onChange: patch, technical, architecture, zyst = f
       <label className="block text-sm"><input type="checkbox" checked={content.seo.robotsIndex} onChange={(e) => patch({ seo: { ...content.seo, robotsIndex: e.target.checked } })} /> 允许搜索引擎收录</label>
     </Panel>}
   </div>;
+}
+
+const zytRanges = [["roundDiameterMm", "圆管外径 (mm)"], ["squareSideMm", "方管边长 (mm)"], ["yTravelMm", "Y 轴行程 (mm)"]] as const;
+const zytBounds = [["xTravelMm", "X 轴行程 (mm)"], ["zTravelMm", "Z 轴行程 (mm)"], ["slewingAccuracyMmPerM", "回转精度 (mm/m)"], ["repeatPositioningAccuracyMmPerM", "重复定位精度 (mm/m)"]] as const;
+
+function ZytModelEditor({ content, update }: { content: ZytContent; update(changes: Partial<ZytContent>): void }) {
+  const patch = (id: ZytModel["id"], changes: Partial<ZytModel>) => {
+    const models = content.models.map((item) => item.id === id ? { ...item, ...changes } : item);
+    if (zytContentSchema.safeParse({ ...content, models }).success) update({ models });
+  };
+  return <Panel title="四款 ZYT 技术参数" description="使用逗号分隔范围端点或可选行程。更新参数后可替换配套 PDF。">
+    {content.models.map((item) => <article key={item.id} className="space-y-2 rounded border p-3">
+      <strong>{item.id}</strong>
+      {zytRanges.map(([key, label]) => <BufferedTextField key={key} label={label} value={item[key].join(", ")} onCommit={(value) => patch(item.id, { [key]: value.split(",").map(Number) })} />)}
+      {zytBounds.map(([key, label]) => <div className="grid grid-cols-[5rem_1fr] gap-2" key={key}>
+        <Field label="比较符"><select className={inputClass} value={item[key].op} onChange={(e) => patch(item.id, { [key]: { ...item[key], op: e.target.value } })}><option>≤</option><option>≥</option></select></Field>
+        <BufferedTextField label={label} value={String(item[key].value)} onCommit={(value) => patch(item.id, { [key]: { ...item[key], value: Number(value) } })} />
+      </div>)}
+      <BufferedTextField label="最大快速移动速度 (m/min)" value={String(item.maxRapidTraverseMPerMin)} onCommit={(value) => patch(item.id, { maxRapidTraverseMPerMin: Number(value) })} />
+      <BufferedTextField label="最大空载转速 (r/min)" value={String(item.maxNoLoadRotationRPerMin)} onCommit={(value) => patch(item.id, { maxNoLoadRotationRPerMin: Number(value) })} />
+    </article>)}
+  </Panel>;
 }
 
 function ZysModelEditor({ content, patch }: { content: ZysContent; patch(value: Partial<ZysContent>): void }) {

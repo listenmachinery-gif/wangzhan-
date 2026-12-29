@@ -1,4 +1,6 @@
 import zystSource from "@/data/zyst-series/content.json";
+import zytSource from "@/data/zyt-v2/content.json";
+import { ZYT_SLUG, zytContentSchema, type ZytContent, type ZytModel } from "./zyt-schema";
 import { ZYST_SLUG, zystContentSchema, type ZystContent, type ZystModel, type TubeValues } from "./zyst-schema";
 import source from "@/data/zys-series/content.json";
 import { ZYS_SLUG, zysContentSchema, type ZysModel, type ZysContent } from "./zys-schema";
@@ -7,11 +9,19 @@ import { productDetailPageContentSchema, type ProductDetailPageContent } from ".
 
 export const ZYS_DEFAULT = zysContentSchema.parse(source);
 export const ZYST_DEFAULT = zystContentSchema.parse(zystSource);
-export type LaserContent = ZysContent | ZystContent;
-export type LaserModel = ZysModel | ZystModel;
+export const ZYT_DEFAULT = zytContentSchema.parse(zytSource);
+export type SheetLaserContent = ZysContent | ZystContent;
+export type LaserContent = SheetLaserContent | ZytContent;
+export type SheetLaserModel = ZysModel | ZystModel;
+export type LaserModel = SheetLaserModel | ZytModel;
 export const isZyst = (content: LaserContent): content is ZystContent => "limits" in content;
+export const isZyt = (content: LaserContent): content is ZytContent => "architecture" in content;
 
 export function withZysContent(content: ProductDetailPageContent) {
+  if (content.slug === ZYT_SLUG) {
+    const zyt = content.zyt ?? ZYT_DEFAULT;
+    return { ...content, zyt: { ...zyt, seo: { ...zyt.seo, robotsIndex: content.seo.robotsIndex } } };
+  }
   if (content.slug === ZYST_SLUG) {
     const zyst = content.zyst ?? ZYST_DEFAULT;
     return { ...content, zyst: { ...zyst, seo: { ...zyst.seo, robotsIndex: content.seo.robotsIndex } } };
@@ -26,16 +36,16 @@ export function materializeLaserDocument(document: PageDocument): PageDocument {
     nodes: document.nodes.map((node) => {
       if (node.type !== "PRODUCT_DETAIL_PAGE") return node;
       const result = productDetailPageContentSchema.safeParse(node.content);
-      if (!result.success || !([ZYS_SLUG, ZYST_SLUG] as string[]).includes(result.data.slug)) return node;
+      if (!result.success || !([ZYS_SLUG, ZYST_SLUG, ZYT_SLUG] as string[]).includes(result.data.slug)) return node;
       return { ...node, content: withZysContent(result.data) };
     }),
   };
 }
 
 export const zysNumber = new Intl.NumberFormat("en-US");
-export const zysArea = (model: Pick<LaserModel, "length" | "width">) => `${zysNumber.format(model.length)} × ${zysNumber.format(model.width)} mm`;
+export const zysArea = (model: Pick<SheetLaserModel, "length" | "width">) => `${zysNumber.format(model.length)} × ${zysNumber.format(model.width)} mm`;
 
-export const zysSurfaceArea = ({ length, width }: Pick<LaserModel, "length" | "width">) => length * width / 1_000_000;
+export const zysSurfaceArea = ({ length, width }: Pick<SheetLaserModel, "length" | "width">) => length * width / 1_000_000;
 
 export function parseZysDimension(input: string) {
   const value = input.trim();
@@ -44,7 +54,7 @@ export function parseZysDimension(input: string) {
   return Number.isFinite(number) && number > 0 ? number : null;
 }
 
-export function findZysFits<T extends Pick<LaserModel, "length" | "width">>(models: readonly T[], length: number, width: number) {
+export function findZysFits<T extends Pick<SheetLaserModel, "length" | "width">>(models: readonly T[], length: number, width: number) {
   return models.filter((model) => (
     (length <= model.length && width <= model.width) ||
     (width <= model.length && length <= model.width)

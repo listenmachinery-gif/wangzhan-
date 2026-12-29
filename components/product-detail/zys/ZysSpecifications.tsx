@@ -1,5 +1,5 @@
 import { ArrowDownToLine, ArrowUpRight } from "lucide-react";
-import { findZysFits, isZyst, parseZysDimension, zysArea, zysNumber, zysSurfaceArea, zystSharedSpecs, type LaserContent, type LaserModel } from "@/lib/product-detail/zys-content";
+import { findZysFits, isZyst, parseZysDimension, zysArea, zysNumber, zysSurfaceArea, zystSharedSpecs, type SheetLaserContent as LaserContent, type SheetLaserModel as LaserModel } from "@/lib/product-detail/zys-content";
 import { ZystTubeFeedback, ZystTubeFields, type TubeControls } from "./ZystTubeFields";
 import { ZysHeading, Pick } from "./ZysUi";
 
