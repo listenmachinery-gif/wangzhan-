@@ -1,6 +1,9 @@
 import { ZYST_SLUG } from "@/lib/product-detail/zyst-schema";
 import { ZYT_SLUG } from "@/lib/product-detail/zyt-schema";
 import { ZysPage } from "@/components/product-detail/zys/ZysPage";
+import { TrPage } from "@/components/product-detail/tr/TrPage";
+import { TR_DEFAULT, TR_SLUG } from "@/lib/product-detail/tr";
+import { DEFAULT_NAVIGATION } from "@/lib/navigation/default-navigation";
 import { ZYS_SLUG } from "@/lib/product-detail/zys-schema";
 import Image from "next/image";
 import Link from "next/link";
@@ -37,6 +40,7 @@ const removedHydraulicGuillotineOverviewLabels = new Set([
 ]);
 
 export function ProductDetailPageTemplate({ content }: { content: ProductDetailPageContent }) {
+  if (content.slug === TR_SLUG) return <TrPage content={content.tr ?? TR_DEFAULT} email={DEFAULT_NAVIGATION.footer?.email ?? ""} preview />;
   const laser = content.slug === ZYT_SLUG ? content.zyt : content.slug === ZYST_SLUG ? content.zyst : content.slug === ZYS_SLUG ? content.zys : undefined;
   if (laser) {
     return <ZysPage content={laser} productId={content.productId} productName={content.hero.title} preview />;

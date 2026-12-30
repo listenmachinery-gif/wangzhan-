@@ -1,0 +1,469 @@
+{
+  "spec": [
+    {
+      "id": "light-500",
+      "duty": "Light duty",
+      "maxLengthMm": 500,
+      "thicknessMm": [
+        0.8,
+        2
+      ],
+      "diameterMm": [
+        90,
+        500
+      ],
+      "axialLengthMm": [
+        50,
+        500
+      ],
+      "ratedKW": 3,
+      "hydraulicMPa": [
+        3,
+        8
+      ],
+      "installation": {
+        "totalMotorKW": 4,
+        "approxTonnes": 1,
+        "controlVoltageLabelV": 380,
+        "mode": "Manual / automatic",
+        "overall": [
+          1980,
+          990,
+          1200
+        ]
+      },
+      "model": "TR-500"
+    },
+    {
+      "id": "light-700",
+      "duty": "Light duty",
+      "maxLengthMm": 700,
+      "thicknessMm": [
+        0.8,
+        2
+      ],
+      "diameterMm": [
+        100,
+        500
+      ],
+      "axialLengthMm": [
+        50,
+        700
+      ],
+      "ratedKW": 3,
+      "hydraulicMPa": [
+        3,
+        8
+      ],
+      "installation": {
+        "totalMotorKW": 4,
+        "approxTonnes": 1,
+        "controlVoltageLabelV": 380,
+        "mode": "Manual / automatic",
+        "overall": [
+          2180,
+          990,
+          1200
+        ]
+      },
+      "model": "TR-700"
+    },
+    {
+      "id": "light-1000",
+      "duty": "Light duty",
+      "maxLengthMm": 1000,
+      "thicknessMm": [
+        0.8,
+        2
+      ],
+      "diameterMm": [
+        150,
+        500
+      ],
+      "axialLengthMm": [
+        50,
+        1000
+      ],
+      "ratedKW": 6,
+      "hydraulicMPa": [
+        4,
+        12
+      ],
+      "installation": {
+        "totalMotorKW": 4,
+        "approxTonnes": 2,
+        "controlVoltageLabelV": 380,
+        "mode": "Manual / automatic",
+        "overall": [
+          2480,
+          990,
+          1200
+        ]
+      },
+      "model": "TR-1000"
+    },
+    {
+      "id": "light-1500",
+      "duty": "Light duty",
+      "maxLengthMm": 1500,
+      "thicknessMm": [
+        0.8,
+        2
+      ],
+      "diameterMm": [
+        150,
+        500
+      ],
+      "axialLengthMm": [
+        50,
+        1500
+      ],
+      "ratedKW": 6,
+      "hydraulicMPa": [
+        4,
+        12
+      ],
+      "installation": null,
+      "model": "TR-1500"
+    },
+    {
+      "id": "heavy-500",
+      "duty": "Heavy duty",
+      "maxLengthMm": 500,
+      "thicknessMm": [
+        0.8,
+        3.5
+      ],
+      "diameterMm": [
+        100,
+        500
+      ],
+      "axialLengthMm": [
+        100,
+        500
+      ],
+      "ratedKW": 6,
+      "hydraulicMPa": [
+        4,
+        12
+      ],
+      "installation": null,
+      "model": "TR-500"
+    },
+    {
+      "id": "heavy-700",
+      "duty": "Heavy duty",
+      "maxLengthMm": 700,
+      "thicknessMm": [
+        0.8,
+        3.5
+      ],
+      "diameterMm": [
+        100,
+        500
+      ],
+      "axialLengthMm": [
+        100,
+        700
+      ],
+      "ratedKW": 6,
+      "hydraulicMPa": [
+        4,
+        12
+      ],
+      "installation": {
+        "totalMotorKW": 8,
+        "approxTonnes": 2,
+        "controlVoltageLabelV": 380,
+        "mode": "Manual / automatic",
+        "overall": [
+          2365,
+          990,
+          1300
+        ]
+      },
+      "model": "TR-700"
+    },
+    {
+      "id": "heavy-1000",
+      "duty": "Heavy duty",
+      "maxLengthMm": 1000,
+      "thicknessMm": [
+        0.8,
+        3.5
+      ],
+      "diameterMm": [
+        200,
+        600
+      ],
+      "axialLengthMm": [
+        100,
+        1000
+      ],
+      "ratedKW": 7.7,
+      "hydraulicMPa": [
+        5,
+        16
+      ],
+      "installation": {
+        "totalMotorKW": 8,
+        "approxTonnes": 3,
+        "controlVoltageLabelV": 380,
+        "mode": "Manual / automatic",
+        "overall": [
+          2670,
+          990,
+          1300
+        ]
+      },
+      "model": "TR-1000"
+    },
+    {
+      "id": "heavy-1500",
+      "duty": "Heavy duty",
+      "maxLengthMm": 1500,
+      "thicknessMm": [
+        0.8,
+        3.5
+      ],
+      "diameterMm": [
+        200,
+        600
+      ],
+      "axialLengthMm": [
+        100,
+        1500
+      ],
+      "ratedKW": 7.7,
+      "hydraulicMPa": [
+        5,
+        16
+      ],
+      "installation": {
+        "totalMotorKW": 8,
+        "approxTonnes": 3,
+        "controlVoltageLabelV": 380,
+        "mode": "Manual / automatic",
+        "overall": [
+          3170,
+          990,
+          1300
+        ]
+      },
+      "model": "TR-1500"
+    }
+  ],
+  "media": {
+    "hero": [
+      {
+        "src": "/images/products/two-roll-v3/machine/transparent.webp",
+        "title": "Drive side",
+        "alt": "ZYRON hydraulic two-roll plate rolling machine with drive motor, control cabinet and a formed metal cylinder."
+      },
+      {
+        "src": "/images/products/two-roll-v3/machine/front-right-adjusted.webp",
+        "title": "Support side",
+        "alt": "Two-roll machine viewed from the opening end support, showing the feed table and the red lower roll."
+      }
+    ],
+    "detail": [
+      {
+        "src": "/images/products/two-roll-v3/machine/rubber-roller-detail.webp",
+        "title": "Forming rolls",
+        "alt": "A cylindrical sheet rests against the red polyurethane lower roll.",
+        "caption": "The lower roll has a polyurethane cover up to 35 mm thick. Hydraulic pressure controls how firmly it presses the sheet against the steel tool.",
+        "body": "The lower roll has a polyurethane cover up to 35 mm thick. Hydraulic pressure controls how firmly it presses the sheet against the steel tool. The upper roll sets the curve as the sheet passes between the two rolls.",
+        "heading": "Shape the cylinder"
+      },
+      {
+        "src": "/images/products/two-roll-v3/machine/roller-close-up-corrected.webp",
+        "title": "Upper tooling",
+        "alt": "View inside the cylinder along the steel upper roll and its support.",
+        "caption": "The upper roll uses grade 45 steel, HB 220–260. Change the roll or its sleeve to form a different diameter.",
+        "body": "The upper roll uses grade 45 steel, HB 220–260. Change the roll or its sleeve to form a different diameter. Mark each diameter and its tolerance on the part drawing.",
+        "heading": "Set the finished diameter"
+      },
+      {
+        "src": "/images/products/two-roll-v3/machine/end-view-clean.webp",
+        "title": "Opening end support",
+        "alt": "End view of the formed cylinder and the hinged support on the machine.",
+        "caption": "The end support pivots away so the operator can slide the cylinder off the roll.",
+        "body": "The end support pivots away so the operator can slide the cylinder off the roll. Allow space beside the machine for the full length of your longest part.",
+        "heading": "Release the rolled shell"
+      },
+      {
+        "src": "/images/products/two-roll-v3/machine/control-panel-detail.webp",
+        "title": "Operator controls",
+        "alt": "Yellow control station with display, push buttons and emergency stop.",
+        "caption": "The control panel groups the display, push buttons and emergency stop beside the feed table.",
+        "body": "The control panel groups the display, push buttons and emergency stop beside the feed table. The operator loads the sheet and removes the finished cylinder after the automatic rolling cycle.",
+        "heading": "Control the rolling cycle"
+      },
+      {
+        "src": "/images/products/two-roll-v3/machine/electrical-cabinet-labeled.webp",
+        "title": "Electrical cabinet",
+        "alt": "Electrical cabinet with breakers, labeled wires, relays and terminal blocks.",
+        "caption": "Numbered conductors and grouped terminals help technicians trace a circuit.",
+        "body": "Numbered conductors and grouped terminals help technicians trace a circuit. Confirm the electrical drawings and site power requirements for the selected machine.",
+        "heading": "Trace the wiring"
+      }
+    ],
+    "work": [
+      {
+        "src": "/images/products/two-roll-v3/samples/05-assorted-rolled-steel-sleeves.webp",
+        "title": "Mixed diameters",
+        "alt": "An assortment of split metal sleeves in several diameters.",
+        "caption": "List each diameter so the upper rolls or sleeves can be specified together.",
+        "category": 2
+      },
+      {
+        "src": "/images/products/two-roll-v3/samples/01-rolled-sheet-metal-cylinders-with-holes.webp",
+        "title": "Pierced shells",
+        "alt": "A batch of tall rolled metal shells with small holes near the rim.",
+        "caption": "Check the distance from the holes to the edge that will form the seam.",
+        "category": 1
+      },
+      {
+        "src": "/images/products/two-roll-v3/samples/09-perforated-steel-sleeve-side-view.webp",
+        "title": "Perforated cores",
+        "alt": "A perforated metal sleeve seen from the side with its open end facing forward.",
+        "caption": "Include the hole diameter, pitch and unperforated margins for a rolling trial.",
+        "category": 3
+      },
+      {
+        "src": "/images/products/two-roll-v3/samples/06-horizontal-split-steel-cylinders.webp",
+        "title": "Split cylinders",
+        "alt": "Two horizontal cylinders showing the open edges along their length.",
+        "caption": "Include the required gap between the edges before welding.",
+        "category": 4
+      },
+      {
+        "src": "/images/products/two-roll-v3/samples/03-short-rolled-metal-cylinders.webp",
+        "title": "Short sleeves",
+        "alt": "Three short cylindrical sleeves with straight open seams.",
+        "caption": "Specify the axial length and the diameter needed to fit the mating part.",
+        "category": 2
+      },
+      {
+        "src": "/images/products/two-roll-v3/samples/04-tall-rolled-sheet-metal-cylinder.webp",
+        "title": "Long shell",
+        "alt": "A tall, narrow sheet metal cylinder standing vertically.",
+        "caption": "Measure the length along the cylinder axis, from one end to the other.",
+        "category": 1
+      },
+      {
+        "src": "/images/products/two-roll-v3/samples/02-nested-open-seam-steel-sleeves.webp",
+        "title": "Nested sleeves",
+        "alt": "Two nested sleeves with the open seam of the outer shell facing forward.",
+        "caption": "Specify the inside or outside diameter for each mating part.",
+        "category": 2
+      },
+      {
+        "src": "/images/products/two-roll-v3/samples/07-open-seam-steel-cylinder.webp",
+        "title": "Open seam",
+        "alt": "A single upright cylinder with a narrow longitudinal gap.",
+        "caption": "Show the seam opening on the drawing if the edges must remain apart.",
+        "category": 4
+      },
+      {
+        "src": "/images/products/two-roll-v3/samples/08-perforated-steel-sleeve-end-view.webp",
+        "title": "Perforated end view",
+        "alt": "End view through a perforated sleeve showing the hole pattern around the wall.",
+        "caption": "The spacing between holes affects how the sheet responds to rolling.",
+        "category": 3
+      },
+      {
+        "src": "/images/products/two-roll-v3/samples/10-rolled-steel-cylinder-top-view.webp",
+        "title": "Seam alignment",
+        "alt": "Top view of the open edges of a round metal shell.",
+        "caption": "Include the acceptable edge offset and roundness tolerance.",
+        "category": 4
+      }
+    ],
+    "industry": [
+      {
+        "src": "/images/products/two-roll-v3/industry/industrial-filtration-perforated-metal-cores.webp",
+        "title": "Industrial filtration",
+        "alt": "Metal filter elements with perforated and fine mesh surfaces.",
+        "caption": "Perforated cores and guards",
+        "body": "Roll perforated blanks to support the filter media. Check the hole pattern with a sample trial."
+      },
+      {
+        "src": "/images/products/two-roll-v3/industry/automotive-exhaust-muffler-shell.webp",
+        "title": "Automotive exhaust",
+        "alt": "Cylindrical muffler under the rear of a red sports car.",
+        "caption": "Muffler and resonator shells",
+        "body": "Roll the outer shell to fit the end caps before the longitudinal seam is welded."
+      },
+      {
+        "src": "/images/products/two-roll-v3/industry/hvac-round-duct-sections.webp",
+        "title": "HVAC & ventilation",
+        "alt": "Round metal air ducts and elbows installed under a building ceiling.",
+        "caption": "Straight duct sections and sleeves",
+        "body": "Form the straight sections of round ductwork and the sleeves that join them."
+      },
+      {
+        "src": "/images/products/two-roll-v3/industry/solar-water-heater-tank-jacket.webp",
+        "title": "Solar water heating",
+        "alt": "Horizontal hot water tank and solar collectors mounted on a roof.",
+        "caption": "Outer tank jackets",
+        "body": "Size the outer jacket to wrap around the tank insulation and meet along the seam."
+      },
+      {
+        "src": "/images/products/two-roll-v3/industry/food-beverage-stainless-tank-shells.webp",
+        "title": "Food & beverage",
+        "alt": "Stainless brewing vessels with cylindrical walls and conical bases.",
+        "caption": "Small tank shell sections",
+        "body": "Roll the cylindrical wall of a small stainless tank. The ends and cone require separate forming."
+      },
+      {
+        "src": "/images/products/two-roll-v3/industry/fire-protection-extinguisher-cylinder-bodies.webp",
+        "title": "Fire protection",
+        "alt": "Factory worker inspecting a line of red extinguisher cylinders.",
+        "caption": "Extinguisher body blanks",
+        "body": "Form the straight section of a welded extinguisher body. Welding, testing and certification are separate steps."
+      }
+    ]
+  },
+  "faq": [
+    [
+      "Can I roll a cylinder 100 mm in diameter and 1,500 mm long?",
+      "Neither TR-1500 model lists a diameter that small. The light-duty version starts at 150 mm and the heavy-duty version at 200 mm. Send the drawing for a tooling review."
+    ],
+    [
+      "How do I choose between light and heavy duty?",
+      "Start with thickness. Light duty covers 0.8–2 mm and heavy duty covers 0.8–3.5 mm. Then check diameter and axial length for the same model. Material grade and tooling also affect the result."
+    ],
+    [
+      "What changes when I need a different diameter?",
+      "Change the upper forming roll or fit a matching sleeve. List all required diameters and the batch size for each so we can plan the tooling."
+    ],
+    [
+      "Does the table refer to inside or outside diameter?",
+      "The tables list workpiece diameter without specifying ID or OD. Specify ID or OD on your drawing, along with sheet thickness and tolerance, so tooling can be checked against the correct surface."
+    ],
+    [
+      "Can I use pre-punched or perforated sheet?",
+      "For a trial, share the material grade, thickness, hole size, pitch and solid edge margins. The remaining metal between holes affects how the blank bends."
+    ],
+    [
+      "Will every cylinder form in one pass?",
+      "The number of passes depends on the material, thickness and target diameter. Thicker stock may require more than one pass. A trial part helps establish cycle time."
+    ],
+    [
+      "Are loading and unloading automatic?",
+      "The operator loads the sheet manually. The machine runs the rolling cycle automatically, and the operator removes the formed cylinder."
+    ],
+    [
+      "What should I include in a quotation request?",
+      "Send the material grade, thickness, target diameter with ID or OD, axial length and batch size. Include a drawing with seam gap, hole pattern, surface requirements and tolerances when available."
+    ]
+  ],
+  "copy": {
+    "heading": "Two-Roll Plate Rolling Machine",
+    "eyebrow": "TR Series · Hydraulic plate rolls",
+    "intro": "Roll sheet metal into cylinders, sleeves and tank jackets. Compare four working lengths in light and heavy duty.",
+    "title": "Two-Roll Plate Rolling Machine | ZYRON Heavy Industry",
+    "description": "Compare light-duty and heavy-duty TR two-roll plate rolling machines for metal shells and sleeves. Check sheet thickness, cylinder diameter, axial length and tooling."
+  }
+}

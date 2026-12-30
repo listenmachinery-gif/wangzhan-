@@ -15,6 +15,7 @@ import { isHydraulicPressBrake } from "@/lib/product-detail/hydraulic-press-brak
 import { pressBrakeIconFor, pressBrakeIconKeys, pressBrakeIconLabels, pressBrakeIcons, type PressBrakeIconKey } from "@/lib/product-detail/press-brake-icons";
 import { ZYS_SECTIONS, ZYS_SLUG, type ZysContent } from "@/lib/product-detail/zys-schema";
 import { ZYST_SLUG, zystContentSchema, type ZystContent } from "@/lib/product-detail/zyst-schema";
+import { TR_DEFAULT, TR_SLUG, trContentSchema, type TrContent, type TrModel } from "@/lib/product-detail/tr";
 import { ZYS_DEFAULT, ZYST_DEFAULT, ZYT_DEFAULT } from "@/lib/product-detail/zys-content";
 import { ZYT_SLUG, zytContentSchema, type ZytContent, type ZytModel } from "@/lib/product-detail/zyt-schema";
 import type { ProductDetailPageContent } from "@/lib/product-detail/schema";
@@ -139,6 +140,12 @@ type EditorProps = { content: ProductDetailPageContent; onChange(content: Produc
 
 export function ProductDetailPageEditor(props: EditorProps) {
   const { content, onChange } = props;
+  if (content.slug === TR_SLUG) return <TrEditor
+    content={content.tr ?? TR_DEFAULT}
+    index={content.seo.robotsIndex}
+    onIndex={(robotsIndex) => onChange({ ...content, seo: { ...content.seo, robotsIndex } })}
+    onChange={(tr) => onChange({ ...content, tr })}
+  />;
   if (content.slug === ZYS_SLUG) {
     const zys = content.zys ?? ZYS_DEFAULT;
     const update = (changes: Partial<ZysContent>) => onChange({ ...content, zys: { ...zys, ...changes } });
@@ -491,6 +498,81 @@ function ZysMedia({ item, patch }: { item: { image: string; alt: string }; patch
     <BufferedMediaField label="图片" value={item.image} alt={item.alt} onChange={(image, alt) => patch({ image, alt: alt ?? item.alt })} />
     <TextField label="图片 ALT" value={item.alt} onChange={(alt) => patch({ alt })} />
   </>;
+}
+
+const trMediaGroups = [["hero", "首屏视角"], ["detail", "机器部件"], ["work", "卷制样件"], ["industry", "行业应用"]] as const;
+const trModelRanges = [["thicknessMm", "板厚 (mm)"], ["diameterMm", "筒体直径 (mm)"],
+  ["axialLengthMm", "轴长 (mm)"], ["hydraulicMPa", "液压范围 (MPa)"]] as const;
+
+function TrEditor({ content, index, onIndex, onChange }: { content: TrContent; index: boolean; onIndex(value: boolean): void; onChange(value: TrContent): void }) {
+  const [tab, setTab] = useState("copy");
+  const [error, setError] = useState("");
+  const commitModels = (i: number, patch: Partial<TrModel>) => {
+    const next = { ...content, spec: content.spec.map((item, n) => i === n ? { ...item, ...patch } : item) };
+    if (!trContentSchema.safeParse(next).success) {
+      setError("请核对数值、区间顺序和型号对应的最大轴长。无效数据未保存。");
+      return;
+    }
+    setError("");
+    onChange(next);
+  };
+  const tabs = [["copy", "首屏与 SEO"], ["spec", "型号参数"], ...trMediaGroups, ["faq", "技术 FAQ"]];
+  return <div className="space-y-5" role="group" aria-label="TR 两辊卷板机内容管理">
+    <div className="flex flex-wrap gap-2">{tabs.map(([key, label]) => <button type="button" key={key}
+      aria-pressed={tab === key} onClick={() => setTab(key)}
+      className={`rounded border px-3 py-2 text-xs ${tab === key ? "border-[#80C900] bg-[#EAF5DA]" : "bg-white"}`}>{label}</button>)}</div>
+    {tab === "copy" && <Panel title="首屏与 SEO" description="沿用当前产品网址、发布状态及网站公共页头和页脚。">
+      {([["heading", "页面标题"], ["eyebrow", "系列标识"], ["intro", "首屏说明"], ["title", "SEO 标题"], ["description", "SEO 描述"]] as const).map(([key, label]) =>
+        <TextField key={key} label={label} value={content.copy[key]} multiline={key === "description" || key === "intro"}
+          onChange={(value) => onChange({ ...content, copy: { ...content.copy, [key]: value } })} />)}
+      <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={index} onChange={e => onIndex(e.target.checked)} />允许搜索引擎索引</label>
+    </Panel>}
+    {tab === "spec" && <Panel title="八档产品规格" description="保留原有型号、轻重型顺序及缺失安装资料。额定功率与电机总功率为独立字段。">
+      {error && <p role="alert" className="text-xs text-red-700">{error}</p>}
+      {content.spec.map((item, i) => <details key={item.id} className="rounded border p-3">
+        <summary className="cursor-pointer text-sm font-semibold">{item.model} · {item.duty}</summary>
+        <div className="mt-3 grid gap-3">
+          {trModelRanges.map(([key, label]) => <BufferedTextField key={key} label={label + "：最小值，最大值"} value={item[key].join(", ")}
+            onCommit={value => commitModels(i, { [key]: value.split(/[,，]/).map(Number) })} />)}
+          <BufferedTextField label="额定功率 (kW)" value={String(item.ratedKW)} onCommit={value => commitModels(i, { ratedKW: Number(value) })} />
+          {item.installation ? (() => {
+            const install = item.installation;
+            return <>
+              {([["controlVoltageLabelV", "控制电压 (V)"], ["totalMotorKW", "电机总功率 (kW)"], ["approxTonnes", "约重 (t)"]] as const).map(([key, label]) =>
+                <BufferedTextField key={key} label={label} value={String(install[key])} onCommit={value => commitModels(i, { installation: { ...install, [key]: Number(value) } })} />)}
+              <BufferedTextField label="标准控制方式" value={install.mode} onCommit={mode => commitModels(i, { installation: { ...install, mode } })} />
+              <BufferedTextField label="外形尺寸（原表未注明单位）" value={install.overall.join(", ")} onCommit={value => {
+                const [a,b,c,...extra] = value.split(/[,，]/).map(Number);
+                commitModels(i, { installation: { ...install, overall: extra.length ? [NaN,NaN,NaN] : [a,b,c] } });
+              }} />
+            </>;
+          })() : <p className="text-xs">原表未列出安装数据</p>}
+        </div>
+      </details>)}
+    </Panel>}
+    {trMediaGroups.map(([group, label]) => tab === group && <Panel key={group} title={label} description="按 V3 交付顺序显示。支持站内媒体库图片和英文替换文本。">
+      {content.media[group].map((item, i) => {
+        type MediaPatch = Partial<{ src: string; title: string; alt: string; body: string; caption: string; heading: string; category: number }>;
+        const patch = (changes: MediaPatch) => onChange({ ...content, media: { ...content.media, [group]: content.media[group].map((m, n) => n === i ? { ...m, ...changes } : m) } });
+        return <details key={i} className="rounded border p-3"><summary className="cursor-pointer text-sm">{i + 1}. {item.title}</summary>
+          <div className="mt-3 space-y-3">
+            <ZysMedia item={{ image: item.src, alt: item.alt }} patch={({ image, alt }) => patch({ ...(image !== undefined && { src: image }), ...(alt !== undefined && { alt }) })} />
+            <TextField label="图片标题" value={item.title} onChange={title => patch({ title })} />
+            {item.heading !== undefined && <TextField label="部件说明标题" value={item.heading} onChange={heading => patch({ heading })} />}
+            {item.caption !== undefined && <TextField label="图注" value={item.caption} multiline onChange={caption => patch({ caption })} />}
+            {item.body !== undefined && <TextField label="描述" value={item.body} multiline onChange={body => patch({ body })} />}
+          </div>
+        </details>;
+      })}
+    </Panel>)}
+    {tab === "faq" && <Panel title="技术 FAQ" description="首条默认展开。">
+      {content.faq.map(([question, answer], i) => {
+        const patch = (pair: [string, string]) => onChange({ ...content, faq: content.faq.map((item, n) => n === i ? pair : item) });
+        return <div key={i} className="space-y-2 rounded border p-3"><TextField label={`问题 ${i + 1}`} value={question} onChange={value => patch([value, answer])} />
+          <TextField label="答案" value={answer} multiline onChange={value => patch([question, value])} /></div>;
+      })}
+    </Panel>}
+  </div>;
 }
 
 type CommonLaserContent = Omit<ZysContent, "models" | "specs" | "power">;

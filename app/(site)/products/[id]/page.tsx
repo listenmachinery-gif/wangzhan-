@@ -1,4 +1,6 @@
 import { ZysPage } from "@/components/product-detail/zys/ZysPage";
+import { TrPage } from "@/components/product-detail/tr/TrPage";
+import { TR_DEFAULT, TR_SLUG } from "@/lib/product-detail/tr";
 import { withZysContent } from "@/lib/product-detail/zys-content";
 import { ZYST_SLUG } from "@/lib/product-detail/zyst-schema";
 import { ZYT_SLUG } from "@/lib/product-detail/zyt-schema";
@@ -47,6 +49,15 @@ const loadUnifiedProductPage = cache(async (slug: string) => {
 export async function generateMetadata({ params }: ProductDetailProps): Promise<Metadata> {
   const { id } = await params;
   const page = await loadUnifiedProductPage(id);
+  if (page?.content.slug === TR_SLUG) {
+    const meta = productDetailMetadata(page.content);
+    const { copy, media } = page.content.tr ?? TR_DEFAULT;
+    const image = { url: media.hero[0].src, alt: media.hero[0].alt };
+    return { ...meta, title: { absolute: copy.title }, description: copy.description,
+      openGraph: { ...meta.openGraph, title: copy.title, description: copy.description, images: [image] },
+      twitter: { card: "summary_large_image", title: copy.title, description: copy.description, images: [image] },
+    };
+  }
   if (page?.content.slug === ZYST_SLUG && page.content.zyst) return zysMetadata(page.content.zyst);
   if (page?.content.slug === ZYT_SLUG && page.content.zyt) return zysMetadata(page.content.zyt);
   if (page?.content.slug === ZYS_SLUG && page.content.zys) return zysMetadata(page.content.zys);
@@ -57,6 +68,22 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
   const { id } = await params;
   const page = await loadUnifiedProductPage(id);
   if (!page) notFound();
+
+  if (page.content.slug === TR_SLUG) {
+    const content = page.content.tr ?? TR_DEFAULT;
+    const { navigation } = await getSiteNavigationView();
+    const canonical = productPublicPath(TR_SLUG);
+    const structured = { "@context": "https://schema.org", "@type": "Product", name: content.copy.heading,
+      brand: { "@type": "Brand", name: "ZYRON" }, description: content.copy.description,
+      url: new URL(canonical, "https://www.zyroncnc.com").href,
+      image: content.media.hero.map(item => new URL(item.src, "https://www.zyroncnc.com").href),
+    };
+    return <>
+      <ProductViewTracker productId={page.product.id} productSlug={page.product.slug} productName={page.product.name} productCategory={page.product.categoryName} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, "\\u003c") }} />
+      <TrPage content={content} email={navigation.footer?.email ?? DEFAULT_NAVIGATION.footer?.email ?? ""} />
+    </>;
+  }
 
   const laser = page.content.slug === ZYT_SLUG ? page.content.zyt : page.content.slug === ZYST_SLUG ? page.content.zyst : page.content.slug === ZYS_SLUG ? page.content.zys : undefined;
   if (laser) {
