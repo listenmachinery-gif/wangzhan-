@@ -18,6 +18,7 @@ import { ZYST_SLUG, zystContentSchema, type ZystContent } from "@/lib/product-de
 import { TR_DEFAULT, TR_SLUG, trContentSchema, type TrContent, type TrModel } from "@/lib/product-detail/tr";
 import { W11B_DEFAULT, W11B_SLUG, w11bColumns, w11bSchema, type W11bContent } from "@/lib/product-detail/w11b";
 import { AUTO_ROLL_DEFAULT, AUTO_ROLL_SLUG, autoRollColumns, autoRollSchema, type AutoRollContent } from "@/lib/product-detail/auto-roll";
+import { W12_DEFAULT, W12_SLUG, w12Columns, w12Schema, type W12Content, type W12Support } from "@/lib/product-detail/w12";
 import { ZYS_DEFAULT, ZYST_DEFAULT, ZYT_DEFAULT } from "@/lib/product-detail/zys-content";
 import { ZYT_SLUG, zytContentSchema, type ZytContent, type ZytModel } from "@/lib/product-detail/zyt-schema";
 import type { ProductDetailPageContent } from "@/lib/product-detail/schema";
@@ -100,11 +101,11 @@ function BufferedMediaField({ label, value, alt, onChange }: { label: string; va
   </div>;
 }
 
-function ListActions({ index, count, onMove, onDelete }: { index: number; count: number; onMove(direction: -1 | 1): void; onDelete(): void }) {
+function ListActions({ index, count, onMove, onDelete, allowEmpty = false }: { index: number; count: number; onMove(direction: -1 | 1): void; onDelete(): void; allowEmpty?: boolean }) {
   return <div className="flex gap-1">
     <button type="button" aria-label="上移项目" disabled={index === 0} onClick={() => onMove(-1)} className="rounded border p-1.5 disabled:opacity-30"><ArrowUp className="size-4" /></button>
     <button type="button" aria-label="下移项目" disabled={index === count - 1} onClick={() => onMove(1)} className="rounded border p-1.5 disabled:opacity-30"><ArrowDown className="size-4" /></button>
-    <button type="button" aria-label="删除项目" disabled={count <= 1} onClick={onDelete} className="rounded border p-1.5 text-red-600 disabled:opacity-30"><Trash2 className="size-4" /></button>
+    <button type="button" aria-label="删除项目" disabled={!allowEmpty && count <= 1} onClick={onDelete} className="rounded border p-1.5 text-red-600 disabled:opacity-30"><Trash2 className="size-4" /></button>
   </div>;
 }
 
@@ -142,6 +143,12 @@ type EditorProps = { content: ProductDetailPageContent; onChange(content: Produc
 
 export function ProductDetailPageEditor(props: EditorProps) {
   const { content, onChange } = props;
+  if (content.slug === W12_SLUG) return <W12Editor
+    content={content.w12 ?? W12_DEFAULT}
+    index={content.seo.robotsIndex}
+    onIndex={(robotsIndex) => onChange({ ...content, seo: { ...content.seo, robotsIndex } })}
+    onChange={(w12) => onChange({ ...content, w12 })}
+  />;
   if (content.slug === AUTO_ROLL_SLUG) return <AutoRollEditor
     content={content.autoRoll ?? AUTO_ROLL_DEFAULT}
     index={content.seo.robotsIndex}
@@ -515,6 +522,102 @@ function ZysMedia({ item, patch }: { item: { image: string; alt: string }; patch
 }
 
 const trMediaGroups = [["hero", "首屏视角"], ["detail", "机器部件"], ["work", "卷制样件"], ["industry", "行业应用"]] as const;
+function W12Editor({ content, index, onIndex, onChange }: { content: W12Content; index: boolean; onIndex(value: boolean): void; onChange(value: W12Content): void }) {
+  const [tab, setTab] = useState("copy");
+  const [error, setError] = useState("");
+  const tabs = [["copy", "首屏与 SEO"], ["spec", "型号参数"], ["supports", "Plate Support Systems"], ...trMediaGroups, ["faq", "技术 FAQ"]];
+  return <div className="space-y-5" role="group" aria-label="W12 四辊卷板机内容管理">
+    <div className="flex flex-wrap gap-2">{tabs.map(([key, label]) => <button type="button" key={key}
+      aria-pressed={tab === key} onClick={() => setTab(key)}
+      className={`rounded border px-3 py-2 text-xs ${tab === key ? "border-[#80C900] bg-[#EAF5DA]" : "bg-white"}`}>{label}</button>)}</div>
+    {tab === "copy" && <Panel title="首屏与 SEO" description="保留产品网址和站点发布设置。">
+      {([["heading", "页面标题"], ["eyebrow", "系列标识"], ["intro", "首屏说明"], ["title", "SEO 标题"], ["description", "SEO 描述"]] as const).map(([key, label]) =>
+        <TextField key={key} label={label} value={content.copy[key]} multiline={key === "description" || key === "intro" || key.endsWith("Intro")}
+          onChange={(value) => onChange({ ...content, copy: { ...content.copy, [key]: value } })} />)}
+      <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={index} onChange={e => onIndex(e.target.checked)} />允许搜索引擎索引</label>
+    </Panel>}
+    {tab === "spec" && <Panel title="29 款 W12 规格" description="型号及顺序固定；同一份数据用于选型、对比和 CSV。">
+      {error && <p role="alert" className="text-xs text-red-700">{error}</p>}
+      {content.spec.map((m, i) => <details key={m.id} className="rounded border p-3"><summary className="cursor-pointer text-sm font-semibold">{m.model}</summary>
+        <div className="mt-3 grid gap-3">{w12Columns.slice(1).map(([key, label]) =>
+          <BufferedTextField key={key} label={label} value={String(m[key])} onCommit={(value) => {
+            const spec = content.spec.map((item, n) => n === i ? { ...item, [key]: typeof m[key] === "number" ? Number(value) : value.trim() } : item);
+            const next = w12Schema.safeParse({ ...content, spec });
+            if (next.success) { setError(""); onChange(next.data); }
+            else setError("数值或格式不符合原始技术参数表，修改未保存。");
+          }} />)}</div>
+      </details>)}
+    </Panel>}
+    {tab === "supports" && <W12SupportsEditor content={content} onChange={onChange} />}
+    {trMediaGroups.map(([group, label]) => tab === group && <Panel key={group} title={label} description="显示顺序沿用 W12 原型。">
+      {content.media[group].map((item, i) => {
+        const patch = (changes: Partial<{ src: string; title: string; alt: string; body: string; caption: string; heading: string; category: number }>) =>
+          onChange({ ...content, media: { ...content.media, [group]: content.media[group].map((m, n) => n === i ? { ...m, ...changes } : m) } });
+        return <details key={i} className="rounded border p-3"><summary className="cursor-pointer text-sm">{i + 1}. {item.title}</summary>
+          <div className="mt-3 space-y-3">
+            <ZysMedia item={{ image: item.src, alt: item.alt }} patch={({ image, alt }) => patch({ ...(image !== undefined && { src: image }), ...(alt !== undefined && { alt }) })} />
+            <p className="text-xs text-neutral-600">{item.filename}</p>
+            <TextField label="图片标题" value={item.title} onChange={title => patch({ title })} />
+            {item.category !== undefined && <Field label="样件分类"><select className={inputClass} value={item.category} onChange={e => patch({ category: Number(e.target.value) })}>{["Shells", "Sleeves", "Perforated", "Seams"].map((label, index) => <option key={label} value={index + 1}>{label}</option>)}</select></Field>}
+            {item.heading !== undefined && <TextField label="部件说明标题" value={item.heading} onChange={heading => patch({ heading })} />}
+            {item.caption !== undefined && <TextField label="图注" value={item.caption} multiline onChange={caption => patch({ caption })} />}
+            {item.body !== undefined && <TextField label="描述" value={item.body} multiline onChange={body => patch({ body })} />}
+          </div>
+        </details>;
+      })}
+    </Panel>)}
+    {tab === "faq" && <Panel title="技术 FAQ" description="首条默认展开。">
+      {content.faq.map(([question, answer], i) => {
+        const patch = (pair: [string, string]) => onChange({ ...content, faq: content.faq.map((item, n) => n === i ? pair : item) });
+        return <div key={i} className="space-y-2 rounded border p-3"><TextField label={`问题 ${i + 1}`} value={question} onChange={value => patch([value, answer])} />
+          <TextField label="答案" value={answer} multiline onChange={value => patch([question, value])} /></div>;
+      })}
+    </Panel>}
+  </div>;
+}
+
+function W12SupportsEditor({ content, onChange }: { content: W12Content; onChange(value: W12Content): void }) {
+  const items = [...content.media.support].sort((a, b) => a.order - b.order);
+  function save(next: W12Support[]) {
+    onChange({ ...content, media: { ...content.media, support: next.map((item, index) => ({ ...item, order: (index + 1) * 10 })) } });
+  }
+  return <Panel title="Plate Support Systems" description="本模块固定在样件与行业应用之间。没有可见项目时，模块和导航同时隐藏。">
+    <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={content.supports.enabled}
+      onChange={e => onChange({ ...content, supports: { ...content.supports, enabled: e.target.checked } })} />显示托料模块</label>
+    <TextField label="模块标题" value={content.supports.title} onChange={title => onChange({ ...content, supports: { ...content.supports, title } })} />
+    <TextField label="模块简介" multiline value={content.supports.intro} onChange={intro => onChange({ ...content, supports: { ...content.supports, intro } })} />
+    {items.map((item, i) => {
+      const patch = (changes: Partial<W12Support>) => save(items.map(m => m.id === item.id ? { ...m, ...changes } : m));
+      return <article key={item.id} className="space-y-3 rounded border p-3" data-support-editor={item.id}>
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-sm font-semibold">{i + 1}. {item.title || "新托料项目"}</span>
+          <ListActions allowEmpty index={i} count={items.length} onMove={direction => save(move(items, i, direction))} onDelete={() => save(items.filter(m => m.id !== item.id))} />
+        </div>
+        <label className="flex items-center gap-2 text-sm">
+          <input type="checkbox" checked={item.enabled} disabled={!item.enabled && !(item.src && item.title.trim() && item.alt.trim())}
+            onChange={e => patch({ enabled: e.target.checked })} />显示此项
+        </label>
+        <TextField label="托料项目标题" value={item.title} onChange={title => patch({ title, ...(!title.trim() && { enabled: false }) })} />
+        <ZysMedia item={{ image: item.src, alt: item.alt }} patch={({ image, alt }) => patch({
+          ...(image !== undefined && { src: image, filename: image.split("/").at(-1) ?? "" }),
+          ...(alt !== undefined && { alt }),
+          ...((image === "" || alt === "") && { enabled: false }),
+        })} />
+        <div className="grid grid-cols-2 gap-2">
+          {(["width", "height"] as const).map(key => <BufferedTextField key={key} label={key === "width" ? "图宽 (px)" : "图高 (px)"} value={String(item[key])}
+            onCommit={value => { const width = Number(value); if (Number.isInteger(width) && width > 0) patch({ [key]: width }); }} />)}
+        </div>
+        <TextField label="图下说明" value={item.caption} multiline onChange={caption => patch({ caption })} />
+        <TextField label="展开说明" value={item.body} multiline onChange={body => patch({ body })} />
+      </article>;
+    })}
+    {items.length < 24 && <AddButton label="新增托料项目" onClick={() => save([...items, {
+      id: makeId("support"), order: 0, src: "", filename: "", enabled: false,
+      title: "", width: 2048, height: 2048, alt: "", caption: "", body: "",
+    }])} />}
+  </Panel>;
+}
+
 function AutoRollEditor({ content, index, onIndex, onChange }: { content: AutoRollContent; index: boolean; onIndex(value: boolean): void; onChange(value: AutoRollContent): void }) {
   const [tab, setTab] = useState("copy");
   const [error, setError] = useState("");

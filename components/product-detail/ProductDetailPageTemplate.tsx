@@ -4,6 +4,8 @@ import { ZysPage } from "@/components/product-detail/zys/ZysPage";
 import { TrPage } from "@/components/product-detail/tr/TrPage";
 import { W11bPage } from "@/components/product-detail/w11b/W11bPage";
 import { AutoRollPage } from "@/components/product-detail/auto-roll/AutoRollPage";
+import { W12Page } from "@/components/product-detail/w12/W12Page";
+import { W12_DEFAULT, W12_SLUG } from "@/lib/product-detail/w12";
 import { AUTO_ROLL_DEFAULT, AUTO_ROLL_SLUG } from "@/lib/product-detail/auto-roll";
 import { W11B_DEFAULT, W11B_SLUG } from "@/lib/product-detail/w11b";
 import { TR_DEFAULT, TR_SLUG } from "@/lib/product-detail/tr";
@@ -44,6 +46,8 @@ const removedHydraulicGuillotineOverviewLabels = new Set([
 ]);
 
 export function ProductDetailPageTemplate({ content }: { content: ProductDetailPageContent }) {
+  if (content.slug === W12_SLUG) return <W12Page content={content.w12 ?? W12_DEFAULT}
+    productId={content.productId} email={DEFAULT_NAVIGATION.footer?.email ?? ""} preview />;
   if (content.slug === AUTO_ROLL_SLUG) return <AutoRollPage content={content.autoRoll ?? AUTO_ROLL_DEFAULT} email={DEFAULT_NAVIGATION.footer?.email ?? ""} preview />;
   if (content.slug === W11B_SLUG) return <W11bPage content={content.w11b ?? W11B_DEFAULT} email={DEFAULT_NAVIGATION.footer?.email ?? ""} preview />;
   if (content.slug === TR_SLUG) return <TrPage content={content.tr ?? TR_DEFAULT} email={DEFAULT_NAVIGATION.footer?.email ?? ""} preview />;

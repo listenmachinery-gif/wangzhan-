@@ -1,0 +1,707 @@
+{
+  "spec": [
+    {
+      "id": "1",
+      "model": "W12-4x2000",
+      "thickness": 4,
+      "prebend": 3.5,
+      "length": 2050,
+      "yield": 245,
+      "top": 160,
+      "bottom": 140,
+      "side": 120,
+      "power": 3
+    },
+    {
+      "id": "2",
+      "model": "W12-6x2000",
+      "thickness": 6,
+      "prebend": 5,
+      "length": 2050,
+      "yield": 245,
+      "top": 190,
+      "bottom": 170,
+      "side": 150,
+      "power": 4
+    },
+    {
+      "id": "3",
+      "model": "W12-8x2000",
+      "thickness": 8,
+      "prebend": 6.5,
+      "length": 2050,
+      "yield": 245,
+      "top": 210,
+      "bottom": 190,
+      "side": 170,
+      "power": 5.5
+    },
+    {
+      "id": "4",
+      "model": "W12-10x2000",
+      "thickness": 10,
+      "prebend": 8,
+      "length": 2050,
+      "yield": 245,
+      "top": 230,
+      "bottom": 210,
+      "side": 190,
+      "power": 7.5
+    },
+    {
+      "id": "5",
+      "model": "W12-12x2000",
+      "thickness": 12,
+      "prebend": 10,
+      "length": 2050,
+      "yield": 245,
+      "top": 270,
+      "bottom": 250,
+      "side": 210,
+      "power": 11
+    },
+    {
+      "id": "6",
+      "model": "W12-16x2000",
+      "thickness": 16,
+      "prebend": 13,
+      "length": 2050,
+      "yield": 245,
+      "top": 300,
+      "bottom": 270,
+      "side": 220,
+      "power": 11
+    },
+    {
+      "id": "7",
+      "model": "W12-20x2000",
+      "thickness": 20,
+      "prebend": 16,
+      "length": 2050,
+      "yield": 245,
+      "top": 330,
+      "bottom": 300,
+      "side": 240,
+      "power": 11
+    },
+    {
+      "id": "8",
+      "model": "W12-25x2000",
+      "thickness": 25,
+      "prebend": 20,
+      "length": 2050,
+      "yield": 245,
+      "top": 360,
+      "bottom": 330,
+      "side": 250,
+      "power": 15
+    },
+    {
+      "id": "9",
+      "model": "W12-30x2000",
+      "thickness": 30,
+      "prebend": 25,
+      "length": 2050,
+      "yield": 245,
+      "top": 390,
+      "bottom": 360,
+      "side": 300,
+      "power": 18.5
+    },
+    {
+      "id": "10",
+      "model": "W12-35x2000",
+      "thickness": 35,
+      "prebend": 28,
+      "length": 2050,
+      "yield": 245,
+      "top": 430,
+      "bottom": 390,
+      "side": 330,
+      "power": 22
+    },
+    {
+      "id": "11",
+      "model": "W12-40x2000",
+      "thickness": 40,
+      "prebend": 32,
+      "length": 2050,
+      "yield": 245,
+      "top": 460,
+      "bottom": 420,
+      "side": 360,
+      "power": 30
+    },
+    {
+      "id": "12",
+      "model": "W12-45x2000",
+      "thickness": 45,
+      "prebend": 36,
+      "length": 2050,
+      "yield": 245,
+      "top": 510,
+      "bottom": 460,
+      "side": 390,
+      "power": 37
+    },
+    {
+      "id": "13",
+      "model": "W12-50x2000",
+      "thickness": 50,
+      "prebend": 40,
+      "length": 2050,
+      "yield": 245,
+      "top": 550,
+      "bottom": 510,
+      "side": 420,
+      "power": 45
+    },
+    {
+      "id": "14",
+      "model": "W12-4x2500",
+      "thickness": 4,
+      "prebend": 3.5,
+      "length": 2550,
+      "yield": 245,
+      "top": 190,
+      "bottom": 170,
+      "side": 150,
+      "power": 4
+    },
+    {
+      "id": "15",
+      "model": "W12-6x2500",
+      "thickness": 6,
+      "prebend": 5,
+      "length": 2550,
+      "yield": 245,
+      "top": 210,
+      "bottom": 190,
+      "side": 170,
+      "power": 5.5
+    },
+    {
+      "id": "16",
+      "model": "W12-8x2500",
+      "thickness": 8,
+      "prebend": 6.5,
+      "length": 2550,
+      "yield": 245,
+      "top": 230,
+      "bottom": 210,
+      "side": 190,
+      "power": 7.5
+    },
+    {
+      "id": "17",
+      "model": "W12-10x2500",
+      "thickness": 10,
+      "prebend": 8,
+      "length": 2550,
+      "yield": 245,
+      "top": 270,
+      "bottom": 250,
+      "side": 210,
+      "power": 11
+    },
+    {
+      "id": "18",
+      "model": "W12-12x2500",
+      "thickness": 12,
+      "prebend": 10,
+      "length": 2550,
+      "yield": 245,
+      "top": 300,
+      "bottom": 270,
+      "side": 220,
+      "power": 11
+    },
+    {
+      "id": "19",
+      "model": "W12-16x2500",
+      "thickness": 16,
+      "prebend": 13,
+      "length": 2550,
+      "yield": 245,
+      "top": 330,
+      "bottom": 300,
+      "side": 240,
+      "power": 11
+    },
+    {
+      "id": "20",
+      "model": "W12-20x2500",
+      "thickness": 20,
+      "prebend": 16,
+      "length": 2550,
+      "yield": 245,
+      "top": 360,
+      "bottom": 330,
+      "side": 250,
+      "power": 15
+    },
+    {
+      "id": "21",
+      "model": "W12-25x2500",
+      "thickness": 25,
+      "prebend": 20,
+      "length": 2550,
+      "yield": 245,
+      "top": 390,
+      "bottom": 360,
+      "side": 300,
+      "power": 18.5
+    },
+    {
+      "id": "22",
+      "model": "W12-30x2500",
+      "thickness": 30,
+      "prebend": 25,
+      "length": 2550,
+      "yield": 245,
+      "top": 430,
+      "bottom": 390,
+      "side": 330,
+      "power": 22
+    },
+    {
+      "id": "23",
+      "model": "W12-35x2500",
+      "thickness": 35,
+      "prebend": 28,
+      "length": 2550,
+      "yield": 245,
+      "top": 460,
+      "bottom": 420,
+      "side": 360,
+      "power": 30
+    },
+    {
+      "id": "24",
+      "model": "W12-40x2500",
+      "thickness": 40,
+      "prebend": 32,
+      "length": 2550,
+      "yield": 245,
+      "top": 510,
+      "bottom": 460,
+      "side": 390,
+      "power": 37
+    },
+    {
+      "id": "25",
+      "model": "W12-45x2500",
+      "thickness": 45,
+      "prebend": 36,
+      "length": 2550,
+      "yield": 245,
+      "top": 550,
+      "bottom": 510,
+      "side": 420,
+      "power": 45
+    },
+    {
+      "id": "26",
+      "model": "W12-4x3000",
+      "thickness": 4,
+      "prebend": 3.5,
+      "length": 3100,
+      "yield": 245,
+      "top": 210,
+      "bottom": 190,
+      "side": 170,
+      "power": 5.5
+    },
+    {
+      "id": "27",
+      "model": "W12-6x3000",
+      "thickness": 6,
+      "prebend": 5,
+      "length": 3100,
+      "yield": 245,
+      "top": 230,
+      "bottom": 210,
+      "side": 190,
+      "power": 7.5
+    },
+    {
+      "id": "28",
+      "model": "W12-8x3000",
+      "thickness": 8,
+      "prebend": 6.5,
+      "length": 3100,
+      "yield": 245,
+      "top": 270,
+      "bottom": 250,
+      "side": 210,
+      "power": 11
+    },
+    {
+      "id": "29",
+      "model": "W12-10x3000",
+      "thickness": 10,
+      "prebend": 8,
+      "length": 3100,
+      "yield": 245,
+      "top": 300,
+      "bottom": 270,
+      "side": 220,
+      "power": 11
+    }
+  ],
+  "columns": [
+    [
+      "model",
+      "Model"
+    ],
+    [
+      "thickness",
+      "Max. rolling thickness (mm)"
+    ],
+    [
+      "prebend",
+      "Pre-bending thickness (mm)"
+    ],
+    [
+      "length",
+      "Max. roll working length (mm)"
+    ],
+    [
+      "yield",
+      "Plate yield strength (MPa)"
+    ],
+    [
+      "top",
+      "Top roll diameter (mm)"
+    ],
+    [
+      "bottom",
+      "Bottom roll diameter (mm)"
+    ],
+    [
+      "side",
+      "Side roll diameter (mm)"
+    ],
+    [
+      "power",
+      "Main motor power (kW)"
+    ]
+  ],
+  "media": {
+    "hero": [
+      {
+        "src": "/images/products/w12/machine/zyron-w12-hydraulic-four-roll-plate-rolling-machine-right-front.webp",
+        "filename": "zyron-w12-hydraulic-four-roll-plate-rolling-machine-right-front.webp",
+        "title": "Right front view",
+        "alt": "ZYRON W12 plate roll viewed from the right, showing the orange control console and hydraulic drop end.",
+        "caption": "The operator faces the work rolls with the hydraulic drop end on the right.",
+        "width": 2048,
+        "height": 1536
+      },
+      {
+        "src": "/images/products/w12/machine/zyron-w12-hydraulic-four-roll-plate-rolling-machine-left-front.webp",
+        "filename": "zyron-w12-hydraulic-four-roll-plate-rolling-machine-left-front.webp",
+        "title": "Left front view",
+        "alt": "ZYRON W12 hydraulic four-roll plate rolling machine with the electrical cabinet on the left and mobile console on the right.",
+        "caption": "The cabinet and drive enclosure sit at one end of the rolls, with the mobile console at the other.",
+        "width": 2048,
+        "height": 1536
+      }
+    ],
+    "detail": [
+      {
+        "src": "/images/products/w12/machine/zyron-w12-four-roll-steel-work-rolls.webp",
+        "filename": "zyron-w12-four-roll-steel-work-rolls.webp",
+        "title": "Steel work rolls",
+        "alt": "Close view along the steel work rolls and the gray end support on the W12 plate roll.",
+        "caption": "The top and bottom rolls grip the plate while the side rolls set the curvature.",
+        "body": "The top and bottom rolls grip the plate while the side rolls set the curvature. For a welded cylinder, pre-bend the leading and trailing edges to limit the flat sections at the seam.",
+        "width": 1332,
+        "height": 1044,
+        "heading": "Grip and form the plate"
+      },
+      {
+        "src": "/images/products/w12/machine/zyron-w12-four-roll-mobile-control-console.webp",
+        "filename": "zyron-w12-four-roll-mobile-control-console.webp",
+        "title": "Mobile control console",
+        "alt": "Orange mobile console with a display, control levers and a red emergency stop button.",
+        "caption": "The operator can monitor the display and reach the levers from the same station.",
+        "body": "The operator can monitor the display and reach the levers from the same station. The wheeled base lets the operator position the console for a clear view of the plate edge.",
+        "width": 1280,
+        "height": 1229,
+        "heading": "Control the rolls from one station"
+      },
+      {
+        "src": "/images/products/w12/machine/zyron-w12-four-roll-hydraulic-cylinders-proportional-valve.webp",
+        "filename": "zyron-w12-four-roll-hydraulic-cylinders-proportional-valve.webp",
+        "title": "Hydraulic cylinders & valve",
+        "alt": "Hydraulic cylinders, proportional valve and hose connections beneath the work rolls.",
+        "caption": "The proportional valve controls hydraulic flow to the cylinders that position the rolls.",
+        "body": "The proportional valve controls hydraulic flow to the cylinders that position the rolls. Changing the position of the side rolls changes the bend radius as the plate travels through the machine.",
+        "width": 1280,
+        "height": 1229,
+        "heading": "Adjust the roll position"
+      },
+      {
+        "src": "/images/products/w12/machine/zyron-w12-four-roll-hydraulic-power-unit.webp",
+        "filename": "zyron-w12-four-roll-hydraulic-power-unit.webp",
+        "title": "Hydraulic power unit",
+        "alt": "Vertical electric motor and hydraulic connections above the blue reservoir.",
+        "caption": "The motor drives the pump that supplies oil to the hydraulic circuit.",
+        "body": "The motor drives the pump that supplies oil to the hydraulic circuit. The tank, motor and valve block are grouped together for service access.",
+        "width": 1280,
+        "height": 1229,
+        "heading": "Supply hydraulic power"
+      },
+      {
+        "src": "/images/products/w12/machine/zyron-w12-four-roll-hydraulic-drop-end.webp",
+        "filename": "zyron-w12-four-roll-hydraulic-drop-end.webp",
+        "title": "Unloading device",
+        "alt": "End view of the hinged roll support, its hydraulic cylinder and connected hoses.",
+        "caption": "The drop end opens so a formed shell can slide off the top roll.",
+        "body": "The drop end opens so a formed shell can slide off the top roll. Allow enough clearance beyond the end frame for the full axial length of the workpiece.",
+        "width": 1280,
+        "height": 1229,
+        "heading": "Release the finished shell"
+      }
+    ],
+    "work": [
+      {
+        "src": "/images/products/two-roll-v3/samples/05-assorted-rolled-steel-sleeves.webp",
+        "filename": "assorted-rolled-steel-sleeves.webp",
+        "title": "Mixed diameters",
+        "alt": "An assortment of split metal sleeves in several diameters.",
+        "caption": "List each required diameter, plate thickness and working width so the sizes can be checked together.",
+        "width": 1254,
+        "height": 1254,
+        "category": 2
+      },
+      {
+        "src": "/images/products/two-roll-v3/samples/01-rolled-sheet-metal-cylinders-with-holes.webp",
+        "filename": "rolled-sheet-metal-cylinders-with-holes.webp",
+        "title": "Pierced shells",
+        "alt": "A batch of tall rolled metal shells with small holes near the rim.",
+        "caption": "Check the distance from the holes to the edge that will form the seam.",
+        "width": 1254,
+        "height": 1254,
+        "category": 1
+      },
+      {
+        "src": "/images/products/two-roll-v3/samples/09-perforated-steel-sleeve-side-view.webp",
+        "filename": "perforated-steel-sleeve-side-view.webp",
+        "title": "Perforated cores",
+        "alt": "A perforated metal sleeve seen from the side with its open end facing forward.",
+        "caption": "Include the hole diameter, pitch and unperforated margins for a rolling trial.",
+        "width": 1254,
+        "height": 1254,
+        "category": 3
+      },
+      {
+        "src": "/images/products/two-roll-v3/samples/06-horizontal-split-steel-cylinders.webp",
+        "filename": "horizontal-split-steel-cylinders.webp",
+        "title": "Split cylinders",
+        "alt": "Two horizontal cylinders showing the open edges along their length.",
+        "caption": "Include the required gap between the edges before welding.",
+        "width": 1254,
+        "height": 1254,
+        "category": 4
+      },
+      {
+        "src": "/images/products/two-roll-v3/samples/03-short-rolled-metal-cylinders.webp",
+        "filename": "short-rolled-metal-cylinders.webp",
+        "title": "Short sleeves",
+        "alt": "Three short cylindrical sleeves with straight open seams.",
+        "caption": "Specify the axial length and the diameter needed to fit the mating part.",
+        "width": 1254,
+        "height": 1254,
+        "category": 2
+      },
+      {
+        "src": "/images/products/two-roll-v3/samples/04-tall-rolled-sheet-metal-cylinder.webp",
+        "filename": "tall-rolled-sheet-metal-cylinder.webp",
+        "title": "Long shell",
+        "alt": "A tall, narrow sheet metal cylinder standing vertically.",
+        "caption": "Measure the length along the cylinder axis, from one end to the other.",
+        "width": 1254,
+        "height": 1254,
+        "category": 1
+      },
+      {
+        "src": "/images/products/two-roll-v3/samples/02-nested-open-seam-steel-sleeves.webp",
+        "filename": "nested-open-seam-steel-sleeves.webp",
+        "title": "Nested sleeves",
+        "alt": "Two nested sleeves with the open seam of the outer shell facing forward.",
+        "caption": "Specify the inside or outside diameter for each mating part.",
+        "width": 1254,
+        "height": 1254,
+        "category": 2
+      },
+      {
+        "src": "/images/products/two-roll-v3/samples/07-open-seam-steel-cylinder.webp",
+        "filename": "open-seam-steel-cylinder.webp",
+        "title": "Open seam",
+        "alt": "A single upright cylinder with a narrow longitudinal gap.",
+        "caption": "Show the seam opening on the drawing if the edges must remain apart.",
+        "width": 1254,
+        "height": 1254,
+        "category": 4
+      },
+      {
+        "src": "/images/products/two-roll-v3/samples/08-perforated-steel-sleeve-end-view.webp",
+        "filename": "perforated-steel-sleeve-end-view.webp",
+        "title": "Perforated end view",
+        "alt": "End view through a perforated sleeve showing the hole pattern around the wall.",
+        "caption": "The spacing between holes affects how the sheet responds to rolling.",
+        "width": 1254,
+        "height": 1254,
+        "category": 3
+      },
+      {
+        "src": "/images/products/two-roll-v3/samples/10-rolled-steel-cylinder-top-view.webp",
+        "filename": "rolled-steel-cylinder-top-view.webp",
+        "title": "Seam alignment",
+        "alt": "Top view of the open edges of a round metal shell.",
+        "caption": "Include the acceptable edge offset and roundness tolerance.",
+        "width": 1254,
+        "height": 1254,
+        "category": 4
+      }
+    ],
+    "support": [
+      {
+        "src": "/images/products/w12/support/zyron-w12-four-roll-overhead-support-feed-table.webp",
+        "filename": "zyron-w12-four-roll-overhead-support-feed-table.webp",
+        "title": "Overhead support & feed table",
+        "alt": "W12 four-roll machine with a vertical overhead support tower and a roller feed table in front of the rolls.",
+        "caption": "The feed table carries the flat plate into the rolls. The overhead arm supports the shell as it curves upward.",
+        "body": "For large diameters, allow room for the rising shell and the full height of the tower. Include the plate length, finished diameter and available overhead clearance in your inquiry.",
+        "id": "overhead-feed",
+        "order": 10,
+        "enabled": true,
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "src": "/images/products/w12/support/zyron-w12-four-roll-hydraulic-side-supports.webp",
+        "filename": "zyron-w12-four-roll-hydraulic-side-supports.webp",
+        "title": "Hydraulic side supports",
+        "alt": "Raised hydraulic side support frames, guide rollers and pivot cylinders on the W12 plate roll.",
+        "caption": "Pivoting frames support the free ends of long plates as they rise on either side of the rolls.",
+        "body": "The support rollers follow the forming plate to help limit sag under its own weight. Include the plate dimensions, thickness and available floor space on both sides of the machine.",
+        "id": "hydraulic-side",
+        "order": 20,
+        "enabled": true,
+        "width": 2048,
+        "height": 2048
+      }
+    ],
+    "industry": [
+      {
+        "src": "",
+        "filename": "wind-tower-sections.webp",
+        "title": "Wind Tower Fabrication",
+        "alt": "Rows of white steel tower sections at the Welcon storage yard with wind turbines in the distance",
+        "caption": "Cylindrical tower sections",
+        "body": "Roll steel plate into cylindrical tower sections. Matching the diameter at each end helps fabricators align adjacent sections for welding.",
+        "width": 1500,
+        "height": 900
+      },
+      {
+        "src": "",
+        "filename": "boiler-shell-fabrication.webp",
+        "title": "Pressure Vessels & Boilers",
+        "alt": "Workers on a lift beside a large cylindrical steel shell under overhead cranes in a boiler workshop",
+        "caption": "Pressure vessel shells and boiler drums",
+        "body": "Pre-bending both plate ends reduces the flat sections along the longitudinal seam, helping the shell edges meet for welding.",
+        "width": 1500,
+        "height": 900
+      },
+      {
+        "src": "",
+        "filename": "storage-tank-farm.webp",
+        "title": "Storage Tank Construction",
+        "alt": "Illuminated cylindrical oil storage tanks with external stairways at a waterfront terminal at dusk",
+        "caption": "Curved shell plates for welded storage tanks",
+        "body": "Roll each shell plate to the design radius of its tank course. Consistent curvature helps crews align adjacent plates on site.",
+        "width": 1500,
+        "height": 900
+      },
+      {
+        "src": "",
+        "filename": "shipbuilding-dry-dock.webp",
+        "title": "Shipbuilding & Offshore",
+        "alt": "Navy and red steel bow of a tanker in dry dock beside a shipyard work platform",
+        "caption": "Single-curvature hull plates and marine tank shells",
+        "body": "Form single-curvature hull plates and cylindrical marine tank shells. Rolling to the specified profile helps plates fit the supporting frames.",
+        "width": 1500,
+        "height": 900
+      },
+      {
+        "src": "",
+        "filename": "hydropower-penstock.webp",
+        "title": "Hydropower",
+        "alt": "A green steel penstock on concrete supports running down a wooded slope at Grande Dixence in Switzerland",
+        "caption": "Large-diameter steel penstock sections",
+        "body": "Roll steel plate into large-diameter penstock sections. Controlling roundness at each end helps crews align the sections for girth welding.",
+        "width": 1500,
+        "height": 900
+      },
+      {
+        "src": "",
+        "filename": "excavator-quarry.webp",
+        "title": "Construction & Mining Equipment",
+        "alt": "A yellow crawler excavator digging into a rocky slope with a steel bucket at a quarry",
+        "caption": "Curved shell plates for excavator and loader buckets",
+        "body": "Form curved back plates for excavator and loader buckets. Allowing for springback helps the rolled plate match the side plates before welding.",
+        "width": 1500,
+        "height": 900
+      }
+    ]
+  },
+  "faq": [
+    [
+      "What is the difference between rolling and pre-bending capacity?",
+      "Rolling capacity is the maximum thickness for forming the body of the plate. Pre-bending capacity applies to the ends. The W12-10x2500 rolls 10 mm plate and pre-bends 8 mm plate at a yield strength of 245 MPa."
+    ],
+    [
+      "Which model can pre-bend 10 mm plate at 2,500 mm wide?",
+      "The W12-12x2500 is the smallest listed model that meets both dimensions at 245 MPa. It has a working length of 2,550 mm, a rolling capacity of 12 mm and a pre-bending capacity of 10 mm."
+    ],
+    [
+      "How do I measure plate width for model selection?",
+      "Measure the edge that runs parallel to the roll axis. For a straight cylindrical shell, this is the axial length of the shell. Use the working length column when comparing machines."
+    ],
+    [
+      "How thick a plate can I roll at a width of 3,100 mm?",
+      "At 3,100 mm, the W12-10x3000 rolls 10 mm and pre-bends 8 mm at 245 MPa. For comparison, the W12-50x2000 reaches 50 mm rolling thickness at a working length of 2,050 mm."
+    ],
+    [
+      "How does material grade affect the choice?",
+      "A higher yield strength requires more bending force for the same thickness and width. Include your grade and the yield strength from the material certificate when requesting a quotation."
+    ],
+    [
+      "How do I specify the finished diameter?",
+      "State whether your dimension is an inside or outside diameter. Include thickness, material grade, axial length and roundness tolerance. The top roll diameter alone does not determine the smallest finished shell."
+    ],
+    [
+      "When do overhead and side supports help?",
+      "Large, thin shells can sag as they rise above the rolls. An overhead support carries the curved section, while side supports carry plate extending away from the machine. Include the available headroom and floor space in your inquiry."
+    ],
+    [
+      "What should my drawing show?",
+      "For a cylinder, mark the diameter, axial length, thickness and seam gap. For a curved panel, show the radius and included angle. Specify any limits on straight ends and the quantity per batch."
+    ]
+  ],
+  "copy": {
+    "heading": "Hydraulic Four-Roll Plate Rolling Machine",
+    "eyebrow": "W12 Series",
+    "intro": "Pre-bend both ends of a plate and roll it into a cylindrical shell with a four-roll system.",
+    "title": "W12 Hydraulic Four-Roll Plate Rolling Machine | ZYRON",
+    "description": "Compare 29 ZYRON W12 hydraulic four-roll plate rolling machines by working length, rolling and pre-bending thickness. Explore plate supports and request a quote."
+  },
+  "supports": {
+    "enabled": true,
+    "title": "Plate support systems",
+    "intro": "As a plate curves, its own weight can pull it out of shape. See how the plate is supported above and beside the rolls."
+  }
+}
