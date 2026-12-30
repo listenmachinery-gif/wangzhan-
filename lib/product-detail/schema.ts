@@ -1,6 +1,7 @@
 import { zystContentSchema } from "./zyst-schema";
 import { trContentSchema } from "./tr";
 import { w11bSchema } from "./w11b";
+import { autoRollSchema } from "./auto-roll";
 import { zytContentSchema } from "./zyt-schema";
 import { zysContentSchema } from "./zys-schema";
 import { z } from "zod";
@@ -66,6 +67,7 @@ export const productDetailPageContentSchema = z.object({
   zyt: zytContentSchema.optional(),
   tr: trContentSchema.optional(),
   w11b: w11bSchema.optional(),
+  autoRoll: autoRollSchema.optional(),
   productId: z.string().trim().min(1).max(128),
   slug: z.string().trim().min(1).max(160).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   migrationStatus: z.enum(["ready", "needs-review"]),

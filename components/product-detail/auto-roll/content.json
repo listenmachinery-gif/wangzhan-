@@ -1,0 +1,661 @@
+{
+  "spec": [
+    {
+      "id": "8x2000-hollow",
+      "model": "8×2000 Hollow",
+      "thickness": 8,
+      "width": 2000,
+      "upper": "180×20",
+      "lower": "168×15",
+      "center": 290,
+      "minDiameter": 400,
+      "mainPower": 5.5,
+      "mainGearbox": "350",
+      "auxPower": 3,
+      "auxGearbox": "200",
+      "dimensions": "3300×1100×1100"
+    },
+    {
+      "id": "8x2000-solid",
+      "model": "8×2000 Solid",
+      "thickness": 8,
+      "width": 2000,
+      "upper": 170,
+      "lower": 150,
+      "center": 280,
+      "minDiameter": 400,
+      "mainPower": 5.5,
+      "mainGearbox": "350",
+      "auxPower": 3,
+      "auxGearbox": "200",
+      "dimensions": "3300×1100×1100"
+    },
+    {
+      "id": "8x2500-hollow",
+      "model": "8×2500 Hollow",
+      "thickness": 8,
+      "width": 2500,
+      "upper": "180×20",
+      "lower": "168×17",
+      "center": 300,
+      "minDiameter": 700,
+      "mainPower": 7.5,
+      "mainGearbox": "350",
+      "auxPower": 4,
+      "auxGearbox": "200",
+      "dimensions": "3800×1100×1100"
+    },
+    {
+      "id": "8x2500-solid",
+      "model": "8×2500 Solid",
+      "thickness": 8,
+      "width": 2500,
+      "upper": 200,
+      "lower": 170,
+      "center": 350,
+      "minDiameter": 700,
+      "mainPower": 7.5,
+      "mainGearbox": "350",
+      "auxPower": 4,
+      "auxGearbox": "200",
+      "dimensions": "3800×1100×1100"
+    },
+    {
+      "id": "12x2200-hollow",
+      "model": "12×2200 Hollow",
+      "thickness": 12,
+      "width": 2200,
+      "upper": "245×18",
+      "lower": "219×15",
+      "center": 370,
+      "minDiameter": 700,
+      "mainPower": 7.5,
+      "mainGearbox": "350",
+      "auxPower": 4,
+      "auxGearbox": "200",
+      "dimensions": "3350×1100×1200"
+    },
+    {
+      "id": "12x2200-solid",
+      "model": "12×2200 Solid",
+      "thickness": 12,
+      "width": 2200,
+      "upper": 200,
+      "lower": 180,
+      "center": 370,
+      "minDiameter": 700,
+      "mainPower": 7.5,
+      "mainGearbox": "350",
+      "auxPower": 4,
+      "auxGearbox": "200",
+      "dimensions": "3350×1100×1200"
+    },
+    {
+      "id": "12x2500-hollow",
+      "model": "12×2500 Hollow",
+      "thickness": 12,
+      "width": 2500,
+      "upper": "273×18",
+      "lower": "245×17",
+      "center": 390,
+      "minDiameter": 900,
+      "mainPower": 11,
+      "mainGearbox": "350",
+      "auxPower": 4,
+      "auxGearbox": "250",
+      "dimensions": "3900×1100×1200"
+    },
+    {
+      "id": "12x2500-solid",
+      "model": "12×2500 Solid",
+      "thickness": 12,
+      "width": 2500,
+      "upper": 220,
+      "lower": 180,
+      "center": 390,
+      "minDiameter": 900,
+      "mainPower": 11,
+      "mainGearbox": "350",
+      "auxPower": 4,
+      "auxGearbox": "250",
+      "dimensions": "3900×1100×1200"
+    },
+    {
+      "id": "16x2200-hollow",
+      "model": "16×2200 Hollow",
+      "thickness": 16,
+      "width": 2200,
+      "upper": "273×22",
+      "lower": "245×18",
+      "center": 400,
+      "minDiameter": 800,
+      "mainPower": 11,
+      "mainGearbox": "400",
+      "auxPower": 5.5,
+      "auxGearbox": "250",
+      "dimensions": "3400×1100×1200"
+    },
+    {
+      "id": "16x2200-solid",
+      "model": "16×2200 Solid",
+      "thickness": 16,
+      "width": 2200,
+      "upper": 240,
+      "lower": 190,
+      "center": 400,
+      "minDiameter": 800,
+      "mainPower": 11,
+      "mainGearbox": "400",
+      "auxPower": 5.5,
+      "auxGearbox": "250",
+      "dimensions": "3400×1100×1200"
+    },
+    {
+      "id": "16x2500-hollow",
+      "model": "16×2500 Hollow",
+      "thickness": 16,
+      "width": 2500,
+      "upper": "273×24",
+      "lower": "245×18",
+      "center": 400,
+      "minDiameter": 1000,
+      "mainPower": 11,
+      "mainGearbox": "400",
+      "auxPower": 5.5,
+      "auxGearbox": "250",
+      "dimensions": "4800×1200×1200"
+    },
+    {
+      "id": "16x2500-solid",
+      "model": "16×2500 Solid",
+      "thickness": 16,
+      "width": 2500,
+      "upper": 260,
+      "lower": 220,
+      "center": 410,
+      "minDiameter": 1000,
+      "mainPower": 11,
+      "mainGearbox": "400",
+      "auxPower": 5.5,
+      "auxGearbox": "250",
+      "dimensions": "4800×1200×1200"
+    },
+    {
+      "id": "20x2200-hollow",
+      "model": "20×2200 Hollow",
+      "thickness": 20,
+      "width": 2200,
+      "upper": "299×30",
+      "lower": "273×33",
+      "center": 440,
+      "minDiameter": 1000,
+      "mainPower": 18,
+      "mainGearbox": "500",
+      "auxPower": 7.5,
+      "auxGearbox": "350",
+      "dimensions": "4300×1200×1200"
+    },
+    {
+      "id": "20x2200-solid",
+      "model": "20×2200 Solid",
+      "thickness": 20,
+      "width": 2200,
+      "upper": 280,
+      "lower": 230,
+      "center": 420,
+      "minDiameter": 1000,
+      "mainPower": 18,
+      "mainGearbox": "500",
+      "auxPower": 7.5,
+      "auxGearbox": "350",
+      "dimensions": "4300×1200×1200"
+    },
+    {
+      "id": "20x2500-hollow",
+      "model": "20×2500 Hollow",
+      "thickness": 20,
+      "width": 2500,
+      "upper": "325×35",
+      "lower": "299×25",
+      "center": 440,
+      "minDiameter": 1100,
+      "mainPower": 22,
+      "mainGearbox": "500",
+      "auxPower": 11,
+      "auxGearbox": "350",
+      "dimensions": "4800×1200×1200"
+    },
+    {
+      "id": "20x2500-solid",
+      "model": "20×2500 Solid",
+      "thickness": 20,
+      "width": 2500,
+      "upper": 300,
+      "lower": 260,
+      "center": 440,
+      "minDiameter": 1100,
+      "mainPower": 22,
+      "mainGearbox": "500",
+      "auxPower": 11,
+      "auxGearbox": "350",
+      "dimensions": "4800×1200×1200"
+    },
+    {
+      "id": "25x2200-hollow",
+      "model": "25×2200 Hollow",
+      "thickness": 25,
+      "width": 2200,
+      "upper": "425×40",
+      "lower": "377×30",
+      "center": 480,
+      "minDiameter": 1200,
+      "mainPower": 30,
+      "mainGearbox": "650",
+      "auxPower": 11,
+      "auxGearbox": "400",
+      "dimensions": "4300×1200×1200"
+    },
+    {
+      "id": "25x2200-solid",
+      "model": "25×2200 Solid",
+      "thickness": 25,
+      "width": 2200,
+      "upper": 360,
+      "lower": 280,
+      "center": 480,
+      "minDiameter": 1200,
+      "mainPower": 30,
+      "mainGearbox": "650",
+      "auxPower": 11,
+      "auxGearbox": "400",
+      "dimensions": "4300×1200×1200"
+    },
+    {
+      "id": "25x2500-hollow",
+      "model": "25×2500 Hollow",
+      "thickness": 25,
+      "width": 2500,
+      "upper": "425×40",
+      "lower": "377×30",
+      "center": 480,
+      "minDiameter": 1200,
+      "mainPower": 30,
+      "mainGearbox": "650",
+      "auxPower": 11,
+      "auxGearbox": "400",
+      "dimensions": "5200×1400×1400"
+    },
+    {
+      "id": "25x2500-solid",
+      "model": "25×2500 Solid",
+      "thickness": 25,
+      "width": 2500,
+      "upper": 370,
+      "lower": 300,
+      "center": 480,
+      "minDiameter": 1200,
+      "mainPower": 30,
+      "mainGearbox": "650",
+      "auxPower": 11,
+      "auxGearbox": "400",
+      "dimensions": "5200×1400×1400"
+    },
+    {
+      "id": "30x2200-solid",
+      "model": "30×2200 Solid",
+      "thickness": 30,
+      "width": 2200,
+      "upper": 460,
+      "lower": 420,
+      "center": 600,
+      "minDiameter": 1200,
+      "mainPower": 37,
+      "mainGearbox": "750",
+      "auxPower": 18.5,
+      "auxGearbox": "500",
+      "dimensions": "5200×1400×1400"
+    }
+  ],
+  "columns": [
+    [
+      "model",
+      "Model (Roll Type)"
+    ],
+    [
+      "thickness",
+      "Max. Plate Thickness (mm)"
+    ],
+    [
+      "width",
+      "Max. Plate Width (mm)"
+    ],
+    [
+      "upper",
+      "Upper Roll Diameter (mm)"
+    ],
+    [
+      "lower",
+      "Lower Roll Diameter (mm)"
+    ],
+    [
+      "center",
+      "Center Distance (mm)"
+    ],
+    [
+      "minDiameter",
+      "Min. Rolling Diameter (mm)"
+    ],
+    [
+      "mainPower",
+      "Main Motor Power (kW)"
+    ],
+    [
+      "mainGearbox",
+      "Main Gearbox Model"
+    ],
+    [
+      "auxPower",
+      "Auxiliary Motor Power (kW)"
+    ],
+    [
+      "auxGearbox",
+      "Auxiliary Gearbox Model"
+    ],
+    [
+      "dimensions",
+      "Overall Dimensions L × W × H (mm)"
+    ]
+  ],
+  "media": {
+    "hero": [
+      {
+        "src": "/images/products/auto-roll/machine/zyron-fully-automatic-three-roll-plate-rolling-machine-front-view.webp",
+        "filename": "zyron-fully-automatic-three-roll-plate-rolling-machine-front-view.webp",
+        "title": "Front view",
+        "alt": "ZYRON fully automatic three-roll plate rolling machine with polished rolls, a gray frame and a green base.",
+        "caption": "The front view shows the working rolls, end frames and the drive shaft along the base.",
+        "width": 1800,
+        "height": 1640
+      },
+      {
+        "src": "/images/products/auto-roll/machine/zyron-fully-automatic-three-roll-plate-rolling-machine-drive-side.webp",
+        "filename": "zyron-fully-automatic-three-roll-plate-rolling-machine-drive-side.webp",
+        "title": "Drive side",
+        "alt": "Drive side of the ZYRON three-roll plate roller with a white control cabinet, green guard and brake assembly.",
+        "caption": "The drive-side view shows how the control cabinet and brake assembly sit beside the guarded drive.",
+        "width": 1800,
+        "height": 1640
+      }
+    ],
+    "detail": [
+      {
+        "src": "/images/products/auto-roll/machine/three-roll-plate-roller-control-cabinet.webp",
+        "filename": "three-roll-plate-roller-control-cabinet.webp",
+        "title": "Control cabinet",
+        "alt": "White control cabinet with push buttons, selector switches and a red mushroom-shaped button.",
+        "caption": "Push buttons and rotary selectors are grouped on the cabinet door beside the rolls.",
+        "body": "Push buttons and rotary selectors are grouped on the cabinet door beside the rolls. The drive-side view shows the cabinet beside the main transmission.",
+        "width": 1278,
+        "height": 1231,
+        "heading": "Push-button controls"
+      },
+      {
+        "src": "/images/products/auto-roll/machine/three-roll-plate-roller-drum-brake-assembly.webp",
+        "filename": "three-roll-plate-roller-drum-brake-assembly.webp",
+        "title": "Brake assembly",
+        "alt": "Close-up of the brake drum, spring linkage, threaded rod and red actuator.",
+        "caption": "The brake linkage connects the actuator to the arms on either side of the drum.",
+        "body": "The brake linkage connects the actuator to the arms on either side of the drum. The spring, adjustment rod and pivot pins are visible above the drum.",
+        "width": 1278,
+        "height": 1231,
+        "heading": "Drum brake linkage"
+      },
+      {
+        "src": "/images/products/auto-roll/machine/three-roll-plate-roller-main-motor.webp",
+        "filename": "three-roll-plate-roller-main-motor.webp",
+        "title": "Main motor",
+        "alt": "Gray finned main motor mounted next to the green drive guard and brake assembly.",
+        "caption": "The main motor sits on a slotted mounting plate alongside the brake assembly.",
+        "body": "The main motor sits on a slotted mounting plate alongside the brake assembly. Main drive ratings range from 5.5 to 37 kW across the series.",
+        "width": 1278,
+        "height": 1231,
+        "heading": "Main drive motor"
+      },
+      {
+        "src": "/images/products/auto-roll/machine/three-roll-plate-roller-jzq200-gear-reducer.webp",
+        "filename": "three-roll-plate-roller-jzq200-gear-reducer.webp",
+        "title": "Gear reducer",
+        "alt": "Green gear reducer with JZQ200 cast into the housing and shaft connections on both sides.",
+        "caption": "The housing shown carries the JZQ200 marking. The shaft couplings and mounting bolts are visible on either side.",
+        "body": "The housing shown carries the JZQ200 marking. The shaft couplings and mounting bolts are visible on either side. Use the selected specification to identify the main and auxiliary gearboxes for your plate size.",
+        "width": 1278,
+        "height": 1231,
+        "heading": "Reducer and couplings"
+      },
+      {
+        "src": "/images/products/auto-roll/machine/three-roll-plate-roller-auxiliary-drive-motor.webp",
+        "filename": "three-roll-plate-roller-auxiliary-drive-motor.webp",
+        "title": "Auxiliary drive",
+        "alt": "Blue motor with cooling fins, a lifting eye and a terminal box on the machine base.",
+        "caption": "The blue motor sits parallel to a shaft running along the machine base.",
+        "body": "The blue motor sits parallel to a shaft running along the machine base. The auxiliary motor has its own rating, ranging from 3 to 18.5 kW.",
+        "width": 1278,
+        "height": 1231,
+        "heading": "Auxiliary drive motor"
+      }
+    ],
+    "work": [
+      {
+        "src": "/images/products/two-roll-v3/samples/05-assorted-rolled-steel-sleeves.webp",
+        "filename": "assorted-rolled-steel-sleeves.webp",
+        "title": "Mixed diameters",
+        "alt": "An assortment of split metal sleeves in several diameters.",
+        "caption": "List each required diameter, plate thickness and working width so the sizes can be checked together.",
+        "width": 1254,
+        "height": 1254,
+        "category": 2
+      },
+      {
+        "src": "/images/products/two-roll-v3/samples/01-rolled-sheet-metal-cylinders-with-holes.webp",
+        "filename": "rolled-sheet-metal-cylinders-with-holes.webp",
+        "title": "Pierced shells",
+        "alt": "A batch of tall rolled metal shells with small holes near the rim.",
+        "caption": "Check the distance from the holes to the edge that will form the seam.",
+        "width": 1254,
+        "height": 1254,
+        "category": 1
+      },
+      {
+        "src": "/images/products/two-roll-v3/samples/09-perforated-steel-sleeve-side-view.webp",
+        "filename": "perforated-steel-sleeve-side-view.webp",
+        "title": "Perforated cores",
+        "alt": "A perforated metal sleeve seen from the side with its open end facing forward.",
+        "caption": "Include the hole diameter, pitch and unperforated margins for a rolling trial.",
+        "width": 1254,
+        "height": 1254,
+        "category": 3
+      },
+      {
+        "src": "/images/products/two-roll-v3/samples/06-horizontal-split-steel-cylinders.webp",
+        "filename": "horizontal-split-steel-cylinders.webp",
+        "title": "Split cylinders",
+        "alt": "Two horizontal cylinders showing the open edges along their length.",
+        "caption": "Include the required gap between the edges before welding.",
+        "width": 1254,
+        "height": 1254,
+        "category": 4
+      },
+      {
+        "src": "/images/products/two-roll-v3/samples/03-short-rolled-metal-cylinders.webp",
+        "filename": "short-rolled-metal-cylinders.webp",
+        "title": "Short sleeves",
+        "alt": "Three short cylindrical sleeves with straight open seams.",
+        "caption": "Specify the axial length and the diameter needed to fit the mating part.",
+        "width": 1254,
+        "height": 1254,
+        "category": 2
+      },
+      {
+        "src": "/images/products/two-roll-v3/samples/04-tall-rolled-sheet-metal-cylinder.webp",
+        "filename": "tall-rolled-sheet-metal-cylinder.webp",
+        "title": "Long shell",
+        "alt": "A tall, narrow sheet metal cylinder standing vertically.",
+        "caption": "Measure the length along the cylinder axis, from one end to the other.",
+        "width": 1254,
+        "height": 1254,
+        "category": 1
+      },
+      {
+        "src": "/images/products/two-roll-v3/samples/02-nested-open-seam-steel-sleeves.webp",
+        "filename": "nested-open-seam-steel-sleeves.webp",
+        "title": "Nested sleeves",
+        "alt": "Two nested sleeves with the open seam of the outer shell facing forward.",
+        "caption": "Specify the inside or outside diameter for each mating part.",
+        "width": 1254,
+        "height": 1254,
+        "category": 2
+      },
+      {
+        "src": "/images/products/two-roll-v3/samples/07-open-seam-steel-cylinder.webp",
+        "filename": "open-seam-steel-cylinder.webp",
+        "title": "Open seam",
+        "alt": "A single upright cylinder with a narrow longitudinal gap.",
+        "caption": "Show the seam opening on the drawing if the edges must remain apart.",
+        "width": 1254,
+        "height": 1254,
+        "category": 4
+      },
+      {
+        "src": "/images/products/two-roll-v3/samples/08-perforated-steel-sleeve-end-view.webp",
+        "filename": "perforated-steel-sleeve-end-view.webp",
+        "title": "Perforated end view",
+        "alt": "End view through a perforated sleeve showing the hole pattern around the wall.",
+        "caption": "The spacing between holes affects how the sheet responds to rolling.",
+        "width": 1254,
+        "height": 1254,
+        "category": 3
+      },
+      {
+        "src": "/images/products/two-roll-v3/samples/10-rolled-steel-cylinder-top-view.webp",
+        "filename": "rolled-steel-cylinder-top-view.webp",
+        "title": "Seam alignment",
+        "alt": "Top view of the open edges of a round metal shell.",
+        "caption": "Include the acceptable edge offset and roundness tolerance.",
+        "width": 1254,
+        "height": 1254,
+        "category": 4
+      }
+    ],
+    "industry": [
+      {
+        "src": "/images/products/auto-roll/industry/stainless-steel-brewery-tanks.webp",
+        "filename": "stainless-steel-brewery-tanks.webp",
+        "title": "Food & Beverage Equipment",
+        "alt": "A row of stainless steel brewing tanks with round access doors and polished cylindrical shells",
+        "caption": "Stainless steel fermentation and storage tank shells",
+        "body": "Roll stainless steel shells for fermentation and storage tanks. Reuse the approved settings for each diameter to reduce setup time on repeat orders.",
+        "width": 1500,
+        "height": 900
+      },
+      {
+        "src": "/images/products/auto-roll/industry/large-diameter-steel-pipe-sections.webp",
+        "filename": "large-diameter-steel-pipe-sections.webp",
+        "title": "Large-Diameter Steel Pipe",
+        "alt": "Rows of large steel pipe sections with dark outer coatings and red interiors at a pipeline storage yard",
+        "caption": "Rolled sections for longitudinally welded steel pipe",
+        "body": "Form plate into large-diameter pipe sections. A repeatable rolling cycle helps align the two plate edges for longitudinal seam welding.",
+        "width": 1500,
+        "height": 900
+      },
+      {
+        "src": "/images/products/auto-roll/industry/shell-and-tube-heat-exchangers.webp",
+        "filename": "shell-and-tube-heat-exchangers.webp",
+        "title": "Pressure Vessels & Heat Exchangers",
+        "alt": "A technician checking the tube sheet on one of two horizontal shell-and-tube heat exchangers in a workshop",
+        "caption": "Pressure vessel barrels and shell-and-tube heat exchanger shells",
+        "body": "Roll cylindrical shells for pressure vessels and heat exchangers. Consistent end diameters simplify fit-up with vessel heads or tube sheets.",
+        "width": 1500,
+        "height": 900
+      },
+      {
+        "src": "/images/products/auto-roll/industry/welded-bulk-storage-silos.webp",
+        "filename": "welded-bulk-storage-silos.webp",
+        "title": "Bulk Storage & Handling",
+        "alt": "Low-angle view of tall welded metal storage silos beside an elevated pipe rack under a blue sky",
+        "caption": "Curved wall panels and shell courses for welded silos",
+        "body": "Roll wall panels to a common radius for welded silos. Matching curves help adjoining panels form a continuous ring during site assembly.",
+        "width": 1500,
+        "height": 900
+      },
+      {
+        "src": "/images/products/auto-roll/industry/industrial-ventilation-round-ducts.webp",
+        "filename": "industrial-ventilation-round-ducts.webp",
+        "title": "Ventilation & Dust Collection",
+        "alt": "Round metal extraction ducts running above a clean industrial production line",
+        "caption": "Straight round ducts and connecting sleeves",
+        "body": "Produce round duct sections and sleeves in batches by diameter. Consistent end diameters make it easier to fit standard flanges and couplings.",
+        "width": 1500,
+        "height": 900
+      },
+      {
+        "src": "/images/products/auto-roll/industry/cylindrical-road-tank-trailer.webp",
+        "filename": "cylindrical-road-tank-trailer.webp",
+        "title": "Tank Trailer Manufacturing",
+        "alt": "A road tanker with a polished cylindrical shell travelling along a highway at sunset",
+        "caption": "Cylindrical barrel sections for road tankers",
+        "body": "Roll cylindrical sections for liquid tank trailers. Matching adjacent shell diameters helps fabricators align each circumferential joint before welding.",
+        "width": 1500,
+        "height": 900
+      }
+    ]
+  },
+  "faq": [
+    [
+      "Can I roll a 30 mm plate at 2,500 mm width?",
+      "The 30×2200 Solid model is rated for a maximum width of 2,200 mm. At 2,500 mm, the highest listed thickness is 25 mm, available with either hollow or solid rolls."
+    ],
+    [
+      "How do hollow and solid roll models differ?",
+      "Compare the upper and lower roll diameters and the center distance for the same plate size. For 8×2500, the hollow version lists a 300 mm center distance and the solid version lists 350 mm. Both list a 700 mm minimum rolling diameter."
+    ],
+    [
+      "Which dimension of my part is the plate width?",
+      "Measure parallel to the roll axis. For a cylindrical shell, this is the distance from one open end to the other. The length wrapped around the cylinder runs in the feed direction."
+    ],
+    [
+      "How do I specify the finished diameter?",
+      "Mark the inside or outside diameter on your drawing, along with roundness and seam tolerances. Compare that dimension with the minimum rolling diameter of the selected model."
+    ],
+    [
+      "Can I use the same settings for different materials?",
+      "Material grade, yield strength and thickness affect springback. For a change of material, include the grade and the target radius so the rolling process can be assessed for that plate."
+    ],
+    [
+      "What should I specify for an automatic production cycle?",
+      "List the number of parts per batch, the diameters you run most often and the tolerances you measure. If you need automated loading, unloading or integration with a line, describe those steps in the inquiry."
+    ],
+    [
+      "How do I plan space and electrical supply?",
+      "Use the listed length, width and height for the machine envelope. Allow additional room for moving plate and removing parts. The table lists the main and auxiliary motors separately. Include your supply voltage and frequency in the inquiry."
+    ],
+    [
+      "What should I send for a quotation?",
+      "Send the plate grade, thickness, working width, part drawing and batch size. For an open arc, mark the radius and angle. For a shell, indicate diameter, seam gap and any limit on straight ends."
+    ]
+  ],
+  "copy": {
+    "heading": "Fully Automatic Three-Roll Plate Rolling Machine",
+    "eyebrow": "Mechanical plate rolls",
+    "intro": "Form cylindrical shells and curved panels in batches. Compare hollow and solid rolls for your plate size.",
+    "title": "Fully Automatic Three-Roll Plate Rolling Machine | ZYRON Heavy Industry",
+    "description": "Compare 21 ZYRON fully automatic three-roll plate rolling machine configurations. Select by thickness, plate width and roll type, then check the minimum rolling diameter.",
+    "modelsTitle": "Find your model",
+    "modelsIntro": "Match plate thickness and width to one model. Compare hollow and solid rolls side by side to see how their dimensions differ.",
+    "engineeringTitle": "Controls and drive system",
+    "samplesTitle": "Rolled samples",
+    "samplesIntro": "Choose a shape close to your part. Open a sample to see which dimensions and features to include on the drawing.",
+    "faqTitle": "Before you order",
+    "quoteTitle": "Request a quote",
+    "quoteIntro": "Send us your plate dimensions, material grade and target curve. Include your drawing and batch size so we can recommend a roll type and machine size."
+  }
+}

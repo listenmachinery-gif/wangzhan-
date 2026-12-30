@@ -3,6 +3,8 @@ import { ZYT_SLUG } from "@/lib/product-detail/zyt-schema";
 import { ZysPage } from "@/components/product-detail/zys/ZysPage";
 import { TrPage } from "@/components/product-detail/tr/TrPage";
 import { W11bPage } from "@/components/product-detail/w11b/W11bPage";
+import { AutoRollPage } from "@/components/product-detail/auto-roll/AutoRollPage";
+import { AUTO_ROLL_DEFAULT, AUTO_ROLL_SLUG } from "@/lib/product-detail/auto-roll";
 import { W11B_DEFAULT, W11B_SLUG } from "@/lib/product-detail/w11b";
 import { TR_DEFAULT, TR_SLUG } from "@/lib/product-detail/tr";
 import { DEFAULT_NAVIGATION } from "@/lib/navigation/default-navigation";
@@ -42,6 +44,7 @@ const removedHydraulicGuillotineOverviewLabels = new Set([
 ]);
 
 export function ProductDetailPageTemplate({ content }: { content: ProductDetailPageContent }) {
+  if (content.slug === AUTO_ROLL_SLUG) return <AutoRollPage content={content.autoRoll ?? AUTO_ROLL_DEFAULT} email={DEFAULT_NAVIGATION.footer?.email ?? ""} preview />;
   if (content.slug === W11B_SLUG) return <W11bPage content={content.w11b ?? W11B_DEFAULT} email={DEFAULT_NAVIGATION.footer?.email ?? ""} preview />;
   if (content.slug === TR_SLUG) return <TrPage content={content.tr ?? TR_DEFAULT} email={DEFAULT_NAVIGATION.footer?.email ?? ""} preview />;
   const laser = content.slug === ZYT_SLUG ? content.zyt : content.slug === ZYST_SLUG ? content.zyst : content.slug === ZYS_SLUG ? content.zys : undefined;

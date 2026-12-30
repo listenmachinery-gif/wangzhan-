@@ -17,6 +17,7 @@ import { ZYS_SECTIONS, ZYS_SLUG, type ZysContent } from "@/lib/product-detail/zy
 import { ZYST_SLUG, zystContentSchema, type ZystContent } from "@/lib/product-detail/zyst-schema";
 import { TR_DEFAULT, TR_SLUG, trContentSchema, type TrContent, type TrModel } from "@/lib/product-detail/tr";
 import { W11B_DEFAULT, W11B_SLUG, w11bColumns, w11bSchema, type W11bContent } from "@/lib/product-detail/w11b";
+import { AUTO_ROLL_DEFAULT, AUTO_ROLL_SLUG, autoRollColumns, autoRollSchema, type AutoRollContent } from "@/lib/product-detail/auto-roll";
 import { ZYS_DEFAULT, ZYST_DEFAULT, ZYT_DEFAULT } from "@/lib/product-detail/zys-content";
 import { ZYT_SLUG, zytContentSchema, type ZytContent, type ZytModel } from "@/lib/product-detail/zyt-schema";
 import type { ProductDetailPageContent } from "@/lib/product-detail/schema";
@@ -141,6 +142,12 @@ type EditorProps = { content: ProductDetailPageContent; onChange(content: Produc
 
 export function ProductDetailPageEditor(props: EditorProps) {
   const { content, onChange } = props;
+  if (content.slug === AUTO_ROLL_SLUG) return <AutoRollEditor
+    content={content.autoRoll ?? AUTO_ROLL_DEFAULT}
+    index={content.seo.robotsIndex}
+    onIndex={(robotsIndex) => onChange({ ...content, seo: { ...content.seo, robotsIndex } })}
+    onChange={(autoRoll) => onChange({ ...content, autoRoll })}
+  />;
   if (content.slug === W11B_SLUG) return <W11bEditor
     content={content.w11b ?? W11B_DEFAULT}
     index={content.seo.robotsIndex}
@@ -508,6 +515,62 @@ function ZysMedia({ item, patch }: { item: { image: string; alt: string }; patch
 }
 
 const trMediaGroups = [["hero", "首屏视角"], ["detail", "机器部件"], ["work", "卷制样件"], ["industry", "行业应用"]] as const;
+function AutoRollEditor({ content, index, onIndex, onChange }: { content: AutoRollContent; index: boolean; onIndex(value: boolean): void; onChange(value: AutoRollContent): void }) {
+  const [tab, setTab] = useState("copy");
+  const [error, setError] = useState("");
+  const tabs = [["copy", "首屏与 SEO"], ["spec", "型号参数"], ...trMediaGroups, ["faq", "技术 FAQ"]];
+  return <div className="space-y-5" role="group" aria-label="全自动三辊卷板机内容管理">
+    <div className="flex flex-wrap gap-2">{tabs.map(([key, label]) => <button type="button" key={key}
+      aria-pressed={tab === key} onClick={() => setTab(key)}
+      className={`rounded border px-3 py-2 text-xs ${tab === key ? "border-[#80C900] bg-[#EAF5DA]" : "bg-white"}`}>{label}</button>)}</div>
+    {tab === "copy" && <Panel title="首屏与 SEO" description="保留产品网址和站点发布设置。">
+      {([["heading", "页面标题"], ["eyebrow", "系列标识"], ["intro", "首屏说明"], ["title", "SEO 标题"], ["description", "SEO 描述"],
+        ["modelsTitle", "选型标题"], ["modelsIntro", "选型说明"], ["engineeringTitle", "部件标题"],
+        ["samplesTitle", "样件标题"], ["samplesIntro", "样件说明"], ["faqTitle", "FAQ 标题"],
+        ["quoteTitle", "询价标题"], ["quoteIntro", "询价说明"]] as const).map(([key, label]) =>
+        <TextField key={key} label={label} value={content.copy[key]} multiline={key === "description" || key === "intro" || key.endsWith("Intro")}
+          onChange={(value) => onChange({ ...content, copy: { ...content.copy, [key]: value } })} />)}
+      <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={index} onChange={e => onIndex(e.target.checked)} />允许搜索引擎索引</label>
+    </Panel>}
+    {tab === "spec" && <Panel title="21 款空心辊与实心辊规格" description="型号及顺序固定；同一份数据用于选型、对比和 CSV。">
+      {error && <p role="alert" className="text-xs text-red-700">{error}</p>}
+      {content.spec.map((m, i) => <details key={m.id} className="rounded border p-3"><summary className="cursor-pointer text-sm font-semibold">{m.model}</summary>
+        <div className="mt-3 grid gap-3">{autoRollColumns.slice(1).map(([key, label]) =>
+          <BufferedTextField key={key} label={label} value={String(m[key])} onCommit={(value) => {
+            const spec = content.spec.map((item, n) => n === i ? { ...item, [key]: typeof m[key] === "number" ? Number(value) : value.trim() } : item);
+            const next = autoRollSchema.safeParse({ ...content, spec });
+            if (next.success) { setError(""); onChange(next.data); }
+            else setError("数值或格式不符合原始技术参数表，修改未保存。");
+          }} />)}</div>
+      </details>)}
+    </Panel>}
+    {trMediaGroups.map(([group, label]) => tab === group && <Panel key={group} title={label} description="显示顺序沿用 全自动三辊原型。">
+      {content.media[group].map((item, i) => {
+        const patch = (changes: Partial<{ src: string; title: string; alt: string; body: string; caption: string; heading: string; category: number }>) =>
+          onChange({ ...content, media: { ...content.media, [group]: content.media[group].map((m, n) => n === i ? { ...m, ...changes } : m) } });
+        return <details key={i} className="rounded border p-3"><summary className="cursor-pointer text-sm">{i + 1}. {item.title}</summary>
+          <div className="mt-3 space-y-3">
+            <ZysMedia item={{ image: item.src, alt: item.alt }} patch={({ image, alt }) => patch({ ...(image !== undefined && { src: image }), ...(alt !== undefined && { alt }) })} />
+            <p className="text-xs text-neutral-600">{item.filename}</p>
+            <TextField label="图片标题" value={item.title} onChange={title => patch({ title })} />
+            {item.category !== undefined && <Field label="样件分类"><select className={inputClass} value={item.category} onChange={e => patch({ category: Number(e.target.value) })}>{["Shells", "Sleeves", "Perforated", "Seams"].map((label, index) => <option key={label} value={index + 1}>{label}</option>)}</select></Field>}
+            {item.heading !== undefined && <TextField label="部件说明标题" value={item.heading} onChange={heading => patch({ heading })} />}
+            {item.caption !== undefined && <TextField label="图注" value={item.caption} multiline onChange={caption => patch({ caption })} />}
+            {item.body !== undefined && <TextField label="描述" value={item.body} multiline onChange={body => patch({ body })} />}
+          </div>
+        </details>;
+      })}
+    </Panel>)}
+    {tab === "faq" && <Panel title="技术 FAQ" description="首条默认展开。">
+      {content.faq.map(([question, answer], i) => {
+        const patch = (pair: [string, string]) => onChange({ ...content, faq: content.faq.map((item, n) => n === i ? pair : item) });
+        return <div key={i} className="space-y-2 rounded border p-3"><TextField label={`问题 ${i + 1}`} value={question} onChange={value => patch([value, answer])} />
+          <TextField label="答案" value={answer} multiline onChange={value => patch([question, value])} /></div>;
+      })}
+    </Panel>}
+  </div>;
+}
+
 function W11bEditor({ content, index, onIndex, onChange }: { content: W11bContent; index: boolean; onIndex(value: boolean): void; onChange(value: W11bContent): void }) {
   const [tab, setTab] = useState("copy");
   const [error, setError] = useState("");
