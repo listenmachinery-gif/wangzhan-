@@ -1,0 +1,638 @@
+{
+  "spec": {
+    "models": [
+      "J23-16T",
+      "J23-25T",
+      "J23-40T",
+      "J23-63T",
+      "J23-80T",
+      "J21-100T",
+      "J21-125T"
+    ],
+    "rows": [
+      {
+        "name": "Nominal force",
+        "unit": "kN",
+        "values": [
+          160,
+          250,
+          400,
+          630,
+          800,
+          1000,
+          1250
+        ]
+      },
+      {
+        "name": "Tonnage rating point above BDC",
+        "unit": "mm",
+        "values": [
+          5,
+          5,
+          6,
+          6,
+          8,
+          9,
+          10
+        ]
+      },
+      {
+        "name": "Slide stroke",
+        "unit": "mm",
+        "values": [
+          60,
+          70,
+          100,
+          100,
+          120,
+          130,
+          140
+        ]
+      },
+      {
+        "name": "Stroke rate",
+        "unit": "strokes/min",
+        "values": [
+          110,
+          70,
+          55,
+          60,
+          50,
+          45,
+          45
+        ]
+      },
+      {
+        "name": "Maximum shut height",
+        "unit": "mm",
+        "values": [
+          220,
+          260,
+          320,
+          330,
+          380,
+          380,
+          400
+        ]
+      },
+      {
+        "name": "Shut height adjustment",
+        "unit": "mm",
+        "values": [
+          50,
+          60,
+          80,
+          80,
+          100,
+          100,
+          100
+        ]
+      },
+      {
+        "name": "Throat depth",
+        "unit": "mm",
+        "values": [
+          180,
+          190,
+          230,
+          240,
+          260,
+          310,
+          340
+        ]
+      },
+      {
+        "name": "Bed size, front to back",
+        "unit": "mm",
+        "values": [
+          300,
+          320,
+          400,
+          450,
+          480,
+          590,
+          660
+        ]
+      },
+      {
+        "name": "Bed size, left to right",
+        "unit": "mm",
+        "values": [
+          450,
+          530,
+          650,
+          710,
+          750,
+          890,
+          980
+        ]
+      },
+      {
+        "name": "Bed opening, front to back",
+        "unit": "mm",
+        "values": [
+          130,
+          140,
+          170,
+          180,
+          220,
+          240,
+          260
+        ]
+      },
+      {
+        "name": "Bed opening, left to right",
+        "unit": "mm",
+        "values": [
+          200,
+          220,
+          240,
+          260,
+          340,
+          360,
+          400
+        ]
+      },
+      {
+        "name": "Bed opening, diameter",
+        "unit": "mm",
+        "values": [
+          120,
+          130,
+          160,
+          170,
+          190,
+          200,
+          210
+        ]
+      },
+      {
+        "name": "Slide face, front to back",
+        "unit": "mm",
+        "values": [
+          130,
+          170,
+          220,
+          230,
+          240,
+          280,
+          360
+        ]
+      },
+      {
+        "name": "Slide face, left to right",
+        "unit": "mm",
+        "values": [
+          220,
+          250,
+          300,
+          340,
+          370,
+          410,
+          480
+        ]
+      },
+      {
+        "name": "Die shank hole diameter",
+        "unit": "mm",
+        "values": [
+          40,
+          40,
+          50,
+          50,
+          60,
+          60,
+          70
+        ]
+      },
+      {
+        "name": "Die shank hole depth",
+        "unit": "mm",
+        "values": [
+          60,
+          60,
+          70,
+          70,
+          80,
+          80,
+          90
+        ]
+      },
+      {
+        "name": "Clear distance between frame uprights",
+        "unit": "mm",
+        "values": [
+          170,
+          210,
+          260,
+          280,
+          300,
+          340,
+          370
+        ]
+      },
+      {
+        "name": "Clearance from bed to slide guides",
+        "unit": "mm",
+        "values": [
+          250,
+          290,
+          340,
+          350,
+          380,
+          400,
+          430
+        ]
+      },
+      {
+        "name": "Bolster plate thickness",
+        "unit": "mm",
+        "values": [
+          45,
+          50,
+          80,
+          80,
+          90,
+          100,
+          110
+        ]
+      },
+      {
+        "name": "Frame inclination angle",
+        "unit": "°",
+        "values": [
+          30,
+          25,
+          25,
+          25,
+          25,
+          "/",
+          "/"
+        ]
+      },
+      {
+        "name": "Motor power",
+        "unit": "kW",
+        "values": [
+          1.5,
+          2.2,
+          4,
+          5.5,
+          7.5,
+          7.5,
+          11
+        ]
+      },
+      {
+        "name": "Motor speed",
+        "unit": "rpm",
+        "values": [
+          1410,
+          1440,
+          1440,
+          1440,
+          1440,
+          1440,
+          1460
+        ]
+      },
+      {
+        "name": "Overall depth, front to back",
+        "unit": "mm",
+        "values": [
+          1100,
+          1200,
+          1500,
+          1600,
+          1750,
+          1800,
+          1890
+        ]
+      },
+      {
+        "name": "Overall width, left to right",
+        "unit": "mm",
+        "values": [
+          780,
+          900,
+          1100,
+          1150,
+          1300,
+          1400,
+          1500
+        ]
+      },
+      {
+        "name": "Overall height",
+        "unit": "mm",
+        "values": [
+          1800,
+          2050,
+          2400,
+          2480,
+          2600,
+          2680,
+          2800
+        ]
+      }
+    ],
+    "notes": [
+      "BDC = bottom dead center. A slash (/) indicates that no value is given in the original table.",
+      "Specifications are for reference only. In the event of changes or discrepancies, the actual machine specifications shall prevail."
+    ]
+  },
+  "media": {
+    "hero": [
+      {
+        "src": "/images/products/mechanical-press/machine/zyron-mechanical-power-press-three-quarter-view.webp",
+        "title": "Three-quarter view",
+        "alt": "ZYRON mechanical press from the front left, showing the flywheel, slide, slotted table and foot pedal.",
+        "caption": "Frame, flywheel and worktable",
+        "body": "The side angle shows the space behind the slide and the position of the controls below the worktable.",
+        "width": 2048,
+        "height": 2048
+      },
+      {
+        "src": "/images/products/mechanical-press/machine/zyron-mechanical-power-press-front-view.webp",
+        "title": "Front view",
+        "alt": "Front view of the mechanical press with the slide above a slotted worktable and the control panel below.",
+        "caption": "Slide and die mounting area",
+        "body": "Compare the die footprint with the worktable dimensions and check the die height against the selected model.",
+        "width": 2048,
+        "height": 2048
+      }
+    ],
+    "detail": [
+      {
+        "src": "/images/products/mechanical-press/machine/zyron-mechanical-power-press-drive-motor.webp",
+        "title": "Drive motor",
+        "alt": "A ribbed black drive motor mounted beside the curved gray drive cover.",
+        "caption": "Motor and drive cover",
+        "body": "Check the motor power listed for your model against the electrical supply planned for the press.",
+        "width": 1920,
+        "height": 1080,
+        "motor": true,
+        "eyebrow": "Drive system",
+        "summary": "Check the motor power listed for your model against the electrical supply planned for the press."
+      },
+      {
+        "src": "/images/products/mechanical-press/machine/zyron-mechanical-power-press-two-hand-controls.webp",
+        "title": "Two-hand controls",
+        "alt": "Two green push buttons flank a red stop button and two black selectors on an orange control panel.",
+        "caption": "Front control panel",
+        "body": "The panel groups the two green push buttons, selectors and central stop button below the worktable.",
+        "width": 1920,
+        "height": 1080,
+        "motor": false,
+        "eyebrow": "Operator interface",
+        "summary": "The panel groups the two green push buttons, selectors and central stop button below the worktable."
+      },
+      {
+        "src": "/images/products/mechanical-press/machine/zyron-mechanical-power-press-linkage.webp",
+        "title": "Spring linkage",
+        "alt": "A vertical spring and linkage beside a blue and black housing on the press frame.",
+        "caption": "Side-mounted linkage",
+        "body": "The spring sits beside the linkage on the side of the frame. The mounting plate and cable entry are visible below.",
+        "width": 1920,
+        "height": 1080,
+        "motor": false,
+        "eyebrow": "Frame detail",
+        "summary": "The spring sits beside the linkage on the side of the frame. The mounting plate and cable entry are visible below."
+      },
+      {
+        "src": "/images/products/mechanical-press/machine/zyron-mechanical-power-press-electrical-cabinet.webp",
+        "title": "Electrical cabinet",
+        "alt": "Orange electrical cabinet on the side of the press with a warning label and conduit at the right.",
+        "caption": "Cabinet location and cable routing",
+        "body": "Include space for the cabinet door to open when planning the machine layout.",
+        "width": 1920,
+        "height": 1080,
+        "motor": false,
+        "eyebrow": "Electrical system",
+        "summary": "Include space for the cabinet door to open when planning the machine layout."
+      },
+      {
+        "src": "/images/products/mechanical-press/machine/zyron-mechanical-power-press-foot-switch.webp",
+        "title": "Foot switch",
+        "alt": "A ribbed gray foot switch in an orange metal housing beside the press frame.",
+        "caption": "Pedal and housing",
+        "body": "The pedal has a ribbed metal surface and an orange cover. A flexible conduit connects it to the press.",
+        "width": 1920,
+        "height": 1080,
+        "motor": false,
+        "eyebrow": "Operator interface",
+        "summary": "The pedal has a ribbed metal surface and an orange cover. A flexible conduit connects it to the press."
+      }
+    ],
+    "work": [
+      {
+        "src": "/images/products/mechanical-press/samples/sensor-mounting-clip.webp",
+        "title": "Sensor mounting clip",
+        "alt": "A formed metal clip with curved arms and two mounting tabs, each pierced with a round hole.",
+        "caption": "Curved arms and two pierced tabs",
+        "body": "Show the clip opening, bend radii and distance between the mounting holes.",
+        "width": 1800,
+        "height": 1800,
+        "category": 0
+      },
+      {
+        "src": "/images/products/mechanical-press/samples/dimpled-oil-cooler-disc.webp",
+        "title": "Oil cooler disc",
+        "alt": "A copper-colored disc with rows of raised dimples surrounding a central opening and two smaller holes.",
+        "caption": "Dimple pattern and three openings",
+        "body": "Include the dimple height and pitch, hole diameters and center distances.",
+        "width": 1800,
+        "height": 1800,
+        "category": 2
+      },
+      {
+        "src": "/images/products/mechanical-press/samples/formed-mounting-bracket.webp",
+        "title": "Mounting bracket",
+        "alt": "A formed metal bracket with a raised central section and pierced mounting ears around the edges.",
+        "caption": "Raised center and mounting ears",
+        "body": "Specify the height of the raised section and locate each hole relative to the mounting plane.",
+        "width": 1800,
+        "height": 1800,
+        "category": 0
+      },
+      {
+        "src": "/images/products/mechanical-press/samples/drawn-stainless-ring.webp",
+        "title": "Drawn stainless ring",
+        "alt": "A stainless steel ring with a recessed circular channel between raised inner and outer edges.",
+        "caption": "Recessed circular channel",
+        "body": "Include a cross section showing the channel depth, wall radii and flange width.",
+        "width": 1800,
+        "height": 1800,
+        "category": 1
+      },
+      {
+        "src": "/images/products/mechanical-press/samples/roll-formed-sleeve.webp",
+        "title": "Roll-formed sleeve",
+        "alt": "A hollow metal sleeve with a round end, a tapered body and a long opening along the seam.",
+        "caption": "Round mouth and slotted seam",
+        "body": "Specify both end profiles, the slot length and the permissible seam gap.",
+        "width": 1800,
+        "height": 1800,
+        "category": 1
+      },
+      {
+        "src": "/images/products/mechanical-press/samples/formed-aluminum-shade.webp",
+        "title": "Aluminum shade",
+        "alt": "A folded aluminum shade with a curved face and a long narrow arm ending in a pierced tab.",
+        "caption": "Folded hood and mounting arm",
+        "body": "Show the formed profile, bend angles and location of the hole at the end of the arm.",
+        "width": 1800,
+        "height": 1800,
+        "category": 2
+      },
+      {
+        "src": "/images/products/mechanical-press/samples/hemmed-stainless-collar.webp",
+        "title": "Stainless collar",
+        "alt": "A short cylindrical stainless steel collar with a folded rim around the circular opening.",
+        "caption": "Cylindrical wall and folded rim",
+        "body": "Include a section through the rim and specify the inside diameter and wall height.",
+        "width": 1800,
+        "height": 1800,
+        "category": 1
+      },
+      {
+        "src": "/images/products/mechanical-press/samples/pierced-steel-bracket.webp",
+        "title": "Pierced steel bracket",
+        "alt": "An elongated steel bracket with a raised flange, a long embossed rib and pierced mounting tabs.",
+        "caption": "Raised flange and pierced tabs",
+        "body": "Dimension the holes from a common datum and show the flange height and rib profile.",
+        "width": 1800,
+        "height": 1800,
+        "category": 0
+      },
+      {
+        "src": "/images/products/mechanical-press/samples/bent-meter-terminal.webp",
+        "title": "Meter terminal",
+        "alt": "A narrow metal terminal with a U-shaped end, stepped bends and a small hole near each tip.",
+        "caption": "Stepped arm and pierced ends",
+        "body": "Show the offset between the two ends, the inside bend radii and both hole diameters.",
+        "width": 1800,
+        "height": 1800,
+        "category": 0
+      },
+      {
+        "src": "/images/products/mechanical-press/samples/semicircular-drawn-plate.webp",
+        "title": "Semicircular plate",
+        "alt": "A metal plate with a raised semicircular housing and a flat side extension with a large round opening.",
+        "caption": "Raised arc and pierced extension",
+        "body": "Show the arc radius, draw depth and position of the side opening relative to the raised section.",
+        "width": 1800,
+        "height": 1800,
+        "category": 2
+      }
+    ],
+    "industry": [
+      {
+        "src": "/images/products/mechanical-press/industry/automotive-parts-stamping.webp",
+        "title": "Automotive Components",
+        "alt": "Orange robotic arms flank a row of unfinished car bodies on an automotive assembly line.",
+        "caption": "Trim clips and mounting brackets",
+        "body": "Mechanical presses form clips for interior trim and punch mounting holes in small automotive brackets. Consistent hole spacing helps installers align the brackets with vehicle panels.",
+        "width": 1500,
+        "height": 900
+      },
+      {
+        "src": "/images/products/mechanical-press/industry/cabinet-hinge-hardware.webp",
+        "title": "Cabinet Hardware",
+        "alt": "A concealed metal hinge connects a dark cabinet door to a white cabinet frame.",
+        "caption": "Hinge mounting plates",
+        "body": "Mechanical presses can blank steel mounting plates for concealed cabinet hinges and punch screw holes and adjustment slots. The slots allow installers to fine-tune the door position.",
+        "width": 1500,
+        "height": 900
+      },
+      {
+        "src": "/images/products/mechanical-press/industry/door-window-hardware.webp",
+        "title": "Door & Window Hardware",
+        "alt": "Full-height glass doors and metal-framed windows face a courtyard with a reflecting pool.",
+        "caption": "Strike plates and frame reinforcements",
+        "body": "A mechanical press can punch latch openings and screw holes in door strike plates. Window hardware manufacturers also use blanking and piercing dies to make frame reinforcement plates.",
+        "width": 1500,
+        "height": 900
+      },
+      {
+        "src": "/images/products/mechanical-press/industry/electrical-equipment.webp",
+        "title": "Electrical Equipment",
+        "alt": "Glass-fronted electrical protection cabinets line a yellow-marked aisle in a control room.",
+        "caption": "Slotted mounting brackets",
+        "body": "Mechanical presses punch round holes and slots in small mounting brackets for electrical cabinets. Round holes provide fixed mounting points, while slots allow component adjustment during installation.",
+        "width": 1500,
+        "height": 900
+      },
+      {
+        "src": "/images/products/mechanical-press/industry/home-appliances.webp",
+        "title": "Home Appliances",
+        "alt": "Built-in stainless steel ovens and a black glass cooktop in a modern gray kitchen.",
+        "caption": "Hinge brackets and panel retainers",
+        "body": "Appliance manufacturers use mechanical presses to pierce and bend hinge brackets and panel retainers for ovens and dishwashers. The distance between each screw hole and bend affects how the panel fits.",
+        "width": 1500,
+        "height": 900
+      },
+      {
+        "src": "/images/products/mechanical-press/industry/office-furniture.webp",
+        "title": "Office Furniture",
+        "alt": "Rows of white desks and black mesh chairs in an open office with wall shelving.",
+        "caption": "Corner brackets and joining plates",
+        "body": "Mechanical presses produce corner brackets and joining plates for desk frames and shelving. A common bolt pattern lets manufacturers use the same fittings across several furniture sizes.",
+        "width": 1500,
+        "height": 900
+      }
+    ]
+  },
+  "faq": [
+    [
+      "How do the J23 and J21 models compare?",
+      "The five J23 presses cover 160 to 800 kN. The two J21 presses are rated at 1,000 and 1,250 kN. Compare the bed, slide face and shut height against your die drawing before shortlisting a model."
+    ],
+    [
+      "What does the rating point above BDC mean?",
+      "BDC means bottom dead center, the lowest point of slide travel. The rating point gives the slide position at which nominal force is specified. For the J23-63T, the rating is 630 kN at 6 mm above BDC."
+    ],
+    [
+      "Can two presses with the same stroke take the same die?",
+      "Stroke alone does not establish a fit. The J23-40T and J23-63T both have a 100 mm stroke. Their beds measure 650 × 400 mm and 710 × 450 mm respectively, from left to right and front to back. Their maximum shut heights also differ."
+    ],
+    [
+      "Which dimensions should I take from my die drawing?",
+      "Include the lower and upper die footprints, closed height, shank size and mounting layout. Mark the feed direction and any opening required for parts or scrap to pass through the bed."
+    ],
+    [
+      "Is stroke rate the same as parts per minute?",
+      "Stroke rate describes slide cycles. Output also depends on the number of parts produced per stroke, the feeding method and the time needed to remove parts. Share your target output with the die layout."
+    ],
+    [
+      "How does shut height affect die selection?",
+      "Compare the closed die height with the press shut height and adjustment range using the same reference surfaces. Include any additional plates or spacers on the tooling drawing."
+    ],
+    [
+      "What information helps you assess an existing production line?",
+      "Include the feed direction, strip width, feed height, available floor space and electrical supply. For an existing die, add its drawing and the required load at the relevant slide position."
+    ],
+    [
+      "Can I request a quote before choosing a model?",
+      "Yes. Leave the model unselected and provide the material grade, stock thickness, part drawing and batch quantity. If you already have tooling, include the die drawing and its required force."
+    ]
+  ],
+  "copy": {
+    "heading": "Mechanical Power Press",
+    "eyebrow": "J23 / J21 Series",
+    "intro": "Blank, pierce and form sheet metal for brackets, clips and electrical terminals. Compare seven models to match your tooling.",
+    "title": "J23 & J21 Mechanical Power Presses | ZYRON",
+    "description": "Compare seven ZYRON mechanical power presses from 160 to 1,250 kN. Check bed size, stroke, rating point and shut height for your stamping tools.",
+    "models": "Find your press",
+    "engineering": "Inside the press",
+    "samples": "Stamped parts",
+    "quote": "Request a quote",
+    "quoteIntro": "Share your part drawing, material and batch size. If you already have a die, include its mounting dimensions and load requirements."
+  },
+  "show": {
+    "detail": true,
+    "work": true,
+    "industry": true,
+    "faq": true
+  }
+}

@@ -19,6 +19,7 @@ import { TR_DEFAULT, TR_SLUG, trContentSchema, type TrContent, type TrModel } fr
 import { W11B_DEFAULT, W11B_SLUG, w11bColumns, w11bSchema, type W11bContent } from "@/lib/product-detail/w11b";
 import { AUTO_ROLL_DEFAULT, AUTO_ROLL_SLUG, autoRollColumns, autoRollSchema, type AutoRollContent } from "@/lib/product-detail/auto-roll";
 import { W12_DEFAULT, W12_SLUG, w12Columns, w12Schema, type W12Content, type W12Support } from "@/lib/product-detail/w12";
+import { PRESS_DEFAULT, PRESS_SLUG, pressSchema, type PressContent } from "@/lib/product-detail/press";
 import { ZYS_DEFAULT, ZYST_DEFAULT, ZYT_DEFAULT } from "@/lib/product-detail/zys-content";
 import { ZYT_SLUG, zytContentSchema, type ZytContent, type ZytModel } from "@/lib/product-detail/zyt-schema";
 import type { ProductDetailPageContent } from "@/lib/product-detail/schema";
@@ -143,6 +144,12 @@ type EditorProps = { content: ProductDetailPageContent; onChange(content: Produc
 
 export function ProductDetailPageEditor(props: EditorProps) {
   const { content, onChange } = props;
+  if (content.slug === PRESS_SLUG) return <PressEditor
+    content={content.press ?? PRESS_DEFAULT}
+    index={content.seo.robotsIndex}
+    onIndex={(robotsIndex) => onChange({ ...content, seo: { ...content.seo, robotsIndex } })}
+    onChange={(press) => onChange({ ...content, press })}
+  />;
   if (content.slug === W12_SLUG) return <W12Editor
     content={content.w12 ?? W12_DEFAULT}
     index={content.seo.robotsIndex}
@@ -522,6 +529,90 @@ function ZysMedia({ item, patch }: { item: { image: string; alt: string }; patch
 }
 
 const trMediaGroups = [["hero", "首屏视角"], ["detail", "机器部件"], ["work", "卷制样件"], ["industry", "行业应用"]] as const;
+const pressGroups = [["hero", "整机视角"], ["detail", "机器部件"], ["work", "冲压样件"], ["industry", "行业应用"]] as const;
+const pressCopyFields = [
+  ["heading", "页面标题"], ["eyebrow", "系列标识"], ["intro", "首屏说明"],
+  ["title", "SEO 标题"], ["description", "SEO 描述"], ["models", "选型标题"],
+  ["engineering", "部件模块标题"], ["samples", "样件模块标题"],
+  ["quote", "询价标题"], ["quoteIntro", "询价说明"],
+] as const;
+
+function PressEditor({ content, index, onIndex, onChange }: { content: PressContent; index: boolean; onIndex(value: boolean): void; onChange(value: PressContent): void }) {
+  const [tab, setTab] = useState("copy");
+  const [error, setError] = useState("");
+  const tabs = [["copy", "页面文案与 SEO"], ["spec", "七款型号与规格"], ...pressGroups, ["faq", "技术 FAQ"]];
+  return <div className="space-y-5" role="group" aria-label="J23 / J21 机械冲床内容管理">
+    <div className="flex flex-wrap gap-2">{tabs.map(([key, label]) => <button type="button" key={key}
+      aria-pressed={tab === key} onClick={() => setTab(key)}
+      className={`rounded border px-3 py-2 text-xs ${tab === key ? "border-[#80C900] bg-[#EAF5DA]" : "bg-white"}`}>{label}</button>)}</div>
+    {tab === "copy" && <Panel title="页面文案与 SEO" description="使用英文，保留产品网址及现有发布设置。">
+      {pressCopyFields.map(([key, label]) => <TextField key={key} label={label} value={content.copy[key]} multiline={key === "description" || key === "intro" || key === "quoteIntro"}
+        onChange={value => onChange({ ...content, copy: { ...content.copy, [key]: value } })} />)}
+      <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={index} onChange={e => onIndex(e.target.checked)} />允许搜索引擎索引</label>
+    </Panel>}
+    {tab === "spec" && <Panel title="七款型号与规格" description="型号、参数名、单位和顺序固定；更改前请核对原始技术表。筛选、对比和 CSV 共用这份数据。">
+      {error && <p role="alert" className="text-xs text-red-700">{error}</p>}
+      {content.spec.models.map((name, i) => <details key={name} className="rounded border p-3">
+        <summary className="cursor-pointer text-sm font-semibold">{name}</summary>
+        <div className="mt-3 grid gap-3">{content.spec.rows.map((row, r) => {
+          const value = row.values[i];
+          const label = row.name + " (" + row.unit + ")";
+          return value === "/" ? <Field key={row.name} label={label}><span>/</span></Field>
+            : <BufferedTextField key={row.name} label={label} value={String(value)} onCommit={input => {
+              const clean = input.trim();
+              if (clean === String(value)) return;
+              const rows = content.spec.rows.map((item, n) => n === r
+                ? { ...item, values: item.values.map((current, j) => j === i ? Number(clean) : current) } : item);
+              const parsed = pressSchema.safeParse({ ...content, spec: { ...content.spec, rows } });
+              if (!parsed.success || !/^\d+(\.\d+)?$/.test(clean)) { setError("请输入有效的正数。原值未修改。"); return; }
+              setError(""); onChange(parsed.data);
+            }} />;
+        })}</div>
+      </details>)}
+      {content.spec.notes.map((value, i) => <TextField key={i} label={`规格注释 ${i + 1}`} value={value} multiline
+        onChange={note => onChange({ ...content, spec: { ...content.spec, notes: content.spec.notes.map((item, n) => i === n ? note : item) } })} />)}
+    </Panel>}
+    {pressGroups.map(([group, label]) => tab === group && <Panel key={group} title={label} description="可用站内媒体库替换图片，编辑英文 ALT、标题和说明，并调整显示顺序。">
+      {group !== "hero" && <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={content.show[group]}
+        onChange={e => onChange({ ...content, show: { ...content.show, [group]: e.target.checked } })} />在前台显示此模块</label>}
+      {content.media[group].map((item, i, items) => {
+        const save = (next: typeof items) => onChange({ ...content, media: { ...content.media, [group]: next } });
+        const patch = (change: Partial<typeof item>) => save(items.map((current, j) => i === j ? { ...current, ...change } : current));
+        return <details key={i} className="rounded border p-3">
+          <summary className="cursor-pointer text-sm">{i + 1}. {item.title}</summary>
+          <div className="mt-3 space-y-3">
+            <div className="flex gap-1">
+              {([-1, 1] as const).map(direction => <button type="button" key={direction} aria-label={direction < 0 ? "上移图片" : "下移图片"}
+                disabled={!items[i + direction]} className="rounded border p-1.5 disabled:opacity-30"
+                onClick={() => { const next = [...items]; [next[i], next[i + direction]] = [next[i + direction], next[i]]; save(next); }}>
+                {direction < 0 ? <ArrowUp className="size-4" /> : <ArrowDown className="size-4" />}
+              </button>)}
+            </div>
+            <ZysMedia item={{ image: item.src, alt: item.alt }} patch={({ image, alt }) => patch({ ...(image !== undefined && { src: image }), ...(alt !== undefined && { alt }) })} />
+            <TextField label="图片标题" value={item.title} onChange={title => patch({ title })} />
+            <TextField label="图注" value={item.caption} onChange={caption => patch({ caption })} multiline />
+            <TextField label="描述" value={item.body} onChange={body => patch({ body })} multiline />
+            {"eyebrow" in item && <><TextField label="部件分类" value={item.eyebrow} onChange={eyebrow => patch({ eyebrow })} />
+              <TextField label="部件说明正文" value={item.summary} multiline onChange={summary => patch({ summary })} /></>}
+            {"category" in item && <Field label="样件分类"><select aria-label="样件分类" className={inputClass} value={item.category} onChange={e => patch({ category: Number(e.target.value) })}>
+              {["Clips & brackets", "Sleeves & rings", "Formed parts"].map((name, j) => <option key={name} value={j}>{name}</option>)}
+            </select></Field>}
+          </div>
+        </details>;
+      })}
+    </Panel>)}
+    {tab === "faq" && <Panel title="技术 FAQ" description="首条默认展开。">
+      <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={content.show.faq}
+        onChange={e => onChange({ ...content, show: { ...content.show, faq: e.target.checked } })} />在前台显示 FAQ</label>
+      {content.faq.map(([question, answer], i) => {
+        const patch = (pair: [string, string]) => onChange({ ...content, faq: content.faq.map((item, n) => i === n ? pair : item) });
+        return <div key={i} className="space-y-2 rounded border p-3"><TextField label={`问题 ${i + 1}`} value={question} onChange={value => patch([value, answer])} />
+          <TextField label="答案" value={answer} multiline onChange={value => patch([question, value])} /></div>;
+      })}
+    </Panel>}
+  </div>;
+}
+
 function W12Editor({ content, index, onIndex, onChange }: { content: W12Content; index: boolean; onIndex(value: boolean): void; onChange(value: W12Content): void }) {
   const [tab, setTab] = useState("copy");
   const [error, setError] = useState("");

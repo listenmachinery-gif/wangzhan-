@@ -3,6 +3,8 @@ import { TrPage } from "@/components/product-detail/tr/TrPage";
 import { W11bPage } from "@/components/product-detail/w11b/W11bPage";
 import { AutoRollPage } from "@/components/product-detail/auto-roll/AutoRollPage";
 import { W12Page } from "@/components/product-detail/w12/W12Page";
+import { PressPage } from "@/components/product-detail/press/PressPage";
+import { PRESS_DEFAULT, PRESS_SLUG } from "@/lib/product-detail/press";
 import { W12_DEFAULT, W12_SLUG } from "@/lib/product-detail/w12";
 import { AUTO_ROLL_DEFAULT, AUTO_ROLL_SLUG } from "@/lib/product-detail/auto-roll";
 import { W11B_DEFAULT, W11B_SLUG } from "@/lib/product-detail/w11b";
@@ -55,9 +57,10 @@ const loadUnifiedProductPage = cache(async (slug: string) => {
 export async function generateMetadata({ params }: ProductDetailProps): Promise<Metadata> {
   const { id } = await params;
   const page = await loadUnifiedProductPage(id);
-  if (page?.content.slug === TR_SLUG || page?.content.slug === W11B_SLUG || page?.content.slug === AUTO_ROLL_SLUG || page?.content.slug === W12_SLUG) {
+  if (page?.content.slug === TR_SLUG || page?.content.slug === W11B_SLUG || page?.content.slug === AUTO_ROLL_SLUG || page?.content.slug === W12_SLUG || page?.content.slug === PRESS_SLUG) {
     const meta = productDetailMetadata(page.content);
-    const { copy, media } = page.content.slug === W12_SLUG ? page.content.w12 ?? W12_DEFAULT
+    const { copy, media } = page.content.slug === PRESS_SLUG ? page.content.press ?? PRESS_DEFAULT
+      : page.content.slug === W12_SLUG ? page.content.w12 ?? W12_DEFAULT
       : page.content.slug === AUTO_ROLL_SLUG ? page.content.autoRoll ?? AUTO_ROLL_DEFAULT
       : page.content.slug === W11B_SLUG ? page.content.w11b ?? W11B_DEFAULT : page.content.tr ?? TR_DEFAULT;
     const image = { url: media.hero[0].src, alt: media.hero[0].alt };
@@ -76,6 +79,24 @@ export default async function ProductDetailPage({ params, searchParams }: Produc
   const { id } = await params;
   const page = await loadUnifiedProductPage(id);
   if (!page) notFound();
+
+  if (page.content.slug === PRESS_SLUG) {
+    const content = page.content.press ?? PRESS_DEFAULT;
+    const origin = "https://www.zyroncnc.com";
+    const url = new URL(productPublicPath(PRESS_SLUG), origin).href;
+    const structured = { "@context": "https://schema.org", "@graph": [
+      { "@type": "Product", name: content.copy.heading, brand: { "@type": "Brand", name: "ZYRON" },
+        description: content.copy.description, url, image: content.media.hero.map(item => new URL(item.src, origin).href) },
+      { "@type": "BreadcrumbList", itemListElement: [
+        ["Home", origin], ["Products", origin + "/products"], [content.copy.heading, url],
+      ].map(([name, item], index) => ({ "@type": "ListItem", position: index + 1, name, item })) },
+    ] };
+    return <>
+      <ProductViewTracker productId={page.product.id} productSlug={page.product.slug} productName={page.product.name} productCategory={page.product.categoryName} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, "\\u003c") }} />
+      <PressPage content={content} productId={page.product.id} liveInquiry={process.env.VERCEL_ENV === "production"} />
+    </>;
+  }
 
   if (page.content.slug === W12_SLUG) {
     const content = page.content.w12 ?? W12_DEFAULT;
