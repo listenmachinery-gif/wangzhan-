@@ -179,11 +179,11 @@
 .press-page .black:hover {
   background: #39424a;
 }
-.press-page .outline {
+.press-page .press-quote-secondary {
   color: #fff;
   border: 1px solid #ffffff60;
 }
-.press-page .outline:hover {
+.press-page .press-quote-secondary:hover {
   border-color: white;
   background: #ffffff11;
 }

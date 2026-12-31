@@ -160,7 +160,7 @@ export function PressHero({
               {"Find your press "}
               <Icon name="down" />
             </a>
-            <a className={"btn outline"} href={"#request-a-quote"}>
+            <a className={"btn press-quote-secondary"} href={"#request-a-quote"}>
               {"Request a quote "}
               <Icon name="ne" />
             </a>
