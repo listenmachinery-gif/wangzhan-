@@ -33,6 +33,15 @@ describe("W12 product data", () => {
     expect(get([a,b,{...a,id:"third",order:3}]).map(m=>m.id)).toEqual(["third",a.id,b.id]);
     expect(w12Supports({ ...base, supports: { ...base.supports,enabled:false } })).toEqual([]);
     expect(w12Schema.safeParse({ ...base, media: { ...base.media,support:[a,a] } }).success).toBe(false);
-    expect(base.media.industry.every(item=>!item.src)).toBe(true);
+  });
+  it("uses the six original W12 industry images and English ALT text", () => {
+    expect(W12_DEFAULT.media.industry.map(item => item.filename)).toEqual([
+      "wind-tower-sections.webp", "boiler-shell-fabrication.webp", "storage-tank-farm.webp",
+      "shipbuilding-dry-dock.webp", "hydropower-penstock.webp", "excavator-quarry.webp",
+    ]);
+    for (const item of W12_DEFAULT.media.industry) {
+      expect(item.src).toBe("/images/products/w12/industry/" + item.filename);
+      expect(item.alt.trim()).not.toBe("");
+    }
   });
 });

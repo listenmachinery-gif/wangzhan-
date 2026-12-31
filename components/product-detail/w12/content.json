@@ -597,7 +597,7 @@
     ],
     "industry": [
       {
-        "src": "",
+        "src": "/images/products/w12/industry/wind-tower-sections.webp",
         "filename": "wind-tower-sections.webp",
         "title": "Wind Tower Fabrication",
         "alt": "Rows of white steel tower sections at the Welcon storage yard with wind turbines in the distance",
@@ -607,7 +607,7 @@
         "height": 900
       },
       {
-        "src": "",
+        "src": "/images/products/w12/industry/boiler-shell-fabrication.webp",
         "filename": "boiler-shell-fabrication.webp",
         "title": "Pressure Vessels & Boilers",
         "alt": "Workers on a lift beside a large cylindrical steel shell under overhead cranes in a boiler workshop",
@@ -617,7 +617,7 @@
         "height": 900
       },
       {
-        "src": "",
+        "src": "/images/products/w12/industry/storage-tank-farm.webp",
         "filename": "storage-tank-farm.webp",
         "title": "Storage Tank Construction",
         "alt": "Illuminated cylindrical oil storage tanks with external stairways at a waterfront terminal at dusk",
@@ -627,7 +627,7 @@
         "height": 900
       },
       {
-        "src": "",
+        "src": "/images/products/w12/industry/shipbuilding-dry-dock.webp",
         "filename": "shipbuilding-dry-dock.webp",
         "title": "Shipbuilding & Offshore",
         "alt": "Navy and red steel bow of a tanker in dry dock beside a shipyard work platform",
@@ -637,7 +637,7 @@
         "height": 900
       },
       {
-        "src": "",
+        "src": "/images/products/w12/industry/hydropower-penstock.webp",
         "filename": "hydropower-penstock.webp",
         "title": "Hydropower",
         "alt": "A green steel penstock on concrete supports running down a wooded slope at Grande Dixence in Switzerland",
@@ -647,7 +647,7 @@
         "height": 900
       },
       {
-        "src": "",
+        "src": "/images/products/w12/industry/excavator-quarry.webp",
         "filename": "excavator-quarry.webp",
         "title": "Construction & Mining Equipment",
         "alt": "A yellow crawler excavator digging into a rocky slope with a steel bucket at a quarry",
