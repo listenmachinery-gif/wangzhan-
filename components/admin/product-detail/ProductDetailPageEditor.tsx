@@ -21,6 +21,7 @@ import { AUTO_ROLL_DEFAULT, AUTO_ROLL_SLUG, autoRollColumns, autoRollSchema, typ
 import { W12_DEFAULT, W12_SLUG, w12Columns, w12Schema, type W12Content, type W12Support } from "@/lib/product-detail/w12";
 import { PRESS_DEFAULT, PRESS_SLUG, pressSchema, type PressContent } from "@/lib/product-detail/press";
 import { JH21_DEFAULT, JH21_SLUG, JH21_SPEC, jh21Name, type JH21Content } from "@/lib/product-detail/jh21";
+import { JH25_DEFAULT, JH25_SLUG, JH25_SPEC, jh25Name, jh25Variant, type JH25Content } from "@/lib/product-detail/jh25";
 import { ZYS_DEFAULT, ZYST_DEFAULT, ZYT_DEFAULT } from "@/lib/product-detail/zys-content";
 import { ZYT_SLUG, zytContentSchema, type ZytContent, type ZytModel } from "@/lib/product-detail/zyt-schema";
 import type { ProductDetailPageContent } from "@/lib/product-detail/schema";
@@ -145,8 +146,20 @@ type EditorProps = { content: ProductDetailPageContent; onChange(content: Produc
 
 export function ProductDetailPageEditor(props: EditorProps) {
   const { content, onChange } = props;
-  if (content.slug === JH21_SLUG) return <JH21Editor
+  if (content.slug === JH25_SLUG) return <VariantPressEditor
+    content={content.jh25 ?? JH25_DEFAULT}
+    label="JH25 气动双点冲床内容管理"
+    specTitle="5 款型号 · H / S · 18 项"
+    specifications={jh25EditorSpecifications}
+    index={content.seo.robotsIndex}
+    onIndex={robotsIndex => onChange({ ...content, seo: { ...content.seo, robotsIndex } })}
+    onChange={jh25 => onChange({ ...content, jh25 })}
+  />;
+  if (content.slug === JH21_SLUG) return <VariantPressEditor
     content={content.jh21 ?? JH21_DEFAULT}
+    label="JH21 气动冲床内容管理"
+    specTitle="11 款型号 · H / S · 26 项"
+    specifications={jh21EditorSpecifications}
     index={content.seo.robotsIndex}
     onIndex={robotsIndex => onChange({ ...content, seo: { ...content.seo, robotsIndex } })}
     onChange={jh21 => onChange({ ...content, jh21 })}
@@ -544,24 +557,34 @@ const pressCopyFields = [
   ["quote", "询价标题"], ["quoteIntro", "询价说明"],
 ] as const;
 
-function JH21Editor({ content, index, onIndex, onChange }: { content: JH21Content; index: boolean; onIndex(value: boolean): void; onChange(value: JH21Content): void }) {
+const jh21EditorSpecifications = JH21_SPEC.rows.map(row => ({
+  model: jh21Name(row), fields: JH21_SPEC.headers.slice(2).map((label, i) => ({ label, value: row[i + 2] })),
+}));
+const jh25EditorSpecifications = Array.from({ length: JH25_SPEC.models.length * 2 }, (_, i) => ({
+  model: jh25Name(JH25_SPEC, i), fields: jh25Variant(JH25_SPEC, i).map(row => ({ label: `${row.name} (${row.unit})`, value: row.value })),
+}));
+
+function VariantPressEditor<C extends JH21Content | JH25Content>({ content, label, specTitle, specifications, index, onIndex, onChange }: {
+  content: C; label: string; specTitle: string; specifications: typeof jh21EditorSpecifications;
+  index: boolean; onIndex(value: boolean): void; onChange(value: C): void;
+}) {
   const [tab, setTab] = useState("copy");
   const tabs = [["copy", "页面文案与 SEO"], ["spec", "H / S 技术参数"], ...pressGroups, ["faq", "技术 FAQ"]];
   const copyFields = [...pressCopyFields.filter(([key]) => key !== "heading"), ["modelsIntro", "选型说明"], ["engineeringIntro", "部件说明"], ["samplesIntro", "样件说明"]] as const;
-  return <div className="space-y-5" role="group" aria-label="JH21 气动冲床内容管理">
+  return <div className="space-y-5" role="group" aria-label={label}>
     <div className="flex flex-wrap gap-2">{tabs.map(([key, label]) => <button type="button" key={key}
       aria-pressed={tab === key} onClick={() => setTab(key)}
       className={`rounded border px-3 py-2 text-xs ${tab === key ? "border-[#80C900] bg-[#EAF5DA]" : "bg-white"}`}>{label}</button>)}</div>
-    {tab === "copy" && <Panel title="JH21 Pneumatic Power Press" description="编辑英文页面文案与 SEO；产品名称、原网址和发布权限不变。">
+    {tab === "copy" && <Panel title={content.copy.heading} description="编辑英文页面文案与 SEO；产品名称、原网址和发布权限不变。">
       {copyFields.map(([key, label]) => <TextField key={key} label={label} value={content.copy[key]} multiline={key === "description" || key === "intro" || key.endsWith("Intro")}
         onChange={value => onChange({ ...content, copy: { ...content.copy, [key]: value } })} />)}
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={index} onChange={e => onIndex(e.target.checked)} />允许搜索引擎索引</label>
     </Panel>}
-    {tab === "spec" && <Panel title="11 款型号 · H / S · 26 项" description="以下参数为随附 Excel 原值，只读。总览、对比和 CSV 共用这份数据。">
-      {JH21_SPEC.rows.map(row => <details key={jh21Name(row)} className="rounded border p-3">
-        <summary className="cursor-pointer text-sm font-semibold">{jh21Name(row)}</summary>
+    {tab === "spec" && <Panel title={specTitle} description="以下参数为随附 Excel 原值，只读。总览、对比和 CSV 共用这份数据。">
+      {specifications.map(({model, fields}) => <details key={model} className="rounded border p-3">
+        <summary className="cursor-pointer text-sm font-semibold">{model}</summary>
         <dl className="mt-3 grid grid-cols-[1fr_auto] gap-x-3 gap-y-2 text-sm">
-          {JH21_SPEC.headers.slice(2).map((header, i) => <div className="contents" key={header}><dt>{header}</dt><dd>{row[i + 2]}</dd></div>)}
+          {fields.map(({label, value}) => <div className="contents" key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
         </dl>
       </details>)}
     </Panel>}

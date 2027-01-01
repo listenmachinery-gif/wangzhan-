@@ -26,6 +26,7 @@ import { shouldRunHydraulicSwingBeamDetailRelease } from "@/lib/deployment/hydra
 import { shouldRunEnergySavingElectricDetailRelease } from "@/lib/deployment/energy-saving-electric-detail-release-gate";
 import { shouldRunFootShearDetailRelease } from "@/lib/deployment/foot-shear-detail-release-gate";
 import { shouldRunBendingProductDetailRelease } from "@/lib/deployment/bending-product-detail-release-gate";
+import { shouldRunJH25DetailRelease } from "@/lib/deployment/jh25-detail-release-gate";
 
 function run(command: string, args: string[], environment: Record<string, string> = {}) {
   const result = spawnSync(command, args, {
@@ -82,6 +83,10 @@ if (deploymentDataTasksEnabled && shouldRunProductionPasswordReset(process.env))
 }
 
 run("npm", ["run", "build"]);
+
+if (shouldRunJH25DetailRelease(process.env)) {
+  run("node", ["--conditions=react-server", "--import", "tsx", "scripts/provision-jh25-product-detail.ts", "--publish-production"]);
+}
 
 if (shouldRunHydraulicGuillotineDetailRelease(process.env)) {
   console.log("Hydraulic guillotine product detail release is active.");

@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import { legacyProductRedirects } from "./data/products";
 import { staticAssetRedirects } from "./data/static-asset-redirects";
+import { jh25SampleRewrites } from "./data/jh25-sample-rewrites";
 
 const nextConfig: NextConfig = {
   images: {
@@ -9,6 +10,9 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 31536000,
     deviceSizes: [360, 390, 640, 768, 1024, 1280, 1440, 1920],
     imageSizes: [32, 48, 64, 96, 128, 256, 384],
+  },
+  async rewrites() {
+    return jh25SampleRewrites;
   },
   async redirects() {
     return [

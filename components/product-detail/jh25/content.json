@@ -1,0 +1,518 @@
+{
+  "spec": {
+    "models": [
+      "JH25-110",
+      "JH25-160",
+      "JH25-200",
+      "JH25-250",
+      "JH25-315"
+    ],
+    "rows": [
+      {
+        "name": "Nominal capacity",
+        "unit": "kN",
+        "variant": "H/S",
+        "values": [
+          1100,
+          1600,
+          2000,
+          2500,
+          3150
+        ]
+      },
+      {
+        "name": "Rated tonnage point",
+        "unit": "mm",
+        "variant": "H/S",
+        "values": [
+          5,
+          6,
+          7,
+          7,
+          7
+        ]
+      },
+      {
+        "name": "Slide stroke",
+        "unit": "mm",
+        "variant": "H",
+        "values": [
+          180,
+          200,
+          250,
+          280,
+          280
+        ]
+      },
+      {
+        "name": "Slide stroke",
+        "unit": "mm",
+        "variant": "S",
+        "values": [
+          110,
+          130,
+          150,
+          170,
+          170
+        ]
+      },
+      {
+        "name": "Fixed speed",
+        "unit": "spm",
+        "variant": "H",
+        "values": [
+          50,
+          45,
+          35,
+          30,
+          30
+        ]
+      },
+      {
+        "name": "Fixed speed",
+        "unit": "spm",
+        "variant": "S",
+        "values": [
+          70,
+          60,
+          50,
+          45,
+          40
+        ]
+      },
+      {
+        "name": "Variable speed range",
+        "unit": "spm",
+        "variant": "H",
+        "values": [
+          "35–65",
+          "35–55",
+          "25–40",
+          "20–35",
+          "20–35"
+        ]
+      },
+      {
+        "name": "Variable speed range",
+        "unit": "spm",
+        "variant": "S",
+        "values": [
+          "45–85",
+          "40–70",
+          "30–60",
+          "30–50",
+          "30–45"
+        ]
+      },
+      {
+        "name": "Maximum die height",
+        "unit": "mm",
+        "variant": "H",
+        "values": [
+          400,
+          450,
+          500,
+          550,
+          550
+        ]
+      },
+      {
+        "name": "Maximum die height",
+        "unit": "mm",
+        "variant": "S",
+        "values": [
+          435,
+          485,
+          550,
+          605,
+          605
+        ]
+      },
+      {
+        "name": "Die height adjustment",
+        "unit": "mm",
+        "variant": "H/S",
+        "values": [
+          90,
+          100,
+          110,
+          120,
+          120
+        ]
+      },
+      {
+        "name": "Throat depth",
+        "unit": "mm",
+        "variant": "H/S",
+        "values": [
+          350,
+          390,
+          430,
+          470,
+          480
+        ]
+      },
+      {
+        "name": "Distance between uprights",
+        "unit": "mm",
+        "variant": "H/S",
+        "values": [
+          1470,
+          1600,
+          1920,
+          2190,
+          2170
+        ]
+      },
+      {
+        "name": "Slide bottom dimensions",
+        "unit": "mm",
+        "variant": "H/S",
+        "values": [
+          "1400×520",
+          "1500×580",
+          "1850×650",
+          "2100×700",
+          "2100×700"
+        ]
+      },
+      {
+        "name": "Die shank holes",
+        "unit": "mm",
+        "variant": "H/S",
+        "values": [
+          "3-Ø60×80",
+          "3-Ø60×85",
+          "3-Ø70×90",
+          "3-Ø70×100",
+          "3-Ø70×100"
+        ]
+      },
+      {
+        "name": "Bolster dimensions",
+        "unit": "mm",
+        "variant": "H/S",
+        "values": [
+          "1880×680",
+          "2040×760",
+          "2420×840",
+          "2700×920",
+          "2800×940"
+        ]
+      },
+      {
+        "name": "Bolster thickness",
+        "unit": "mm",
+        "variant": "H/S",
+        "values": [
+          155,
+          165,
+          170,
+          180,
+          190
+        ]
+      },
+      {
+        "name": "Bolster surface height",
+        "unit": "mm",
+        "variant": "H/S",
+        "values": [
+          900,
+          900,
+          1000,
+          1100,
+          1090
+        ]
+      },
+      {
+        "name": "Motor power",
+        "unit": "kW",
+        "variant": "H/S",
+        "values": [
+          11,
+          18.5,
+          22,
+          30,
+          37
+        ]
+      },
+      {
+        "name": "Overall dimensions (D × W × H)",
+        "unit": "mm",
+        "variant": "H/S",
+        "values": [
+          "1820×1970×3200",
+          "2080×2150×3380",
+          "2370×2550×3820",
+          "2700×2850×4180",
+          "2730×2840×4180"
+        ]
+      },
+      {
+        "name": "Approximate weight",
+        "unit": "kg",
+        "variant": "H/S",
+        "values": [
+          14000,
+          19000,
+          26500,
+          35000,
+          36000
+        ]
+      },
+      {
+        "name": "Pressure",
+        "unit": "MPa",
+        "variant": "H/S",
+        "values": [
+          0.55,
+          0.55,
+          0.55,
+          0.55,
+          0.55
+        ]
+      }
+    ],
+    "notes": [
+      "H/S indicates a specification shared by both variants. Slide stroke, fixed speed, variable speed range and maximum die height are listed separately for H and S.",
+      "Speed is measured in strokes per minute (spm). Die shank holes are listed by count, diameter and depth.",
+      "Overall dimensions are listed in order of depth, width and height."
+    ]
+  },
+  "media": {
+    "hero": [
+      {
+        "src": "/images/products/jh25/machine/zyron-jh25-two-point-pneumatic-power-press-control-side.webp",
+        "title": "Control side",
+        "alt": "ZYRON JH25 two-point pneumatic power press with a slotted bolster, red control stand and separate operator console.",
+        "caption": "Front view of the die opening and controls",
+        "body": "The open space between the slide and bolster shows where the die sits. The console and control stand are positioned in front of the press.",
+        "width": 1820,
+        "height": 2048
+      },
+      {
+        "src": "/images/products/jh25/machine/zyron-jh25-two-point-pneumatic-power-press-ladder-side.webp",
+        "title": "Ladder side",
+        "alt": "Side view of the ZYRON JH25 press showing the ladder, lubrication units and open tooling area.",
+        "caption": "Ladder and side-mounted lubrication units",
+        "body": "This angle shows the position of the ladder and lubrication units relative to the work area. Include these access points in the floor plan.",
+        "width": 1820,
+        "height": 2048
+      }
+    ],
+    "detail": [
+      {
+        "src": "/images/products/jh25/machine/zyron-jh25-slotted-bolster.webp",
+        "title": "Slotted bolster",
+        "alt": "Machined JH25 bolster with parallel T-slots on either side of a long central opening.",
+        "caption": "Die footprint and mounting slots",
+        "body": "Compare the lower die footprint with the bolster dimensions. Mark clamp locations and the scrap path on the die drawing.",
+        "width": 1600,
+        "height": 1280
+      },
+      {
+        "src": "/images/products/jh25/machine/zyron-jh25-slide-and-die-space.webp",
+        "title": "Slide & die space",
+        "alt": "Front view of the JH25 slide, the die opening and the slotted bolster below.",
+        "caption": "Slide travel and die height",
+        "body": "Check the closed die height against the maximum die height and adjustment range. Allow enough slide travel to feed stock and remove the part.",
+        "width": 1600,
+        "height": 1280
+      },
+      {
+        "src": "/images/products/jh25/machine/zyron-jh25-operator-panel.webp",
+        "title": "Operator panel",
+        "alt": "JH25 operator panel with a color screen, indicator lights, selector switch and red emergency stop button.",
+        "caption": "Display and physical controls",
+        "body": "The screen and controls share one panel. Check the console position against the feed direction, die cart route and operator sightline.",
+        "width": 1600,
+        "height": 1280
+      },
+      {
+        "src": "/images/products/jh25/machine/zyron-jh25-lubrication-system.webp",
+        "title": "Lubrication system",
+        "alt": "Lever-operated unit beside a motor, translucent lubricant reservoir and metal lines on the side of the JH25.",
+        "caption": "Reservoir and service access",
+        "body": "The side panel groups the reservoir, pump and oil lines together. Include room to inspect the fluid level and reach the fill points.",
+        "width": 1600,
+        "height": 1280
+      },
+      {
+        "src": "/images/products/jh25/machine/zyron-jh25-belt-drive.webp",
+        "title": "Belt drive",
+        "alt": "Motor, belts and flywheel behind the metal grille on the JH25 press.",
+        "caption": "Motor and flywheel layout",
+        "body": "The motor and flywheel sit behind the grille. Check motor power for the selected model and allow service space on the drive side.",
+        "width": 1600,
+        "height": 1280
+      }
+    ],
+    "work": [
+      {
+        "src": "/images/products/jh25/samples/zyron-jh25-aluminum-enclosure-exterior.webp",
+        "title": "Aluminum enclosure",
+        "alt": "Exterior of a stamped aluminum enclosure with raised mounting posts, pierced holes and bent sides.",
+        "caption": "Mounting posts and hole locations",
+        "body": "Dimension the holes and mounting posts from a common datum. Include the finished outside dimensions after forming.",
+        "width": 1254,
+        "height": 1254
+      },
+      {
+        "src": "/images/products/jh25/samples/zyron-jh25-aluminum-enclosure-interior.webp",
+        "title": "Enclosure interior",
+        "alt": "Inside of the aluminum enclosure showing folded tabs, side flanges and mounting holes.",
+        "caption": "Tab orientation and flange height",
+        "body": "Mark each bend direction and the inside radius. Show the clearance between the folded tabs and adjacent components.",
+        "width": 1254,
+        "height": 1254
+      },
+      {
+        "src": "/images/products/jh25/samples/zyron-jh25-phosphor-bronze-contact-strips.webp",
+        "title": "Contact strips",
+        "alt": "Seven phosphor bronze contact strips with pins, raised tabs and punched openings.",
+        "caption": "Strip layout and contact spacing",
+        "body": "Specify alloy, temper and stock thickness. Show the repeating contact pitch and the direction of feed through the die.",
+        "width": 1254,
+        "height": 1254
+      },
+      {
+        "src": "/images/products/jh25/samples/zyron-jh25-phosphor-bronze-pin-contacts.webp",
+        "title": "Pin contacts",
+        "alt": "Two parallel phosphor bronze strips with silver-colored pins at regular intervals.",
+        "caption": "Pin pitch and projection",
+        "body": "Locate each pin from the strip edge and give its projection. Identify any pins fitted during a separate assembly step.",
+        "width": 1254,
+        "height": 1254
+      },
+      {
+        "src": "/images/products/jh25/samples/zyron-jh25-phosphor-bronze-spring-contacts.webp",
+        "title": "Spring contacts",
+        "alt": "Five strips with formed spring fingers, punched holes and folded contact edges.",
+        "caption": "Spring profile and free height",
+        "body": "Show the unloaded height of the spring fingers and provide a section through each bend. Specify the strip temper.",
+        "width": 1254,
+        "height": 1254
+      },
+      {
+        "src": "/images/products/jh25/samples/zyron-jh25-phosphor-bronze-contact-detail.webp",
+        "title": "Formed tabs",
+        "alt": "Close-up of raised tabs, circular holes and slots in the phosphor bronze strips.",
+        "caption": "Slot width and tab height",
+        "body": "Include a detail view of the formed tabs. Mark slot widths, contact surfaces and the acceptable burr direction.",
+        "width": 1254,
+        "height": 1254
+      }
+    ],
+    "industry": [
+      {
+        "src": "/images/products/jh25/industry/zyron-jh25-automotive-seating.webp",
+        "title": "Automotive Seating",
+        "alt": "Two-tone front seats and a center armrest beside the steering wheel and dashboard of a car.",
+        "caption": "Seat frame side plates",
+        "body": "Mounting holes in seat frame side plates locate the seat tracks. Formed flanges along the edges provide attachment points for crossmembers.",
+        "width": 1500,
+        "height": 900
+      },
+      {
+        "src": "/images/products/jh25/industry/zyron-jh25-kitchen-appliances.webp",
+        "title": "Kitchen Appliances",
+        "alt": "Stainless steel appliances built into gray kitchen cabinets beside an illuminated countertop.",
+        "caption": "Oven control panels",
+        "body": "A die can punch the knob holes and display opening in an oven control panel together, keeping their positions consistent across the panel.",
+        "width": 1500,
+        "height": 900
+      },
+      {
+        "src": "/images/products/jh25/industry/zyron-jh25-hvac-equipment.webp",
+        "title": "HVAC Equipment",
+        "alt": "Two twin-fan air conditioning units installed side by side on a rooftop against a white wall.",
+        "caption": "Outdoor unit base pans",
+        "body": "Pierced holes in a base pan locate the compressor mounts. Embossed ribs stiffen the sheet between supports.",
+        "width": 1500,
+        "height": 900
+      },
+      {
+        "src": "/images/products/jh25/industry/zyron-jh25-flat-panel-displays.webp",
+        "title": "Flat Panel Displays",
+        "alt": "Wall-mounted flat-screen television above a black soundbar and a natural wood console.",
+        "caption": "Display backplates",
+        "body": "Mounting holes in a metal backplate align the internal brackets. Forming flanges around the perimeter stiffens the thin sheet.",
+        "width": 1500,
+        "height": 900
+      },
+      {
+        "src": "/images/products/jh25/industry/zyron-jh25-data-center-racks.webp",
+        "title": "Data Center Racks",
+        "alt": "Aisle between two rows of dark server racks with a mobile workstation at the far end.",
+        "caption": "Ventilated rack panels",
+        "body": "Rows of punched openings let air pass through server rack panels. Holes along the edges align the panels with the rack frame.",
+        "width": 1500,
+        "height": 900
+      },
+      {
+        "src": "/images/products/jh25/industry/zyron-jh25-furniture-hardware.webp",
+        "title": "Furniture Hardware",
+        "alt": "Walk-in wardrobe with open shelving, wood-grain drawers and integrated lighting.",
+        "caption": "Drawer slides",
+        "body": "Drawer slides use round holes and elongated slots along the rail. The slots allow fine adjustment when the slide is mounted to the cabinet.",
+        "width": 1500,
+        "height": 900
+      }
+    ]
+  },
+  "faq": [
+    [
+      "How do I choose between H and S?",
+      "H gives you more slide travel. S has a higher fixed speed and a greater maximum die height on every JH25 model. Compare the stroke your die needs for feeding and removal with its closed height and the required operating speed."
+    ],
+    [
+      "What changes on the JH25-200?",
+      "Both variants have a nominal capacity of 2000 kN. H offers 250 mm of slide stroke, 35 spm fixed speed, a 25–40 spm range and 500 mm maximum die height. S offers 150 mm, 50 spm, 30–60 spm and 550 mm respectively."
+    ],
+    [
+      "Will my existing die fit the JH25?",
+      "Check the upper shoe against the slide bottom and the lower shoe against the bolster. Then compare closed height, adjustment, stroke and clearance between uprights. Send a drawing showing the shank or clamp layout, feed direction and scrap path."
+    ],
+    [
+      "Why check the slide and bolster separately?",
+      "The mounting surfaces differ in size. On the JH25-200 the slide bottom is 1850×650 mm and the bolster is 2420×840 mm. A lower shoe that fits the bolster says little about the clearance for the upper shoe or its clamps."
+    ],
+    [
+      "How much room is there between the uprights?",
+      "Upright spacing varies by model. For example, the JH25-250 lists 2190 mm and the JH25-315 lists 2170 mm. Check the planned feed path and die handling clearance against the exact model."
+    ],
+    [
+      "How do I read the die shank hole dimensions?",
+      "The figures give the number of holes, their diameter and their depth. For example, 3-Ø70×90 on the JH25-200 means three holes, each 70 mm in diameter and 90 mm deep. Include the hole locations on your tooling drawing."
+    ],
+    [
+      "Does the speed tell me how many parts I can make?",
+      "Speed is measured in strokes per minute. Output also depends on parts per stroke, feed timing, part removal and downtime. Include the required quantity per shift and the number of parts produced in each stroke."
+    ],
+    [
+      "What should I send for a quotation?",
+      "Share a part drawing, material grade, thickness, batch size and target output. If you have a die, include both shoe dimensions, closed height, required travel and the load at the working position. For a site layout, give the available depth, width and height."
+    ]
+  ],
+  "copy": {
+    "heading": "JH25 Two-Point Pneumatic Power Press",
+    "eyebrow": "JH25 Series",
+    "intro": "Two drive points move a wide slide for sheet metal blanking, piercing and forming. Compare five JH25 models by die size, stroke and speed.",
+    "title": "JH25 Two-Point Pneumatic Power Press | 1,100–3,150 kN | ZYRON",
+    "description": "Compare five JH25 two-point pneumatic power presses by capacity, slide and bolster dimensions. Check H and S stroke, speed and die height for your tooling.",
+    "models": "Find your model",
+    "engineering": "Inside the JH25",
+    "samples": "Stamped parts",
+    "quote": "Request a quote",
+    "modelsIntro": "Check the upper die against the slide and the lower die against the bolster. H offers a longer stroke. S offers a higher fixed speed and a greater maximum die height.",
+    "engineeringIntro": "Explore the tooling area, operator controls and service points. The dimensions below follow the model you select.",
+    "samplesIntro": "Explore two part families in six views. Open a photo for drawing details or add the reference to your inquiry.",
+    "quoteIntro": "Share your part drawing, material and batch size. If you already have a die, include its mounting dimensions and load requirements."
+  },
+  "show": {
+    "detail": true,
+    "work": true,
+    "industry": true,
+    "faq": true
+  }
+}
