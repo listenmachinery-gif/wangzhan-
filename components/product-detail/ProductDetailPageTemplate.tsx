@@ -7,6 +7,8 @@ import { AutoRollPage } from "@/components/product-detail/auto-roll/AutoRollPage
 import { W12Page } from "@/components/product-detail/w12/W12Page";
 import { PressPage } from "@/components/product-detail/press/PressPage";
 import { PRESS_DEFAULT, PRESS_SLUG } from "@/lib/product-detail/press";
+import { JH21Page } from "@/components/product-detail/jh21/JH21Page";
+import { JH21_DEFAULT, JH21_SLUG } from "@/lib/product-detail/jh21";
 import { W12_DEFAULT, W12_SLUG } from "@/lib/product-detail/w12";
 import { AUTO_ROLL_DEFAULT, AUTO_ROLL_SLUG } from "@/lib/product-detail/auto-roll";
 import { W11B_DEFAULT, W11B_SLUG } from "@/lib/product-detail/w11b";
@@ -48,6 +50,7 @@ const removedHydraulicGuillotineOverviewLabels = new Set([
 ]);
 
 export function ProductDetailPageTemplate({ content }: { content: ProductDetailPageContent }) {
+  if (content.slug === JH21_SLUG) return <JH21Page content={content.jh21 ?? JH21_DEFAULT} productId={content.productId} preview />;
   if (content.slug === PRESS_SLUG) return <PressPage content={content.press ?? PRESS_DEFAULT} productId={content.productId} preview />;
   if (content.slug === W12_SLUG) return <W12Page content={content.w12 ?? W12_DEFAULT}
     productId={content.productId} email={DEFAULT_NAVIGATION.footer?.email ?? ""} preview />;

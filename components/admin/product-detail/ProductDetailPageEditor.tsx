@@ -20,6 +20,7 @@ import { W11B_DEFAULT, W11B_SLUG, w11bColumns, w11bSchema, type W11bContent } fr
 import { AUTO_ROLL_DEFAULT, AUTO_ROLL_SLUG, autoRollColumns, autoRollSchema, type AutoRollContent } from "@/lib/product-detail/auto-roll";
 import { W12_DEFAULT, W12_SLUG, w12Columns, w12Schema, type W12Content, type W12Support } from "@/lib/product-detail/w12";
 import { PRESS_DEFAULT, PRESS_SLUG, pressSchema, type PressContent } from "@/lib/product-detail/press";
+import { JH21_DEFAULT, JH21_SLUG, JH21_SPEC, jh21Name, type JH21Content } from "@/lib/product-detail/jh21";
 import { ZYS_DEFAULT, ZYST_DEFAULT, ZYT_DEFAULT } from "@/lib/product-detail/zys-content";
 import { ZYT_SLUG, zytContentSchema, type ZytContent, type ZytModel } from "@/lib/product-detail/zyt-schema";
 import type { ProductDetailPageContent } from "@/lib/product-detail/schema";
@@ -144,6 +145,12 @@ type EditorProps = { content: ProductDetailPageContent; onChange(content: Produc
 
 export function ProductDetailPageEditor(props: EditorProps) {
   const { content, onChange } = props;
+  if (content.slug === JH21_SLUG) return <JH21Editor
+    content={content.jh21 ?? JH21_DEFAULT}
+    index={content.seo.robotsIndex}
+    onIndex={robotsIndex => onChange({ ...content, seo: { ...content.seo, robotsIndex } })}
+    onChange={jh21 => onChange({ ...content, jh21 })}
+  />;
   if (content.slug === PRESS_SLUG) return <PressEditor
     content={content.press ?? PRESS_DEFAULT}
     index={content.seo.robotsIndex}
@@ -536,6 +543,62 @@ const pressCopyFields = [
   ["engineering", "部件模块标题"], ["samples", "样件模块标题"],
   ["quote", "询价标题"], ["quoteIntro", "询价说明"],
 ] as const;
+
+function JH21Editor({ content, index, onIndex, onChange }: { content: JH21Content; index: boolean; onIndex(value: boolean): void; onChange(value: JH21Content): void }) {
+  const [tab, setTab] = useState("copy");
+  const tabs = [["copy", "页面文案与 SEO"], ["spec", "H / S 技术参数"], ...pressGroups, ["faq", "技术 FAQ"]];
+  const copyFields = [...pressCopyFields.filter(([key]) => key !== "heading"), ["modelsIntro", "选型说明"], ["engineeringIntro", "部件说明"], ["samplesIntro", "样件说明"]] as const;
+  return <div className="space-y-5" role="group" aria-label="JH21 气动冲床内容管理">
+    <div className="flex flex-wrap gap-2">{tabs.map(([key, label]) => <button type="button" key={key}
+      aria-pressed={tab === key} onClick={() => setTab(key)}
+      className={`rounded border px-3 py-2 text-xs ${tab === key ? "border-[#80C900] bg-[#EAF5DA]" : "bg-white"}`}>{label}</button>)}</div>
+    {tab === "copy" && <Panel title="JH21 Pneumatic Power Press" description="编辑英文页面文案与 SEO；产品名称、原网址和发布权限不变。">
+      {copyFields.map(([key, label]) => <TextField key={key} label={label} value={content.copy[key]} multiline={key === "description" || key === "intro" || key.endsWith("Intro")}
+        onChange={value => onChange({ ...content, copy: { ...content.copy, [key]: value } })} />)}
+      <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={index} onChange={e => onIndex(e.target.checked)} />允许搜索引擎索引</label>
+    </Panel>}
+    {tab === "spec" && <Panel title="11 款型号 · H / S · 26 项" description="以下参数为随附 Excel 原值，只读。总览、对比和 CSV 共用这份数据。">
+      {JH21_SPEC.rows.map(row => <details key={jh21Name(row)} className="rounded border p-3">
+        <summary className="cursor-pointer text-sm font-semibold">{jh21Name(row)}</summary>
+        <dl className="mt-3 grid grid-cols-[1fr_auto] gap-x-3 gap-y-2 text-sm">
+          {JH21_SPEC.headers.slice(2).map((header, i) => <div className="contents" key={header}><dt>{header}</dt><dd>{row[i + 2]}</dd></div>)}
+        </dl>
+      </details>)}
+    </Panel>}
+    {pressGroups.map(([group, label]) => tab === group && <Panel key={group} title={label} description="替换站内图片并编辑英文标题、ALT、图注和说明。整机、部件和样件保留指定位置及分组。">
+      {group !== "hero" && <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={content.show[group]}
+        onChange={e => onChange({ ...content, show: { ...content.show, [group]: e.target.checked } })} />在前台显示此模块</label>}
+      {content.media[group].map((item, i, items) => {
+        const patch = (change: Partial<typeof item>) => onChange({ ...content, media: { ...content.media, [group]: items.map((entry, j) => i === j ? { ...entry, ...change } : entry) } });
+        return <details key={i} className="rounded border p-3">
+          <summary className="cursor-pointer text-sm">{i + 1}. {item.title}</summary>
+          <div className="mt-3 space-y-3">
+            {group === "industry" && <div className="flex gap-1">
+              {([-1, 1] as const).map(direction => <button type="button" key={direction} aria-label={direction < 0 ? "上移图片" : "下移图片"}
+                disabled={!items[i + direction]} className="rounded border p-1.5 disabled:opacity-30"
+                onClick={() => { const next = [...items]; [next[i], next[i + direction]] = [next[i + direction], next[i]]; onChange({ ...content, media: { ...content.media, industry: next } }); }}>
+                {direction < 0 ? <ArrowUp className="size-4" /> : <ArrowDown className="size-4" />}
+              </button>)}
+            </div>}
+            <ZysMedia item={{ image: item.src, alt: item.alt }} patch={({ image, alt }) => patch({ ...(image !== undefined && { src: image }), ...(alt !== undefined && { alt }) })} />
+            <TextField label="图片标题" value={item.title} onChange={title => patch({ title })} />
+            <TextField label="图注" value={item.caption} onChange={caption => patch({ caption })} multiline />
+            <TextField label="描述" value={item.body} onChange={body => patch({ body })} multiline />
+          </div>
+        </details>;
+      })}
+    </Panel>)}
+    {tab === "faq" && <Panel title="技术 FAQ" description="首条默认展开。">
+      <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={content.show.faq}
+        onChange={e => onChange({ ...content, show: { ...content.show, faq: e.target.checked } })} />在前台显示 FAQ</label>
+      {content.faq.map(([question, answer], i) => {
+        const patch = (pair: [string, string]) => onChange({ ...content, faq: content.faq.map((item, n) => n === i ? pair : item) });
+        return <div key={i} className="space-y-2 rounded border p-3"><TextField label={`问题 ${i + 1}`} value={question} onChange={value => patch([value, answer])} />
+          <TextField label="答案" value={answer} multiline onChange={value => patch([question, value])} /></div>;
+      })}
+    </Panel>}
+  </div>;
+}
 
 function PressEditor({ content, index, onIndex, onChange }: { content: PressContent; index: boolean; onIndex(value: boolean): void; onChange(value: PressContent): void }) {
   const [tab, setTab] = useState("copy");
