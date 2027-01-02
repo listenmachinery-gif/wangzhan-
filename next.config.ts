@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import { legacyProductRedirects } from "./data/products";
 import { staticAssetRedirects } from "./data/static-asset-redirects";
 import { jh25SampleRewrites } from "./data/jh25-sample-rewrites";
+import { retiredProductPaths } from "./data/retired-products";
 
 const nextConfig: NextConfig = {
   images: {
@@ -12,7 +13,7 @@ const nextConfig: NextConfig = {
     imageSizes: [32, 48, 64, 96, 128, 256, 384],
   },
   async rewrites() {
-    return jh25SampleRewrites;
+    return [...jh25SampleRewrites, ...retiredProductPaths.map(source => ({ source, destination: "/product-gone" }))];
   },
   async redirects() {
     return [

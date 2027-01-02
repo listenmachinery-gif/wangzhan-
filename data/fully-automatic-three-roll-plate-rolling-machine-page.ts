@@ -224,7 +224,7 @@ export const fullyAutomaticThreeRollPlateRollingMachinePage = {
   ] satisfies readonly ComparisonRow[],
   workflow: [
     { title: "Shearing machine", text: "Straight-cut compatible plate blanks.", href: "/products/hydraulic-guillotine-shear" },
-    { title: "Fiber laser cutting", text: "Prepare complex outlines, holes and shaped blanks.", href: "/products/exchange-table-fiber-laser-cutting-machine" },
+    { title: "Fiber laser cutting", text: "Prepare complex outlines, holes and shaped blanks." },
     { title: "Plasma cutting", text: "Prepare selected large or thick plate blanks.", href: "/products/cnc-plasma-cutting-machine" },
     { title: "Automatic three-roll rolling", text: "Pre-bend and roll the approved shell program." },
     { title: "Seam welding", text: "Join the longitudinal seam to the required procedure." },
@@ -285,7 +285,6 @@ export const fullyAutomaticThreeRollPlateRollingMachinePage = {
     { title: "Hydraulic four-roll machine", text: "For configured four-roll clamping, positioning and heavy rolling.", href: "/products/hydraulic-four-roll-plate-rolling-machine" },
     { title: "Electric two-roll machine", text: "For compatible thin-sheet cylinder forming.", href: "/products/electric-two-roll-plate-rolling-machine" },
     { title: "Hydraulic guillotine shear", text: "For straight plate blank preparation.", href: "/products/hydraulic-guillotine-shear" },
-    { title: "Exchange-table fiber laser", text: "For productive sheet cutting and shaped blanks.", href: "/products/exchange-table-fiber-laser-cutting-machine" },
     { title: "CNC plasma cutting", text: "For compatible large-format plate preparation.", href: "/products/cnc-plasma-cutting-machine" },
   ] satisfies readonly WorkflowItem[],
   faq: [

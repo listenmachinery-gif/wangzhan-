@@ -494,7 +494,6 @@ export const fiberTubeLaserCuttingMachinePage = {
     {
       title: "Hydraulic Press",
       text: "Supports selected pressing, forming or assembly operations.",
-      href: "/products/four-column-hydraulic-press",
     },
     {
       title: "Surface Treatment",
@@ -601,11 +600,6 @@ export const fiberTubeLaserCuttingMachinePage = {
       title: "Single-Table Fiber Laser Cutting Machine",
       text: "Explore a practical open platform for flat-sheet cutting.",
       href: "/products/single-table-fiber-laser-cutting-machine",
-    },
-    {
-      title: "Exchange-Table Fiber Laser Cutting Machine",
-      text: "Review a dual-platform approach for batch flat-sheet production.",
-      href: "/products/exchange-table-fiber-laser-cutting-machine",
     },
     {
       title: "NC Hydraulic Press Brake",

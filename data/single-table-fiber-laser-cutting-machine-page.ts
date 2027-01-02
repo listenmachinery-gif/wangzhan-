@@ -410,7 +410,6 @@ export const singleTableFiberLaserCuttingMachinePage = {
     },
   ] satisfies readonly FaqItem[],
   internalLinks: [
-    { label: "Exchange table fiber laser cutting machine", href: "/products/exchange-table-fiber-laser-cutting-machine" },
     { label: "Sheet metal shearing machine", href: "/products/series/shearing-machines" },
     { label: "Hydraulic press brake", href: "/products/nc-hydraulic-press-brake" },
     { label: "CNC press brake", href: "/products/electro-hydraulic-servo-cnc-press-brake" },

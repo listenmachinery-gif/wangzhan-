@@ -120,7 +120,7 @@ describe("legacy product mapper", () => {
     const slugs = [
       "compact-electric-shearing-machine",
       "nc-hydraulic-press-brake",
-      "exchange-table-fiber-laser-cutting-machine",
+      "single-table-fiber-laser-cutting-machine",
       "hydraulic-four-roll-plate-rolling-machine",
       "mechanical-punch-press",
       "u-shaped-auto-duct-production-line-5",

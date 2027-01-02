@@ -405,7 +405,6 @@ export const electroHydraulicServoCncPressBrakePage = {
     {
       title: "Hydraulic Press",
       text: "Supports pressing, assembly, correction and suitable forming operations.",
-      href: "/products/four-column-hydraulic-press",
     },
     {
       title: "Welding Machine",
@@ -519,7 +518,6 @@ export const electroHydraulicServoCncPressBrakePage = {
     { label: "sheet metal shearing machine", href: "/products/series/shearing-machines" },
     { label: "fiber laser cutting machine", href: "/products/single-table-fiber-laser-cutting-machine" },
     { label: "plate rolling machine", href: "/products/hydraulic-four-roll-plate-rolling-machine" },
-    { label: "hydraulic press", href: "/products/four-column-hydraulic-press" },
     { label: "sheet metal bending machine", href: "/products/series/bending-machines" },
   ],
   finalCta: {

@@ -403,7 +403,6 @@ export const sheetAndTubeFiberLaserCuttingMachinePage = {
     {
       title: "Hydraulic Press",
       text: "Supports configured pressing, assembly or forming operations.",
-      href: "/products/four-column-hydraulic-press",
     },
     {
       title: "Surface Treatment",
@@ -530,11 +529,6 @@ export const sheetAndTubeFiberLaserCuttingMachinePage = {
       title: "Single-Table Fiber Laser Cutting Machine",
       text: "A sheet-only open platform for practical flat-sheet cutting.",
       href: "/products/single-table-fiber-laser-cutting-machine",
-    },
-    {
-      title: "Exchange-Table Fiber Laser Cutting Machine",
-      text: "A sheet-only platform focused on reducing loading interruption.",
-      href: "/products/exchange-table-fiber-laser-cutting-machine",
     },
     {
       title: "Fiber Tube Laser Cutting Machine",

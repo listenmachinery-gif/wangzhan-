@@ -295,7 +295,6 @@ export const ncHydraulicPressBrakePage = {
     {
       title: "Hydraulic Press",
       text: "Pressing, assembly, forming and correction processes.",
-      href: "/products/four-column-hydraulic-press",
     },
     {
       title: "Welding Machine",
@@ -409,7 +408,6 @@ export const ncHydraulicPressBrakePage = {
       label: "plate rolling machine",
       href: "/products/hydraulic-four-roll-plate-rolling-machine",
     },
-    { label: "hydraulic press", href: "/products/four-column-hydraulic-press" },
     { label: "sheet metal bending machine", href: "/products/series/bending-machines" },
   ],
 } as const;

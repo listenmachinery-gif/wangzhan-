@@ -91,7 +91,7 @@ export const productCategories: ProductCategory[] = [
     id: "laser-cutting-machines",
     name: "Fiber Laser Cutting Machine Series",
     navLabel: "Fiber Laser Cutting",
-    summary: "Single-table, exchange-table, sheet-and-tube, and dedicated tube fiber laser systems.",
+    summary: "Single-table, sheet-and-tube, and dedicated tube fiber laser systems.",
     description:
       "Fiber laser cutting platforms for high-speed plate processing, integrated sheet-and-tube work, and dedicated tube production.",
     image: "/_optimized/products/catalog/exchange-table-fiber-laser-cutting-machine.webp",
@@ -113,7 +113,7 @@ export const productCategories: ProductCategory[] = [
     id: "press-machines",
     name: "Press Machine Series",
     navLabel: "Press Machines",
-    summary: "Mechanical punch presses, pneumatic punch presses, and four-column hydraulic presses.",
+    summary: "Mechanical punch presses and pneumatic punch presses.",
     description:
       "Press equipment for punching, stamping, forming, correction, assembly, and repeatable production operations.",
     image: "/_optimized/products/catalog/four-column-hydraulic-press.webp",
@@ -342,12 +342,6 @@ const productSeeds: Record<string, ProductSeed[]> = {
       seoTerms: ["Single-Platform Fiber Laser Cutter"],
     },
     {
-      name: "Exchange-Table Fiber Laser Cutting Machine",
-      tagline: "Continuous sheet cutting with automated table exchange to reduce loading downtime.",
-      legacyIds: ["exchange-table-fiber-laser-cutting-machine"],
-      seoTerms: ["Shuttle-Table Fiber Laser Cutting Machine"],
-    },
-    {
       name: "Sheet and Tube Fiber Laser Cutting Machine",
       tagline: "Integrated plate and tube processing for flexible mixed-production requirements.",
       legacyIds: ["tube-and-sheet-fiber-laser-cutting-machine"],
@@ -395,11 +389,6 @@ const productSeeds: Record<string, ProductSeed[]> = {
       name: "Pneumatic Punch Press",
       tagline: "Fast pneumatic power pressing for repeatable punching and sheet-metal production.",
       seoTerms: ["Pneumatic Power Press"],
-    },
-    {
-      name: "Four-Column Hydraulic Press",
-      tagline: "Stable four-column hydraulic pressing for forming, assembly, correction, and deep drawing.",
-      seoTerms: ["4-Post Hydraulic Press"],
     },
   ],
   "rectangular-duct-production": [
@@ -619,7 +608,6 @@ export const featuredProductIds = [
   "energy-saving-electric-shearing-machine",
   "hydraulic-guillotine-shear",
   "electro-hydraulic-servo-cnc-press-brake",
-  "exchange-table-fiber-laser-cutting-machine",
   "u-shaped-auto-duct-production-line-5",
   "dual-shaft-shredder",
 ];

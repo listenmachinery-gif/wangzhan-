@@ -88,28 +88,6 @@ export function createLaserProductRangeContent(currentItems: unknown[] = []) {
   const records = currentItems.filter(isRecord);
   const bySlug = new Map(records.map((item) => [slugFromItem(item), item]));
   const items: Array<Record<string, unknown>> = LASER_PRODUCT_RANGE_DEFINITIONS.map((definition, index) => productItem(definition, index + 1, bySlug.get(definition.slug)));
-  const exchangeCurrent = bySlug.get(LASER_EXCHANGE_TABLE_SLUG) ?? records.find((item) => String(item.name).includes("Exchange-Table"));
-  items.push({
-    ...(exchangeCurrent ?? {}),
-    id: typeof exchangeCurrent?.id === "string" && exchangeCurrent.id ? exchangeCurrent.id : LASER_EXCHANGE_TABLE_SLUG,
-    productId: typeof exchangeCurrent?.productId === "string" ? exchangeCurrent.productId : "",
-    enabled: false,
-    order: 4,
-    model: typeof exchangeCurrent?.model === "string" ? exchangeCurrent.model : "",
-    label: typeof exchangeCurrent?.label === "string" ? exchangeCurrent.label : "Fiber Laser Cutting",
-    name: typeof exchangeCurrent?.name === "string" ? exchangeCurrent.name : "Exchange-Table Fiber Laser Cutting Machine",
-    subtitle: typeof exchangeCurrent?.subtitle === "string" ? exchangeCurrent.subtitle : "Automated Sheet Processing with Exchange Tables",
-    description: typeof exchangeCurrent?.description === "string" ? exchangeCurrent.description : "An exchange-table fiber laser cutting system for production workflows that benefit from parallel loading and cutting.",
-    image: typeof exchangeCurrent?.image === "string" && exchangeCurrent.image ? exchangeCurrent.image : "/_optimized/products/catalog/exchange-table-fiber-laser-cutting-machine.webp",
-    imageAlt: typeof exchangeCurrent?.imageAlt === "string" && exchangeCurrent.imageAlt ? exchangeCurrent.imageAlt : "Exchange-Table Fiber Laser Cutting Machine by ZYRON",
-    imageTitle: typeof exchangeCurrent?.imageTitle === "string" && exchangeCurrent.imageTitle ? exchangeCurrent.imageTitle : "Exchange-Table Fiber Laser Cutting Machine",
-    videoUrl: typeof exchangeCurrent?.videoUrl === "string" ? exchangeCurrent.videoUrl : "",
-    highlights: Array.isArray(exchangeCurrent?.highlights) ? exchangeCurrent.highlights : [],
-    href: `/products/${LASER_EXCHANGE_TABLE_SLUG}`,
-    quoteLabel: typeof exchangeCurrent?.quoteLabel === "string" && exchangeCurrent.quoteLabel ? exchangeCurrent.quoteLabel : "Request a Quote",
-    detailsLabel: typeof exchangeCurrent?.detailsLabel === "string" && exchangeCurrent.detailsLabel ? exchangeCurrent.detailsLabel : "View Details",
-    updatedAt: typeof exchangeCurrent?.updatedAt === "string" && exchangeCurrent.updatedAt ? exchangeCurrent.updatedAt : UPDATED_AT,
-  });
   return {
     enabled: true,
     anchorId: "product-range",
@@ -129,8 +107,13 @@ export function createLaserProductRangeContent(currentItems: unknown[] = []) {
   };
 }
 
-export function upgradeLaserProductRangeContent(raw: unknown): unknown {
-  if (!isRecord(raw)) return raw;
+export function upgradeLaserProductRangeContent(input: unknown): unknown {
+  if (!isRecord(input)) return input;
+  const kept = Array.isArray(input.manualItems)
+    ? input.manualItems.filter(item => !isRecord(item) || slugFromItem(item) !== LASER_EXCHANGE_TABLE_SLUG)
+    : undefined;
+  const raw = kept && kept.length !== (input.manualItems as unknown[]).length
+    ? { ...input, manualItems: kept } : input;
   const records = Array.isArray(raw.manualItems) ? raw.manualItems.filter(isRecord) : [];
   const slugs = new Set(records.map(slugFromItem));
   if (raw.layout === "LASER_EDITORIAL"
@@ -165,10 +148,7 @@ export function upgradeLaserProductRangeContent(raw: unknown): unknown {
     });
     return changed ? { ...raw, manualItems } : raw;
   }
-  const isLegacyLaserRange = raw.eyebrow === "PRODUCT RANGE"
-    && LASER_PRODUCT_RANGE_DEFINITIONS.every((item) => slugs.has(item.slug))
-    && slugs.has(LASER_EXCHANGE_TABLE_SLUG);
-  return isLegacyLaserRange ? createLaserProductRangeContent(records) : raw;
+  return raw;
 }
 
 export function isLaserProductRangeContent(raw: unknown) {

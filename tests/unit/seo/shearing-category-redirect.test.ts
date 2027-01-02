@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { exchangeTableFiberLaserCuttingMachinePage } from "@/data/exchange-table-fiber-laser-cutting-machine-page";
+import { singleTableFiberLaserCuttingMachinePage } from "@/data/single-table-fiber-laser-cutting-machine-page";
 import nextConfig from "../../../next.config";
 
 describe("legacy shearing category URL", () => {
@@ -20,7 +20,7 @@ describe("legacy shearing category URL", () => {
   });
 
   it("uses the canonical series URL in page-content internal links", () => {
-    const hrefs = exchangeTableFiberLaserCuttingMachinePage.internalLinks.map(
+    const hrefs = singleTableFiberLaserCuttingMachinePage.internalLinks.map(
       (item) => item.href,
     );
 

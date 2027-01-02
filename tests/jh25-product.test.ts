@@ -53,6 +53,6 @@ describe("JH25 press specifications", () => {
       expect(existsSync("public"+(alias?.destination ?? item.src))).toBe(true);
     }
     expect(jh25SampleRewrites).toHaveLength(6);
-    expect(await nextConfig.rewrites?.()).toEqual(jh25SampleRewrites);
+    expect(await nextConfig.rewrites?.()).toEqual(expect.arrayContaining(jh25SampleRewrites));
   });
 });

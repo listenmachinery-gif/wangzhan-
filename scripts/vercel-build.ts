@@ -27,6 +27,7 @@ import { shouldRunEnergySavingElectricDetailRelease } from "@/lib/deployment/ene
 import { shouldRunFootShearDetailRelease } from "@/lib/deployment/foot-shear-detail-release-gate";
 import { shouldRunBendingProductDetailRelease } from "@/lib/deployment/bending-product-detail-release-gate";
 import { shouldRunJH25DetailRelease } from "@/lib/deployment/jh25-detail-release-gate";
+import { isRetirementRelease } from "@/lib/deployment/product-retirement-release-gate";
 
 function run(command: string, args: string[], environment: Record<string, string> = {}) {
   const result = spawnSync(command, args, {
@@ -35,6 +36,14 @@ function run(command: string, args: string[], environment: Record<string, string
   });
   if (result.error) throw result.error;
   if (result.status !== 0) process.exit(result.status ?? 1);
+}
+
+// Run only this approved catalogue maintenance on its release commit.
+// Build the application first: a failed build must not delete live records.
+if (isRetirementRelease(process.env)) {
+  run("npm", ["run", "build"]);
+  run("node", ["--conditions=react-server", "--import", "tsx", "scripts/retire-three-products.ts", "--apply"]);
+  process.exit(0);
 }
 
 const deploymentDataTasksEnabled = shouldRunDeploymentDataTasks(process.env);

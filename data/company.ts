@@ -73,7 +73,7 @@ export const productSystem = [
     categoryId: "laser-cutting-machines",
     title: "Fiber Laser Cutting",
     description:
-      "Single-table, exchange-table, sheet-and-tube, and dedicated tube fiber laser systems for flexible plate and profile processing.",
+      "Single-table, sheet-and-tube, and dedicated tube fiber laser systems for flexible plate and profile processing.",
   },
   {
     categoryId: "plate-rolling-machines",
@@ -85,7 +85,7 @@ export const productSystem = [
     categoryId: "press-machines",
     title: "Press Machines",
     description:
-      "Mechanical punch presses, pneumatic punch presses, and four-column hydraulic presses for punching, stamping, forming, and pressing applications.",
+      "Mechanical punch presses and pneumatic punch presses for punching, stamping, forming, and pressing applications.",
   },
   {
     categoryId: "rectangular-duct-production",

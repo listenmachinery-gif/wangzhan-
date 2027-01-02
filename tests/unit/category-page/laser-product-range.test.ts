@@ -13,13 +13,12 @@ const legacyItems = [...LASER_PRODUCT_RANGE_DEFINITIONS.map((item, index) => ({
 }];
 
 describe("laser cutting product range", () => {
-  it("provides the exact three visible product cards while retaining exchange-table data", () => {
+  it("provides three product cards without retaining a hidden exchange-table card", () => {
     const parsed = categoryProductSeriesContentSchema.parse(createLaserProductRangeContent(legacyItems));
     expect(parsed.layout).toBe("STACKED_GLASS");
     expect(parsed.title).toBe("Precision Fiber Laser Cutting Solutions");
-    expect(parsed.manualItems).toHaveLength(4);
+    expect(parsed.manualItems).toHaveLength(3);
     expect(parsed.manualItems.filter((item) => item.enabled).map((item) => item.name)).toEqual(LASER_PRODUCT_RANGE_DEFINITIONS.map((item) => item.name));
-    expect(parsed.manualItems[3]).toMatchObject({ productId: "exchange-product-id", enabled: false, href: `/products/${LASER_EXCHANGE_TABLE_SLUG}` });
     expect(parsed.manualItems[0].highlights).toHaveLength(3);
     expect(parsed.manualItems.filter((item) => item.enabled).map((item) => item.model)).toEqual(["ZYS", "ZYST", "ZYT"]);
     expect(parsed.manualItems.filter((item) => item.enabled).map((item) => item.detailsLabel)).toEqual([
@@ -37,6 +36,7 @@ describe("laser cutting product range", () => {
   it("upgrades only the legacy laser range and never overwrites an edited range", () => {
     const legacy = { ...createLaserProductRangeContent(legacyItems), layout: "STACKED_GLASS", title: "Legacy title", manualItems: legacyItems };
     expect((upgradeLaserProductRangeContent(legacy) as Record<string, unknown>).layout).toBe("STACKED_GLASS");
+    expect(upgradeLaserProductRangeContent(legacy)).toEqual({ ...legacy, manualItems: legacyItems.slice(0, 3).map((item, index) => ({ ...item, detailsLabel: LASER_PRODUCT_RANGE_DEFINITIONS[index].detailsLabel })) });
     const edited = { ...createLaserProductRangeContent(legacyItems), title: "Administrator title" };
     expect(upgradeLaserProductRangeContent(edited)).toBe(edited);
   });

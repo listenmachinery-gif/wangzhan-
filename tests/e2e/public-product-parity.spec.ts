@@ -156,7 +156,7 @@ test("makes a CMS-only product discoverable with metadata and media", async ({ p
 test("keeps representative family slugs and source names unchanged", async ({ page }) => {
   const representatives = [
     ["nc-hydraulic-press-brake", "NC Hydraulic Press Brake"],
-    ["exchange-table-fiber-laser-cutting-machine", "Exchange-Table Fiber Laser Cutting Machine"],
+    ["single-table-fiber-laser-cutting-machine", "Single-Table Fiber Laser Cutting Machine"],
     ["hydraulic-four-roll-plate-rolling-machine", "Hydraulic Four-Roll Plate Rolling Machine"],
     ["mechanical-punch-press", "Mechanical Punch Press"],
     ["u-shaped-auto-duct-production-line-5", "U-Shaped Auto Duct Production Line 5"],
@@ -166,6 +166,12 @@ test("keeps representative family slugs and source names unchanged", async ({ pa
     await page.goto(`/products/${slug}`);
     await expect(page).toHaveURL(new RegExp(`/products/${slug}$`));
     await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
+  }
+});
+
+test("retired products and historical aliases return a real 410", async ({ request }) => {
+  for (const slug of ["four-column-hydraulic-press", "exchange-table-fiber-laser-cutting-machine", "reel-shear-beading-machine", "slitting-and-beading-machine", "roller-shear-beading-machine"]) {
+    expect((await request.get(`/products/${slug}`, { maxRedirects: 0 })).status()).toBe(410);
   }
 });
 
