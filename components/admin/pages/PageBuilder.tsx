@@ -68,11 +68,16 @@ import { productApplicationsContentSchema } from "@/lib/product-applications/con
 import { productionSolutionsContentSchema } from "@/lib/production-solutions/config";
 import { engineeringSupportContentSchema } from "@/lib/engineering-support/config";
 import { productInquiryContentSchema } from "@/lib/product-inquiry/config";
-import { productDetailPageContentSchema } from "@/lib/product-detail/schema";
+import { QC11K_SLUG } from "@/lib/product-detail/qc11k";
+import { productDetailPageContentSchema, type ProductDetailPageContent } from "@/lib/product-detail/schema";
 import { createCategoryBuilderNode, getCategoryModuleDefinitions } from "@/lib/category-page/admin";
 import type { CategoryPageRenderContext } from "@/lib/category-page/context";
 
 type Device = "desktop" | "tablet" | "mobile";
+// Only objects created by the typed QC11K editor can contain transient input
+// (a cleared required field or a trailing space). Validate stored data normally.
+const qc11kInputs = new WeakMap<PageNode, ProductDetailPageContent>();
+
 type BuilderPage = {
   id: string;
   name: string;
@@ -644,6 +649,9 @@ export function PageBuilder({
   const selectedProductDetail = selected?.type === "PRODUCT_DETAIL_PAGE"
     ? productDetailPageContentSchema.safeParse(selected.content)
     : null;
+  const productInput = selected?.type === "PRODUCT_DETAIL_PAGE"
+    ? qc11kInputs.get(selected) ?? selectedProductDetail?.data
+    : undefined;
   const editableTextKeys = selected
     ? Object.entries(selected.content as Record<string, unknown>)
         .filter(([, value]) => typeof value === "string")
@@ -692,6 +700,14 @@ export function PageBuilder({
 
   const persist = useCallback(
     (mode: "manual" | "auto") => {
+      for (const node of document.nodes) {
+        if (node.type !== "PRODUCT_DETAIL_PAGE" || !qc11kInputs.has(node)) continue;
+        const result = productDetailPageContentSchema.safeParse(node.content);
+        if (!result.success) {
+          setMessage("请补全或检查该字段后保存 · " + result.error.issues[0].path.join("."));
+          return Promise.resolve(undefined);
+        }
+      }
       const requestedRevision = editRevisionRef.current;
       const requestedDocument = clone(document);
       const requestedEpoch = operationEpochRef.current;
@@ -1385,12 +1401,13 @@ export function PageBuilder({
                       commit({ ...document, nodes });
                     }}
                   />
-                ) : selected.type === "PRODUCT_DETAIL_PAGE" && selectedProductDetail?.success ? (
+                ) : selected.type === "PRODUCT_DETAIL_PAGE" && productInput ? (
                   <ProductDetailPageEditor
-                    content={selectedProductDetail.data}
+                    content={productInput}
                     onChange={(content) => {
                       const nodes = [...document.nodes];
                       nodes[selectedIndex] = { ...selected, content } as PageNode;
+                      if (content.slug === QC11K_SLUG && content.qc11kUi) qc11kInputs.set(nodes[selectedIndex], content);
                       commit({ ...document, nodes });
                     }}
                   />

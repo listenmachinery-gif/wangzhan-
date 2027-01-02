@@ -1,3 +1,4 @@
+import { qc11kUiFields, type Qc11kUi } from "./qc11k-ui";
 import { zystContentSchema } from "./zyst-schema";
 import { trContentSchema } from "./tr";
 import { w11bSchema } from "./w11b";
@@ -66,6 +67,9 @@ const image = z.object({
 export const productDetailPageContentSchema = z.object({
   schemaVersion: z.literal(1),
   premiumShear: z.literal(true).optional(),
+  qc11kUi: z.object(Object.fromEntries(
+    Object.keys(qc11kUiFields).map(key => [key, shortText]),
+  ) as Record<keyof Qc11kUi, typeof shortText>).strict().optional(),
   zys: zysContentSchema.optional(),
   zyst: zystContentSchema.optional(),
   zyt: zytContentSchema.optional(),

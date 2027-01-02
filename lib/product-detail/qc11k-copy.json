@@ -3,246 +3,392 @@
     {
       "key": "front-left",
       "src": "/api/media/cmwvz4lf8000a07kwxzfa89jv",
-      "alt": "Front-left view of the ZYRON hydraulic guillotine shear with foot pedal and control panel"
+      "alt": "ZYRON QC11K hydraulic guillotine shear viewed from the front left, showing the control panel and foot switch"
     },
     {
       "key": "front-right",
       "src": "/api/media/cmxe8chmw002s07lh09126lg7",
-      "alt": "Front-right view of the ZYRON hydraulic guillotine shear showing the blade guard and side frame"
+      "alt": "Front-right view of the ZYRON QC11K showing the slotted blade guard and side frame"
     }
   ],
   "engineering": [
     {
       "key": "backgauge",
       "src": "/api/media/cmxeukjrq000608jx2lapwwzr",
-      "alt": "Backgauge stops behind the shear table",
+      "alt": "Rear stops on the QC11K backgauge behind the cutting table",
       "cmsId": "front-support-arms",
-      "title": "Backgauge · Repeat the same blank width",
-      "description": "The backgauge locates the sheet relative to the blade. Its stroke sets the available positioning travel. Check the blank depth separately from the length of the cut."
+      "title": "Backgauge · Repeat strip widths across a batch",
+      "description": "The backgauge locates the sheet edge relative to the blade, so you can repeat a width without marking each sheet. Travel is 750 or 1,000 mm, depending on the model."
     },
     {
       "key": "blade-clearance",
       "src": "/api/media/cmxeuqqtm000008kz26yd3sis",
-      "alt": "Blade clearance handwheel and dial indicator",
+      "alt": "Handwheel and dial for adjusting the gap between the shear blades",
       "cmsId": "guillotine-cutting-structure",
-      "title": "Blade clearance · Match the gap to the sheet",
-      "description": "The handwheel and dial let the operator adjust the blade gap for the material and thickness. Clearance affects the sheared edge and the burr left on the blank."
+      "title": "Blade clearance · Control burrs as thickness changes",
+      "description": "The handwheel and dial let operators set the blade gap for each material and thickness. Matching the clearance to the sheet helps limit burrs and unnecessary blade wear."
     },
     {
       "key": "e21s",
       "src": "/api/media/cmxeujq0c000208l7106iory4",
-      "alt": "ESTUN E21S NC controller and operator switches",
+      "alt": "ESTUN E21S controller and operating buttons on the shear",
       "cmsId": "hydraulic-drive-system",
-      "title": "NC control · Program successive cut sizes",
-      "description": "The ESTUN E21S controls backgauge positioning for repeat cuts. Specify the blank sizes and sequence when comparing the E21S with other control options."
+      "title": "NC control · Program a sequence of cut widths",
+      "description": "Program successive backgauge positions on the ESTUN E21S NC controller. For jobs with several strip widths, operators can follow the cut list without resetting the stop by hand."
     },
     {
       "key": "valve-assembly",
       "src": "/api/media/cmxeumw1n000a08jx10dhv54j",
-      "alt": "Hydraulic valve block, pressure gauge and hoses",
+      "alt": "QC11K hydraulic valve block with pressure gauge and oil lines",
       "cmsId": "hold-down-device",
-      "title": "Hydraulics · Guide the cutting stroke",
-      "description": "The valve assembly directs oil through the hydraulic circuit. Hold-downs steady the plate while the upper blade travels along its vertical guides."
+      "title": "Hydraulics · Keep the plate steady during cutting",
+      "description": "The valve block directs hydraulic flow to the cutting system. Hold-downs steady the plate while the rigid welded frame supports the vertically guided blade for a straight cut."
     },
     {
       "key": "motor-and-pump",
       "src": "/api/media/cmxeuiiwa000408jxmi4x7nvt",
-      "alt": "Electric motor coupled to the hydraulic gear pump",
+      "alt": "Electric motor and gear pump for the hydraulic power unit",
       "cmsId": "back-gauge-positioning",
-      "title": "Motor and pump · Plan the power supply",
-      "description": "The motor drives the gear pump that supplies the hydraulic circuit. Check the motor rating in the model table and confirm the available voltage and frequency."
+      "title": "Motor and pump · Plan power for your chosen model",
+      "description": "The motor drives the gear pump. At 4 m, the 10 mm model has a 15 kW motor and the 12 mm model has an 18.5 kW motor. Check your supply voltage and frequency."
     },
     {
       "key": "electrical-cabinet",
       "src": "/api/media/cmxeul8jr000808jxh46ubg82",
-      "alt": "Circuit breakers, relays and wiring inside the electrical cabinet",
+      "alt": "Circuit breakers, relays and terminal blocks inside the electrical cabinet",
       "cmsId": "blade-clearance-adjustment",
-      "title": "Electrical cabinet · Check the electrical layout",
-      "description": "The cabinet groups switching devices, circuit protection and terminal connections. Confirm the electrical specification for the destination site when ordering."
+      "title": "Electrical cabinet · Make electrical checks easier",
+      "description": "The cabinet groups circuit protection, relays and terminals in one place. Your maintenance team can trace connections and identify components when planning service or ordering spares."
     }
   ],
   "materials": [
     {
       "key": "mild-steel",
       "src": "/api/media/cmxfh0nuw000u07jq2xynj7xu",
-      "alt": "Mild steel plates",
+      "alt": "Mild steel plate stock",
       "cmsId": "mild-steel",
       "title": "Mild steel",
-      "description": "Confirm steel grade, tensile strength and the full cut length."
+      "description": "Include the grade, tensile strength, thickness and longest cut."
     },
     {
       "key": "galvanized-steel",
       "src": "/api/media/cmxfh2l9e001i07jmousy0par",
-      "alt": "Galvanized sheet with a zinc coating",
+      "alt": "Zinc-coated galvanized steel sheet",
       "cmsId": "stainless-steel",
       "title": "Galvanized steel",
-      "description": "Identify the base steel, thickness and coating requirements."
+      "description": "Specify the base steel grade, sheet thickness and coating type."
     },
     {
       "key": "stainless-steel",
       "src": "/api/media/cmxfh4fym000o08l36nbcxwwr",
-      "alt": "Brushed stainless steel sheets",
+      "alt": "Brushed finish on stainless steel sheet",
       "cmsId": "galvanized-sheet",
       "title": "Stainless steel",
-      "description": "Supply the stainless grade and tensile strength for an independent capacity check."
+      "description": "Send the grade and certified tensile strength for a separate capacity check."
     },
     {
       "key": "aluminum",
       "src": "/api/media/cmxfh3lpd000m08l336tbmded",
-      "alt": "Aluminum sheets",
+      "alt": "Aluminum sheet stock",
       "cmsId": "aluminum-plate",
       "title": "Aluminum",
-      "description": "Include alloy, temper and the permitted surface finish."
+      "description": "State the alloy, temper and surface finish you need to preserve."
     },
     {
       "key": "copper",
       "src": "/api/media/cmxfh58lf001k07jmy7k3w2c1",
-      "alt": "Copper sheets",
+      "alt": "Flat copper sheet stock",
       "cmsId": "copper-plate",
       "title": "Copper",
-      "description": "Tell us the temper and any edge finish requirements."
+      "description": "Specify the copper grade, temper and acceptable edge burr."
     },
     {
       "key": "prepainted-steel",
       "src": "/api/media/cmxfh1m1z001g07jmnjv3c0eg",
-      "alt": "Green prepainted steel sheets",
+      "alt": "Green finish on prepainted steel sheet",
       "cmsId": "brass-sheet",
       "title": "Prepainted steel",
-      "description": "Identify the coating and the visible face of each blank."
+      "description": "Identify the coated face and any limits on surface marks."
     }
   ],
   "options": [
     {
       "key": "front-feeding",
       "src": "/api/media/cmxh94q69000d07jvnw8y4hw3",
-      "alt": "Front feeding table with brush supports and ball transfers",
+      "alt": "ZYRON hydraulic guillotine shear with a CNC front feeding table, brush strips and ball transfer units",
       "cmsId": "cnc-control-system",
-      "title": "CNC front feeding",
-      "description": "Position large sheets from the front for a sequence of programmed cuts. Confirm sheet size and the loading layout."
+      "title": "CNC front feeding table",
+      "description": "For large sheets and repeated cut patterns, program feed positions from the front to reduce manual repositioning between cuts."
     },
     {
       "key": "elgo-p40",
       "src": "/api/media/cmxg1ifvg000008lcmz02zh2i",
-      "alt": "ELGO P40 controller on a ZYRON shear",
+      "alt": "ELGO P40 positioning controller on a ZYRON shear",
       "cmsId": "automatic-blade-gap",
       "title": "ELGO P40 control",
-      "description": "Review the required positioning functions and cut sequence against the controller and axes in your quotation."
+      "description": "For a mix of one-off cuts and repeat batches, compare the P40’s single-position and program modes. Specify which axes you need to control."
     },
     {
       "key": "pneumatic-support",
       "src": "/api/media/cmxg1tq8x000208l2zmii8hpu",
-      "alt": "Pneumatic sheet supports at the rear of the shear",
+      "alt": "Pneumatic supports for thin sheet behind the cutting line",
       "cmsId": "extended-backgauge",
       "title": "Pneumatic sheet support",
-      "description": "Support thin sheet as it reaches the backgauge to help keep the leading edge from sagging."
+      "description": "Thin sheet can sag before it reaches the backgauge. Rear pneumatic supports help the sheet meet the stops consistently."
     },
     {
       "key": "motorized-gap",
       "src": "/api/media/cmxg1s6ew000008l278w0lta9",
-      "alt": "Motor and gearbox for blade gap adjustment",
+      "alt": "Motor and gearbox that adjust blade clearance",
       "cmsId": "servo-backgauge",
       "title": "Motorized blade gap",
-      "description": "Use powered clearance adjustment when changing sheet thickness frequently. Check compatibility with the controller."
+      "description": "When sheet thickness changes frequently, powered blade clearance adjustment reduces manual setup between batches."
     },
     {
       "key": "backgauge-drive",
       "src": "/api/media/cmxg1vi91000608l2rre36e3y",
-      "alt": "Backgauge drive motor and cable connections",
+      "alt": "Backgauge drive motor and its electrical connections",
       "cmsId": "pneumatic-sheet-support",
       "title": "Backgauge drive",
-      "description": "Specify the required positioning travel, repetition rate and blank dimensions when comparing drive options."
+      "description": "If strip widths change often, match the backgauge drive to the required travel and time between cuts."
     },
     {
       "key": "guarding",
       "src": "/api/media/cmxg1umc5000408l2rqrhk56f",
-      "alt": "Perforated blade guard and side sensor",
+      "alt": "Perforated front guard and side sensor on the shear",
       "cmsId": "automatic-rake-angle",
       "title": "Additional guarding",
-      "description": "Confirm the base protections and any additional guarding required for the proposed feeding and discharge layout."
+      "description": "Share your loading and unloading layout so ZYRON can identify any additional guarding needed around access points."
     }
   ],
   "applications": [
     {
       "key": "shipbuilding",
-      "src": "/api/media/cmxgagub4000c08l7gaxjcavv",
-      "alt": "Ship hull under construction in a fabrication hall",
+      "src": "/products/qc11k-industries/shipbuilding.webp",
+      "alt": "Ship hull in a dry dock surrounded by shipyard cranes",
       "cmsId": "stainless-kitchen",
       "title": "Shipbuilding",
-      "description": "Cut straight blanks for deck sections, bulkheads and hull stiffeners. Specify the marine steel grade and the longest cut."
+      "description": "Cut marine steel blanks for decks and bulkheads. Check that the shear can cut the longest straight edge in the specified grade and thickness."
     },
     {
       "key": "steel-processing",
-      "src": "/api/media/cmxgador6000008jvw47r6i68",
-      "alt": "Stacks of steel plate under overhead cranes",
+      "src": "/products/qc11k-industries/steel-processing.webp",
+      "alt": "Rows of sheet steel coils stacked in an industrial warehouse",
       "cmsId": "sheet-metal-workshops",
       "title": "Steel service centers",
-      "description": "Cut stock plate to rectangular sizes for downstream forming and fabrication. Check the range of incoming sheet widths."
+      "description": "Cut rectangular blanks from stock plate in repeat batches. Match backgauge travel to your cut list and consider front feeding for large sheets."
     },
     {
       "key": "structural-steel",
-      "src": "/api/media/cmxgahu4d000e08l7ibfd1ieo",
-      "alt": "Structural steel beams on a workshop floor",
+      "src": "/products/qc11k-industries/structural-steel.webp",
+      "alt": "Steel bridge girders with diagonal bracing and steel connection plates",
       "cmsId": "hvac-duct",
       "title": "Structural steelwork",
-      "description": "Prepare base plate and stiffener blanks before drilling or welding. Confirm the plate strength against the shear rating."
+      "description": "Prepare base plates and stiffeners before drilling or welding. For thick plate, check capacity against steel strength and the full cut length."
     },
     {
       "key": "heavy-machinery",
-      "src": "/api/media/cmxgaeror000208jvvuwko9ft",
-      "alt": "Excavator assembly in a production hall",
+      "src": "/products/qc11k-industries/heavy-machinery.webp",
+      "alt": "Aerial view of a tracked excavator handling rock at a quarry",
       "cmsId": "electrical-cabinet",
       "title": "Heavy machinery",
-      "description": "Cut mounting plates and frame reinforcement blanks before machining and assembly."
+      "description": "Shear mounting plates and frame reinforcements before machining. Include any machining allowance when specifying the blank width."
     },
     {
       "key": "tank-fabrication",
-      "src": "/api/media/cmxgafpuy000a08l7g78ixsxz",
-      "alt": "Cylindrical steel shell in a tank fabrication workshop",
+      "src": "/products/qc11k-industries/tank-fabrication.webp",
+      "alt": "Cylindrical storage tanks and pipework at an industrial refinery in the evening light",
       "cmsId": "metal-doors-windows",
       "title": "Tanks and vessels",
-      "description": "Prepare rectangular shell blanks for rolling and welding. State the grade and the edge condition required for joint preparation."
+      "description": "Cut rectangular shell blanks before rolling. Use the developed dimensions of the shell and allow for any edge preparation before welding."
     },
     {
       "key": "transport",
-      "src": "/api/media/cmxgaimj3000g08l7gqqzkqhs",
-      "alt": "Trailer chassis in a transport equipment factory",
+      "src": "/products/qc11k-industries/transport.webp",
+      "alt": "A white semi-truck hauling cargo on a highway",
       "cmsId": "steel-structure",
       "title": "Transport equipment",
-      "description": "Size sheet and plate blanks for chassis reinforcement, trailer rails and support brackets."
+      "description": "Produce strips for trailer rails and chassis reinforcements. Share the narrowest strip width and permitted twist to guide rake angle selection."
     }
   ],
   "faq": [
     {
-      "title": "Which models are available for a 4 m cut?",
-      "description": "ZYRON lists six QC11K hydraulic guillotine shears with a 4,000 mm cutting length. Their listed thicknesses are 6, 8, 10, 12, 16 and 20 mm. Confirm the steel grade and tensile strength before selecting a model."
+      "title": "Which QC11K models can make a 4 m cut?",
+      "description": "ZYRON offers six QC11K models with a 4,000 mm cutting length. The 6, 8 and 10 mm models have 750 mm of backgauge travel. The 12, 16 and 20 mm models have 1,000 mm. Check the grade and tensile strength before choosing a thickness rating."
     },
     {
-      "title": "How do the 10 × 4000 and 12 × 4000 shears differ?",
-      "description": "The QC11K-10×4000 has 750 mm of backgauge travel and a 15 kW motor. The QC11K-12×4000 provides 1,000 mm of travel and an 18.5 kW motor. Both list a 1–3° rake angle."
+      "title": "Should I choose the QC11K-10×4000 or the QC11K-12×4000?",
+      "description": "The 10×4000 has a 15 kW motor and 750 mm of backgauge travel. The 12×4000 has an 18.5 kW motor and 1,000 mm of travel. Both list a 1–3° rake angle. If your stops must move from 100 to 900 mm, the 800 mm move exceeds the smaller model’s stroke. Check both end positions on the 12×4000."
     },
     {
-      "title": "Can I cut 40 mm plate over 10 metres?",
-      "description": "No current QC11K model lists that combination. The 40 × 2500 pairs 40 mm with 2,500 mm. The 12 × 10000 pairs 12 mm with 10,000 mm. The material strength still needs to be checked."
+      "title": "Can the QC11K shear 40 mm plate over 10 m?",
+      "description": "No listed QC11K model covers both. The QC11K-40×2500 pairs a 40 mm rating with a 2,500 mm cut. The QC11K-12×10000 pairs a 10,000 mm cut with a 12 mm rating. For a job outside these combinations, send ZYRON the plate grade, thickness and full cut length for review."
     },
     {
-      "title": "How much space does a 12 × 4000 shear need?",
-      "description": "The QC11K-12×4000 measures 4,850 × 1,830 × 2,390 mm (length × width × height). Request a layout that also allows room for feeding, discharge and service access."
+      "title": "How much floor space does the QC11K-12×4000 need?",
+      "description": "The machine measures 4,850 mm long, 1,830 mm wide and 2,390 mm high. The installation also needs room to load sheets, remove blanks and reach service points. Include the front feeding table in the layout if you select that option."
     },
     {
-      "title": "How does a hydraulic guillotine shearing machine work?",
-      "description": "A backgauge positions the plate and hold-downs keep it steady. The hydraulically driven upper blade travels vertically along guides to shear against the lower blade. A swing beam shear moves its upper blade on an arc."
+      "title": "How does a guillotine shear differ from a swing beam shear?",
+      "description": "The ZYRON QC11K guides the upper blade vertically. A swing beam shear pivots the blade through an arc. If you cut both heavy plate and narrow strips, the QC11K’s adjustable rake angle helps you balance cutting force and strip distortion."
     },
     {
-      "title": "What changes when I adjust the rake angle?",
-      "description": "Rake angle changes how progressively the upper blade engages the plate. It influences cutting force and distortion. Blade clearance is the separate gap between the cutting edges. The model and configuration determine the adjustment range and method."
+      "title": "How do rake angle and blade clearance affect cut quality?",
+      "description": "A smaller rake angle can reduce twist in narrow strips. A larger angle reduces peak cutting force. Blade clearance is the gap between the cutting edges. Matching that gap to the grade and thickness helps limit burrs and blade wear."
     },
     {
-      "title": "Should I request NC or CNC control?",
-      "description": "The E21S NC controller supports backgauge positioning. If your application needs coordinated feeding or other powered adjustments, ask which functions the proposed CNC package controls. Confirm the actual axes in the quotation."
+      "title": "When is NC control enough, and when should I consider CNC?",
+      "description": "The ESTUN E21S NC controller suits repeat widths and programmed backgauge positions. If the job also requires coordinated front feeding or powered adjustments, ask ZYRON to specify the axes and functions included in the proposed CNC configuration."
     },
     {
       "title": "What determines the price of a hydraulic guillotine shear?",
-      "description": "Plate thickness and cut length determine the model to review. The controller, sheet handling, guarding and freight destination affect the quote. Provide the material grade, blank dimensions and daily quantity for a model-specific price."
+      "description": "The material, thickness and full cut length determine the model. Controls, feeding equipment, sheet support and guarding affect the machine price. Include blank sizes and daily quantities for a model-specific price, plus the destination if you need a freight estimate."
     }
-  ]
+  ],
+  "seo": {
+    "title": "Hydraulic Guillotine Shearing Machine | ZYRON QC11K",
+    "description": "Compare {count} ZYRON QC11K hydraulic guillotine shears by thickness, cutting length and backgauge travel. Check material capacity and request a quote."
+  },
+  "intro": {
+    "eyebrow": "QC11K SERIES",
+    "title": "Hydraulic Guillotine Shear",
+    "description": "The ZYRON QC11K pairs a vertically guided blade with a programmable backgauge for straight plate cuts and repeatable strip widths.",
+    "primary": "Find your model",
+    "secondary": "Request a quote",
+    "tagline": "Read thickness and cutting length together. Capacity depends on material grade and tensile strength."
+  },
+  "headings": {
+    "specs": {
+      "eyebrow": "Technical specifications",
+      "title": "Find your QC11K model",
+      "description": "Select thickness and cutting length for the same job. Then compare backgauge travel for the range of blank widths you need."
+    },
+    "engineering": {
+      "eyebrow": "Machine engineering",
+      "title": "How the QC11K controls each cut",
+      "description": ""
+    },
+    "materials": {
+      "eyebrow": "Material capacity",
+      "title": "Can a 6 mm shear cut stainless steel?",
+      "description": "Yes. At a 3,200 mm cut length, the ZYRON QC11K-6×3200 can shear 3 mm stainless steel at 650 MPa tensile strength or 6 mm mild steel at 450 MPa.",
+      "note": "These figures apply only to this model and the stated strengths. For a different grade, send the tensile strength from your material certificate."
+    },
+    "options": {
+      "eyebrow": "Optional equipment",
+      "title": "Configure your shear",
+      "description": "Choose how to feed, position and support your sheets. ZYRON will check compatibility and list the included options in your quote."
+    },
+    "applications": {
+      "eyebrow": "Plate cutting applications",
+      "title": "Plate cutting applications"
+    },
+    "faq": {
+      "eyebrow": "Technical FAQ",
+      "title": "Which shear fits your job?"
+    }
+  },
+  "inquiry": {
+    "eyebrow": "ZYRON · QC11K",
+    "title": "Get a QC11K quote",
+    "description": "Send your cut list, material grade and daily volume. ZYRON will check cutting capacity, backgauge travel and sheet handling options before quoting a model.",
+    "submitLabel": "Request my quote",
+    "successMessage": "Thank you. ZYRON has received your inquiry and will review your cutting requirements.",
+    "fields": {
+      "name": {
+        "label": "Name",
+        "placeholder": "Your name"
+      },
+      "company": {
+        "label": "Company",
+        "placeholder": "Company name"
+      },
+      "email": {
+        "label": "Work email",
+        "placeholder": "name@company.com"
+      },
+      "phone": {
+        "label": "WhatsApp / Phone",
+        "placeholder": "Include country code"
+      },
+      "country": {
+        "label": "Destination country",
+        "placeholder": "Country or region"
+      },
+      "requirement": {
+        "label": "What do you need to cut?",
+        "placeholder": "e.g. S235 steel, 8 mm thick, 3,200 mm cut, 250 mm strips, 300 pieces/day. Add tensile strength if known."
+      }
+    }
+  },
+  "ui": {
+    "countLabel": "Available sizes",
+    "longestLabel": "Longest cut",
+    "thickestLabel": "Thickest plate",
+    "homeCrumb": "Home",
+    "productsCrumb": "Products",
+    "seriesCrumb": "Shearing Machines",
+    "navSections": "Sections",
+    "navModels": "Models",
+    "navEngineering": "Engineering",
+    "navMaterials": "Materials",
+    "navOptions": "Options",
+    "navApplications": "Applications",
+    "navFaq": "FAQ",
+    "modelLabel": "Model",
+    "thicknessLabel": "Plate thickness",
+    "lengthLabel": "Cutting length",
+    "availableLabel": "Available model",
+    "selectedLabel": "Selected",
+    "unavailableLabel": "No listed model",
+    "strokeLabel": "Backgauge stroke",
+    "angleLabel": "Rake angle",
+    "motorLabel": "Motor power",
+    "dimensionsLabel": "L × W × H (mm)",
+    "quoteModel": "Quote this model",
+    "compare": "Compare",
+    "downloadCsv": "Download specs (.csv)",
+    "allModels": "View all {count} models",
+    "tableCaption": "QC11K model numbers show nominal thickness × cutting length in millimeters. Use the material grade and tensile strength to verify cutting capacity.",
+    "reviewRequired": "Review required",
+    "reviewNote": "No listed model pairs these dimensions. Include your plate grade and required cut length for a capacity check.",
+    "askReview": "Ask for a review",
+    "emptyModels": "Contact ZYRON to confirm listed models and specifications.",
+    "comparisonLabel": "Technical data",
+    "comparisonTitle": "Compare models",
+    "modelA": "Model A",
+    "modelB": "Model B",
+    "quoteA": "Quote model A",
+    "quoteB": "Quote model B",
+    "comparisonNote": "Compare thickness and length within one column. Final capacity depends on the grade and tensile strength of your plate.",
+    "printBrand": "ZYRON Heavy Industry",
+    "printButton": "Print / Save PDF",
+    "printSeries": "Series",
+    "printHeading": "Technical comparison",
+    "printAnd": "and",
+    "printPlanning": "Planning your installation",
+    "printNote": "Confirm material grade, tensile strength and the listed thickness and cutting length together. Allow room for sheet feeding, discharge and service access. Confirm final dimensions and configuration with ZYRON.",
+    "guideText": "View the shear selection guide",
+    "mildText": "Mild steel · 450 MPa",
+    "mildValue": "6",
+    "stainlessText": "Stainless steel · 650 MPa",
+    "stainlessValue": "3",
+    "checklist": "What to specify for each material",
+    "optionsHint": "Use + to add options to your inquiry.",
+    "reviewInquiry": "Review your inquiry",
+    "optionSingle": "option included for review",
+    "optionPlural": "options included for review",
+    "addToInquiry": "Add to inquiry",
+    "removeFromInquiry": "Remove from inquiry",
+    "compareSwing": "Compare with a swing beam shear",
+    "allShears": "Explore all shearing machines",
+    "modelForReview": "Model to review",
+    "helpSelect": "Help me choose",
+    "changeModel": "Change model",
+    "reviewRequested": "Review requested",
+    "clearSelection": "Clear selection",
+    "sending": "Sending…",
+    "privacyText": "See how ZYRON handles your information in our",
+    "privacyLink": "Privacy Policy"
+  }
 }
