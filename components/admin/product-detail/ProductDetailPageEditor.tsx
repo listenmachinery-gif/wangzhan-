@@ -6,6 +6,8 @@ import { WS_SLUG } from "@/lib/product-detail/ws-specs";
 import { QWS_SLUG } from "@/lib/product-detail/qws-specs";
 import { DWS_SLUG } from "@/lib/product-detail/dws-specs";
 import { HWS_SLUG } from "@/lib/product-detail/hws-specs";
+import { QC11K_SLUG } from "@/lib/product-detail/qc11k";
+import { qc11kUiFields, type Qc11kUi } from "@/lib/product-detail/qc11k-ui";
 import { isFoldingMachine } from "@/lib/product-detail/folding";
 import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
@@ -47,7 +49,7 @@ const allTabs: Array<{ key: TabKey; label: string }> = [
 ];
 
 const shearingSlugsWithoutApplicationWorkpiece = new Set([
-  "hydraulic-guillotine-shear",
+  QC11K_SLUG,
   "hydraulic-swing-beam-shear",
   "energy-saving-electric-shearing-machine",
   "compact-electric-shearing-machine",
@@ -230,6 +232,7 @@ export function ProductDetailPageEditor(props: EditorProps) {
 
 function StandardProductDetailPageEditor({ content, onChange }: EditorProps) {
   const [active, setActive] = useState<TabKey>("hero");
+  const isQc11k = content.slug === QC11K_SLUG;
   const isWs = content.slug === WS_SLUG;
   const folderDetail = (content.slug === HWS_SLUG || content.slug === DWS_SLUG || content.slug === QWS_SLUG || content.slug === WS_SLUG) && !!content.premiumShear;
   const nc = content.slug === WC67Y_SLUG;
@@ -255,6 +258,22 @@ function StandardProductDetailPageEditor({ content, onChange }: EditorProps) {
 
   function patchSection<K extends SectionKey>(key: K, patch: Partial<Sections[K]>) {
     onChange({ ...content, sections: { ...content.sections, [key]: { ...content.sections[key], ...patch } } });
+  }
+
+  function renderQc11kUi() {
+    const ui = content.qc11kUi;
+    if (!isQc11k || !ui) return null;
+    const keys = (Object.keys(qc11kUiFields) as Array<keyof Qc11kUi>)
+      .filter((key) => qc11kUiFields[key][0] === active);
+    if (!keys.length) return null;
+    return <details key={active} open className="mb-5 rounded-lg border border-neutral-200 p-3">
+      <summary className="cursor-pointer text-sm font-semibold text-neutral-950">{tabLabel} · 界面文案（{keys.length}）</summary>
+      <div className="mt-3 grid gap-3">{keys.map((key) => {
+        const [, label] = qc11kUiFields[key];
+        return <TextField key={key} label={label} value={ui[key]} multiline={/说明|提示|注释|备注|描述/.test(label)}
+          onChange={(value) => onChange({ ...content, qc11kUi: { ...ui, [key]: value } })} />;
+      })}</div>
+    </details>;
   }
 
   function renderHero() {
@@ -307,6 +326,8 @@ function StandardProductDetailPageEditor({ content, onChange }: EditorProps) {
     if (content.premiumShear) return <Panel title="Banner 第二视角" description="编辑首屏图片切换中的第二张设备图片。">
       <MediaField label="Banner 第二视角图片" value={section.image.src} alt={section.image.alt} onChange={(src, alt) => patchSection("overview", { image: { ...section.image, src, alt: alt ?? section.image.alt } })} />
       <TextField label="Banner 第二视角 ALT" value={section.image.alt} onChange={(alt) => patchSection("overview", { image: { ...section.image, alt } })} />
+      {isQc11k ? <TextField label="Banner 第二视角图片说明" value={section.image.caption}
+        onChange={(caption) => patchSection("overview", { image: { ...section.image, caption } })} /> : null}
       {(content.slug === QWS_SLUG || content.slug === WS_SLUG) ? <div className="flex flex-wrap items-center gap-4">
         <label className="flex items-center gap-2 text-xs">
           <input type="checkbox" checked={!hero.hideSecondaryView}
@@ -357,10 +378,21 @@ function StandardProductDetailPageEditor({ content, onChange }: EditorProps) {
 
   function renderMaterials() {
     const section = content.sections["material-versatility"];
+    function updateCapability(index: number, capability: string) {
+      patchSection("material-versatility", { items: section.items.map((item, i) => {
+        if (i !== index) return item;
+        // The QC11K template renders matching capability and limitation text only once.
+        const linked = isQc11k && item.limitations === item.capability;
+        return { ...item, capability, limitations: linked ? capability : item.limitations };
+      }) });
+    }
     const qws = content.slug === QWS_SLUG;
     const ws = content.slug === WS_SLUG;
     return <Panel title={pressBrake ? "Formed Parts" : folding ? "Folded Parts" : "Material Versatility"} description={qws || ws ? "绑定的图片会在本页显示。预设工件可从媒体库匹配，也可在此更换或移除。" : folderDetail ? "选择工件图片后，确认当前图片可在官网公开使用。" : pressBrake ? "编辑折弯工件的图片、说明和技术文章链接。" : folding ? "编辑工件名称、说明和图片资料。正式站仅显示已通过来源及适用性审核的工件图片。" : "只有经过核实的材料能力才应标记为已验证。"}><HeadingFields section={section} onChange={(patch) => patchSection("material-versatility", patch)} />
-      {section.items.map((item, index) => <article key={item.id} className="space-y-3 rounded-lg border p-3"><div className="flex items-center justify-between"><strong className="text-xs">{folding || pressBrake ? "工件" : "材料"} {index + 1}</strong><ListActions index={index} count={section.items.length} onMove={(direction) => patchSection("material-versatility", { items: move(section.items, index, direction) })} onDelete={() => patchSection("material-versatility", { items: section.items.filter((_, itemIndex) => itemIndex !== index) })} /></div><TextField label={folding || pressBrake ? "工件名称" : "材料名称"} value={item.material} onChange={(material) => patchSection("material-versatility", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, material } : entry) })} /><TextField label={folding || pressBrake ? "工件英文说明" : "适用能力"} value={item.capability} multiline onChange={(capability) => patchSection("material-versatility", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, capability } : entry) })} /><TextField label="限制说明" value={item.limitations} multiline onChange={(limitations) => patchSection("material-versatility", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, limitations } : entry) })} /><MediaField label={folding || pressBrake ? "工件图片" : "材料图片"} value={item.image} alt={item.imageAlt} onChange={(image, imageAlt) => patchSection("material-versatility", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, image, imageAlt: imageAlt ?? entry.imageAlt, ...(qws || ws ? { approvedImage: image } : {}) } : entry) })} /><TextField label={folding || pressBrake ? "工件图片 ALT" : "材料图片 ALT"} value={item.imageAlt} onChange={(imageAlt) => patchSection("material-versatility", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, imageAlt } : entry) })} /><label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={item.verified} onChange={(event) => patchSection("material-versatility", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, verified: event.target.checked } : entry) })} />数据已经核实</label>{(qws || ws) && !item.image ? <label className="flex items-center gap-2 text-xs">
+      {isQc11k ? <p className="text-xs leading-5 text-neutral-500">当“适用能力”和“限制说明”相同时，修改适用能力会同步更新两项，前台只显示一次。如需补充限制条件，请单独修改限制说明。</p> : null}
+      {section.items.map((item, index) => <article key={item.id} className="space-y-3 rounded-lg border p-3"><div className="flex items-center justify-between"><strong className="text-xs">{folding || pressBrake ? "工件" : "材料"} {index + 1}</strong><ListActions index={index} count={section.items.length} onMove={(direction) => patchSection("material-versatility", { items: move(section.items, index, direction) })} onDelete={() => patchSection("material-versatility", { items: section.items.filter((_, itemIndex) => itemIndex !== index) })} /></div><TextField label={folding || pressBrake ? "工件名称" : "材料名称"} value={item.material} onChange={(material) => patchSection("material-versatility", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, material } : entry) })} />
+        <TextField label={folding || pressBrake ? "工件英文说明" : "适用能力"} value={item.capability} multiline onChange={(capability) => updateCapability(index, capability)} />
+        <TextField label="限制说明" value={item.limitations} multiline onChange={(limitations) => patchSection("material-versatility", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, limitations } : entry) })} /><MediaField label={folding || pressBrake ? "工件图片" : "材料图片"} value={item.image} alt={item.imageAlt} onChange={(image, imageAlt) => patchSection("material-versatility", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, image, imageAlt: imageAlt ?? entry.imageAlt, ...(qws || ws ? { approvedImage: image } : {}) } : entry) })} /><TextField label={folding || pressBrake ? "工件图片 ALT" : "材料图片 ALT"} value={item.imageAlt} onChange={(imageAlt) => patchSection("material-versatility", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, imageAlt } : entry) })} /><label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={item.verified} onChange={(event) => patchSection("material-versatility", { items: section.items.map((entry, itemIndex) => itemIndex === index ? { ...entry, verified: event.target.checked } : entry) })} />数据已经核实</label>{(qws || ws) && !item.image ? <label className="flex items-center gap-2 text-xs">
         <input type="checkbox" checked={item.approvedImage !== ""}
           onChange={(event) => patchSection("material-versatility", { items: section.items.map((entry, i) => i === index ? { ...entry, approvedImage: event.target.checked ? undefined : "" } : entry) })} />
         无绑定时使用媒体库中的对应工件图
@@ -475,7 +507,7 @@ function StandardProductDetailPageEditor({ content, onChange }: EditorProps) {
 
   function renderSeo() {
     const seo = content.seo;
-    return <Panel title="SEO 设置" description="发布后由服务端输出，不覆盖网站其他页面的 SEO。"><TextField label="SEO 标题" value={seo.title} onChange={(title) => onChange({ ...content, seo: { ...seo, title } })} />{seo.targetKeyword !== undefined ? <TextField label="目标关键词" value={seo.targetKeyword} onChange={(targetKeyword) => onChange({ ...content, seo: { ...seo, targetKeyword } })} /> : null}<TextField label="SEO 描述" value={seo.description} multiline onChange={(description) => onChange({ ...content, seo: { ...seo, description } })} /><TextField label="Canonical 路径" value={seo.canonical} onChange={(canonical) => onChange({ ...content, seo: { ...seo, canonical } })} /><MediaField label="社交分享图片" value={seo.openGraphImage} alt={seo.openGraphImageAlt} onChange={(openGraphImage, openGraphImageAlt) => onChange({ ...content, seo: { ...seo, openGraphImage, openGraphImageAlt: openGraphImageAlt ?? seo.openGraphImageAlt } })} /><TextField label="社交分享图片 ALT" value={seo.openGraphImageAlt} onChange={(openGraphImageAlt) => onChange({ ...content, seo: { ...seo, openGraphImageAlt } })} /><label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={seo.robotsIndex} onChange={(event) => onChange({ ...content, seo: { ...seo, robotsIndex: event.target.checked } })} />允许搜索引擎收录</label></Panel>;
+    return <Panel title="SEO 设置" description="发布后由服务端输出，不覆盖网站其他页面的 SEO。"><TextField label="SEO 标题" value={seo.title} onChange={(title) => onChange({ ...content, seo: { ...seo, title } })} />{isQc11k || seo.targetKeyword !== undefined ? <TextField label="目标关键词" value={seo.targetKeyword ?? ""} onChange={(targetKeyword) => onChange({ ...content, seo: { ...seo, targetKeyword } })} /> : null}<TextField label="SEO 描述" value={seo.description} multiline onChange={(description) => onChange({ ...content, seo: { ...seo, description } })} /><TextField label="Canonical 路径" value={seo.canonical} onChange={(canonical) => onChange({ ...content, seo: { ...seo, canonical } })} /><MediaField label="社交分享图片" value={seo.openGraphImage} alt={seo.openGraphImageAlt} onChange={(openGraphImage, openGraphImageAlt) => onChange({ ...content, seo: { ...seo, openGraphImage, openGraphImageAlt: openGraphImageAlt ?? seo.openGraphImageAlt } })} /><TextField label="社交分享图片 ALT" value={seo.openGraphImageAlt} onChange={(openGraphImageAlt) => onChange({ ...content, seo: { ...seo, openGraphImageAlt } })} /><label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={seo.robotsIndex} onChange={(event) => onChange({ ...content, seo: { ...seo, robotsIndex: event.target.checked } })} />允许搜索引擎收录</label></Panel>;
   }
 
   const panels: Record<TabKey, () => ReactNode> = {
@@ -507,7 +539,7 @@ function StandardProductDetailPageEditor({ content, onChange }: EditorProps) {
       {content.reviewNotes.length ? <ul className="mt-2 list-disc pl-4">{content.reviewNotes.map((note) => <li key={note}>{note}</li>)}</ul> : null}
     </div>
     <div role="tablist" aria-label="产品详情页编辑模块" className="mb-5 flex gap-2 overflow-x-auto pb-2">{tabs.map((tab) => <button key={tab.key} type="button" role="tab" aria-selected={active === tab.key} onClick={() => setActive(tab.key)} className={`shrink-0 rounded-full px-3 py-2 text-xs font-semibold ${active === tab.key ? "bg-[#80C900] text-[#1c250f]" : "bg-neutral-100 text-neutral-600"}`}>{tab.label}</button>)}</div>
-    <div role="tabpanel" aria-label={tabLabel}>{panels[active]()}</div>
+    <div role="tabpanel" aria-label={tabLabel}>{renderQc11kUi()}{panels[active]()}</div>
   </div>;
 }
 

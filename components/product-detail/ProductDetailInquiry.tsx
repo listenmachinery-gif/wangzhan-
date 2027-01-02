@@ -28,7 +28,7 @@ function value(form: FormData, key: string) {
 
 type Qc11kSelection = { family?: "QC11K" | "QC12Y" | "Q11G" | "Q11" | "WE67K" | "WC67K" | "WC67Y" | "HWS" | "DWS" | "QWS" | "WS"; workshopSpace?: WorkshopSpace; alternativeBackgauges?: boolean; outsideRating?: boolean; engineeringReview?: boolean; model: string | null; options?: string[]; requestedSize?: { thickness: number; length: number } };
 
-export function ProductDetailInquiry({ content, productName, productId, slug, qc11k }: { content: QuoteContent; productName: string; productId: string; slug: string; qc11k?: Qc11kSelection }) {
+export function ProductDetailInquiry({ content, productName, productId, slug, qc11k, ui }: { ui?: ProductDetailPageContent["qc11kUi"]; content: QuoteContent; productName: string; productId: string; slug: string; qc11k?: Qc11kSelection }) {
   const [state, setState] = useState<SubmitState>("idle");
   const [message, setMessage] = useState("");
   const publicSlug = productPublicSlug(slug);
@@ -87,7 +87,7 @@ export function ProductDetailInquiry({ content, productName, productId, slug, qc
       if (!response.ok) throw new Error(result.message || "Inquiry could not be sent.");
       if (qc11k) tracking.trackSuccessfulSubmit(value(data, "website"));
       setState("success");
-      setMessage(result.message || content.successMessage);
+      setMessage(ui ? content.successMessage : result.message || content.successMessage);
       form.reset();
     } catch (error) {
       setState("error");
@@ -119,9 +119,9 @@ export function ProductDetailInquiry({ content, productName, productId, slug, qc
       </div>
       <label className="sr-only" aria-hidden>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
       <button type="submit" disabled={state === "sending"} className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-[#80C900] px-6 text-sm font-semibold text-[#15191D] transition hover:bg-[#91DF12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#80C900] disabled:opacity-60">
-        {state === "sending" ? "SENDING..." : content.submitLabel}<ArrowRight aria-hidden size={17} />
+        {state === "sending" ? ui?.sending ?? "SENDING..." : content.submitLabel}<ArrowRight aria-hidden size={17} />
       </button>
-      {qc11k ? <p className="qc-privacy">See how ZYRON handles your information in our <Link href="/privacy">Privacy Policy</Link>.</p> : null}
+      {qc11k ? <p className="qc-privacy">{ui?.privacyText ?? "See how ZYRON handles your information in our"} <Link href="/privacy">{ui?.privacyLink ?? "Privacy Policy"}</Link>.</p> : null}
       {message ? <p role="status" className={`mt-4 text-sm ${state === "success" ? "text-green-700" : "text-red-700"}`}>{message}</p> : null}
     </form>
   );

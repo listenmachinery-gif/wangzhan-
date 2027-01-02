@@ -1,3 +1,4 @@
+import { initializeQc11kEditorial } from "./qc11k-editorial";
 import { materializeWs } from "./ws-content";
 import { WS_SLUG } from "./ws-specs";
 import { materializeQws } from "./qws-content";
@@ -34,6 +35,11 @@ export function materializePremiumShearDocument(document: PageDocument): PageDoc
 }
 
 export function materializePremiumShear(content: ProductDetailPageContent): ProductDetailPageContent {
+  const page = materializeBaseShear(content);
+  return page.slug === QC11K_SLUG ? initializeQc11kEditorial(page) : page;
+}
+
+function materializeBaseShear(content: ProductDetailPageContent): ProductDetailPageContent {
   if (content.slug === WS_SLUG) return materializeWs(content);
   if (!isPremiumShear(content.slug) || content.premiumShear) return content;
   if (content.slug === QWS_SLUG) return materializeQws(content);
